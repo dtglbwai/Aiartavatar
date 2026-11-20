@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "Represents a user in the SaaS platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "subscriptionStatus": { "type": "string" },
+        "enabledModules": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email", "role", "subscriptionStatus", "enabledModules"]
+    },
+    "module": {
+      "title": "Module",
+      "description": "Represents a module in the SaaS platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["id", "name", "enabled"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "user",
+      "description": "User profiles and roles"
+    },
+    "modules/{moduleId}": {
+      "schema": "module",
+      "description": "Module configurations"
+    }
+  }
+}

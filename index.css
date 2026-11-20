@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #050711;
+    --bg-secondary: #0b0f20;
+    --bg-card: rgba(18, 24, 46, 0.7);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-glow: rgba(99, 102, 241, 0.25);
+  }
+
+  [data-theme='midnight'] {
+    --bg-primary: #030712;
+    --bg-secondary: #090d16;
+    --bg-card: rgba(15, 23, 42, 0.75);
+    --border-subtle: rgba(6, 182, 212, 0.15);
+    --text-primary: #f1f5f9;
+    --text-muted: #64748b;
+    --accent-glow: rgba(6, 182, 212, 0.3);
+  }
+
+  [data-theme='slate'] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: rgba(30, 41, 59, 0.75);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-glow: rgba(59, 130, 246, 0.25);
+  }
+
+  [data-theme='charcoal'] {
+    --bg-primary: #121214;
+    --bg-secondary: #1c1c20;
+    --bg-card: rgba(28, 28, 35, 0.8);
+    --border-subtle: rgba(245, 158, 11, 0.15);
+    --text-primary: #fafafa;
+    --text-muted: #a1a1aa;
+    --accent-glow: rgba(245, 158, 11, 0.25);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Tabular numbers across metrics & dashboard data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Smooth Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Custom Glassmorphism & Card Specular Lighting */
+.studio-glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 30px -10px var(--accent-glow);
+}

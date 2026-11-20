@@ -1,0 +1,10 @@
+{
+  "name": "TrueArt Avatar",
+  "description": "TrueArtAvatar Studio ecosystem featuring TrueArtAvatar MediaOps (newsroom automation, Show Radar, FlowX AI writing, in-timeline Edit with AI, Live Studio OnAir, Approvals & multi-platform publishing), TrueArtAvatar VocalLab audio suite, TrueArtAvatar VideoAgent, and integrated production modules.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
