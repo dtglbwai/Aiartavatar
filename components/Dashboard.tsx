@@ -38,6 +38,7 @@ import {
   ArrowRight,
   Monitor,
   ChefHat,
+  KeyRound,
 } from 'lucide-react';
 
 interface ToolItem {
@@ -252,6 +253,19 @@ const ALL_STUDIOS: ToolItem[] = [
     accentColor: '#9333ea',
     badge: 'Artma.io 🎨',
     icon: <Palette className="w-10 h-10 sm:w-11 sm:h-11 text-purple-100 drop-shadow-[0_4px_12px_rgba(147,51,234,0.7)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.PHYSICAL_KEY_NOTCH_SIMULATOR,
+    title: 'TrueArtAvatar Key Notch Identifier & Pin-Tumbler Simulator',
+    shortTitle: 'Key Notch Simulator',
+    subtitle: 'Optical Caliper • Shear Line Physics • MACS Specs',
+    category: 'AI & Engineering',
+    description: 'Interactive mechanical engineering and bitting simulator for physical key notches. Features a live pin-tumbler cutaway with shear-line rotation physics, a local optical caliper scanner for measuring notch depths in inches/mm, MACS slope validation, and standard keyway reference charts.',
+    tags: ['Key Notches', 'Bitting Gauge', 'Pin-Tumbler', 'Optical Caliper', 'MACS Check', 'Shear Line', 'Mechanical CAD'],
+    gradient: 'from-slate-700 via-sky-800 to-slate-900',
+    accentColor: '#38bdf8',
+    badge: 'Mechanical Lab',
+    icon: <KeyRound className="w-10 h-10 sm:w-11 sm:h-11 text-sky-100 drop-shadow-[0_4px_12px_rgba(56,189,248,0.6)]" strokeWidth={2.2} />,
   },
 ];
 

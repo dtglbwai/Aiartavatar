@@ -114,6 +114,9 @@ export enum ChatMode {
   // 16. Artma.io AI Art Studio & Masterpiece Gallery
   ARTMA_IO_STUDIO = 'artma_io_studio',
 
+  // 17. TrueArtAvatar Physical Key Notches Identifier & Pin-Tumbler Simulator
+  PHYSICAL_KEY_NOTCH_SIMULATOR = 'physical_key_notch_simulator',
+
   // --- Core Functional Modes (Used for internal routing or legacy) ---
   CHAT = 'chat',
   CODE_ASSISTANT = 'code_assistant',
