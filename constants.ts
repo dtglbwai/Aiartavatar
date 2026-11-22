@@ -28,3 +28,6 @@ export const DEFAULT_VIDEO_RESOLUTION: VideoResolution = VideoResolution.R720P;
 export const DEFAULT_VIDEO_MODEL = 'veo-3.1-fast-generate-preview';
 
 export const VEO_BILLING_DOC_URL = 'ai.google.dev/gemini-api/docs/billing';
+
+export const PROJECT_OWNERSHIP_CODE = 'SGSR14061977820DLVR';
+export const PROJECT_OWNER_EMAIL = 'dtglbw@gmail.com';

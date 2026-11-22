@@ -65,6 +65,7 @@ import Wardrobe from './components/Wardrobe';
 import AutonomousCookingStudio from './components/AutonomousCookingStudio';
 import TrueArtAvatarMusicStudio from './components/TrueArtAvatarMusicStudio';
 import AIToolsDirectoryStudio from './components/AIToolsDirectoryStudio';
+import { ArtmaIoStudio } from './components/ArtmaIoStudio';
 import { Clapperboard, Gauge, Box, Grid } from 'lucide-react';
 import { getFilmboxDescription } from './utils/styleUtils';
 import { getColorGradePrompt, getVfxPrompt } from './utils/vfxUtils';
@@ -1361,6 +1362,11 @@ const App: React.FC = () => {
                 {/* TrueArtAvatar Music Studio (Overchords Pro Engine) */}
                 {currentMode === ChatMode.TRUEARTAVATAR_OVERCHORDS_STUDIO && (
                     <TrueArtAvatarMusicStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />
+                )}
+
+                {/* Artma.io AI Art Studio & Masterpiece Gallery */}
+                {currentMode === ChatMode.ARTMA_IO_STUDIO && (
+                    <ArtmaIoStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />
                 )}
 
                 {/* Generic Chat / Tool Interface for modes that aren't specific studios or hubs */}

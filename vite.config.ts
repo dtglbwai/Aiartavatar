@@ -20,6 +20,19 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
-      }
+      },
+      build: {
+        sourcemap: false,
+        minify: 'esbuild',
+        cssMinify: true,
+        rollupOptions: {
+          output: {
+            banner: '/* Proprietary & Confidential | Ownership Code: SGSR14061977820DLVR | Contact: dtglbw@gmail.com | All Rights Reserved */',
+          },
+        },
+      },
+      esbuild: {
+        legalComments: 'none',
+      },
     };
 });

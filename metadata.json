@@ -6,5 +6,8 @@
     "camera",
     "geolocation"
   ],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"],
+  "ownershipCode": "SGSR14061977820DLVR",
+  "ownerEmail": "dtglbw@gmail.com",
+  "license": "Proprietary - All Rights Reserved (Prior written permission required for copying, distribution, or replication)"
 }

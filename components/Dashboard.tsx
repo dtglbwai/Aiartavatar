@@ -240,6 +240,19 @@ const ALL_STUDIOS: ToolItem[] = [
     badge: 'TrueArt Music 🎸',
     icon: <Music className="w-10 h-10 sm:w-11 sm:h-11 text-violet-100 drop-shadow-[0_4px_12px_rgba(139,92,246,0.7)]" strokeWidth={2.2} />,
   },
+  {
+    mode: ChatMode.ARTMA_IO_STUDIO,
+    title: 'Artma.io AI Art Studio • Masterpiece Generator & Gallery',
+    shortTitle: 'Artma.io AI Art',
+    subtitle: 'Text-to-Image • Prompt Enhancer • Pro Canvas • Upscaler',
+    category: 'VFX & Design',
+    description: 'Autonomous AI art platform featuring high-end neural text-to-image generation, AI prompt builder, multi-style preset library (Cyberpunk, Cinematic, Anime, Oil Painting), pro sketch canvas, image upscaler, and curated community gallery showcase.',
+    tags: ['Artma.io', 'AI Art Generator', 'Prompt Enhancer', 'Pro Canvas', 'Image Upscaler', 'Masterpiece Gallery', 'Style Presets'],
+    gradient: 'from-purple-600 via-pink-600 to-amber-500',
+    accentColor: '#9333ea',
+    badge: 'Artma.io 🎨',
+    icon: <Palette className="w-10 h-10 sm:w-11 sm:h-11 text-purple-100 drop-shadow-[0_4px_12px_rgba(147,51,234,0.7)]" strokeWidth={2.2} />,
+  },
 ];
 
 export const Dashboard: React.FC<DashboardProps> = ({ onModeSelect, enabledModules, role }) => {
@@ -669,6 +682,26 @@ export const Dashboard: React.FC<DashboardProps> = ({ onModeSelect, enabledModul
             ))}
           </div>
         )}
+
+        <footer className="mt-10 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-slate-300">TrueArtAvatar Studio Hub</span>
+            <span aria-hidden="true" className="text-slate-600">•</span>
+            <span className="text-[11px] text-slate-500">All Rights Reserved — Prior written permission required for copying, distribution, or replication</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+            <span>
+              Ownership Code: <strong className="text-indigo-300">SGSR14061977820DLVR</strong>
+            </span>
+            <span aria-hidden="true" className="text-slate-600">•</span>
+            <a
+              href="mailto:dtglbw@gmail.com"
+              className="text-cyan-300 hover:text-cyan-200 underline underline-offset-2"
+            >
+              dtglbw@gmail.com
+            </a>
+          </div>
+        </footer>
       </div>
     </div>
   );

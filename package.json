@@ -1,11 +1,18 @@
 {
   "name": "trueart-avatar",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.0.0",
   "type": "module",
+  "author": "SGSR14061977820DLVR <dtglbw@gmail.com>",
+  "ownership": {
+    "code": "SGSR14061977820DLVR",
+    "email": "dtglbw@gmail.com",
+    "rights": "All Rights Reserved. Copying, distribution, and replication prohibited without prior written permission."
+  },
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "lint": "eslint '**/*.{ts,tsx}' --ignore-pattern 'node_modules/'"
   },

@@ -8,6 +8,48 @@ async function startServer() {
 
   app.use(express.json());
 
+  // Encapsulation & Proprietary Protection Middleware
+  app.use((req, res, next) => {
+    res.setHeader("X-Copyright-Owner", "SGSR14061977820DLVR");
+    res.setHeader("X-Owner-Contact", "dtglbw@gmail.com");
+    res.setHeader("X-License-Type", "Proprietary-All-Rights-Reserved");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+
+    const reqPath = req.path.toLowerCase();
+    const blockedExactOrExt =
+      reqPath.endsWith(".map") ||
+      reqPath.includes("/.env") ||
+      reqPath === "/package.json" ||
+      reqPath === "/package-lock.json" ||
+      reqPath === "/tsconfig.json" ||
+      reqPath === "/metadata.json" ||
+      reqPath === "/firebase-blueprint.json" ||
+      reqPath === "/firebase-applet-config.json" ||
+      reqPath === "/firestore.rules" ||
+      reqPath === "/server.ts" ||
+      reqPath === "/license" ||
+      reqPath === "/readme.md";
+
+    const blockedInProd =
+      process.env.NODE_ENV === "production" &&
+      (reqPath.startsWith("/components/") ||
+        reqPath.startsWith("/services/") ||
+        reqPath.startsWith("/utils/") ||
+        reqPath.endsWith(".ts") ||
+        reqPath.endsWith(".tsx"));
+
+    if (blockedExactOrExt || blockedInProd) {
+      return res.status(403).json({
+        error: "Access Denied: Proprietary encapsulated resource.",
+        ownershipCode: "SGSR14061977820DLVR",
+        contact: "dtglbw@gmail.com",
+      });
+    }
+    next();
+  });
+
   // Health check endpoint (Required by platform - available immediately)
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok" });

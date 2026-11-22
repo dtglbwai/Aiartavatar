@@ -111,6 +111,9 @@ export enum ChatMode {
   // 15. TrueArtAvatar Music Studio (Overchords Pro Engine - Scales, Chords, Practice Studio & Tabs)
   TRUEARTAVATAR_OVERCHORDS_STUDIO = 'trueartavatar_overchords_studio',
 
+  // 16. Artma.io AI Art Studio & Masterpiece Gallery
+  ARTMA_IO_STUDIO = 'artma_io_studio',
+
   // --- Core Functional Modes (Used for internal routing or legacy) ---
   CHAT = 'chat',
   CODE_ASSISTANT = 'code_assistant',
