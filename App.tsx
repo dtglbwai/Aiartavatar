@@ -67,95 +67,98 @@ import TrueArtAvatarMusicStudio from './components/TrueArtAvatarMusicStudio';
 import AIToolsDirectoryStudio from './components/AIToolsDirectoryStudio';
 import { ArtmaIoStudio } from './components/ArtmaIoStudio';
 import PhysicalKeyNotchSimulator from './components/PhysicalKeyNotchSimulator';
-import { Clapperboard, Gauge, Box, Grid } from 'lucide-react';
+import PocketTtsStudio from './components/PocketTtsStudio';
+import SocialMediaAgentTeamStudio from './components/SocialMediaAgentTeamStudio';
+import TrueArtMovieFlowStudio from './components/TrueArtMovieFlowStudio';
+import TrueArtVocalPracticeStudio from './components/TrueArtVocalPracticeStudio';
+import TrueArtPortraitPhotoStudio from './components/TrueArtPortraitPhotoStudio';
+import StudioExplainerAgent from './components/StudioExplainerAgent';
+import CinemaStudio from './components/CinemaStudio';
+import EngravingImageStudio from './components/EngravingImageStudio';
+import AutoShortsFactoryStudio from './components/MoneyPrinterTurboStudio';
+import { Clapperboard, Gauge, Box, Grid, Menu, AlertTriangle, RefreshCw } from 'lucide-react';
 import { getFilmboxDescription } from './utils/styleUtils';
 import { getColorGradePrompt, getVfxPrompt } from './utils/vfxUtils';
 import { Garment } from './types';
 import { collection, onSnapshot } from 'firebase/firestore';
 
-import { StudioThemeMode } from './types';
+class StudioErrorBoundary extends React.Component<
+  { children: React.ReactNode; onReset: () => void },
+  { hasError: boolean; errorMessage: string }
+> {
+  constructor(props: { children: React.ReactNode; onReset: () => void }) {
+    super(props);
+    this.state = { hasError: false, errorMessage: '' };
+  }
 
-// Header component adhering to strict 3-zone Top Bar Contract (frontend-design constitution)
-const AppHeader: React.FC<{ 
-  currentMode: ChatMode; 
-  onNavigate: (mode: ChatMode) => void;
-  currentTheme: StudioThemeMode;
-  onThemeChange: (theme: StudioThemeMode) => void;
-}> = ({ currentMode, onNavigate, currentTheme, onThemeChange }) => {
-    if (currentMode === ChatMode.DASHBOARD) {
-        return null;
-    }
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, errorMessage: error?.message || 'Unexpected workspace error' };
+  }
 
-    return (
-        <header className="w-full px-6 py-3 bg-[#080b16]/90 backdrop-blur-md border-b border-white/10 flex items-center justify-between gap-8 z-20 shadow-lg shrink-0">
-            {/* Zone 1: Single-element Brand Wordmark */}
-            <a 
-                href="#dashboard"
-                onClick={(e) => { e.preventDefault(); onNavigate(ChatMode.DASHBOARD); }}
-                className="text-base font-bold tracking-tight text-white hover:text-indigo-300 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2"
-            >
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block" />
-                TrueArtAvatar Studio
-            </a>
+  componentDidCatch(error: Error) {
+    console.error('Studio render error caught by boundary:', error);
+  }
 
-            {/* Zone 2: 4-5 Clean Single-line Navigation Text Links */}
-            <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
-                <button
-                    onClick={() => onNavigate(ChatMode.DASHBOARD)}
-                    className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${currentMode === ChatMode.DASHBOARD ? 'text-white font-bold underline underline-offset-4 decoration-indigo-500' : ''}`}
-                >
-                    Studio Hub
-                </button>
-                <button
-                    onClick={() => onNavigate(ChatMode.AI_TOOLS_DIRECTORY)}
-                    className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${currentMode === ChatMode.AI_TOOLS_DIRECTORY ? 'text-white font-bold underline underline-offset-4 decoration-cyan-400' : ''}`}
-                >
-                    OmniAI Directory
-                </button>
-                <button
-                    onClick={() => onNavigate(ChatMode.VIDEO_PRO_SUITE)}
-                    className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${currentMode === ChatMode.VIDEO_PRO_SUITE ? 'text-white font-bold underline underline-offset-4 decoration-rose-500' : ''}`}
-                >
-                    Video Pro
-                </button>
-                <button
-                    onClick={() => onNavigate(ChatMode.AUDIO_VOICE_LAB)}
-                    className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${currentMode === ChatMode.AUDIO_VOICE_LAB ? 'text-white font-bold underline underline-offset-4 decoration-pink-500' : ''}`}
-                >
-                    Audio & Voice
-                </button>
-                <button
-                    onClick={() => onNavigate(ChatMode.VISUAL_DESIGN_STUDIO)}
-                    className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${currentMode === ChatMode.VISUAL_DESIGN_STUDIO ? 'text-white font-bold underline underline-offset-4 decoration-purple-500' : ''}`}
-                >
-                    Design Hub
-                </button>
-            </nav>
-
-            {/* Zone 3: 1 Primary Action & Studio Theme Switcher */}
-            <div className="flex items-center gap-3 shrink-0">
-                <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 text-[11px] font-medium text-slate-300">
-                    <span className="px-2 text-[10px] text-slate-400 uppercase font-mono hidden sm:inline">Theme:</span>
-                    {(['obsidian', 'midnight', 'slate', 'charcoal'] as StudioThemeMode[]).map((thm) => (
-                        <button
-                            key={`theme-btn-${thm}`}
-                            onClick={() => onThemeChange(thm)}
-                            className={`px-2.5 py-1 rounded-lg capitalize transition ${currentTheme === thm ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'hover:text-white text-slate-400'}`}
-                        >
-                            {thm}
-                        </button>
-                    ))}
-                </div>
-
-                <button 
-                    onClick={() => onNavigate(ChatMode.DASHBOARD)}
-                    className="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all shadow-md whitespace-nowrap shrink-0"
-                >
-                    Launch Command
-                </button>
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#050711] text-slate-100 text-center">
+          <div className="max-w-md w-full bg-slate-900/90 border border-rose-500/30 rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center mx-auto">
+              <AlertTriangle className="w-6 h-6 text-rose-400" />
             </div>
-        </header>
-    );
+            <h2 className="text-base font-bold text-white">Studio Module Interrupted</h2>
+            <p className="text-xs text-slate-400 font-mono break-words">{this.state.errorMessage}</p>
+            <button
+              onClick={() => {
+                this.setState({ hasError: false, errorMessage: '' });
+                this.props.onReset();
+              }}
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl inline-flex items-center gap-2 transition"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Return to Studio Hub</span>
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// Clean Top Logo Header replacing top navigation items & legacy bars
+const AppHeader: React.FC<{
+  onNavigate: (mode: ChatMode) => void;
+  onOpenMobileMenu: () => void;
+}> = ({ onNavigate, onOpenMobileMenu }) => {
+  return (
+    <header className="relative w-full px-12 sm:px-8 py-2.5 sm:py-3 bg-black border-b border-white/10 flex items-center justify-center shrink-0 z-30 shadow-lg">
+      <button
+        onClick={onOpenMobileMenu}
+        className="md:hidden absolute left-3 p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition"
+        aria-label="Open Studio Navigation"
+      >
+        <Menu className="w-4 h-4" />
+      </button>
+
+      <a
+        href="#dashboard"
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate(ChatMode.DASHBOARD);
+        }}
+        className="flex items-center justify-center focus:outline-none group max-w-full"
+        title="TrueArtAvatar Studio Hub"
+      >
+        <img
+          src="/assets/aistudio/file_0000000008ac81fa94eca0a5bb136b35_8c9b23b7.png"
+          alt="TrueArtAvatar Logo"
+          className="h-20 sm:h-24 md:h-28 w-auto max-w-full object-contain select-none transition-transform duration-200 group-hover:scale-[1.02]"
+        />
+      </a>
+    </header>
+  );
 };
 
 const App: React.FC = () => {
@@ -163,18 +166,18 @@ const App: React.FC = () => {
   const [isSending, setIsSending] = useState(false);
   const [liveAudioState, setLiveAudioState] = useState<LiveAudioState>(LiveAudioState.IDLE);
   const [isFaqOpen, setIsFaqOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
   const [currentUser, setCurrentUser] = useState<any>(null);
-  const [currentMode, setCurrentMode] = useState<ChatMode>(ChatMode.AI_TOOLS_DIRECTORY);
-  const [currentTheme, setCurrentTheme] = useState<StudioThemeMode>('obsidian');
+  const [currentMode, setCurrentMode] = useState<ChatMode>(ChatMode.DASHBOARD);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [showApiKeySelection, setShowApiKeySelection] = useState(false);
   const [videoToExtend, setVideoToExtend] = useState<any>(null);
   const [garments, setGarments] = useState<Garment[]>([]);
 
-  // Sync theme attribute to <html> tag
+  // Sync default theme attribute to <html> tag
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', currentTheme);
-  }, [currentTheme]);
+    document.documentElement.setAttribute('data-theme', 'obsidian');
+  }, []);
 
   
   useEffect(() => {
@@ -203,26 +206,30 @@ const App: React.FC = () => {
   const currentLiveTurnIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged(async (user) => {
-        setIsLoggedIn(!!user);
+    try {
+      const unsubscribe = auth.onAuthStateChanged(async (user) => {
         if (user) {
-            try {
-                const userDoc = await getDoc(doc(db, 'users', user.uid));
-                if (userDoc.exists()) {
-                    setCurrentUser({ ...user, ...userDoc.data() });
-                } else {
-                    setCurrentUser(user);
-                }
-            } catch (error: any) {
-                // Client may be offline or backend temporarily unreachable; preserve user state gracefully
-                console.warn("User data fetch operating in offline fallback mode:", error?.message || error);
-                setCurrentUser(user);
+          setIsLoggedIn(true);
+          try {
+            const userDoc = await getDoc(doc(db, 'users', user.uid));
+            if (userDoc.exists()) {
+              setCurrentUser({ ...user, ...userDoc.data() });
+            } else {
+              setCurrentUser(user);
             }
+          } catch (error: any) {
+            console.warn("User data fetch operating in offline fallback mode:", error?.message || error);
+            setCurrentUser(user);
+          }
         } else {
-            setCurrentUser(null);
+          // Keep guest/demo studio session active so preview & mobile frames never lock on auth screen
+          setCurrentUser(null);
         }
-    });
-    return () => unsubscribe();
+      });
+      return () => unsubscribe();
+    } catch (err: any) {
+      console.warn("Auth observer running in guest mode:", err?.message || err);
+    }
   }, []);
 
   const scrollToBottom = () => {
@@ -1258,180 +1265,188 @@ const App: React.FC = () => {
   // --- Render ---
 
   if (!isLoggedIn) {
-    return <LoginScreen onLogin={() => {}} />;
+    return <LoginScreen onLogin={() => setIsLoggedIn(true)} />;
   }
 
+  const CHAT_TOOL_MODES = [
+    ChatMode.CHAT,
+    ChatMode.CODE_ASSISTANT,
+    ChatMode.VIDEO_GENERATION,
+    ChatMode.VIDEO_EXTENSION,
+    ChatMode.TTS_CONVERT,
+    ChatMode.YOUTUBE_VIEWER,
+    ChatMode.IMAGE_GENERATION,
+    ChatMode.IMAGE_EDITING,
+    ChatMode.STYLE_TRANSFER,
+    ChatMode.VIDEO_ANALYSIS,
+  ];
+
+  const renderWorkspace = () => {
+    if (currentMode === ChatMode.DASHBOARD) {
+      return (
+        <Dashboard
+          onModeSelect={setCurrentMode}
+          enabledModules={currentUser?.enabledModules || []}
+          role={currentUser?.role || 'user'}
+        />
+      );
+    }
+
+    if (currentMode === ChatMode.WARDROBE_STUDIO) {
+      return <Wardrobe garments={garments} />;
+    }
+
+    if (currentMode === ChatMode.AI_TOOLS_DIRECTORY) {
+      return <AIToolsDirectoryStudio />;
+    }
+
+    if (currentMode === ChatMode.AUTONOMOUS_COOKING_STUDIO) {
+      return <AutonomousCookingStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.TRUEARTAVATAR_OVERCHORDS_STUDIO) {
+      return <TrueArtAvatarMusicStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.ARTMA_IO_STUDIO) {
+      return <ArtmaIoStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.PHYSICAL_KEY_NOTCH_SIMULATOR) {
+      return <PhysicalKeyNotchSimulator onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.POCKET_TTS_STUDIO) {
+      return <PocketTtsStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.SOCIAL_MEDIA_AGENT_TEAM) {
+      return <SocialMediaAgentTeamStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.TRUEART_MOVIE_FLOW_STUDIO) {
+      return <TrueArtMovieFlowStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.TRUEART_VOCAL_PRACTICE_STUDIO) {
+      return <TrueArtVocalPracticeStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.CINEMA_STUDIO) {
+      return <CinemaStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.TRUEART_PORTRAIT_PHOTO_STUDIO) {
+      return (
+        <TrueArtPortraitPhotoStudio
+          onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
+          onNavigate={(m) => setCurrentMode(m)}
+        />
+      );
+    }
+
+    if (currentMode === ChatMode.ENGRAVING_IMAGE_CREATOR) {
+      return <EngravingImageStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.AUTO_SHORTS_FACTORY) {
+      return (
+        <AutoShortsFactoryStudio
+          onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
+          onNavigateToYouTube={() => setCurrentMode(ChatMode.YOUTUBE_CHANNEL_STUDIO)}
+          onNavigateToRankChief={() => setCurrentMode(ChatMode.RANKCHIEF_STUDIO)}
+          onNavigateToCommandLine={() => setCurrentMode(ChatMode.COMMAND_LINE_STUDIO)}
+        />
+      );
+    }
+
+    if (CHAT_TOOL_MODES.includes(currentMode)) {
+      return (
+        <div className="flex-1 flex flex-col min-h-0 h-full bg-gray-900 relative">
+          <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
+            {messages.length === 0 && (
+              <div className="flex flex-col items-center justify-center h-full text-gray-500 opacity-50">
+                <svg className="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                <p>Start a conversation or generate content...</p>
+              </div>
+            )}
+            {messages.map((msg) => (
+              <Message
+                key={msg.id}
+                message={msg}
+                onExtendVideo={(m) => {
+                  const videoAsset = m.videoOperation?.response?.generatedVideos?.[0]?.video;
+                  if (videoAsset) {
+                    setVideoToExtend(videoAsset);
+                    setCurrentMode(ChatMode.VIDEO_EXTENSION);
+                  }
+                }}
+              />
+            ))}
+            <div ref={messagesEndRef} />
+          </div>
+          <InputArea
+            currentMode={currentMode}
+            onSubmitAction={handleSendMessage}
+            onLiveTranscriptionUpdate={handleLiveTranscriptionUpdate}
+            onLiveAudioBlobReceived={handleLiveAudioBlob}
+            onLiveAudioStateChange={setLiveAudioState}
+            isSending={isSending}
+            liveAudioState={liveAudioState}
+            currentMessages={messages}
+            showApiKeySelection={showApiKeySelection}
+            onOpenApiKeySelection={handleOpenApiKeySelection}
+            videoToExtend={videoToExtend}
+          />
+          <div className="absolute bottom-4 right-4 z-20">
+            <Faq isOpen={isFaqOpen} onToggle={() => setIsFaqOpen(!isFaqOpen)} />
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <UnifiedHub
+        mode={currentMode}
+        onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
+        onNavigate={setCurrentMode}
+        isSending={isSending}
+        onGenerateDesign={handleGenerateDesign}
+        onMusicTask={handleMusicTask}
+        onVocalFeedback={handleVocalFeedback}
+        onWritingTask={handleWritingTask}
+        onContentCopyTask={handleContentCopyTask}
+        addMessage={addMessage}
+        messages={messages}
+        onGenerateVideo={handleMagicVideoTask}
+      />
+    );
+  };
+
   return (
-    <div className="flex h-screen bg-[#08090d] text-gray-100 font-sans overflow-hidden">
-      {/* Sidebar Cinematic Navigation Dock */}
-      <Sidebar currentMode={currentMode} onNavigate={setCurrentMode} />
+    <div className="flex h-dvh w-full bg-[#08090d] text-gray-100 font-sans overflow-hidden">
+      {/* Sidebar Cinematic Navigation Dock (desktop persistent + mobile drawer) */}
+      <Sidebar
+        currentMode={currentMode}
+        onNavigate={setCurrentMode}
+        isOpenMobile={isMobileSidebarOpen}
+        onCloseMobile={() => setIsMobileSidebarOpen(false)}
+      />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
-        
-        {/* Dynamic Header */}
-        <AppHeader 
-          currentMode={currentMode} 
-          onNavigate={setCurrentMode} 
-          currentTheme={currentTheme}
-          onThemeChange={setCurrentTheme}
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
+        <AppHeader
+          onNavigate={setCurrentMode}
+          onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
         />
 
-        {/* Dynamic Body */}
-        {currentMode === ChatMode.DASHBOARD ? (
-            <Dashboard onModeSelect={setCurrentMode} enabledModules={currentUser?.enabledModules || []} role={currentUser?.role || 'user'} />
-        ) : (
-            <>
-                {/* Specific Studio Views that replace the standard chat list */}
-                {/* Unified Mega-Hubs */}
-                {[
-                  ChatMode.VIDEO_PRO_SUITE,
-                  ChatMode.AUDIO_VOICE_LAB,
-                  ChatMode.VISUAL_DESIGN_STUDIO,
-                  ChatMode.GROWTH_MARKETING_MATRIX,
-                  ChatMode.AUTOMATION_ENGINEERING_LAB,
-                  ChatMode.SOCIAL_CONTENT_FACTORY,
-                  ChatMode.VIRTUAL_SPATIAL_REALITY,
-                  ChatMode.CINEMA_STUDIO,
-                  ChatMode.CINEMATOGRAPHY_MASTERY,
-                  ChatMode.OPEN_SCREEN_STUDIO,
-                  ChatMode.AUTONOMOUS_VIRAL_FACTORY,
-                  ChatMode.FPV_SIMULATOR
-                ].includes(currentMode) && (
-                  <UnifiedHub 
-                    mode={currentMode} 
-                    onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
-                    onNavigate={setCurrentMode}
-                    isSending={isSending}
-                    onGenerateDesign={handleGenerateDesign}
-                    onMusicTask={handleMusicTask}
-                    onVocalFeedback={handleVocalFeedback}
-                    onWritingTask={handleWritingTask}
-                    onContentCopyTask={handleContentCopyTask}
-                    addMessage={addMessage}
-                    messages={messages}
-                    onGenerateVideo={handleMagicVideoTask}
-                  />
-                ) || (
-                    !([
-                        ChatMode.DASHBOARD,
-                        ChatMode.WARDROBE_STUDIO,
-                        ChatMode.AI_TOOLS_DIRECTORY,
-                        ChatMode.CHAT,
-                        ChatMode.CODE_ASSISTANT,
-                        ChatMode.VIDEO_GENERATION,
-                        ChatMode.VIDEO_EXTENSION,
-                        ChatMode.TTS_CONVERT,
-                        ChatMode.YOUTUBE_VIEWER,
-                        ChatMode.IMAGE_GENERATION,
-                        ChatMode.IMAGE_EDITING,
-                        ChatMode.STYLE_TRANSFER,
-                        ChatMode.VIDEO_ANALYSIS
-                    ].includes(currentMode)) && (
-                        <UnifiedHub 
-                            mode={currentMode} 
-                            onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
-                            onNavigate={setCurrentMode}
-                            isSending={isSending}
-                            onGenerateDesign={handleGenerateDesign}
-                            onMusicTask={handleMusicTask}
-                            onVocalFeedback={handleVocalFeedback}
-                            onWritingTask={handleWritingTask}
-                            onContentCopyTask={handleContentCopyTask}
-                            addMessage={addMessage}
-                            messages={messages}
-                            onGenerateVideo={handleMagicVideoTask}
-                        />
-                    )
-                )}
-
-                {/* Wardrobe Special Case */}
-                {currentMode === ChatMode.WARDROBE_STUDIO && (
-                    <Wardrobe garments={garments} />
-                )}
-
-                {/* OmniAI Task Directory & Stack Matrix (TAAFT Generic) */}
-                {currentMode === ChatMode.AI_TOOLS_DIRECTORY && (
-                    <AIToolsDirectoryStudio />
-                )}
-
-                {/* Autonomous AI Cooking Studio */}
-                {currentMode === ChatMode.AUTONOMOUS_COOKING_STUDIO && (
-                    <AutonomousCookingStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />
-                )}
-
-                {/* TrueArtAvatar Music Studio (Overchords Pro Engine) */}
-                {currentMode === ChatMode.TRUEARTAVATAR_OVERCHORDS_STUDIO && (
-                    <TrueArtAvatarMusicStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />
-                )}
-
-                {/* Artma.io AI Art Studio & Masterpiece Gallery */}
-                {currentMode === ChatMode.ARTMA_IO_STUDIO && (
-                    <ArtmaIoStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />
-                )}
-
-                {/* Physical Key Notches Identifier & Pin-Tumbler Simulator */}
-                {currentMode === ChatMode.PHYSICAL_KEY_NOTCH_SIMULATOR && (
-                    <PhysicalKeyNotchSimulator onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />
-                )}
-
-                {/* Generic Chat / Tool Interface for modes that aren't specific studios or hubs */}
-                {[
-                    ChatMode.CHAT, 
-                    ChatMode.CODE_ASSISTANT, 
-                    ChatMode.VIDEO_GENERATION, 
-                    ChatMode.VIDEO_EXTENSION, 
-                    ChatMode.TTS_CONVERT, 
-                    ChatMode.YOUTUBE_VIEWER,
-                    ChatMode.IMAGE_GENERATION,
-                    ChatMode.IMAGE_EDITING,
-                    ChatMode.STYLE_TRANSFER,
-                    ChatMode.VIDEO_ANALYSIS
-                ].includes(currentMode) && (
-                    <div className="flex-1 flex flex-col min-h-0 bg-gray-900 relative">
-                        <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
-                            {messages.length === 0 && (
-                                <div className="flex flex-col items-center justify-center h-full text-gray-500 opacity-50">
-                                    <svg className="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                                    <p>Start a conversation or generate content...</p>
-                                </div>
-                            )}
-                            {messages.map((msg) => (
-                                <Message 
-                                    key={msg.id} 
-                                    message={msg} 
-                                    onExtendVideo={(m) => {
-                                        const videoAsset = m.videoOperation?.response?.generatedVideos?.[0]?.video;
-                                        if (videoAsset) {
-                                            setVideoToExtend(videoAsset);
-                                            setCurrentMode(ChatMode.VIDEO_EXTENSION);
-                                        }
-                                    }} 
-                                />
-                            ))}
-                            <div ref={messagesEndRef} />
-                        </div>
-                        <InputArea 
-                            currentMode={currentMode}
-                            onSubmitAction={handleSendMessage}
-                            onLiveTranscriptionUpdate={handleLiveTranscriptionUpdate}
-                            onLiveAudioBlobReceived={handleLiveAudioBlob}
-                            onLiveAudioStateChange={setLiveAudioState}
-                            isSending={isSending}
-                            liveAudioState={liveAudioState}
-                            currentMessages={messages}
-                            showApiKeySelection={showApiKeySelection}
-                            onOpenApiKeySelection={handleOpenApiKeySelection}
-                            videoToExtend={videoToExtend}
-                        />
-                        <div className="absolute bottom-4 right-4 z-20">
-                             <Faq isOpen={isFaqOpen} onToggle={() => setIsFaqOpen(!isFaqOpen)} />
-                        </div>
-                    </div>
-                )}
-            </>
-        )}
+        <main className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden flex flex-col">
+          <StudioErrorBoundary onReset={() => setCurrentMode(ChatMode.DASHBOARD)}>
+            {renderWorkspace()}
+          </StudioErrorBoundary>
+        </main>
       </div>
+      <StudioExplainerAgent currentMode={currentMode} onNavigate={setCurrentMode} />
     </div>
   );
 };

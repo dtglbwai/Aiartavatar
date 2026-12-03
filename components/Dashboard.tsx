@@ -22,7 +22,6 @@ import {
   Film,
   Smartphone,
   BarChart3,
-  Layers,
   Terminal,
   Wand2,
   Type,
@@ -39,6 +38,8 @@ import {
   Monitor,
   ChefHat,
   KeyRound,
+  Volume2,
+  Users,
 } from 'lucide-react';
 
 interface ToolItem {
@@ -141,9 +142,9 @@ const ALL_STUDIOS: ToolItem[] = [
     mode: ChatMode.SOCIAL_CONTENT_FACTORY,
     title: 'TrueArtAvatar Creator Lab • Social & Viral Content',
     shortTitle: 'Social Creator Lab',
-    subtitle: 'MoneyPrinter Shorts • Viral Pipeline',
+    subtitle: 'AutoShorts Factory • Viral Pipeline',
     category: 'YouTube & Automation',
-    description: 'The ultimate factory for social media growth consolidating VideoAgent ingestion, MoneyPrinter auto-shorts, faceless recipe generation, and channel management. Master the YouTube algorithm and scale viral vertical series.',
+    description: 'The ultimate factory for social media growth consolidating VideoAgent ingestion, AutoShorts automated video synthesis, faceless recipe generation, and channel management. Master the YouTube algorithm and scale viral vertical series.',
     tags: ['YouTube Agent', 'AutoShorts', 'Recipe Gen', 'Algorithm Lab', 'Viral Factory', 'Channel Comm'],
     gradient: 'from-red-600 via-rose-600 to-amber-600',
     accentColor: '#ef4444',
@@ -178,12 +179,12 @@ const ALL_STUDIOS: ToolItem[] = [
   },
   {
     mode: ChatMode.CINEMA_STUDIO,
-    title: 'Cinema Studio • Agentic Video Production System',
+    title: 'Cinema Studio • Idea-to-Release Film Pipeline',
     shortTitle: 'Cinema Studio',
-    subtitle: '12 Pipelines • 100+ Tools • Monty AI Director',
+    subtitle: '12 Stages • Idea to Script, Shoot, Dub & Release Date',
     category: 'Cinematic & Video',
-    description: 'World\'s premier agentic video production system. Fully equipped with 12 automated production pipelines, 100+ production tools, 700+ agent skill files, interactive lighting designer, camera rig simulator, and Monty the Clapper AI director.',
-    tags: ['Cinema Studio', '12 Pipelines', '100+ Tools', 'Monty AI Director', 'Lighting Designer', 'Camera Rigs', 'Script-to-Screen'],
+    description: 'Complete end-to-end film production studio guiding every project chronologically from Idea & Screenplay, Casting, Team Build Up, Shooting Call Sheet & 3-Point Lighting, Post & LUT Color Grading, Dubbing, Voiceover Booth, Conclusion Final Master, 30s Teaser, 120s Trailer, through Promotion Campaign & Premiere Release Date.',
+    tags: ['Idea & Script', 'Casting & Crew', 'Shooting Plotter', 'Post & LUTs', 'Dubbing & VO', 'Teaser & Trailer', 'Release Campaign'],
     gradient: 'from-rose-600 via-red-700 to-amber-600',
     accentColor: '#f43f5e',
     badge: 'Cinema Studio 🎬',
@@ -267,6 +268,97 @@ const ALL_STUDIOS: ToolItem[] = [
     badge: 'Mechanical Lab',
     icon: <KeyRound className="w-10 h-10 sm:w-11 sm:h-11 text-sky-100 drop-shadow-[0_4px_12px_rgba(56,189,248,0.6)]" strokeWidth={2.2} />,
   },
+  {
+    mode: ChatMode.POCKET_TTS_STUDIO,
+    title: 'Pocket Voice TTS • Neural Speech Synthesis Studio',
+    shortTitle: 'Pocket Voice TTS',
+    subtitle: 'Multi-Voice Models • Speed & Pitch Control • Saved Scripts',
+    category: 'Audio & Voice',
+    description: 'High-performance neural text-to-speech engine rebranding pocket utility workflows into professional voice synthesis. Features multi-accent voice models, real-time audio playback, speed/pitch modulation, and project export history.',
+    tags: ['Voice TTS', 'Speech Synthesis', 'Neural Audio', 'Voice Library', 'Script Editor', 'Audio Export'],
+    gradient: 'from-cyan-600 via-indigo-600 to-fuchsia-700',
+    accentColor: '#06b6d4',
+    badge: 'Voice TTS 🎙️',
+    icon: <Volume2 className="w-10 h-10 sm:w-11 sm:h-11 text-cyan-100 drop-shadow-[0_4px_12px_rgba(6,182,212,0.7)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.SOCIAL_MEDIA_AGENT_TEAM,
+    title: 'TrueArtAvatar Social Agent Team • Multi-Agent Orchestrator',
+    shortTitle: 'Social Agent Team',
+    subtitle: 'Orchestrator • Trend Research • Copywriters • Draft Gate • CRM',
+    category: 'Advertising & Marketing',
+    description: 'AI-native multi-agent social media command center coordinating Master Orchestrator, Search-Grounded Trend Research, Platform Copywriters (X, LinkedIn, Instagram, TikTok), Visual Compositor, Draft-Mode Scheduler, and Engagement & CRM Lead Triage.',
+    tags: ['Multi-Agent', 'Orchestrator', 'Trend Research', 'Draft Mode', 'CRM Routing', 'LangGraph Topology', 'Social Ops'],
+    gradient: 'from-sky-700 via-indigo-700 to-slate-900',
+    accentColor: '#38bdf8',
+    badge: 'Agent Team',
+    icon: <Users className="w-10 h-10 sm:w-11 sm:h-11 text-sky-100 drop-shadow-[0_4px_12px_rgba(56,189,248,0.6)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.TRUEART_MOVIE_FLOW_STUDIO,
+    title: 'TrueArtAvatar Cinematic Flow • AI Video & Storyboard Director',
+    shortTitle: 'Cinematic Flow',
+    subtitle: 'AI Shot Lists • Cinematic Prompts • Video Generation',
+    category: 'Cinematic & Video',
+    description: 'Autonomous cinematic video and storyboarding suite. Directs multi-scene visual breakdowns, camera angles, cinematic audio scores, and high-end video generation.',
+    tags: ['Cinematic Flow', 'Storyboards', 'Shot List', 'AI Video', 'Film Director', 'Script Breakdown'],
+    gradient: 'from-rose-600 via-pink-700 to-amber-600',
+    accentColor: '#f43f5e',
+    badge: 'Cinematic 🎬',
+    icon: <Clapperboard className="w-10 h-10 sm:w-11 sm:h-11 text-rose-100 drop-shadow-[0_4px_12px_rgba(244,63,94,0.7)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.TRUEART_VOCAL_PRACTICE_STUDIO,
+    title: 'TrueArtAvatar Vocal Practice Studio • Sargam & Pitch Trainer',
+    shortTitle: 'Vocal Practice',
+    subtitle: 'Alankar Drills • Real-Time Pitch Meter • Daily Streaks',
+    category: 'Audio & Voice',
+    description: 'Autonomous vocal conditioning and sargam practice studio. Features guided swara loops, real-time pitch accuracy meters, alankar curriculum, and daily practice streak analytics.',
+    tags: ['Vocal Practice', 'Sargam', 'Alankar', 'Pitch Trainer', 'Voice Conditioning', 'Vocal Studio'],
+    gradient: 'from-violet-600 via-indigo-700 to-cyan-700',
+    accentColor: '#8b5cf6',
+    badge: 'Vocal 🎵',
+    icon: <Headphones className="w-10 h-10 sm:w-11 sm:h-11 text-violet-100 drop-shadow-[0_4px_12px_rgba(139,92,246,0.7)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.TRUEART_PORTRAIT_PHOTO_STUDIO,
+    title: 'TrueArtAvatar Portrait & Product Photo Studio',
+    shortTitle: 'Portrait & Photo Studio',
+    subtitle: 'Identity-Locked Headshots • Product Staging • Retouching',
+    category: 'VFX & Design',
+    description: 'Autonomous AI portrait photography, executive headshot generation, commercial product pedestal staging, background remixing, and before/after retouch studio with identity locking.',
+    tags: ['AI Headshots', 'Portrait Studio', 'Product Staging', 'Background Remix', 'Photo Retouch', 'Identity Lock'],
+    gradient: 'from-indigo-600 via-purple-600 to-pink-600',
+    accentColor: '#6366f1',
+    badge: 'Photo Studio 📸',
+    icon: <Camera className="w-10 h-10 sm:w-11 sm:h-11 text-indigo-100 drop-shadow-[0_4px_12px_rgba(99,102,241,0.7)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.ENGRAVING_IMAGE_CREATOR,
+    title: 'TrueArtAvatar Engraving & Relief Studio • Laser, CNC & Vector Creator',
+    shortTitle: 'Engraving Studio',
+    subtitle: 'Dither • Halftone SVG • DXF • GRBL G-Code • Relief STL',
+    category: 'VFX & Design',
+    description: 'Full-featured laser, rotary CNC, and lithophane engraving creator. Supports Jarvis/Stucki/Floyd-Steinberg/Atkinson dithering, vector halftones, crosshatch & spiral guilloche, Sobel edge contour tracing, embedded DPI PNGs, calibrated SVG/DXF, GRBL G-code, and binary 3D relief STL exports.',
+    tags: ['Engraving', 'G-Code', 'DXF', 'Vector SVG', 'Halftone', 'Dithering', 'Guilloche', 'Lithophane STL', 'CNC Relief'],
+    gradient: 'from-amber-500 via-orange-600 to-slate-900',
+    accentColor: '#f59e0b',
+    badge: 'CAM & Laser',
+    icon: <Box className="w-10 h-10 sm:w-11 sm:h-11 text-amber-100 drop-shadow-[0_4px_12px_rgba(245,158,11,0.7)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.AUTO_SHORTS_FACTORY,
+    title: 'TrueArtAvatar AutoShorts Factory • Automated Short Video Synthesizer',
+    shortTitle: 'AutoShorts Factory',
+    subtitle: 'AI Script • Stock B-Roll • Neural Voice • SRT • FFmpeg MP4',
+    category: 'YouTube & Automation',
+    description: 'End-to-end automated short-form video factory transforming any topic or custom script into vertical 9:16, 16:9, or 1:1 videos. Features keyword extraction, Pexels/Pixabay key-rotated stock sourcing, neural speech synthesis, word-aligned SRT captions, -18dB BGM auto-ducking WAV mixing, multi-variant batch queuing, and server FFmpeg MP4/WebM/GIF rendering.',
+    tags: ['AutoShorts', '9:16 Shorts', 'Pexels & Pixabay', 'SRT Captions', 'Auto-Ducking BGM', 'FFmpeg MP4', 'Batch Queue', 'REST API'],
+    gradient: 'from-sky-600 via-indigo-700 to-slate-900',
+    accentColor: '#0ea5e9',
+    badge: 'AutoShorts',
+    icon: <Flame className="w-10 h-10 sm:w-11 sm:h-11 text-sky-100 drop-shadow-[0_4px_12px_rgba(14,165,233,0.7)]" strokeWidth={2.2} />,
+  },
 ];
 
 export const Dashboard: React.FC<DashboardProps> = ({ onModeSelect, enabledModules, role }) => {
@@ -288,7 +380,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onModeSelect, enabledModul
   }, [selectedCategory, searchQuery]);
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#050711] text-gray-100 overflow-y-auto selection:bg-indigo-500 selection:text-white">
+    <div className="flex-1 flex flex-col min-h-full bg-[#050711] text-gray-100 selection:bg-indigo-500 selection:text-white">
       {/* Top Cinematic Hero Studio Hub Banner */}
       <div className="relative border-b border-gray-800/80 bg-gradient-to-b from-[#0e1124] via-[#090c1a] to-[#050711] p-6 lg:p-8 overflow-hidden shadow-2xl">
         {/* Background Subtle Ambient Glowing Orbs */}
@@ -349,56 +441,6 @@ export const Dashboard: React.FC<DashboardProps> = ({ onModeSelect, enabledModul
               key={`quick-access-${idx}`}
               onClick={() => onModeSelect(item.mode)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-[11px] font-bold transition-all duration-200 ${item.color} active:scale-95 shadow-sm`}
-            >
-              {item.icon}
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Legacy Tool Ribbon with Graphical SVG Icons */}
-      <div className="max-w-7xl mx-auto px-6 py-2 flex flex-wrap items-center gap-2 border-b border-gray-800/20">
-        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1">
-          <Layers className="w-3 h-3 text-gray-500" />
-          Legacy Pipelines:
-        </span>
-        <div className="flex flex-wrap gap-1.5 overflow-x-auto scrollbar-none">
-          {[
-            { label: 'MediaOps Broadcast', icon: <Radio className="w-3 h-3 text-rose-400" />, mode: ChatMode.MEDIAOPS_STUDIO, color: 'hover:border-rose-400/50 hover:text-rose-200' },
-            { label: 'VocalLab Pro', icon: <Music className="w-3 h-3 text-pink-400" />, mode: ChatMode.VOCAL_REMOVER_STUDIO, color: 'hover:border-pink-400/50 hover:text-pink-200' },
-            { label: 'Video Agent', icon: <PlaySquare className="w-3 h-3 text-red-400" />, mode: ChatMode.YOUTUBE_AGENT_SKILLS_STUDIO, color: 'hover:border-red-400/50 hover:text-red-200' },
-            { label: 'Free AI Hub', icon: <Sparkles className="w-3 h-3 text-emerald-400" />, mode: ChatMode.AIFREEFOREVER_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
-            { label: 'Optical Lab', icon: <Camera className="w-3 h-3 text-teal-400" />, mode: ChatMode.DEPTH_OF_FIELD_STUDIO, color: 'hover:border-teal-400/50 hover:text-teal-200' },
-            { label: 'DevSuite Pro', icon: <Code className="w-3 h-3 text-teal-400" />, mode: ChatMode.DEVPIK_STUDIO, color: 'hover:border-teal-400/50 hover:text-teal-200' },
-            { label: 'FastTools', icon: <Zap className="w-3 h-3 text-blue-400" />, mode: ChatMode.ILOVEFASTTOOLS_STUDIO, color: 'hover:border-blue-400/50 hover:text-blue-200' },
-            { label: 'Spatial Studio', icon: <Box className="w-3 h-3 text-amber-400" />, mode: ChatMode.LUMISPACE_STUDIO, color: 'hover:border-amber-400/50 hover:text-amber-200' },
-            { label: 'Flow Motion', icon: <PlaySquare className="w-3 h-3 text-red-400" />, mode: ChatMode.GOOGLE_FLOW_STUDIO, color: 'hover:border-red-400/50 hover:text-red-200' },
-            { label: 'OmniRoute', icon: <Globe className="w-3 h-3 text-cyan-400" />, mode: ChatMode.OMNI_ROUTE_STUDIO, color: 'hover:border-cyan-400/50 hover:text-cyan-200' },
-            { label: 'Creator Hub', icon: <Flame className="w-3 h-3 text-orange-400" />, mode: ChatMode.INFLAME_AI_STUDIO, color: 'hover:border-orange-400/50 hover:text-orange-200' },
-            { label: 'Animate Sketch', icon: <Brush className="w-3 h-3 text-purple-400" />, mode: ChatMode.SKETCH_TO_ANIMATION_STUDIO, color: 'hover:border-purple-400/50 hover:text-purple-200' },
-            { label: 'VideoGen AI', icon: <Video className="w-3 h-3 text-cyan-400" />, mode: ChatMode.LATEST_AI_VIDEO_GENERATOR_STUDIO, color: 'hover:border-cyan-400/50 hover:text-cyan-200' },
-            { label: 'Vision AI Kimodo', icon: <Eye className="w-3 h-3 text-cyan-400" />, mode: ChatMode.NVIDIA_KIMODO_VISION_STUDIO, color: 'hover:border-cyan-400/50 hover:text-cyan-200' },
-            { label: 'AutoShorts Factory', icon: <Film className="w-3 h-3 text-emerald-400" />, mode: ChatMode.MONEY_PRINTER_TURBO_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
-            { label: 'RankChief SEO', icon: <TrendingUp className="w-3 h-3 text-blue-400" />, mode: ChatMode.RANKCHIEF_STUDIO, color: 'hover:border-blue-400/50 hover:text-blue-200' },
-            { label: 'Device Lab', icon: <Smartphone className="w-3 h-3 text-amber-400" />, mode: ChatMode.APPLE_IPHONE_STUDIO, color: 'hover:border-amber-400/50 hover:text-amber-200' },
-            { label: 'Algorithm Lab', icon: <BarChart3 className="w-3 h-3 text-red-400" />, mode: ChatMode.YOUTUBE_ALGORITHM_STUDIO, color: 'hover:border-red-400/50 hover:text-red-200' },
-            { label: 'Channel Commander', icon: <PlaySquare className="w-3 h-3 text-red-400" />, mode: ChatMode.YOUTUBE_CHANNEL_STUDIO, color: 'hover:border-red-400/50 hover:text-red-200' },
-            { label: 'CLI Terminal', icon: <Terminal className="w-3 h-3 text-cyan-400" />, mode: ChatMode.COMMAND_LINE_STUDIO, color: 'hover:border-cyan-400/50 hover:text-cyan-200' },
-            { label: 'Aesthetic Fonts', icon: <Type className="w-3 h-3 text-purple-400" />, mode: ChatMode.AESTHETIC_FONT_STUDIO, color: 'hover:border-purple-400/50 hover:text-purple-200' },
-            { label: 'Live TV & Vlog', icon: <Tv className="w-3 h-3 text-rose-400" />, mode: ChatMode.CREATOR_TV_STUDIO, color: 'hover:border-rose-400/50 hover:text-rose-200' },
-            { label: 'Ad Campaign', icon: <Target className="w-3 h-3 text-amber-400" />, mode: ChatMode.CAMPAIGN_AUTO_STUDIO, color: 'hover:border-amber-400/50 hover:text-amber-200' },
-            { label: 'Paperclip Agents', icon: <Bot className="w-3 h-3 text-pink-400" />, mode: ChatMode.PAPERCLIP_STUDIO, color: 'hover:border-pink-400/50 hover:text-pink-200' },
-            { label: 'Flick Motion', icon: <Clapperboard className="w-3 h-3 text-indigo-400" />, mode: ChatMode.REMOTION_FLICK_STUDIO, color: 'hover:border-indigo-400/50 hover:text-indigo-200' },
-            { label: 'Speed Ramp Pro', icon: <Gauge className="w-3 h-3 text-purple-400" />, mode: ChatMode.SPEED_RAMPING_STUDIO, color: 'hover:border-purple-400/50 hover:text-purple-200' },
-            { label: 'Cosmos 3D', icon: <Cuboid className="w-3 h-3 text-amber-400" />, mode: ChatMode.COSMOS_STUDIO, color: 'hover:border-amber-400/50 hover:text-amber-200' },
-            { label: 'Voice & Audio Lab', icon: <Mic2 className="w-3 h-3 text-emerald-400" />, mode: ChatMode.VOICE_AUDIO_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
-            { label: '4K Media Vault', icon: <Database className="w-3 h-3 text-teal-400" />, mode: ChatMode.PIXABAY_MEDIA_STUDIO, color: 'hover:border-teal-400/50 hover:text-teal-200' },
-          ].map((item, idx) => (
-            <button
-              key={`quick-launch-${item.mode}-${idx}`}
-              onClick={() => onModeSelect(item.mode)}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-gray-900/90 border border-gray-800/80 text-[11px] font-semibold text-gray-300 transition-all shadow-sm ${item.color} hover:bg-gray-800 active:scale-95`}
             >
               {item.icon}
               <span>{item.label}</span>

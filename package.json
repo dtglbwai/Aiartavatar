@@ -17,7 +17,7 @@
     "lint": "eslint '**/*.{ts,tsx}' --ignore-pattern 'node_modules/'"
   },
   "dependencies": {
-    "@google/genai": "^1.26.0",
+    "@google/genai": "^3.6.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@types/express": "^5.0.6",

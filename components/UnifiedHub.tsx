@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ChatMode } from '../types';
 import {
   Video,
@@ -220,6 +220,7 @@ import SmartReframingStudio from './SmartReframingStudio';
 import AutoCaptionStudio from './AutoCaptionStudio';
 import VoiceClonerStudio from './VoiceClonerStudio';
 import CinematographyMasteryStudio from './CinematographyMasteryStudio';
+import EngravingImageStudio from './EngravingImageStudio';
 
 interface UnifiedHubProps {
   mode: ChatMode;
@@ -253,10 +254,14 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
 }) => {
   const [activeSubTool, setActiveSubTool] = useState<string | null>(null);
 
+  useEffect(() => {
+    setActiveSubTool(null);
+  }, [mode]);
+
   // Define tools for each Mega-Hub with rich graphical Lucide icons
   const hubTools: Record<string, { id: string; name: string; subtitle: string; icon: React.ReactNode; accentColor: string; component: React.ReactNode }[]> = {
     [ChatMode.VIDEO_PRO_SUITE]: [
-      { id: 'hypermotion', name: 'HyperMotion Codec Suite', subtitle: 'Code-to-video compilation & 60FPS render pipelines', icon: <Video className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <HyperMotionVideoStudio /> },
+      { id: 'hypermotion', name: 'HyperMotion Codec Suite', subtitle: 'Deterministic HTML5 clip timeline, static linter & FFmpeg MP4/WebM compiler', icon: <Video className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <HyperMotionVideoStudio /> },
       { id: 'mediaops', name: 'MediaOps Broadcast', subtitle: 'Broadcast newsroom automation & multi-stage switcher', icon: <Radio className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#e11d48', component: <MediaOpsStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'vibemotion', name: 'VibeMotion Pro', subtitle: 'Cinematic camera kinematics & motion synthesis', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fb7185', component: <VibeMotionStudio onBack={() => setActiveSubTool(null)} onGenerate={onGenerateVideo as any} isSending={isSending} /> },
       { id: 'videogen', name: 'AI Video Gen Hub', subtitle: 'Wan 2.1, Kling, Sora, Veo multi-engine generator', icon: <Film className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <LatestAIVideoGeneratorStudio onBack={() => setActiveSubTool(null)} onGenerate={onGenerateVideo as any} isSending={isSending} /> },
@@ -277,10 +282,10 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'vocalremover', name: 'VocalLab Stem Splitter', subtitle: 'Isolate vocals, bass, drums & instruments with AI', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <VocalRemoverStudio onBack={() => setActiveSubTool(null)} onNavigateToAudioStudio={() => setActiveSubTool('audiostudio')} /> },
       { id: 'audiostudio', name: 'Audio Mastering Studio', subtitle: '10-band graphic EQ, compressor & spatial limiter', icon: <Sliders className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#d946ef', component: <AudioStudio /> },
       { id: 'musiccomposer', name: 'AI Music Composer', subtitle: 'Multi-genre harmonic song generator with chords', icon: <Headphones className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <MusicComposer onGenerate={onMusicTask as any} onVocalFeedback={onVocalFeedback as any} /> },
-      { id: 'musicstudio', name: 'Multi-Track Recording', subtitle: 'Virtual DAW tracking & microphone input polish', icon: <Mic2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <MusicStudio /> },
-      { id: 'adobepodcast', name: 'Voice Polish & De-Echo', subtitle: 'Adobe-grade neural voice enhancement & denoiser', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AdobePodcastStudio /> },
+      { id: 'musicstudio', name: 'Multi-Track Recording', subtitle: 'Virtual DAW tracking & microphone input polish', icon: <Mic2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <MusicStudio isSending={isSending} /> },
+      { id: 'adobepodcast', name: 'Voice Polish & De-Echo', subtitle: 'Studio-grade neural voice enhancement & denoiser', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AdobePodcastStudio /> },
       { id: 'karaoke', name: 'Karaoke Maker', subtitle: 'Synchronized lyric subtitles & instrumental track', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <KaraokeStudio /> },
-      { id: 'udio', name: 'Udio High-Fidelity', subtitle: 'Full-length vocal song synthesis with verses & drop', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <UdioStudio /> },
+      { id: 'udio', name: 'High-Fidelity Song Synthesis', subtitle: 'Full-length vocal song synthesis with verses & drop', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <UdioStudio /> },
       { id: 'voicecloner', name: 'Neural Voice Cloner', subtitle: 'Clone speaker voice from 30 seconds audio sample', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#d946ef', component: <VoiceClonerStudio /> },
     ],
     [ChatMode.VISUAL_DESIGN_STUDIO]: [
@@ -292,6 +297,7 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'magnific', name: 'Magnific Super Upscaler', subtitle: 'Hallucinatory 4K detail enhancement & texture fix', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <MagnificStudio /> },
       { id: 'magiceraser', name: 'Object & Mask Eraser', subtitle: 'Context-aware neural fill and unwanted subject wipe', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <MagicEraserStudio /> },
       { id: 'uizard', name: 'UI & Wireframe Prototyper', subtitle: 'Screenshot to responsive mobile & web layout design', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <UizardStudio /> },
+      { id: 'engraving', name: 'Engraving & Relief Studio', subtitle: 'Laser dithering, vector halftone/crosshatch, GRBL G-code, DXF & 3D STL', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <EngravingImageStudio onBack={() => setActiveSubTool(null)} /> },
     ],
     [ChatMode.GROWTH_MARKETING_MATRIX]: [
       { id: 'adhub', name: 'Omni Ads Hub', subtitle: 'Unified Meta, TikTok, and Google campaign manager', icon: <Target className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <AdHubStudio /> },
@@ -305,16 +311,17 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'devpik', name: 'DevSuite Utilities', subtitle: 'Regex tester, JSON formatter, base64 & token analyzers', icon: <Code className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <DevPikStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'paperclip', name: 'Agent Orchestrator', subtitle: 'Multi-agent goal decomposition & task automation', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <PaperclipStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'github', name: 'Git Repository Hub', subtitle: 'Branch management, commit tracking & CI/CD logs', icon: <Code className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <GithubStudio /> },
-      { id: 'format', name: 'File Conversion Matrix', subtitle: 'Batch media transcoder, PDF utilities & lossless export', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <FormatConverterStudio /> },
+      { id: 'format', name: 'File Conversion Matrix', subtitle: 'ffprobe stream inspector, FFmpeg MP4/WebM/ProRes/GIF transcoder & trim/speed/audio extraction', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <FormatConverterStudio /> },
       { id: 'cleanyourtv', name: 'Clean Your TV (Wireless ADB)', subtitle: 'Debloater, Apple TV launcher, pixel repair & water eject', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <CleanYourTvStudio /> },
       { id: 'aitools', name: 'OmniAI Task Directory', subtitle: '40+ models, task matcher & monthly software stack budget', icon: <Grid className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AIToolsDirectoryStudio /> },
       { id: 'opal', name: 'Opal Intelligence', subtitle: 'Autonomous agent runtime & memory vector index', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#14b8a6', component: <OpalStudio /> },
       { id: 'spark', name: 'Gemini Spark Lab', subtitle: 'Sub-millisecond reasoning & context window analyzer', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <GeminiSparkStudio /> },
+      { id: 'engraving_cam', name: 'Engraving CAM & G-Code', subtitle: 'DPI-calibrated PNG, millimeter SVG/DXF, GRBL .nc & relief STL export', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <EngravingImageStudio onBack={() => setActiveSubTool(null)} /> },
     ],
     [ChatMode.SOCIAL_CONTENT_FACTORY]: [
       { id: 'ytchannel', name: 'Channel Commander', subtitle: 'Automated video publishing, title optimizer & metadata', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <YouTubeChannelStudio onBack={() => setActiveSubTool(null)} onNavigateToAlgorithmStandards={() => setActiveSubTool('ytalgo')} /> },
       { id: 'ytagent', name: 'YouTube Video Agent', subtitle: 'Ingest and repurpose long-form videos into viral clips', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#dc2626', component: <YouTubeAgentSkillsStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'moneyprinter', name: 'AutoShorts Factory', subtitle: 'Turn text topics into complete TikTok & Shorts videos', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <MoneyPrinterTurboStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'moneyprinter', name: 'AutoShorts Factory', subtitle: 'AI scripts, Pexels/Pixabay stock, neural TTS, SRT & FFmpeg MP4 render', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <MoneyPrinterTurboStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'faceless', name: 'Faceless Recipe Studio', subtitle: 'Automated cooking scripts, step animations & overlays', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <FacelessRecipeStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'ytalgo', name: 'Algorithm Standards Lab', subtitle: 'CTR benchmarks, retention graphs & thumbnail grading', icon: <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <YouTubeAlgorithmStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTubeStudio={() => setActiveSubTool('ytchannel')} /> },
       { id: 'contentcopy', name: 'Viral Copy & Scripting', subtitle: 'Hook formulas, retention pacing & call-to-actions', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <ContentCopyStudio onGenerate={onContentCopyTask as any} isSending={isSending} /> },
@@ -333,12 +340,12 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'fpv', name: 'TrueArtAvatar FPV', subtitle: 'Browser-based FPV drone simulator, acro physics & flight school', icon: <Compass className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <TrueArtAvatarFPVStudio /> },
     ],
     [ChatMode.CINEMA_STUDIO]: [
-      { id: 'pipelines', name: '12 Production Pipelines', subtitle: 'Fully automated script-to-screen & multi-angle workflows', icon: <Workflow className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <CinemaStudio /> },
-      { id: 'lighting', name: 'Lighting Designer', subtitle: '3-point studio lighting & color temperature plotter', icon: <Sun className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fbbf24', component: <CinemaStudio /> },
-      { id: 'camera', name: 'Camera Rig Simulator', subtitle: 'Dolly, crane, gimbal kinematics & focal length lenses', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <CinemaStudio /> },
-      { id: 'tools', name: '100+ Production Tools', subtitle: 'Stems, color grades, VFX, subtitles & AI generators', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <CinemaStudio /> },
-      { id: 'skills', name: '700+ Agent Skills KB', subtitle: 'Cinematic rules, prompt templates & retention frameworks', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <CinemaStudio /> },
-      { id: 'director', name: 'Monty AI Director', subtitle: 'Chat with Monty for automated scene planning & direction', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <CinemaStudio /> },
+      { id: 'idea', name: 'Idea to Script & Casting', subtitle: 'Stages 01–04: Greenlight concept, screenplay, auditions & crew unit', icon: <Workflow className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <CinemaStudio initialStage="idea" /> },
+      { id: 'shooting', name: 'Shooting & Lighting Plotter', subtitle: 'Stage 05: On-set call sheet, camera focal lengths & 3-point lighting', icon: <Sun className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fbbf24', component: <CinemaStudio initialStage="shooting" /> },
+      { id: 'post', name: 'Post-Production & LUTs', subtitle: 'Stage 06: Rough cut EDL, live LUT color monitor & VFX tracker', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <CinemaStudio initialStage="post" /> },
+      { id: 'dubbing', name: 'Dubbing & Voiceover Booth', subtitle: 'Stages 07–08: Multilingual WAV dubs, neural VO & mic recording', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <CinemaStudio initialStage="dubbing" /> },
+      { id: 'conclusion', name: 'Conclusion & Final Master', subtitle: 'Stage 09: Picture lock checklist, rolling credits FFmpeg MP4 render & Production Bible', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <CinemaStudio initialStage="conclusion" /> },
+      { id: 'promotion', name: 'Teaser, Trailer & Release Date', subtitle: 'Stages 10–12: 30s teaser, 120s trailer & premiere rollout countdown', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <CinemaStudio initialStage="promotion" /> },
     ],
     [ChatMode.CINEMATOGRAPHY_MASTERY]: [
       { id: 'cinematography_main', name: 'Cinematography Mastery', subtitle: 'Pro filmmaking technical breakdowns & lighting studio', icon: <Clapperboard className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#4f46e5', component: <CinematographyMasteryStudio /> },
@@ -365,11 +372,13 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
 
   if (activeSubTool) {
     const tool = tools.find(t => t.id === activeSubTool);
-    return (
-      <div className="flex-1 flex flex-col h-full bg-[#050711]">
-        {tool?.component}
-      </div>
-    );
+    if (tool?.component) {
+      return (
+        <div className="flex-1 flex flex-col min-h-0 h-full overflow-y-auto bg-[#050711]">
+          {tool.component}
+        </div>
+      );
+    }
   }
 
   return (

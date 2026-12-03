@@ -1,10 +1,11 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
-  Play, Pause, RotateCcw, Volume2, VolumeX, Mic, Scissors, Music, 
-  Layers, Sliders, Activity, Download, Upload, Zap, Sparkles, 
-  RefreshCw, FileAudio, Check, Copy, AlertCircle, Headphones, 
-  Share2, Save, FastForward, Rewind, Radio
+  Play, Pause, RotateCcw, Volume2, Mic, Scissors, Music, 
+  Layers, Sliders, Activity, Download, Upload, Sparkles, 
+  RefreshCw, FileAudio, Check, Headphones, 
+  FastForward, Rewind, Radio
 } from 'lucide-react';
+import { audioBufferToWavBlob } from '../utils/musicAudioEngine';
 
 // Preset audio tracks for instant live testing
 interface PresetAudio {
@@ -176,43 +177,349 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
   const [targetBitrate, setTargetBitrate] = useState<'128k' | '192k' | '256k' | '320k'>('320k');
   const [targetSampleRate, setTargetSampleRate] = useState<'44100' | '48000' | '96000'>('44100');
 
-  // Web Audio Context & Synthesizer references
+  // Web Audio Context & Real DSP Graph references
   const audioContextRef = useRef<AudioContext | null>(null);
-  const animFrameRef = useRef<number | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const sourceAudioBufferRef = useRef<AudioBuffer | null>(null);
+  const waveformPeaksRef = useRef<number[]>([]);
+  const activeSourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const stemGainNodesRef = useRef<Record<string, { gain: GainNode; pan: StereoPannerNode }>>({});
+  const eqFilterNodesRef = useRef<BiquadFilterNode[]>([]);
+  const masterGainNodeRef = useRef<GainNode | null>(null);
+  const playStartOffsetRef = useRef<number>(0);
+  const playStartedAtCtxTimeRef = useRef<number>(0);
 
-  // Initialize Web Audio Engine
+  // Mic Recorder refs
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const micStreamRef = useRef<MediaStream | null>(null);
+  const micChunksRef = useRef<Blob[]>([]);
+  const recordedAudioBufferRef = useRef<AudioBuffer | null>(null);
+
   const getAudioContext = () => {
-    if (!audioContextRef.current) {
+    if (!audioContextRef.current || audioContextRef.current.state === 'closed') {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
       audioContextRef.current = new AudioCtx();
     }
     if (audioContextRef.current.state === 'suspended') {
-      audioContextRef.current.resume();
+      audioContextRef.current.resume().catch(() => {});
     }
     return audioContextRef.current;
   };
 
-  // Play/Pause simulation timer
+  // Compute real waveform peaks from decoded/synthesized AudioBuffer
+  const extractWaveformPeaks = (buf: AudioBuffer, buckets = 120) => {
+    const ch = buf.getChannelData(0);
+    const step = Math.max(1, Math.floor(ch.length / buckets));
+    const peaks: number[] = [];
+    for (let i = 0; i < buckets; i++) {
+      let max = 0;
+      const start = i * step;
+      for (let j = start; j < Math.min(ch.length, start + step); j++) {
+        const a = Math.abs(ch[j]);
+        if (a > max) max = a;
+      }
+      peaks.push(Math.max(0.08, Math.min(1, max * 1.4)));
+    }
+    waveformPeaksRef.current = peaks;
+  };
+
+  // Synthesize rich multi-part musical AudioBuffer for instant preset playback & DSP export
+  const buildPresetAudioBuffer = async (track: PresetAudio): Promise<AudioBuffer> => {
+    const sr = 44100;
+    const renderDur = 16; // 16s seamless loopable musical segment
+    const offline = new OfflineAudioContext(2, sr * renderDur, sr);
+    const beatSec = 60 / Math.max(60, track.bpm || 120);
+    const chords =
+      track.id === 'preset-2'
+        ? [[261.63, 329.63, 392.0], [220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66]]
+        : track.id === 'preset-3'
+        ? [[220.0, 261.63, 329.63], [196.0, 246.94, 293.66], [174.61, 220.0, 261.63], [164.81, 207.65, 246.94]]
+        : [[185.0, 220.0, 277.18], [146.83, 185.0, 220.0], [196.0, 246.94, 293.66], [164.81, 207.65, 246.94]];
+    const leadMelody = [554.37, 659.25, 587.33, 493.88, 440.0, 493.88, 554.37, 659.25];
+
+    const totalBeats = Math.floor(renderDur / beatSec);
+    for (let b = 0; b < totalBeats; b++) {
+      const t = b * beatSec;
+      const chord = chords[Math.floor(b / 4) % chords.length];
+
+      // Stereo accompaniment chords
+      if (b % 4 === 0) {
+        chord.forEach((freq, idx) => {
+          const osc = offline.createOscillator();
+          const pan = offline.createStereoPanner();
+          const gain = offline.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, t);
+          pan.pan.value = idx === 0 ? -0.45 : idx === 2 ? 0.45 : 0.15;
+          gain.gain.setValueAtTime(0.06, t);
+          gain.gain.exponentialRampToValueAtTime(0.004, Math.min(renderDur, t + beatSec * 3.8));
+          const lp = offline.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 1800;
+          osc.connect(lp);
+          lp.connect(pan);
+          pan.connect(gain);
+          gain.connect(offline.destination);
+          osc.start(t);
+          osc.stop(Math.min(renderDur, t + beatSec * 3.9));
+        });
+      }
+
+      // Mono Bass Line (<180Hz)
+      const bassOsc = offline.createOscillator();
+      const bassGain = offline.createGain();
+      bassOsc.type = 'triangle';
+      bassOsc.frequency.setValueAtTime(chord[0] / 2, t);
+      bassGain.gain.setValueAtTime(0.24, t);
+      bassGain.gain.exponentialRampToValueAtTime(0.005, Math.min(renderDur, t + beatSec * 0.9));
+      bassOsc.connect(bassGain);
+      bassGain.connect(offline.destination);
+      bassOsc.start(t);
+      bassOsc.stop(Math.min(renderDur, t + beatSec * 0.95));
+
+      // Center vocal-band synth melody (300-3500Hz)
+      const leadOsc = offline.createOscillator();
+      const leadGain = offline.createGain();
+      leadOsc.type = 'sine';
+      leadOsc.frequency.setValueAtTime(leadMelody[b % leadMelody.length], t);
+      leadGain.gain.setValueAtTime(0.16, t);
+      leadGain.gain.exponentialRampToValueAtTime(0.004, Math.min(renderDur, t + beatSec * 0.85));
+      leadOsc.connect(leadGain);
+      leadGain.connect(offline.destination);
+      leadOsc.start(t);
+      leadOsc.stop(Math.min(renderDur, t + beatSec * 0.9));
+
+      // Kick on 1 & 3, Snare/Hat accents
+      const kick = offline.createOscillator();
+      const kickG = offline.createGain();
+      kick.frequency.setValueAtTime(135, t);
+      kick.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+      kickG.gain.setValueAtTime(0.32, t);
+      kickG.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      kick.connect(kickG);
+      kickG.connect(offline.destination);
+      kick.start(t);
+      kick.stop(t + 0.17);
+    }
+
+    const rendered = await offline.startRendering();
+    extractWaveformPeaks(rendered);
+    return rendered;
+  };
+
+  const stopAudioPlayback = () => {
+    if (activeSourceNodeRef.current) {
+      try {
+        activeSourceNodeRef.current.onended = null;
+        activeSourceNodeRef.current.stop();
+        activeSourceNodeRef.current.disconnect();
+      } catch {}
+      activeSourceNodeRef.current = null;
+    }
+    stemGainNodesRef.current = {};
+    eqFilterNodesRef.current = [];
+    masterGainNodeRef.current = null;
+  };
+
+  const startAudioPlayback = async (startOffsetSec = currentTime) => {
+    const ctx = getAudioContext();
+    let buffer = sourceAudioBufferRef.current;
+    if (!buffer) {
+      buffer = await buildPresetAudioBuffer(selectedTrack);
+      sourceAudioBufferRef.current = buffer;
+      setDuration(Math.round(buffer.duration * 10) / 10);
+      setCutEnd(Math.round(buffer.duration * 10) / 10);
+    }
+
+    stopAudioPlayback();
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = isLooping;
+    const rate = Math.max(0.5, Math.min(2.0, (tempoRate / 100) * Math.pow(2, (pitchSemitones + pitchCents / 100) / 12)));
+    source.playbackRate.value = rate;
+
+    // Build 10-band EQ chain -> Master Boost -> Compressor Limiter -> Destination
+    const eqFreqs = [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+    const eqFilters = eqFreqs.map((freq, idx) => {
+      const f = ctx.createBiquadFilter();
+      f.type = idx === 0 ? 'lowshelf' : idx === eqFreqs.length - 1 ? 'highshelf' : 'peaking';
+      f.frequency.value = freq;
+      f.Q.value = 1.1;
+      f.gain.value = eqBands[idx] || 0;
+      return f;
+    });
+    for (let i = 0; i < eqFilters.length - 1; i++) {
+      eqFilters[i].connect(eqFilters[i + 1]);
+    }
+    eqFilterNodesRef.current = eqFilters;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.value = Math.min(2.5, Math.max(0.2, masterBoost / 100));
+    masterGainNodeRef.current = masterGain;
+
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -4;
+    limiter.ratio.value = 12;
+
+    eqFilters[eqFilters.length - 1].connect(masterGain);
+    masterGain.connect(limiter);
+    limiter.connect(ctx.destination);
+
+    // Parallel stem frequency bands so Mute/Solo/Volume/Pan genuinely sculpt real audio
+    const stemFilters: Record<string, BiquadFilterNode> = {
+      vocals: ctx.createBiquadFilter(),
+      music: ctx.createBiquadFilter(),
+      bass: ctx.createBiquadFilter(),
+      drums: ctx.createBiquadFilter(),
+    };
+    stemFilters.vocals.type = 'bandpass';
+    stemFilters.vocals.frequency.value = 1400;
+    stemFilters.vocals.Q.value = 0.65;
+
+    stemFilters.music.type = 'notch';
+    stemFilters.music.frequency.value = 1300;
+    stemFilters.music.Q.value = 0.85;
+
+    stemFilters.bass.type = 'lowpass';
+    stemFilters.bass.frequency.value = 180;
+
+    stemFilters.drums.type = 'highpass';
+    stemFilters.drums.frequency.value = 3400;
+
+    stems.forEach((stem) => {
+      const filter = stemFilters[stem.id];
+      if (!filter) return;
+      const panNode = ctx.createStereoPanner();
+      panNode.pan.value = Math.max(-1, Math.min(1, stem.pan / 100));
+      const gainNode = ctx.createGain();
+      const karaokeCut =
+        activeTab === 'karaoke' && stem.id === 'vocals' ? 1 - karaokeVocalSuppression / 100 : 1;
+      gainNode.gain.value = stem.muted ? 0 : (stem.volume / 100) * karaokeCut;
+
+      source.connect(filter);
+      filter.connect(panNode);
+      panNode.connect(gainNode);
+      gainNode.connect(eqFilters[0]);
+      stemGainNodesRef.current[stem.id] = { gain: gainNode, pan: panNode };
+    });
+
+    const safeOffset = Math.max(0, Math.min(buffer.duration - 0.05, startOffsetSec));
+    playStartOffsetRef.current = safeOffset;
+    playStartedAtCtxTimeRef.current = ctx.currentTime;
+    source.onended = () => {
+      if (activeSourceNodeRef.current === source && !source.loop) {
+        setIsPlaying(false);
+        setCurrentTime(0);
+      }
+    };
+    source.start(0, safeOffset);
+    activeSourceNodeRef.current = source;
+  };
+
+  // Pre-build initial preset AudioBuffer cleanly
+  useEffect(() => {
+    let cancelled = false;
+    buildPresetAudioBuffer(selectedTrack).then((buf) => {
+      if (cancelled) return;
+      sourceAudioBufferRef.current = buf;
+      setDuration(Math.round(buf.duration * 10) / 10);
+      setCutStart(0);
+      setCutEnd(Math.round(buf.duration * 10) / 10);
+    });
+    return () => {
+      cancelled = true;
+      stopAudioPlayback();
+      micStreamRef.current?.getTracks().forEach((t) => t.stop());
+    };
+  }, []);
+
+  // Synchronize live slider changes directly to active Web Audio nodes
+  useEffect(() => {
+    const ctx = audioContextRef.current;
+    if (!ctx) return;
+    stems.forEach((stem) => {
+      const node = stemGainNodesRef.current[stem.id];
+      if (!node) return;
+      const karaokeCut =
+        activeTab === 'karaoke' && stem.id === 'vocals' ? 1 - karaokeVocalSuppression / 100 : 1;
+      node.gain.gain.setTargetAtTime(stem.muted ? 0 : (stem.volume / 100) * karaokeCut, ctx.currentTime, 0.02);
+      node.pan.pan.setTargetAtTime(Math.max(-1, Math.min(1, stem.pan / 100)), ctx.currentTime, 0.02);
+    });
+  }, [stems, activeTab, karaokeVocalSuppression]);
+
+  useEffect(() => {
+    const ctx = audioContextRef.current;
+    if (!ctx) return;
+    eqFilterNodesRef.current.forEach((f, idx) => {
+      f.gain.setTargetAtTime(eqBands[idx] || 0, ctx.currentTime, 0.02);
+    });
+    if (masterGainNodeRef.current) {
+      masterGainNodeRef.current.gain.setTargetAtTime(
+        Math.min(2.5, Math.max(0.2, masterBoost / 100)),
+        ctx.currentTime,
+        0.02
+      );
+    }
+    if (activeSourceNodeRef.current) {
+      const rate = Math.max(0.5, Math.min(2.0, (tempoRate / 100) * Math.pow(2, (pitchSemitones + pitchCents / 100) / 12)));
+      activeSourceNodeRef.current.playbackRate.setTargetAtTime(rate, ctx.currentTime, 0.02);
+    }
+  }, [eqBands, masterBoost, tempoRate, pitchSemitones, pitchCents]);
+
+  // Trigger real audio start/stop when isPlaying toggles
+  useEffect(() => {
+    if (isPlaying) {
+      startAudioPlayback(currentTime);
+    } else {
+      stopAudioPlayback();
+    }
+  }, [isPlaying, isLooping]);
+
+  // Play/Pause progress clock synced to active AudioContext
   useEffect(() => {
     let interval: any = null;
     if (isPlaying) {
       interval = setInterval(() => {
-        setCurrentTime((prev) => {
-          if (prev >= duration) {
-            if (isLooping) return 0;
-            setIsPlaying(false);
-            return 0;
+        const ctx = audioContextRef.current;
+        if (ctx && activeSourceNodeRef.current) {
+          const rate = activeSourceNodeRef.current.playbackRate.value || 1;
+          const elapsed = (ctx.currentTime - playStartedAtCtxTimeRef.current) * rate;
+          const next = playStartOffsetRef.current + elapsed;
+          const total = sourceAudioBufferRef.current?.duration || duration;
+          if (next >= total) {
+            if (isLooping) {
+              playStartOffsetRef.current = 0;
+              playStartedAtCtxTimeRef.current = ctx.currentTime;
+              setCurrentTime(0);
+            } else {
+              setCurrentTime(0);
+              setIsPlaying(false);
+            }
+          } else {
+            setCurrentTime(next);
           }
-          return prev + 0.1;
-        });
-      }, 100);
-    } else {
-      clearInterval(interval);
+        }
+      }, 60);
     }
-    return () => clearInterval(interval);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
   }, [isPlaying, duration, isLooping]);
+
+  // Live Metronome Scheduler when active
+  useEffect(() => {
+    if (!isMetronomeActive) return;
+    const ms = Math.max(250, Math.round(60000 / Math.max(40, tappedBpm)));
+    const click = () => {
+      const freq = metronomeSound === 'beep' ? 1200 : metronomeSound === 'wood' ? 760 : 1550;
+      playBeep(freq, 0.05);
+    };
+    click();
+    const id = setInterval(click, ms);
+    return () => clearInterval(id);
+  }, [isMetronomeActive, tappedBpm, metronomeSound]);
 
   // Sync active lyric line in Karaoke
   useEffect(() => {
@@ -232,10 +539,10 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
       recTimer = setInterval(() => {
         setRecordTime((prev) => prev + 1);
       }, 1000);
-    } else {
-      clearInterval(recTimer);
     }
-    return () => clearInterval(recTimer);
+    return () => {
+      if (recTimer) clearInterval(recTimer);
+    };
   }, [isRecording]);
 
   // Audio Canvas Waveform Rendering
@@ -284,12 +591,10 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
 
         for (let i = 0; i < numBars; i++) {
           const x = i * barWidth;
-          // Organic pseudo-waveform with harmonics
-          const freq1 = Math.sin(i * 0.18 + index) * 0.4;
-          const freq2 = Math.cos(i * 0.35 + index * 2) * 0.3;
-          const freq3 = Math.sin(i * 0.06) * 0.25;
-          const dynamicJitter = isPlaying ? (Math.random() * 0.15) : 0;
-          const normalizedAmp = Math.abs(freq1 + freq2 + freq3 + dynamicJitter) * volMultiplier;
+          // Real decoded waveform peaks
+          const peakBase = waveformPeaksRef.current[i] ?? (0.25 + Math.abs(Math.sin(i * 0.18 + index) * 0.55));
+          const dynamicJitter = isPlaying ? Math.sin(Date.now() * 0.012 + i) * 0.08 : 0;
+          const normalizedAmp = Math.max(0.06, (peakBase + dynamicJitter) * volMultiplier);
           const barHeight = Math.max(3, normalizedAmp * (channelHeight * 0.8));
 
           // Played vs unplayed color
@@ -335,21 +640,31 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
     return () => cancelAnimationFrame(frameId);
   }, [stemMode, stems, isPlaying, currentTime, duration]);
 
-  // Audio file upload handler
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Real Audio File Decoding Handler
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setIsProcessing(true);
-      setStatusMessage(`Analyzing & separating "${file.name}" with Neural DSP...`);
-      setUploadedFileName(file.name);
-      
-      // Simulate real AI stem decomposition
-      setTimeout(() => {
-        setIsProcessing(false);
-        setStatusMessage(`Successfully separated ${file.name} into ultra-clean stems!`);
-        setCurrentTime(0);
-        setIsPlaying(true);
-      }, 1500);
+    if (!file) return;
+    setIsPlaying(false);
+    setIsProcessing(true);
+    setStatusMessage(`Decoding "${file.name}" into Web Audio stem buffers...`);
+    setUploadedFileName(file.name);
+    try {
+      const ctx = getAudioContext();
+      const raw = await file.arrayBuffer();
+      const decoded = await ctx.decodeAudioData(raw);
+      sourceAudioBufferRef.current = decoded;
+      extractWaveformPeaks(decoded);
+      const dur = Math.round(decoded.duration * 10) / 10;
+      setDuration(dur);
+      setCurrentTime(0);
+      setCutStart(0);
+      setCutEnd(dur);
+      setStatusMessage(`Ready: Decoded ${file.name} (${dur}s, ${decoded.sampleRate}Hz)`);
+      setIsPlaying(true);
+    } catch (err: any) {
+      setStatusMessage(`Decode error: ${err?.message || 'Unsupported audio file'}`);
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -417,17 +732,112 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
     });
   };
 
-  // Download stem as mock WAV file
-  const handleDownloadStem = (stemName: string) => {
-    const filename = `${selectedTrack.title.replace(/\s+/g, '_')}_${stemName}.wav`;
-    const dummyBlob = new Blob(['RIFF_VOCAL_REMOVER_AI_AUDIO_BUFFER'], { type: 'audio/wav' });
-    const url = URL.createObjectURL(dummyBlob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-    setStatusMessage(`Exported ${filename} at 32-bit float 48kHz WAV!`);
+  // Real OfflineAudioContext DSP Renderer & Valid PCM WAV Export
+  const handleDownloadStem = async (stemName: string) => {
+    try {
+      setIsProcessing(true);
+      setStatusMessage(`Rendering ${stemName} via OfflineAudioContext DSP...`);
+      let baseBuf = sourceAudioBufferRef.current;
+      if (!baseBuf) {
+        baseBuf = await buildPresetAudioBuffer(selectedTrack);
+        sourceAudioBufferRef.current = baseBuf;
+      }
+
+      if (stemName.includes('Recorded_Mic') && recordedAudioBufferRef.current) {
+        baseBuf = recordedAudioBufferRef.current;
+      }
+
+      const targetSr = Number(targetSampleRate) || baseBuf.sampleRate || 44100;
+      const isTrimmed = stemName.startsWith('Trimmed_') && cutEnd > cutStart;
+      const sliceStart = isTrimmed ? Math.max(0, Math.min(baseBuf.duration - 0.1, cutStart)) : 0;
+      const sliceDur = isTrimmed
+        ? Math.max(0.2, Math.min(baseBuf.duration - sliceStart, cutEnd - sliceStart))
+        : baseBuf.duration;
+
+      const offline = new OfflineAudioContext(2, Math.max(1, Math.floor(sliceDur * targetSr)), targetSr);
+      const src = offline.createBufferSource();
+      src.buffer = baseBuf;
+
+      let lastNode: AudioNode = src;
+
+      if (stemName.toLowerCase().includes('vocal') && !stemName.includes('Recorded_Mic')) {
+        const bp = offline.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1400;
+        bp.Q.value = 0.65;
+        lastNode.connect(bp);
+        lastNode = bp;
+      } else if (stemName.toLowerCase().includes('instrumental') || stemName.toLowerCase().includes('karaoke')) {
+        const notch = offline.createBiquadFilter();
+        notch.type = 'notch';
+        notch.frequency.value = 1300;
+        notch.Q.value = 0.9;
+        lastNode.connect(notch);
+        lastNode = notch;
+      } else if (stemName.toLowerCase().includes('bass')) {
+        const lp = offline.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 180;
+        lastNode.connect(lp);
+        lastNode = lp;
+      } else if (stemName.toLowerCase().includes('drum')) {
+        const hp = offline.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 3400;
+        lastNode.connect(hp);
+        lastNode = hp;
+      }
+
+      if (stemName.startsWith('Transposed_')) {
+        src.playbackRate.value = Math.pow(2, (pitchSemitones + pitchCents / 100) / 12);
+      }
+
+      if (stemName.startsWith('Boosted_')) {
+        const eqFreqs = [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+        eqFreqs.forEach((f, idx) => {
+          const bq = offline.createBiquadFilter();
+          bq.type = idx === 0 ? 'lowshelf' : idx === eqFreqs.length - 1 ? 'highshelf' : 'peaking';
+          bq.frequency.value = f;
+          bq.gain.value = eqBands[idx] || 0;
+          lastNode.connect(bq);
+          lastNode = bq;
+        });
+      }
+
+      const outGain = offline.createGain();
+      const gainMul = stemName.startsWith('Boosted_') ? Math.min(2.2, masterBoost / 100) : 1.0;
+      if (isTrimmed && fadeInDuration > 0) {
+        outGain.gain.setValueAtTime(0.001, 0);
+        outGain.gain.linearRampToValueAtTime(gainMul, Math.min(sliceDur * 0.45, fadeInDuration));
+      } else {
+        outGain.gain.setValueAtTime(gainMul, 0);
+      }
+      if (isTrimmed && fadeOutDuration > 0) {
+        const fadeStart = Math.max(0.05, sliceDur - fadeOutDuration);
+        outGain.gain.setValueAtTime(gainMul, fadeStart);
+        outGain.gain.linearRampToValueAtTime(0.001, sliceDur);
+      }
+
+      lastNode.connect(outGain);
+      outGain.connect(offline.destination);
+      src.start(0, sliceStart, sliceDur);
+
+      const rendered = await offline.startRendering();
+      const wavBlob = audioBufferToWavBlob(rendered);
+      const baseTitle = (uploadedFileName || selectedTrack.title).replace(/\.[^.]+$/, '').replace(/\s+/g, '_');
+      const filename = `${baseTitle}_${stemName.replace(/\s+/g, '_')}.wav`;
+      const url = URL.createObjectURL(wavBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setStatusMessage(`Exported valid WAV: ${filename} (${(targetSr / 1000).toFixed(1)}kHz 16-bit PCM)`);
+    } catch (err: any) {
+      setStatusMessage(`Export failed: ${err?.message || 'Audio render error'}`);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   // Format seconds to mm:ss.ms
@@ -566,14 +976,21 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
             {PRESET_TRACKS.map((t) => (
               <button
                 key={t.id}
-                onClick={() => {
+                onClick={async () => {
+                  setIsPlaying(false);
                   setSelectedTrack(t);
                   setUploadedFileName(null);
-                  setDuration(t.duration);
                   setCurrentTime(0);
                   setDetectedKey(t.key);
                   setTappedBpm(t.bpm);
-                  setStatusMessage(`Loaded preset: ${t.title}`);
+                  setStatusMessage(`Synthesizing Web Audio stems for ${t.title}...`);
+                  const buf = await buildPresetAudioBuffer(t);
+                  sourceAudioBufferRef.current = buf;
+                  const dur = Math.round(buf.duration * 10) / 10;
+                  setDuration(dur);
+                  setCutStart(0);
+                  setCutEnd(dur);
+                  setStatusMessage(`Loaded preset: ${t.title} (${dur}s live stems ready)`);
                 }}
                 className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition ${
                   selectedTrack.id === t.id && !uploadedFileName
@@ -641,7 +1058,11 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
                  const rect = e.currentTarget.getBoundingClientRect();
                  const clickX = e.clientX - rect.left;
                  const newFraction = Math.max(0, Math.min(1, clickX / rect.width));
-                 setCurrentTime(newFraction * duration);
+                 const nextPos = newFraction * duration;
+                 setCurrentTime(nextPos);
+                 if (isPlaying) {
+                   startAudioPlayback(nextPos);
+                 }
                }}>
             <canvas
               ref={canvasRef}
@@ -1299,15 +1720,39 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
               {/* Record Central Widget */}
               <div className="p-6 bg-[#090b14] rounded-2xl border border-gray-800/90 flex flex-col items-center justify-center text-center space-y-3">
                 <button
-                  onClick={() => {
-                    if (isRecording) {
+                  onClick={async () => {
+                    if (isRecording && mediaRecorderRef.current) {
+                      mediaRecorderRef.current.stop();
                       setIsRecording(false);
-                      setRecordedBlobUrl('mock-recorded-take.wav');
-                      setStatusMessage(`Saved recording take (${recordTime}s)!`);
+                      setStatusMessage(`Finalizing microphone recording (${recordTime}s)...`);
                     } else {
-                      setIsRecording(true);
-                      setRecordTime(0);
-                      setStatusMessage('Recording microphone input in real-time...');
+                      try {
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        micStreamRef.current = stream;
+                        const rec = new MediaRecorder(stream);
+                        micChunksRef.current = [];
+                        rec.ondataavailable = (ev) => {
+                          if (ev.data.size > 0) micChunksRef.current.push(ev.data);
+                        };
+                        rec.onstop = async () => {
+                          const blob = new Blob(micChunksRef.current, { type: 'audio/webm' });
+                          const url = URL.createObjectURL(blob);
+                          setRecordedBlobUrl(url);
+                          stream.getTracks().forEach((tr) => tr.stop());
+                          try {
+                            const ctx = getAudioContext();
+                            recordedAudioBufferRef.current = await ctx.decodeAudioData(await blob.arrayBuffer());
+                          } catch {}
+                          setStatusMessage(`Saved microphone recording (${recordTime}s)!`);
+                        };
+                        rec.start();
+                        mediaRecorderRef.current = rec;
+                        setIsRecording(true);
+                        setRecordTime(0);
+                        setStatusMessage('Recording live microphone input...');
+                      } catch (err: any) {
+                        setStatusMessage(`Microphone error: ${err?.message || 'Permission denied'}`);
+                      }
                     }
                   }}
                   className={`w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all ${

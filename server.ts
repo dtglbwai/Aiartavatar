@@ -6,7 +6,7 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  app.use(express.json());
+  app.use(express.json({ limit: '100mb' }));
 
   // Encapsulation & Proprietary Protection Middleware
   app.use((req, res, next) => {
@@ -18,19 +18,20 @@ async function startServer() {
     res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
 
     const reqPath = req.path.toLowerCase();
+    const isViteImport = process.env.NODE_ENV !== "production" && typeof req.query.import !== "undefined";
     const blockedExactOrExt =
-      reqPath.endsWith(".map") ||
-      reqPath.includes("/.env") ||
-      reqPath === "/package.json" ||
-      reqPath === "/package-lock.json" ||
-      reqPath === "/tsconfig.json" ||
-      reqPath === "/metadata.json" ||
-      reqPath === "/firebase-blueprint.json" ||
-      reqPath === "/firebase-applet-config.json" ||
-      reqPath === "/firestore.rules" ||
-      reqPath === "/server.ts" ||
-      reqPath === "/license" ||
-      reqPath === "/readme.md";
+      !isViteImport &&
+      (reqPath.endsWith(".map") ||
+        reqPath.includes("/.env") ||
+        reqPath === "/package.json" ||
+        reqPath === "/package-lock.json" ||
+        reqPath === "/tsconfig.json" ||
+        reqPath === "/metadata.json" ||
+        reqPath === "/firebase-blueprint.json" ||
+        reqPath === "/firestore.rules" ||
+        reqPath === "/server.ts" ||
+        reqPath === "/license" ||
+        reqPath === "/readme.md");
 
     const blockedInProd =
       process.env.NODE_ENV === "production" &&
@@ -64,41 +65,61 @@ async function startServer() {
     console.log(`Server listening on port ${PORT}`);
   });
 
-  // Robust Gemini API wrapper with error handling and fallback
-  async function safeGenerateContent(ai: any, model: string, contents: any, config: any = {}) {
-    try {
-      const response = await ai.models.generateContent({
-        model: model,
-        contents: contents,
-        config: config
-      });
-      return { text: response.text || "", sourceUrls: response.candidates?.[0]?.groundingMetadata?.groundingChunks?.map((chunk: any) => chunk.web ? { uri: chunk.web.uri, title: chunk.web.title } : null).filter(Boolean) || [] };
-    } catch (error: any) {
-      console.error(`Gemini API Error (${model}):`, error);
-      
-      // If quota exceeded (429), try fallback to Lite model
-      if (error.message?.includes('429') || error.status === 429 || error.code === 429) {
-        if (model !== 'gemini-3.1-flash-lite') {
-          console.log("Quota exceeded, falling back to gemini-3.1-flash-lite...");
-          try {
-            const fallbackResponse = await ai.models.generateContent({
-              model: 'gemini-3.1-flash-lite',
-              contents: contents,
-              config: config
-            });
-            return { text: fallbackResponse.text || "", sourceUrls: [] };
-          } catch (fallbackError) {
-            console.error("Fallback also failed:", fallbackError);
-          }
-        }
-        return { 
-          text: "I'm currently handling a high volume of requests. To keep things moving, here's a strategic recommendation: Focus on high-retention hooks and viral trends. Your current project is being queued for full AI processing.",
-          isError: true,
-          errorType: 'QUOTA_EXCEEDED'
-        };
-      }
-      throw error;
+  function extractReadableGeminiError(err: any, fallbackMsg: string): string {
+    const raw = err?.message || fallbackMsg;
+    if (typeof raw === 'string' && raw.trim().startsWith('{')) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed?.error?.message || parsed?.message || raw;
+      } catch {}
     }
+    return raw;
+  }
+
+  function isTransientCapacityError(err: any): boolean {
+    const msg = String(err?.message || '');
+    return (
+      err?.status === 429 ||
+      err?.status === 503 ||
+      err?.code === 429 ||
+      err?.code === 503 ||
+      msg.includes('429') ||
+      msg.includes('503') ||
+      msg.includes('UNAVAILABLE') ||
+      msg.includes('high demand')
+    );
+  }
+
+  // Robust Gemini API wrapper with error handling and multi-model fallback
+  async function safeGenerateContent(ai: any, model: string, contents: any, config: any = {}) {
+    const candidates = Array.from(
+      new Set([model, 'gemini-3.1-flash-lite', 'gemini-3.1-pro'])
+    );
+    let lastError: any = null;
+    for (let i = 0; i < candidates.length; i++) {
+      const m = candidates[i];
+      try {
+        const response = await ai.models.generateContent({
+          model: m,
+          contents,
+          config
+        });
+        return {
+          text: response.text || "",
+          sourceUrls:
+            response.candidates?.[0]?.groundingMetadata?.groundingChunks
+              ?.map((chunk: any) => (chunk.web ? { uri: chunk.web.uri, title: chunk.web.title } : null))
+              .filter(Boolean) || []
+        };
+      } catch (error: any) {
+        lastError = error;
+        console.error(`Gemini API Error (${m}):`, error?.status || error?.message || error);
+        if (!isTransientCapacityError(error) || i === candidates.length - 1) {
+          break;
+        }
+      }
+    }
+    throw lastError;
   }
 
   // FastTools & Studio AI Assistant route
@@ -112,15 +133,19 @@ async function startServer() {
         });
       }
       const { GoogleGenAI } = await import("@google/genai");
-      const ai = new GoogleGenAI({ apiKey });
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
       const userPrompt = prompt || (Array.isArray(messages) ? messages[messages.length - 1]?.content : 'Hello');
       
-      const result = await safeGenerateContent(ai, 'gemini-3.8-flash', userPrompt);
+      const result = await safeGenerateContent(ai, 'gemini-4-hydrogen', userPrompt);
       res.json({ reply: result.text });
     } catch (error: any) {
       console.error("Gemini API error:", error);
-      res.json({
-        reply: "I encountered an error processing your request. Please try again in a moment."
+      res.status(error?.status || 500).json({
+        error: error?.message || "Failed to process chat request.",
+        reply: "I encountered an error processing your request. Please check your Gemini API key configuration."
       });
     }
   });
@@ -131,29 +156,35 @@ async function startServer() {
       const { model, contents, config } = req.body;
       const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
       if (!apiKey) {
-        return res.json({ text: "Mock AI response (API key not configured on server)" });
+        return res.status(503).json({ text: "", error: "GEMINI_API_KEY is not configured on the server." });
       }
       const { GoogleGenAI } = await import("@google/genai");
-      const ai = new GoogleGenAI({ apiKey });
-      
-      const result = await safeGenerateContent(ai, model || 'gemini-3.8-flash', contents, config);
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+      const safeModel = !model || model.includes('3.8-flash') || model.includes('pro-preview') ? 'gemini-4-hydrogen' : model;
+      const result = await safeGenerateContent(ai, safeModel, contents, config);
       res.json({ text: result.text });
     } catch (err: any) {
       console.error("Gemini run error:", err);
-      res.json({ text: "", error: err.message });
+      res.status(err?.status || 500).json({ text: "", error: err.message });
     }
   });
 
-  // Server-side generate content endpoint (with search grounding, images, etc.)
+  // Server-side generate content endpoint (with search grounding, images/audio, etc.)
   app.post("/api/gemini/generate-content", async (req, res) => {
     try {
       const { prompt, imageBase64, model, useSearchGrounding, useThinkingMode, systemInstruction, promptStrategy } = req.body;
       const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
       if (!apiKey) {
-        return res.json({ text: "Mock content response (API key not configured)", sourceUrls: [] });
+        return res.status(503).json({ error: "GEMINI_API_KEY is not configured on the server.", text: "", sourceUrls: [] });
       }
-      const { GoogleGenAI } = await import("@google/genai");
-      const ai = new GoogleGenAI({ apiKey });
+      const { GoogleGenAI, ThinkingLevel } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
 
       let finalPrompt = prompt;
       if (promptStrategy === 'AI_CRITIC') {
@@ -170,14 +201,15 @@ async function startServer() {
 
       const config: any = {};
       if (useSearchGrounding) config.tools = [{ googleSearch: {} }];
-      if (useThinkingMode && model?.includes('pro')) config.thinkingConfig = { thinkingBudget: 32768 };
+      if (useThinkingMode) config.thinkingConfig = { thinkingLevel: ThinkingLevel.HIGH };
       if (systemInstruction) config.systemInstruction = systemInstruction;
 
-      const result = await safeGenerateContent(ai, model || 'gemini-3.8-flash', [{ parts }], config);
+      const safeModel = !model || model.includes('3.8-flash') || model.includes('pro-preview') ? 'gemini-4-hydrogen' : model;
+      const result = await safeGenerateContent(ai, safeModel, [{ parts }], config);
       res.json({ text: result.text, sourceUrls: result.sourceUrls });
     } catch (err: any) {
       console.error("Generate content error:", err);
-      res.json({ text: "Error generating content. Please try again.", sourceUrls: [] });
+      res.status(err?.status || 500).json({ error: err?.message || "Error generating content.", text: err?.message || "Error generating content.", sourceUrls: [] });
     }
   });
 
@@ -187,10 +219,13 @@ async function startServer() {
       const { prompt, aspectRatio, referenceImage } = req.body;
       const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
       if (!apiKey) {
-        return res.json({ imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800" });
+        return res.status(503).json({ error: "GEMINI_API_KEY is not configured on the server." });
       }
       const { GoogleGenAI, Modality } = await import("@google/genai");
-      const ai = new GoogleGenAI({ apiKey });
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
 
       async function attemptImageGen(modelName: string) {
         if (referenceImage) {
@@ -213,26 +248,63 @@ async function startServer() {
         }
       }
 
-      try {
-        const data = await attemptImageGen('gemini-3.8-flash');
-        if (data) return res.json({ imageUrl: `data:image/png;base64,${data}` });
-      } catch (err: any) {
-        if (err.message?.includes('429') || err.status === 429) {
-          console.log("Image generation quota exceeded, falling back to Lite...");
-          try {
-            const data = await attemptImageGen('gemini-3.1-flash-lite');
-            if (data) return res.json({ imageUrl: `data:image/png;base64,${data}` });
-          } catch (fallbackErr) {
-            console.error("Image fallback failed:", fallbackErr);
-          }
-        }
-        throw err;
-      }
+      const data = await attemptImageGen('gemini-3.1-flash-lite-image');
+      if (data) return res.json({ imageUrl: `data:image/png;base64,${data}` });
 
-      res.json({ imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800" });
+      res.status(502).json({ error: "Image model returned no image data." });
     } catch (err: any) {
       console.error("Generate image error:", err);
-      res.json({ imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800" });
+      res.status(err?.status || 500).json({ error: err?.message || "Image generation failed." });
+    }
+  });
+
+  // Server-side Engraving Subject / Relief Plate Image Generator
+  app.post("/api/engraving/generate-plate", async (req, res) => {
+    try {
+      const { prompt, styleMode, aspectRatio } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "Gemini API key is not configured on the server. Upload an image or pick a studio sample plate."
+        });
+      }
+      if (!prompt || !String(prompt).trim()) {
+        return res.status(400).json({ error: "Engraving subject prompt is required." });
+      }
+
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const styleDirectives: Record<string, string> = {
+        woodcut: "High-contrast classical woodcut & copperplate black ink engraving illustration on a pure solid white background, sharp clean linework, rich midtone hatching, centered subject, no frame clutter.",
+        relief: "Smooth grayscale depth-map bas-relief sculpture heightmap on pure black/white gradient backdrop, soft continuous tonal transitions from near-white raised foreground to dark recessed background, studio depth map suitable for CNC 3D carving or lithophane.",
+        lineart: "Ultra-crisp black monochrome vector silhouette and clean technical line-art contour drawing on a pure solid white background, zero shading noise, ready for SVG/DXF laser tracing.",
+        portrait: "High-contrast studio monochrome low-key portrait with sculpted rim lighting and clean tonal separation on a pure solid white background, ideal for Jarvis dithering laser engraving."
+      };
+
+      const stylePrompt = styleDirectives[styleMode] || styleDirectives.woodcut;
+      const fullPrompt = `${stylePrompt} Subject: ${String(prompt).trim()}.`;
+
+      const response = await ai.models.generateContent({
+        model: "gemini-3.1-flash-lite-image",
+        contents: [{ parts: [{ text: fullPrompt }] }],
+        config: { imageConfig: { aspectRatio: aspectRatio || "1:1" } }
+      });
+
+      const data = response.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData)?.inlineData?.data;
+      if (!data) {
+        return res.status(502).json({ error: "Image generator returned no plate image data." });
+      }
+
+      res.json({ imageUrl: `data:image/png;base64,${data}` });
+    } catch (err: any) {
+      console.error("Engraving plate generation error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Failed to generate engraving subject plate.")
+      });
     }
   });
 
@@ -303,43 +375,1118 @@ async function startServer() {
       const { text, voiceName } = req.body;
       const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
       if (!apiKey) {
-        return res.json({ audioBase64: "" });
+        return res.status(503).json({
+          audioBase64: "",
+          error: "GEMINI_API_KEY is not configured on the server."
+        });
       }
       const { GoogleGenAI, Modality } = await import("@google/genai");
-      const ai = new GoogleGenAI({ apiKey });
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
 
-      async function attemptSpeechGen(modelName: string) {
-        const response = await ai.models.generateContent({
-          model: modelName,
-          contents: [{ parts: [{ text }] }],
-          config: {
-            responseModalities: [Modality.AUDIO],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName || 'Zephyr' } } }
-          }
-        });
-        return response.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData)?.inlineData?.data;
-      }
-
-      try {
-        const data = await attemptSpeechGen('gemini-3.8-flash');
-        if (data) return res.json({ audioBase64: data });
-      } catch (err: any) {
-        if (err.message?.includes('429') || err.status === 429) {
-          console.log("Speech generation quota exceeded, falling back to Lite...");
-          try {
-            const data = await attemptSpeechGen('gemini-3.1-flash-lite');
-            if (data) return res.json({ audioBase64: data });
-          } catch (fallbackErr) {
-            console.error("Speech fallback failed:", fallbackErr);
-          }
+      const response = await ai.models.generateContent({
+        model: 'gemini-3.8-flash-lite-tts',
+        contents: [{ parts: [{ text }] }],
+        config: {
+          responseModalities: [Modality.AUDIO],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName || 'Zephyr' } } }
         }
-        throw err;
+      });
+      const part = response.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData);
+      if (part?.inlineData?.data) {
+        return res.json({
+          audioBase64: part.inlineData.data,
+          mimeType: part.inlineData.mimeType || 'audio/pcm;rate=24000'
+        });
       }
 
-      res.json({ audioBase64: "" });
+      res.status(502).json({ audioBase64: "", error: "Speech model returned no audio data." });
     } catch (err: any) {
       console.error("Generate speech error:", err);
-      res.json({ audioBase64: "" });
+      res.status(err?.status || 500).json({ audioBase64: "", error: err?.message || "Speech generation failed." });
+    }
+  });
+
+  // AI Music Composer: Structured Playable Composition, Chords, Melody, Bass, Drums & Lyrics
+  const composeMusicHandler = async (req: any, res: any) => {
+    try {
+      const {
+        songTitle,
+        genre,
+        mood,
+        instrumentation,
+        tempo,
+        tempoBpm,
+        theme,
+        keySignature,
+        timeSignature,
+        structurePreset,
+      } = req.body || {};
+
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "Gemini API key is not configured on the server. Please configure GEMINI_API_KEY in Settings > Secrets."
+        });
+      }
+
+      const parsedBpm = Number(tempoBpm) || parseInt(String(tempo || "120"), 10) || 120;
+      const safeTitle = String(songTitle || "Untitled TrueArt Composition").trim();
+      const safeTheme = String(theme || `${mood || "Uplifting"} ${genre || "Pop"} studio piece`).trim();
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const compositionPrompt = `You are a master music composer, arranger, and theorist.
+Compose a complete, harmonically rich, playable musical arrangement for:
+- Title: ${safeTitle}
+- Genre: ${genre || "Pop"}
+- Mood: ${mood || "Happy / Upbeat"}
+- Preferred Key/Scale: ${keySignature || "Auto-select best key for mood"}
+- Target BPM: ${parsedBpm}
+- Time Signature: ${timeSignature || "4/4"}
+- Structure Preset: ${structurePreset || "Intro -> Verse 1 -> Chorus -> Verse 2 -> Bridge -> Chorus -> Outro"}
+- Instrumentation: ${instrumentation || "Grand Piano, Warm Synth Pad, Analog Bass, Modern Drum Kit"}
+- Theme / Creative Direction: ${safeTheme}
+
+Requirements:
+1. Every section MUST have 4 chords in standard notation (e.g. ["Am7", "Fmaj7", "C", "G"]) that work well together in the chosen key.
+2. Each section MUST include 8 melodyNotes in scientific pitch notation (e.g. ["A4", "C5", "E5", "D5", "C5", "G4", "A4", "E5"]) and 4 bassNotes (e.g. ["A2", "F2", "C2", "G2"]).
+3. Set drumStyle per section to one of: "four-on-floor", "boom-bap", "rock", "lofi", "halftime", "cinematic", "none".
+4. Include expressive lyrics per vocal section (or "[Instrumental]" for instrumental sections) and arrangement/mixing notes.`;
+
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          songTitle: { type: Type.STRING },
+          key: { type: Type.STRING },
+          scale: { type: Type.STRING },
+          bpm: { type: Type.INTEGER },
+          timeSignature: { type: Type.STRING },
+          chordProgressionSummary: { type: Type.STRING },
+          melodyDescription: { type: Type.STRING },
+          rhythmNotes: { type: Type.STRING },
+          mixingTips: { type: Type.STRING },
+          fullLyrics: { type: Type.STRING },
+          sections: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                name: { type: Type.STRING },
+                bars: { type: Type.INTEGER },
+                chords: { type: Type.ARRAY, items: { type: Type.STRING } },
+                melodyNotes: { type: Type.ARRAY, items: { type: Type.STRING } },
+                bassNotes: { type: Type.ARRAY, items: { type: Type.STRING } },
+                drumStyle: { type: Type.STRING },
+                energy: { type: Type.INTEGER },
+                lyrics: { type: Type.STRING },
+                arrangementNotes: { type: Type.STRING }
+              },
+              required: ["name", "bars", "chords", "melodyNotes", "bassNotes", "drumStyle", "energy", "lyrics", "arrangementNotes"]
+            }
+          }
+        },
+        required: [
+          "songTitle",
+          "key",
+          "scale",
+          "bpm",
+          "timeSignature",
+          "chordProgressionSummary",
+          "melodyDescription",
+          "rhythmNotes",
+          "mixingTips",
+          "fullLyrics",
+          "sections"
+        ]
+      };
+
+      const runCompose = async (modelName: string) =>
+        ai.models.generateContent({
+          model: modelName,
+          contents: compositionPrompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: schema
+          }
+        });
+
+      const composeModels = ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.1-pro"];
+      let response: any = null;
+      let lastErr: any = null;
+      for (let i = 0; i < composeModels.length; i++) {
+        try {
+          response = await runCompose(composeModels[i]);
+          break;
+        } catch (err: any) {
+          lastErr = err;
+          if (!isTransientCapacityError(err) || i === composeModels.length - 1) {
+            throw err;
+          }
+        }
+      }
+      if (!response) throw lastErr;
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json(parsed);
+    } catch (err: any) {
+      console.error("Music compose error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Failed to compose music arrangement.")
+      });
+    }
+  };
+
+  app.post("/api/music/compose", composeMusicHandler);
+  app.post("/api/music", composeMusicHandler);
+
+  // AI Studio Producer: Structured Mastering & DSP Mixing Chain
+  app.post("/api/music/produce", async (req, res) => {
+    try {
+      const { trackTitle, productionGoal, compositionPlan, vocalPerformanceAnalysis, additionalNotes } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "Gemini API key is not configured on the server. Please configure GEMINI_API_KEY in Settings > Secrets."
+        });
+      }
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const producePrompt = `You are a Grammy-winning mixing & mastering audio engineer.
+Design an exact DSP mastering chain and mix specification for:
+- Track Title: ${trackTitle || "Untitled Master"}
+- Production Goal: ${productionGoal || "Radio-Ready Pop Hit"}
+- Composition Blueprint: ${compositionPlan || "Standard multi-track arrangement"}
+- Vocal Analysis / Notes: ${vocalPerformanceAnalysis || "Clean lead vocal requiring crisp presence and controlled dynamics"}
+- Extra Producer Notes: ${additionalNotes || "Balanced commercial loudness and stereo width"}
+
+Return realistic numeric DSP parameters that can be applied directly to Web Audio EQ, Compressor, and Reverb nodes.`;
+
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          trackTitle: { type: Type.STRING },
+          productionGoal: { type: Type.STRING },
+          targetLufs: { type: Type.NUMBER },
+          truePeakCeilingDb: { type: Type.NUMBER },
+          stereoWidthPercent: { type: Type.INTEGER },
+          eqBands: {
+            type: Type.OBJECT,
+            properties: {
+              lowGainDb: { type: Type.NUMBER },
+              lowFreqHz: { type: Type.INTEGER },
+              midGainDb: { type: Type.NUMBER },
+              midFreqHz: { type: Type.INTEGER },
+              highGainDb: { type: Type.NUMBER },
+              highFreqHz: { type: Type.INTEGER }
+            },
+            required: ["lowGainDb", "lowFreqHz", "midGainDb", "midFreqHz", "highGainDb", "highFreqHz"]
+          },
+          compressor: {
+            type: Type.OBJECT,
+            properties: {
+              thresholdDb: { type: Type.NUMBER },
+              ratio: { type: Type.NUMBER },
+              attackMs: { type: Type.NUMBER },
+              releaseMs: { type: Type.NUMBER },
+              makeupGainDb: { type: Type.NUMBER }
+            },
+            required: ["thresholdDb", "ratio", "attackMs", "releaseMs", "makeupGainDb"]
+          },
+          reverb: {
+            type: Type.OBJECT,
+            properties: {
+              mixPercent: { type: Type.INTEGER },
+              decaySec: { type: Type.NUMBER },
+              preDelayMs: { type: Type.INTEGER }
+            },
+            required: ["mixPercent", "decaySec", "preDelayMs"]
+          },
+          signalChain: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                stage: { type: Type.STRING },
+                pluginType: { type: Type.STRING },
+                parameters: { type: Type.STRING },
+                rationale: { type: Type.STRING }
+              },
+              required: ["stage", "pluginType", "parameters", "rationale"]
+            }
+          },
+          masteringSummary: { type: Type.STRING },
+          vocalMixNotes: { type: Type.STRING },
+          automationCues: { type: Type.STRING }
+        },
+        required: [
+          "trackTitle",
+          "productionGoal",
+          "targetLufs",
+          "truePeakCeilingDb",
+          "stereoWidthPercent",
+          "eqBands",
+          "compressor",
+          "reverb",
+          "signalChain",
+          "masteringSummary",
+          "vocalMixNotes",
+          "automationCues"
+        ]
+      };
+
+      const runProduce = async (modelName: string) =>
+        ai.models.generateContent({
+          model: modelName,
+          contents: producePrompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: schema
+          }
+        });
+
+      const produceModels = ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.1-pro"];
+      let response: any = null;
+      let lastErr: any = null;
+      for (let i = 0; i < produceModels.length; i++) {
+        try {
+          response = await runProduce(produceModels[i]);
+          break;
+        } catch (err: any) {
+          lastErr = err;
+          if (!isTransientCapacityError(err) || i === produceModels.length - 1) {
+            throw err;
+          }
+        }
+      }
+      if (!response) throw lastErr;
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json(parsed);
+    } catch (err: any) {
+      console.error("Music produce error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Failed to generate mastering & production chain.")
+      });
+    }
+  });
+
+  // Cinema Studio 12-Stage End-to-End Film Production Engine (Idea -> Release Date)
+  app.post("/api/cinema/produce", async (req, res) => {
+    try {
+      const { stage, project } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "Gemini API key is not configured on the server. Please configure GEMINI_API_KEY in Settings > Secrets."
+        });
+      }
+
+      const validStages = [
+        "idea",
+        "script",
+        "casting",
+        "team",
+        "shooting",
+        "post",
+        "dubbing",
+        "voiceover",
+        "conclusion",
+        "teaser",
+        "trailer",
+        "promotion",
+      ];
+      if (!validStages.includes(stage)) {
+        return res.status(400).json({ error: `Invalid Cinema Studio stage: "${stage}".` });
+      }
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const p = project || {};
+      const contextSummary = `Project Title: ${p.title || "Untitled Feature"}
+Genre: ${p.genre || "Sci-Fi Thriller"}
+Format: ${p.format || "Feature Film"}
+Core Idea / Logline: ${p.logline || "A brilliant audio archivist discovers a hidden frequency broadcasting memories from tomorrow."}
+Visual Tone: ${p.tone || "Atmospheric anamorphic neo-noir with warm tungsten practicals"}
+Target Dubbing Language: ${p.targetLanguage || "Spanish"}
+Target Release Date: ${p.releaseDate || "2027-06-18"}
+Distribution Strategy: ${p.targetPlatform || "Theatrical + Global Streaming"}
+Existing Script Context: ${p.scriptSummary || "Not yet drafted"}
+Existing Cast Context: ${p.castSummary || "Not yet locked"}
+Existing Crew Context: ${p.crewSummary || "Standard union film unit"}
+Director / Conclusion Notes: ${p.conclusionNotes || "Strong emotional resolution leading into release campaign"}`;
+
+      let stagePrompt = "";
+      let schema: any = null;
+
+      switch (stage) {
+        case "idea":
+          stagePrompt = `Develop Stage 01 (Idea & Concept Greenlight Package) for this film:\n${contextSummary}\nReturn rich three-act story architecture, compelling tagline, theme, target audience, runtime in minutes, and 4 tone keywords. Use generic studio terminology only.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              title: { type: Type.STRING },
+              tagline: { type: Type.STRING },
+              logline: { type: Type.STRING },
+              synopsis: { type: Type.STRING },
+              theme: { type: Type.STRING },
+              targetAudience: { type: Type.STRING },
+              actOne: { type: Type.STRING },
+              actTwo: { type: Type.STRING },
+              actThree: { type: Type.STRING },
+              runtimeMinutes: { type: Type.INTEGER },
+              toneKeywords: { type: Type.ARRAY, items: { type: Type.STRING } },
+            },
+            required: ["title", "tagline", "logline", "synopsis", "theme", "targetAudience", "actOne", "actTwo", "actThree", "runtimeMinutes", "toneKeywords"]
+          };
+          break;
+
+        case "script":
+          stagePrompt = `Develop Stage 02 (Screenplay Scenes) for this film:\n${contextSummary}\nWrite 5 pivotal formatted screenplay scenes spanning Opening Hook, Inciting Incident, Midpoint Turn, Climax, and Resolution with INT./EXT. sluglines, visual action lines, and crisp dialogue.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              scriptHeader: { type: Type.STRING },
+              estimatedPages: { type: Type.INTEGER },
+              scenes: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    sceneNumber: { type: Type.INTEGER },
+                    slugline: { type: Type.STRING },
+                    timeOfDay: { type: Type.STRING },
+                    location: { type: Type.STRING },
+                    summary: { type: Type.STRING },
+                    action: { type: Type.STRING },
+                    cameraNote: { type: Type.STRING },
+                    dialogue: {
+                      type: Type.ARRAY,
+                      items: {
+                        type: Type.OBJECT,
+                        properties: {
+                          character: { type: Type.STRING },
+                          parenthetical: { type: Type.STRING },
+                          line: { type: Type.STRING },
+                        },
+                        required: ["character", "parenthetical", "line"]
+                      }
+                    }
+                  },
+                  required: ["sceneNumber", "slugline", "timeOfDay", "location", "summary", "action", "cameraNote", "dialogue"]
+                }
+              }
+            },
+            required: ["scriptHeader", "estimatedPages", "scenes"]
+          };
+          break;
+
+        case "casting":
+          stagePrompt = `Develop Stage 03 (Casting & Character Breakdown) for this film:\n${contextSummary}\nCreate 5 distinct principal & supporting character profiles with casting archetype, age range, vocal cadence, wardrobe silhouette, an audition monologue line, and a photorealistic portrait prompt (no celebrity names).`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              castingDirectorNotes: { type: Type.STRING },
+              roles: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    characterName: { type: Type.STRING },
+                    roleType: { type: Type.STRING },
+                    ageRange: { type: Type.STRING },
+                    archetype: { type: Type.STRING },
+                    vocalStyle: { type: Type.STRING },
+                    wardrobeLook: { type: Type.STRING },
+                    auditionLine: { type: Type.STRING },
+                    visualPrompt: { type: Type.STRING },
+                  },
+                  required: ["characterName", "roleType", "ageRange", "archetype", "vocalStyle", "wardrobeLook", "auditionLine", "visualPrompt"]
+                }
+              }
+            },
+            required: ["castingDirectorNotes", "roles"]
+          };
+          break;
+
+        case "team":
+          stagePrompt = `Develop Stage 04 (Crew & Department Team Build Up) for this film:\n${contextSummary}\nBuild a complete 8-department production unit (Direction, Cinematography, Production Design, Sound & Foley, Editing & Color, VFX, Dubbing & Localization, Publicity & Release) with headcounts, key equipment focus, and responsibilities.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              productionTier: { type: Type.STRING },
+              estimatedShootDays: { type: Type.INTEGER },
+              departments: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    department: { type: Type.STRING },
+                    roleTitle: { type: Type.STRING },
+                    leadResponsibility: { type: Type.STRING },
+                    phase: { type: Type.STRING },
+                    equipmentFocus: { type: Type.STRING },
+                    headcount: { type: Type.INTEGER },
+                  },
+                  required: ["department", "roleTitle", "leadResponsibility", "phase", "equipmentFocus", "headcount"]
+                }
+              }
+            },
+            required: ["productionTier", "estimatedShootDays", "departments"]
+          };
+          break;
+
+        case "shooting":
+          stagePrompt = `Develop Stage 05 (Principal Photography, Call Sheet, Camera & Lighting Plot) for this film:\n${contextSummary}\nProvide call time, Kelvin baseline, lens package, camera rig spec, 3-point lighting setup angles, and 5 detailed shooting schedule shots across shoot days.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              callTime: { type: Type.STRING },
+              baseCampNote: { type: Type.STRING },
+              lightingKelvin: { type: Type.INTEGER },
+              lensPackage: { type: Type.STRING },
+              cameraRig: { type: Type.STRING },
+              lightingSetup: {
+                type: Type.OBJECT,
+                properties: {
+                  keyAngle: { type: Type.STRING },
+                  keyIntensity: { type: Type.STRING },
+                  fillRatio: { type: Type.STRING },
+                  rimColor: { type: Type.STRING },
+                },
+                required: ["keyAngle", "keyIntensity", "fillRatio", "rimColor"]
+              },
+              schedule: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    shootDay: { type: Type.STRING },
+                    sceneRef: { type: Type.STRING },
+                    location: { type: Type.STRING },
+                    shotType: { type: Type.STRING },
+                    lensMm: { type: Type.STRING },
+                    cameraMove: { type: Type.STRING },
+                    lightingNote: { type: Type.STRING },
+                    propChecklist: { type: Type.STRING },
+                  },
+                  required: ["shootDay", "sceneRef", "location", "shotType", "lensMm", "cameraMove", "lightingNote", "propChecklist"]
+                }
+              }
+            },
+            required: ["callTime", "baseCampNote", "lightingKelvin", "lensPackage", "cameraRig", "lightingSetup", "schedule"]
+          };
+          break;
+
+        case "post":
+          stagePrompt = `Develop Stage 06 (Post-Production, Assembly Editing, LUT Grading & VFX Pipeline) for this film:\n${contextSummary}\nReturn rough cut runtime, recommended color LUT preset, editorial pacing guide, sound design guide, VFX count, and 5 structured timeline edit decisions.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              roughCutRuntime: { type: Type.STRING },
+              pacingNotes: { type: Type.STRING },
+              recommendedLut: { type: Type.STRING },
+              soundDesignNotes: { type: Type.STRING },
+              vfxShotsCount: { type: Type.INTEGER },
+              timelineClips: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    sceneRef: { type: Type.STRING },
+                    assemblyOrder: { type: Type.INTEGER },
+                    cutAction: { type: Type.STRING },
+                    transition: { type: Type.STRING },
+                    colorNote: { type: Type.STRING },
+                    vfxTask: { type: Type.STRING },
+                    durationSec: { type: Type.INTEGER },
+                  },
+                  required: ["sceneRef", "assemblyOrder", "cutAction", "transition", "colorNote", "vfxTask", "durationSec"]
+                }
+              }
+            },
+            required: ["roughCutRuntime", "pacingNotes", "recommendedLut", "soundDesignNotes", "vfxShotsCount", "timelineClips"]
+          };
+          break;
+
+        case "dubbing":
+          stagePrompt = `Develop Stage 07 (Multilingual Dubbing & Lip-Sync Localization) into ${p.targetLanguage || "Spanish"} for this film:\n${contextSummary}\nCreate 5 dialogue cues translated into ${p.targetLanguage || "Spanish"} matching syllable timing and emotional delivery for neural dubbing.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              sourceLanguage: { type: Type.STRING },
+              targetLanguage: { type: Type.STRING },
+              localizationNotes: { type: Type.STRING },
+              lipSyncGuide: { type: Type.STRING },
+              cues: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    cueId: { type: Type.STRING },
+                    character: { type: Type.STRING },
+                    timing: { type: Type.STRING },
+                    originalLine: { type: Type.STRING },
+                    dubbedLine: { type: Type.STRING },
+                    emotionTag: { type: Type.STRING },
+                  },
+                  required: ["cueId", "character", "timing", "originalLine", "dubbedLine", "emotionTag"]
+                }
+              }
+            },
+            required: ["sourceLanguage", "targetLanguage", "localizationNotes", "lipSyncGuide", "cues"]
+          };
+          break;
+
+        case "voiceover":
+          stagePrompt = `Develop Stage 08 (Narrator Voiceover & Studio ADR Script) for this film:\n${contextSummary}\nWrite 4 timed voiceover narration blocks with vocal direction cues, pacing WPM, and music bed mix guidance.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              voStyle: { type: Type.STRING },
+              recommendedVoice: { type: Type.STRING },
+              tempoWpm: { type: Type.INTEGER },
+              musicBedCue: { type: Type.STRING },
+              scriptBlocks: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    cueLabel: { type: Type.STRING },
+                    timing: { type: Type.STRING },
+                    directionCue: { type: Type.STRING },
+                    narrationText: { type: Type.STRING },
+                  },
+                  required: ["cueLabel", "timing", "directionCue", "narrationText"]
+                }
+              }
+            },
+            required: ["voStyle", "recommendedVoice", "tempoWpm", "musicBedCue", "scriptBlocks"]
+          };
+          break;
+
+        case "conclusion":
+          stagePrompt = `Develop Stage 09 (Conclusion, Picture Lock & Final Master Sign-Off) for this film:\n${contextSummary}\nProvide final closing emotional beat analysis, director's statement, end credits header, censor/compliance sign-off, and mastering delivery specs.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              pictureLockStatus: { type: Type.STRING },
+              directorStatement: { type: Type.STRING },
+              finalClosingBeat: { type: Type.STRING },
+              censorComplianceNote: { type: Type.STRING },
+              endCreditsIntro: { type: Type.STRING },
+              masterSpecs: {
+                type: Type.OBJECT,
+                properties: {
+                  videoCodec: { type: Type.STRING },
+                  audioLoudnessLufs: { type: Type.STRING },
+                  aspectRatio: { type: Type.STRING },
+                  deliveryPackage: { type: Type.STRING },
+                },
+                required: ["videoCodec", "audioLoudnessLufs", "aspectRatio", "deliveryPackage"]
+              }
+            },
+            required: ["pictureLockStatus", "directorStatement", "finalClosingBeat", "censorComplianceNote", "endCreditsIntro", "masterSpecs"]
+          };
+          break;
+
+        case "teaser":
+          stagePrompt = `Develop Stage 10 (30-Second High-Intrigue Film Teaser Cut) for this film:\n${contextSummary}\nDesign a punchy 30-second teaser cut with an opening hook question, exact music drop timestamp, title reveal card, spoken teaser voiceover line, and 5 rapid visual shots.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              durationSec: { type: Type.INTEGER },
+              hookQuestion: { type: Type.STRING },
+              musicDropTime: { type: Type.STRING },
+              titleRevealCard: { type: Type.STRING },
+              voiceoverLine: { type: Type.STRING },
+              shots: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    timecode: { type: Type.STRING },
+                    shotDescription: { type: Type.STRING },
+                    superText: { type: Type.STRING },
+                    audioHit: { type: Type.STRING },
+                  },
+                  required: ["timecode", "shotDescription", "superText", "audioHit"]
+                }
+              }
+            },
+            required: ["durationSec", "hookQuestion", "musicDropTime", "titleRevealCard", "voiceoverLine", "shots"]
+          };
+          break;
+
+        case "trailer":
+          stagePrompt = `Develop Stage 11 (120-Second Theatrical 3-Act Trailer Cut) for this film:\n${contextSummary}\nBuild a 3-act theatrical trailer beat sheet (6 timestamped segments), trailer tagline, and complete trailer narration voiceover script.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              durationSec: { type: Type.INTEGER },
+              tagline: { type: Type.STRING },
+              voiceoverScript: { type: Type.STRING },
+              beatSheet: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    actLabel: { type: Type.STRING },
+                    timeRange: { type: Type.STRING },
+                    visualCut: { type: Type.STRING },
+                    dialogueOrVo: { type: Type.STRING },
+                    sfxMusicCue: { type: Type.STRING },
+                  },
+                  required: ["actLabel", "timeRange", "visualCut", "dialogueOrVo", "sfxMusicCue"]
+                }
+              }
+            },
+            required: ["durationSec", "tagline", "voiceoverScript", "beatSheet"]
+          };
+          break;
+
+        case "promotion":
+          stagePrompt = `Develop Stage 12 (Global Promotion Campaign & Final Release Date Rollout) anchored to Release Date ${p.releaseDate || "2027-06-18"}:\n${contextSummary}\nCreate a 6-milestone countdown campaign timeline (from First Look Poster & Teaser Drop through Trailer Premiere, Press Junket, Creator Screenings, Ticket Pre-Sales, and Final Worldwide Release Day), plus press release copy and 4 high-converting social hooks.`;
+          schema = {
+            type: Type.OBJECT,
+            properties: {
+              releaseDate: { type: Type.STRING },
+              distributionModel: { type: Type.STRING },
+              primaryMarkets: { type: Type.STRING },
+              pressReleaseHeadline: { type: Type.STRING },
+              pressReleaseBody: { type: Type.STRING },
+              socialHooks: { type: Type.ARRAY, items: { type: Type.STRING } },
+              milestones: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    countdownLabel: { type: Type.STRING },
+                    milestoneDate: { type: Type.STRING },
+                    phase: { type: Type.STRING },
+                    campaignAction: { type: Type.STRING },
+                    deliverable: { type: Type.STRING },
+                    channel: { type: Type.STRING },
+                  },
+                  required: ["countdownLabel", "milestoneDate", "phase", "campaignAction", "deliverable", "channel"]
+                }
+              }
+            },
+            required: ["releaseDate", "distributionModel", "primaryMarkets", "pressReleaseHeadline", "pressReleaseBody", "socialHooks", "milestones"]
+          };
+          break;
+      }
+
+      const runCinemaStage = async (modelName: string) =>
+        ai.models.generateContent({
+          model: modelName,
+          contents: stagePrompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: schema
+          }
+        });
+
+      const cinemaModels = ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.1-pro"];
+      let response: any = null;
+      let lastErr: any = null;
+      for (let i = 0; i < cinemaModels.length; i++) {
+        try {
+          response = await runCinemaStage(cinemaModels[i]);
+          break;
+        } catch (err: any) {
+          lastErr = err;
+          if (!isTransientCapacityError(err) || i === cinemaModels.length - 1) {
+            throw err;
+          }
+        }
+      }
+      if (!response) throw lastErr;
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json(parsed);
+    } catch (err: any) {
+      console.error("Cinema produce error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Failed to generate Cinema Studio stage deliverable.")
+      });
+    }
+  });
+
+  // Advanced LTX-style Shot-by-Shot Visual Storyboard & Keyframe Director Endpoint
+  app.post("/api/cinema/ltx-shot", async (req, res) => {
+    try {
+      const { sceneDescription, characterLock, cameraMotion, focalLength, lightingStyle, aspectRatio } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({ error: "Gemini API key is not configured." });
+      }
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const prompt = `Act as an expert AI storyboard artist and cinematographer.
+Generate an advanced shot-by-shot visual storyboarding breakdown for:
+- Scene Description: ${sceneDescription || "A tense dialogue in a neon-lit cybernetic archive."}
+- Character Consistency Anchor: ${characterLock || "Lead archivist in worn canvas jacket"}
+- Camera Motion Trajectory: ${cameraMotion || "Dolly In with subtle Pan Left"}
+- Focal Length / Lens: ${focalLength || "50mm anamorphic"}
+- Lighting Mood: ${lightingStyle || "Teal & Orange Cyberpunk Noir"}
+- Aspect Ratio: ${aspectRatio || "2.39:1 Cinemascope"}
+
+Return 4 distinct sequential camera angles (e.g., Establishing Wide, Medium OTS, Close-up Insert, Low Angle Hero) with visual prompt tags and keyframe descriptions.`;
+
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          sceneTitle: { type: Type.STRING },
+          shotSequence: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                shotNumber: { type: Type.INTEGER },
+                angleType: { type: Type.STRING },
+                cameraMovement: { type: Type.STRING },
+                visualPrompt: { type: Type.STRING },
+                lightingMood: { type: Type.STRING },
+                keyframeAction: { type: Type.STRING },
+              },
+              required: ["shotNumber", "angleType", "cameraMovement", "visualPrompt", "lightingMood", "keyframeAction"]
+            }
+          }
+        },
+        required: ["sceneTitle", "shotSequence"]
+      };
+
+      const response = await ai.models.generateContent({
+        model: 'gemini-3.1-flash-lite',
+        contents: prompt,
+        config: {
+          responseMimeType: "application/json",
+          responseSchema: schema
+        }
+      });
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json(parsed);
+    } catch (err: any) {
+      console.error("LTX shot error:", err);
+      res.status(err?.status || 500).json({ error: extractReadableGeminiError(err, "Failed to generate shot sequence.") });
+    }
+  });
+
+  // AI-Native Social Media Agent Team: Master Orchestrator + Research + Platform Copywriters + Visual Art Direction
+  app.post("/api/social-agents/orchestrate", async (req, res) => {
+    try {
+      const { campaignGoal, brandName, targetAudience, brandVoice, platforms, useLiveSearch } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "Gemini API key is not configured on the server. Please configure GEMINI_API_KEY in Settings > Secrets."
+        });
+      }
+      if (!campaignGoal || !String(campaignGoal).trim()) {
+        return res.status(400).json({ error: "Campaign goal is required." });
+      }
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const activePlatforms: string[] = Array.isArray(platforms) && platforms.length > 0
+        ? platforms
+        : ["X", "LinkedIn", "Instagram", "TikTok"];
+
+      let liveResearchContext = "";
+      let groundingSources: { uri: string; title: string }[] = [];
+
+      if (useLiveSearch) {
+        try {
+          const searchResp = await ai.models.generateContent({
+            model: "gemini-4-hydrogen",
+            contents: `Research current social media trends, audience pain points, competitor positioning, and high-performing content angles for this campaign goal: "${campaignGoal}". Brand: "${brandName || "TrueArtAvatar"}". Target audience: "${targetAudience || "creators and tech professionals"}". Summarize 4 key trend insights and 6 high-intent keywords.`,
+            config: {
+              tools: [{ googleSearch: {} }]
+            }
+          });
+          liveResearchContext = searchResp.text || "";
+          groundingSources =
+            searchResp.candidates?.[0]?.groundingMetadata?.groundingChunks
+              ?.map((chunk: any) => (chunk.web ? { uri: chunk.web.uri, title: chunk.web.title } : null))
+              .filter(Boolean) || [];
+        } catch (searchErr) {
+          console.warn("Live search grounding step skipped:", searchErr);
+        }
+      }
+
+      const orchestrationPrompt = `You are the Master Orchestrator coordinating a specialized AI-native social media agent team:
+1. Master Orchestrator Agent: Decompose the goal into a focused multi-agent campaign plan.
+2. Research & Trend Agent: Synthesize trending topics, competitor angles, and target keywords.
+3. Platform Copywriter Agents: Draft native, platform-specific posts for: ${activePlatforms.join(", ")}.
+   - X: concise, punchy hook + micro-thread or high-signal post under 280 chars per tweet.
+   - LinkedIn: executive clarity, structured takeaways, professional storytelling.
+   - Instagram: visual-first caption, carousel slide outline, curated hashtags.
+   - TikTok: 3-second spoken hook, short-form beat-by-beat video script, strong CTA.
+4. Visual / Media Agent: Craft bespoke visual art direction, color theme, headline overlay, and diffusion prompt for each platform post.
+5. Scheduling Agent: Recommend optimal posting day/time slot for each asset.
+
+Campaign Goal: ${campaignGoal}
+Brand / Product: ${brandName || "TrueArtAvatar"}
+Target Audience: ${targetAudience || "Creators, founders, and marketing teams"}
+Brand Voice: ${brandVoice || "Crisp, authoritative, human, zero hype"}
+${liveResearchContext ? `\nLive Research Findings:\n${liveResearchContext}` : ""}`;
+
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          campaignTitle: { type: Type.STRING },
+          orchestratorSummary: { type: Type.STRING },
+          delegationSteps: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                agent: { type: Type.STRING },
+                task: { type: Type.STRING },
+                deliverable: { type: Type.STRING }
+              },
+              required: ["agent", "task", "deliverable"]
+            }
+          },
+          research: {
+            type: Type.OBJECT,
+            properties: {
+              trendingTopics: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    topic: { type: Type.STRING },
+                    momentum: { type: Type.STRING },
+                    angle: { type: Type.STRING }
+                  },
+                  required: ["topic", "momentum", "angle"]
+                }
+              },
+              keywords: { type: Type.ARRAY, items: { type: Type.STRING } },
+              competitorGap: { type: Type.STRING }
+            },
+            required: ["trendingTopics", "keywords", "competitorGap"]
+          },
+          drafts: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                platform: { type: Type.STRING },
+                format: { type: Type.STRING },
+                hook: { type: Type.STRING },
+                body: { type: Type.STRING },
+                cta: { type: Type.STRING },
+                hashtags: { type: Type.ARRAY, items: { type: Type.STRING } },
+                recommendedSlot: { type: Type.STRING },
+                visualHeadline: { type: Type.STRING },
+                visualSubline: { type: Type.STRING },
+                visualPrompt: { type: Type.STRING },
+                aspectRatio: { type: Type.STRING }
+              },
+              required: [
+                "platform",
+                "format",
+                "hook",
+                "body",
+                "cta",
+                "hashtags",
+                "recommendedSlot",
+                "visualHeadline",
+                "visualSubline",
+                "visualPrompt",
+                "aspectRatio"
+              ]
+            }
+          }
+        },
+        required: ["campaignTitle", "orchestratorSummary", "delegationSteps", "research", "drafts"]
+      };
+
+      const runStructured = async (modelName: string) => {
+        return ai.models.generateContent({
+          model: modelName,
+          contents: orchestrationPrompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: schema
+          }
+        });
+      };
+
+      let response;
+      try {
+        response = await runStructured("gemini-4-hydrogen");
+      } catch (err: any) {
+        if (err?.status === 429 || err?.code === 429 || err?.message?.includes("429")) {
+          response = await runStructured("gemini-3.1-flash-lite");
+        } else {
+          throw err;
+        }
+      }
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json({
+        ...parsed,
+        groundingSources
+      });
+    } catch (err: any) {
+      console.error("Social agents orchestrate error:", err);
+      res.status(err?.status || 500).json({
+        error: err?.message || "Failed to execute multi-agent social media orchestration."
+      });
+    }
+  });
+
+  // AI-Native Social Media Agent Team: Copywriter Rewrite Agent
+  app.post("/api/social-agents/refine-copy", async (req, res) => {
+    try {
+      const { platform, currentBody, instruction, brandVoice } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({ error: "Gemini API key is not configured on the server." });
+      }
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const prompt = `You are the ${platform || "Social"} Copywriter Agent. Rewrite the post below according to the human reviewer's feedback while keeping brand voice (${brandVoice || "professional and crisp"}).
+Feedback: ${instruction || "Sharpen hook and make CTA clearer"}
+Current Draft:
+${currentBody}`;
+
+      const runRefine = async (modelName: string) =>
+        ai.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                hook: { type: Type.STRING },
+                body: { type: Type.STRING },
+                cta: { type: Type.STRING }
+              },
+              required: ["hook", "body", "cta"]
+            }
+          }
+        });
+
+      let response;
+      try {
+        response = await runRefine("gemini-4-hydrogen");
+      } catch (err: any) {
+        if (err?.status === 429 || err?.code === 429 || err?.message?.includes("429")) {
+          response = await runRefine("gemini-3.1-flash-lite");
+        } else {
+          throw err;
+        }
+      }
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json(parsed);
+    } catch (err: any) {
+      console.error("Social agent refine-copy error:", err);
+      res.status(err?.status || 500).json({ error: err?.message || "Failed to refine draft copy." });
+    }
+  });
+
+  // AI-Native Social Media Agent Team: Engagement, DM Classification & CRM Routing Agent
+  app.post("/api/social-agents/engagement-triage", async (req, res) => {
+    try {
+      const { messageText, authorHandle, platform, channelType, brandContext } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({ error: "Gemini API key is not configured on the server." });
+      }
+      if (!messageText || !String(messageText).trim()) {
+        return res.status(400).json({ error: "Incoming message text is required." });
+      }
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const prompt = `You are the Engagement & DM Agent for ${brandContext || "TrueArtAvatar"}.
+Analyze this incoming ${channelType || "Comment"} on ${platform || "Social"} from ${authorHandle || "@user"}:
+"${messageText}"
+
+Classify intent into one of: HIGH_INTENT_LEAD, PRODUCT_QUESTION, COMMUNITY_PRAISE, SUPPORT_ISSUE, SENSITIVE_ESCALATION.
+Determine CRM route (Sales CRM Queue, Support Desk, Community Archive, or Human Review Escalation).
+Flag requiresHumanApproval = true if sensitive, billing/legal complaint, or high-value enterprise lead.
+Draft a concise, helpful, on-brand reply.`;
+
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          intent: { type: Type.STRING },
+          confidence: { type: Type.INTEGER },
+          crmRoute: { type: Type.STRING },
+          requiresHumanApproval: { type: Type.BOOLEAN },
+          suggestedReply: { type: Type.STRING },
+          reasoning: { type: Type.STRING }
+        },
+        required: ["intent", "confidence", "crmRoute", "requiresHumanApproval", "suggestedReply", "reasoning"]
+      };
+
+      const runTriage = async (modelName: string) =>
+        ai.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: schema
+          }
+        });
+
+      let response;
+      try {
+        response = await runTriage("gemini-4-hydrogen");
+      } catch (err: any) {
+        if (err?.status === 429 || err?.code === 429 || err?.message?.includes("429")) {
+          response = await runTriage("gemini-3.1-flash-lite");
+        } else {
+          throw err;
+        }
+      }
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json(parsed);
+    } catch (err: any) {
+      console.error("Engagement triage error:", err);
+      res.status(err?.status || 500).json({ error: err?.message || "Failed to triage engagement message." });
     }
   });
 
@@ -496,6 +1643,758 @@ async function startServer() {
       console.error(`Error processing studio ${studio}:`, error);
       res.status(500).json({ success: false, error: 'Internal server error' });
     }
+  });
+
+  // ============================================================================
+  // TrueArtAvatar Deterministic HTML-to-Video & Real FFmpeg Codec Engine
+  // ============================================================================
+  const runExecFile = async (bin: string, args: string[], timeoutMs = 120000): Promise<{ stdout: string; stderr: string }> => {
+    const { execFile } = await import("child_process");
+    return new Promise((resolve, reject) => {
+      execFile(bin, args, { timeout: timeoutMs, maxBuffer: 25 * 1024 * 1024 }, (err, stdout, stderr) => {
+        if (err) {
+          const detail = stderr?.trim() || err.message || `Command ${bin} failed`;
+          return reject(new Error(detail));
+        }
+        resolve({ stdout: String(stdout || ""), stderr: String(stderr || "") });
+      });
+    });
+  };
+
+  const decodeBase64Payload = (input: string): Buffer => {
+    const cleaned = String(input || "").replace(/^data:[^;]+;base64,/, "");
+    return Buffer.from(cleaned, "base64");
+  };
+
+  const safeExtension = (name: string, fallback = "mp4"): string => {
+    const ext = path.extname(String(name || "")).toLowerCase().replace(/[^a-z0-9.]/g, "");
+    return ext && ext.length <= 8 ? ext.replace(/^\./, "") : fallback;
+  };
+
+  const sanitizeTimecode = (tc: string, fallback = "00:00:00"): string => {
+    const val = String(tc || "").trim();
+    if (/^\d{1,2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/.test(val) || /^\d+(\.\d+)?$/.test(val)) {
+      return val;
+    }
+    return fallback;
+  };
+
+  // 1. FFprobe Stream & Container Inspector
+  app.post("/api/media/probe", async (req, res) => {
+    const fs = await import("fs/promises");
+    const os = await import("os");
+    let tempDir = "";
+    try {
+      const { fileBase64, filename } = req.body || {};
+      if (!fileBase64) {
+        return res.status(400).json({ error: "Missing media file payload (fileBase64)." });
+      }
+      tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "ta_probe_"));
+      const ext = safeExtension(filename, "mp4");
+      const inputPath = path.join(tempDir, `input.${ext}`);
+      await fs.writeFile(inputPath, decodeBase64Payload(fileBase64));
+
+      const { stdout } = await runExecFile("ffprobe", [
+        "-v", "quiet",
+        "-print_format", "json",
+        "-show_format",
+        "-show_streams",
+        inputPath,
+      ]);
+      const parsed = JSON.parse(stdout || "{}");
+      res.json({ probe: parsed });
+    } catch (err: any) {
+      console.error("FFprobe error:", err);
+      res.status(500).json({ error: err?.message || "Failed to probe media stream with ffprobe." });
+    } finally {
+      if (tempDir) {
+        try { await fs.rm(tempDir, { recursive: true, force: true }); } catch {}
+      }
+    }
+  });
+
+  // 2. Deterministic Frame Sequence -> FFmpeg Video Compiler
+  app.post("/api/media/render-frames", async (req, res) => {
+    const fs = await import("fs/promises");
+    const os = await import("os");
+    let tempDir = "";
+    try {
+      const { frames, framesBase64, fps, width, height, format, crf, preset, audioBase64, filename } = req.body || {};
+      const frameList: string[] = Array.isArray(frames)
+        ? frames
+        : Array.isArray(framesBase64)
+        ? framesBase64
+        : [];
+      if (frameList.length === 0) {
+        return res.status(400).json({ error: "No captured frames received for FFmpeg compilation." });
+      }
+      if (frameList.length > 600) {
+        return res.status(400).json({ error: "Maximum 600 frames per render job reached." });
+      }
+
+      const safeFps = Math.min(120, Math.max(1, Number(fps) || 30));
+      const safeWidth = Math.min(3840, Math.max(256, Math.round((Number(width) || 1280) / 2) * 2));
+      const safeHeight = Math.min(2160, Math.max(256, Math.round((Number(height) || 720) / 2) * 2));
+      const safeCrf = Math.min(35, Math.max(12, Number(crf) || 18));
+      const allowedPresets = ["ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow", "veryslow"];
+      const safePreset = allowedPresets.includes(preset) ? preset : "fast";
+      const safeFormat = ["mp4", "webm", "mov", "gif"].includes(format) ? format : "mp4";
+
+      tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "ta_render_"));
+      for (let i = 0; i < frameList.length; i++) {
+        const frameNum = String(i + 1).padStart(5, "0");
+        const frameBuf = decodeBase64Payload(frameList[i]);
+        await fs.writeFile(path.join(tempDir, `frame_${frameNum}.png`), frameBuf);
+      }
+
+      let hasAudio = false;
+      const audioPath = path.join(tempDir, "audio.wav");
+      if (audioBase64 && typeof audioBase64 === "string" && audioBase64.length > 40) {
+        await fs.writeFile(audioPath, decodeBase64Payload(audioBase64));
+        hasAudio = true;
+      }
+
+      const outExt = safeFormat === "mov" ? "mov" : safeFormat;
+      const outPath = path.join(tempDir, `output.${outExt}`);
+      const args: string[] = [
+        "-y",
+        "-framerate", String(safeFps),
+        "-i", path.join(tempDir, "frame_%05d.png"),
+      ];
+      if (hasAudio && safeFormat !== "gif") {
+        args.push("-i", audioPath);
+      }
+
+      if (safeFormat === "mp4") {
+        args.push(
+          "-vf", `scale=${safeWidth}:${safeHeight}:flags=lanczos`,
+          "-c:v", "libx264",
+          "-preset", safePreset,
+          "-crf", String(safeCrf),
+          "-pix_fmt", "yuv420p",
+          "-movflags", "+faststart"
+        );
+        if (hasAudio) args.push("-c:a", "aac", "-b:a", "192k", "-shortest");
+      } else if (safeFormat === "webm") {
+        args.push(
+          "-vf", `scale=${safeWidth}:${safeHeight}:flags=lanczos`,
+          "-c:v", "libvpx-vp9",
+          "-b:v", "0",
+          "-crf", String(safeCrf)
+        );
+        if (hasAudio) args.push("-c:a", "libopus", "-b:a", "160k", "-shortest");
+      } else if (safeFormat === "mov") {
+        args.push(
+          "-vf", `scale=${safeWidth}:${safeHeight}:flags=lanczos`,
+          "-c:v", "prores_ks",
+          "-profile:v", "2",
+          "-pix_fmt", "yuv422p10le"
+        );
+        if (hasAudio) args.push("-c:a", "pcm_s16le", "-shortest");
+      } else {
+        args.push(
+          "-vf", `fps=${Math.min(safeFps, 30)},scale=${Math.min(safeWidth, 960)}:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse`
+        );
+      }
+
+      args.push(outPath);
+      await runExecFile("ffmpeg", args, 180000);
+
+      const outBuffer = await fs.readFile(outPath);
+      const mimeMap: Record<string, string> = {
+        mp4: "video/mp4",
+        webm: "video/webm",
+        mov: "video/quicktime",
+        gif: "image/gif",
+      };
+
+      const safeBase = String(filename || "trueart_render")
+        .replace(/[^a-zA-Z0-9_-]/g, "")
+        .slice(0, 64) || "trueart_render";
+
+      res.json({
+        videoBase64: outBuffer.toString("base64"),
+        mimeType: mimeMap[outExt] || "video/mp4",
+        filename: `${safeBase}.${outExt}`,
+        sizeBytes: outBuffer.length,
+        frameCount: frameList.length,
+        durationSec: Number((frameList.length / safeFps).toFixed(2)),
+        ffmpegCommand: `ffmpeg ${args.map((a) => (a.startsWith(tempDir) ? path.basename(a) : a)).join(" ")}`,
+      });
+    } catch (err: any) {
+      console.error("FFmpeg render-frames error:", err);
+      res.status(500).json({ error: err?.message || "FFmpeg frame sequence compilation failed." });
+    } finally {
+      if (tempDir) {
+        try { await fs.rm(tempDir, { recursive: true, force: true }); } catch {}
+      }
+    }
+  });
+
+  // 3. Real FFmpeg Universal Media Transcoder & Filter Processor
+  app.post("/api/media/transcode", async (req, res) => {
+    const fs = await import("fs/promises");
+    const os = await import("os");
+    let tempDir = "";
+    try {
+      const {
+        fileBase64,
+        filename,
+        action,
+        format,
+        crf,
+        preset,
+        trimStart,
+        trimEnd,
+        speedMultiplier,
+        scalePreset,
+        audioFormat,
+      } = req.body || {};
+
+      if (!fileBase64) {
+        return res.status(400).json({ error: "Upload a source media file to run FFmpeg transcoding." });
+      }
+
+      tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "ta_transcode_"));
+      const inExt = safeExtension(filename, "mp4");
+      const inputPath = path.join(tempDir, `input.${inExt}`);
+      await fs.writeFile(inputPath, decodeBase64Payload(fileBase64));
+
+      // Probe input to know whether audio stream exists
+      const probeRes = await runExecFile("ffprobe", [
+        "-v", "quiet",
+        "-print_format", "json",
+        "-show_format",
+        "-show_streams",
+        inputPath,
+      ]);
+      const probeJson = JSON.parse(probeRes.stdout || "{}");
+      const hasAudioStream = Array.isArray(probeJson.streams) && probeJson.streams.some((s: any) => s.codec_type === "audio");
+
+      const safeAction = ["convert", "trim", "speed", "audio_extract"].includes(action) ? action : "convert";
+      const safeFormat = ["mp4", "webm", "mov", "gif", "mp3", "wav"].includes(format) ? format : "mp4";
+      const safeCrf = Math.min(35, Math.max(12, Number(crf) || 20));
+      const allowedPresets = ["ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow", "veryslow"];
+      const safePreset = allowedPresets.includes(preset) ? preset : "fast";
+
+      let outExt = safeAction === "audio_extract" ? (audioFormat === "mp3" ? "mp3" : "wav") : safeFormat;
+      if (safeAction !== "audio_extract" && (outExt === "mp3" || outExt === "wav")) outExt = "mp4";
+      const outputPath = path.join(tempDir, `output.${outExt}`);
+
+      const args: string[] = ["-y"];
+      if (safeAction === "trim") {
+        args.push("-ss", sanitizeTimecode(trimStart, "00:00:00"));
+        args.push("-to", sanitizeTimecode(trimEnd, "00:00:05"));
+      }
+      args.push("-i", inputPath);
+
+      const scaleMap: Record<string, string> = {
+        "1080p": "scale=1920:1080:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+        "720p": "scale=1280:720:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+        "shorts": "scale=1080:1920:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+      };
+      const baseScaleFilter = scaleMap[scalePreset] || "scale=ceil(iw/2)*2:ceil(ih/2)*2";
+
+      if (safeAction === "audio_extract") {
+        if (!hasAudioStream) {
+          return res.status(400).json({ error: "Uploaded file contains no audio track to extract." });
+        }
+        args.push("-vn");
+        if (outExt === "mp3") {
+          args.push("-c:a", "libmp3lame", "-b:a", "320k");
+        } else {
+          args.push("-c:a", "pcm_s16le", "-ar", "44100");
+        }
+      } else if (safeAction === "speed") {
+        const spd = Math.min(4.0, Math.max(0.25, Number(speedMultiplier) || 1.0));
+        const ptsFactor = (1 / spd).toFixed(4);
+        args.push("-vf", `setpts=${ptsFactor}*PTS,${baseScaleFilter}`);
+        if (hasAudioStream) {
+          // Chain atempo filters to support 0.25x..4.0x
+          const atempoParts: string[] = [];
+          let remaining = spd;
+          while (remaining > 2.0) {
+            atempoParts.push("atempo=2.0");
+            remaining /= 2.0;
+          }
+          while (remaining < 0.5) {
+            atempoParts.push("atempo=0.5");
+            remaining /= 0.5;
+          }
+          atempoParts.push(`atempo=${remaining.toFixed(3)}`);
+          args.push("-af", atempoParts.join(","));
+        }
+        args.push("-c:v", "libx264", "-preset", safePreset, "-crf", String(safeCrf), "-pix_fmt", "yuv420p");
+      } else if (outExt === "gif") {
+        args.push("-vf", "fps=15,scale=640:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse");
+      } else if (outExt === "webm") {
+        args.push("-vf", baseScaleFilter, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", String(safeCrf));
+        if (hasAudioStream) args.push("-c:a", "libopus");
+      } else if (outExt === "mov") {
+        args.push("-vf", baseScaleFilter, "-c:v", "prores_ks", "-profile:v", "2", "-pix_fmt", "yuv422p10le");
+        if (hasAudioStream) args.push("-c:a", "pcm_s16le");
+      } else {
+        args.push("-vf", baseScaleFilter, "-c:v", "libx264", "-preset", safePreset, "-crf", String(safeCrf), "-pix_fmt", "yuv420p", "-movflags", "+faststart");
+        if (hasAudioStream) args.push("-c:a", "aac", "-b:a", "192k");
+      }
+
+      args.push(outputPath);
+      await runExecFile("ffmpeg", args, 180000);
+
+      const outBuffer = await fs.readFile(outputPath);
+      const outProbeRes = await runExecFile("ffprobe", [
+        "-v", "quiet",
+        "-print_format", "json",
+        "-show_format",
+        "-show_streams",
+        outputPath,
+      ]);
+
+      const mimeMap: Record<string, string> = {
+        mp4: "video/mp4",
+        webm: "video/webm",
+        mov: "video/quicktime",
+        gif: "image/gif",
+        mp3: "audio/mpeg",
+        wav: "audio/wav",
+      };
+
+      const baseName = path.basename(String(filename || "media"), path.extname(String(filename || "media"))) || "media";
+      res.json({
+        outputBase64: outBuffer.toString("base64"),
+        mimeType: mimeMap[outExt] || "application/octet-stream",
+        filename: `${baseName}_processed.${outExt}`,
+        sizeBytes: outBuffer.length,
+        probe: JSON.parse(outProbeRes.stdout || "{}"),
+        ffmpegCommand: `ffmpeg ${args.map((a) => (a.startsWith(tempDir) ? path.basename(a) : a)).join(" ")}`,
+      });
+    } catch (err: any) {
+      console.error("FFmpeg transcode error:", err);
+      res.status(500).json({ error: err?.message || "FFmpeg transcode job failed." });
+    } finally {
+      if (tempDir) {
+        try { await fs.rm(tempDir, { recursive: true, force: true }); } catch {}
+      }
+    }
+  });
+
+  // 4. Gemini Deterministic HTML5 Composition Generator (clip data-start / data-duration / seekable CSS/WAAPI)
+  app.post("/api/media/generate-composition", async (req, res) => {
+    try {
+      const { prompt, resolutionPreset, durationSec, fps } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "Gemini API key is not configured on the server. Please configure GEMINI_API_KEY in Settings > Secrets."
+        });
+      }
+      if (!prompt || !String(prompt).trim()) {
+        return res.status(400).json({ error: "Motion composition prompt is required." });
+      }
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const targetWidth = resolutionPreset === "shorts" ? 1080 : 1920;
+      const targetHeight = resolutionPreset === "shorts" ? 1920 : 1080;
+      const targetDur = Math.min(30, Math.max(2, Number(durationSec) || 6));
+      const targetFps = Math.min(60, Math.max(24, Number(fps) || 30));
+
+      const compPrompt = `You are a deterministic HTML5/CSS motion-graphics engineer writing video compositions for an automated FFmpeg frame-capture renderer.
+Create a complete, self-contained HTML snippet inside a <div class="viewport"> container for:
+- Concept: ${prompt}
+- Resolution: ${targetWidth}x${targetHeight}
+- Total Duration: ${targetDur} seconds @ ${targetFps} FPS
+
+STRICT DETERMINISTIC ARCHITECTURE RULES:
+1. Build 3 to 5 timeline elements using class="clip" alongside data-start="<seconds>", data-duration="<seconds>", data-track-index="<0|1|2>", and data-label="<short name>".
+2. NEVER use Date.now(), Math.random(), setInterval(), setTimeout(), requestAnimationFrame(), or .play()/.pause().
+3. Drive smooth motion cleanly via CSS @keyframes animations OR CSS custom properties (--t in seconds, --progress 0..1) so our seek engine can pause and step every animation to exact frame timestamps.
+4. Use ZERO external image URLs or external CDN links (100% inline CSS, SVG graphics, clean typography, dark studio slate/gradient lighting).
+5. Generic TrueArtAvatar / studio branding only — zero 3rd-party framework names.`;
+
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          durationSec: { type: Type.INTEGER },
+          fps: { type: Type.INTEGER },
+          htmlCode: { type: Type.STRING },
+          directorNotes: { type: Type.STRING },
+        },
+        required: ["title", "durationSec", "fps", "htmlCode", "directorNotes"],
+      };
+
+      const runCompGen = async (modelName: string) =>
+        ai.models.generateContent({
+          model: modelName,
+          contents: compPrompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: schema,
+          },
+        });
+
+      const models = ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.1-pro"];
+      let response: any = null;
+      let lastErr: any = null;
+      for (let i = 0; i < models.length; i++) {
+        try {
+          response = await runCompGen(models[i]);
+          break;
+        } catch (err: any) {
+          lastErr = err;
+          if (!isTransientCapacityError(err) || i === models.length - 1) throw err;
+        }
+      }
+      if (!response) throw lastErr;
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json({
+        ...parsed,
+        width: targetWidth,
+        height: targetHeight,
+      });
+    } catch (err: any) {
+      console.error("Generate composition error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Failed to generate deterministic motion composition.")
+      });
+    }
+  });
+
+  // ============================================================================
+  // TrueArtAvatar AutoShorts Factory REST Pipeline & Stock/Audio Integrations
+  // ============================================================================
+  const autoShortsTasks = new Map<string, any>();
+
+  app.post("/api/autoshorts/generate-script", async (req, res) => {
+    try {
+      const { video_subject, video_language, video_tone, target_duration_sec, scene_count } = req.body || {};
+      const subject = String(video_subject || "").trim();
+      if (!subject) {
+        return res.status(400).json({ error: "video_subject is required." });
+      }
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({ error: "GEMINI_API_KEY is not configured on the server." });
+      }
+
+      const { GoogleGenAI, Type } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const count = Math.min(10, Math.max(3, Number(scene_count) || Math.round((Number(target_duration_sec) || 35) / 6)));
+      const prompt = `You are a viral short-form scriptwriter and visual researcher.
+Write a crisp spoken narration script for a ${Number(target_duration_sec) || 35}s short-form video on: "${subject}".
+Language: ${video_language || "en-US"}.
+Tone: ${video_tone || "fast_paced"}.
+
+RULES:
+1. Produce exactly ${count} punchy, natural spoken sentences (no markdown bullets, no emojis, no speaker prefixes, no stage directions).
+2. For each sentence, provide 1-3 concrete English stock-video visual search keywords suitable for Pexels/Pixabay search (e.g., "astronaut floating space", "typing laptop neon").
+3. Provide one impactful uppercase highlight word per sentence for kinetic captions.
+4. Provide SEO title, short description, and 5 clean hashtags.`;
+
+      const schema = {
+        type: Type.OBJECT,
+        properties: {
+          video_script: { type: Type.STRING },
+          video_terms: { type: Type.ARRAY, items: { type: Type.STRING } },
+          seo_title: { type: Type.STRING },
+          seo_description: { type: Type.STRING },
+          hashtags: { type: Type.ARRAY, items: { type: Type.STRING } },
+          scenes: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                text: { type: Type.STRING },
+                searchTerm: { type: Type.STRING },
+                highlightedWord: { type: Type.STRING }
+              },
+              required: ["text", "searchTerm", "highlightedWord"]
+            }
+          }
+        },
+        required: ["video_script", "video_terms", "seo_title", "seo_description", "hashtags", "scenes"]
+      };
+
+      const runGen = async (m: string) =>
+        ai.models.generateContent({
+          model: m,
+          contents: prompt,
+          config: { responseMimeType: "application/json", responseSchema: schema }
+        });
+
+      const models = ["gemini-4-hydrogen", "gemini-3.1-flash-lite"];
+      let response: any = null;
+      let lastErr: any = null;
+      for (let i = 0; i < models.length; i++) {
+        try {
+          response = await runGen(models[i]);
+          break;
+        } catch (err: any) {
+          lastErr = err;
+          if (!isTransientCapacityError(err) || i === models.length - 1) throw err;
+        }
+      }
+      if (!response) throw lastErr;
+
+      const parsed = JSON.parse((response.text || "{}").trim());
+      res.json(parsed);
+    } catch (err: any) {
+      console.error("AutoShorts generate-script error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Failed to generate AutoShorts script.")
+      });
+    }
+  });
+
+  app.post("/api/autoshorts/search-media", async (req, res) => {
+    try {
+      const { queries, aspectRatio, source, pexelsApiKeys, pixabayApiKeys } = req.body || {};
+      const queryList: string[] = Array.isArray(queries) && queries.length > 0
+        ? queries.map((q) => String(q).trim()).filter(Boolean).slice(0, 8)
+        : ["modern workspace architecture"];
+
+      const orientation =
+        aspectRatio === "9:16" || aspectRatio === "4:5"
+          ? "portrait"
+          : aspectRatio === "1:1"
+          ? "square"
+          : "landscape";
+
+      const pexelsKeys = [
+        ...(Array.isArray(pexelsApiKeys) ? pexelsApiKeys : []),
+        ...(process.env.PEXELS_API_KEY ? [process.env.PEXELS_API_KEY] : []),
+      ]
+        .map((k) => String(k).trim())
+        .filter(Boolean);
+
+      const pixabayKeys = [
+        ...(Array.isArray(pixabayApiKeys) ? pixabayApiKeys : []),
+        ...(process.env.PIXABAY_API_KEY ? [process.env.PIXABAY_API_KEY] : []),
+      ]
+        .map((k) => String(k).trim())
+        .filter(Boolean);
+
+      const results: any[] = [];
+      let activeProvider = "procedural";
+
+      const wantPexels = source === "pexels" || source === "pexels_pixabay";
+      const wantPixabay = source === "pixabay" || source === "pexels_pixabay";
+
+      if (wantPexels && pexelsKeys.length > 0) {
+        let pexelsIdx = 0;
+        for (const q of queryList) {
+          for (let attempt = 0; attempt < pexelsKeys.length; attempt++) {
+            const key = pexelsKeys[(pexelsIdx + attempt) % pexelsKeys.length];
+            try {
+              const apiRes = await fetch(
+                `https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&orientation=${orientation}&per_page=3`,
+                { headers: { Authorization: key }, signal: AbortSignal.timeout(7000) }
+              );
+              if (apiRes.status === 429) {
+                pexelsIdx++;
+                continue;
+              }
+              if (apiRes.ok) {
+                const json: any = await apiRes.json();
+                const videos = Array.isArray(json.videos) ? json.videos : [];
+                videos.slice(0, 2).forEach((v: any) => {
+                  const hdFile = (v.video_files || []).find((f: any) => f.width >= 720) || (v.video_files || [])[0];
+                  if (v.image) {
+                    results.push({
+                      id: `px-${v.id}`,
+                      provider: "pexels",
+                      type: "image",
+                      url: `/api/autoshorts/proxy-media?url=${encodeURIComponent(v.image)}`,
+                      previewUrl: v.image,
+                      videoStreamUrl: hdFile?.link || "",
+                      query: q,
+                      width: v.width || 1080,
+                      height: v.height || 1920,
+                      duration: v.duration || 5,
+                    });
+                  }
+                });
+                activeProvider = "pexels";
+                break;
+              }
+            } catch {}
+          }
+        }
+      }
+
+      if (wantPixabay && pixabayKeys.length > 0 && results.length < queryList.length) {
+        let pbIdx = 0;
+        for (const q of queryList) {
+          for (let attempt = 0; attempt < pixabayKeys.length; attempt++) {
+            const key = pixabayKeys[(pbIdx + attempt) % pixabayKeys.length];
+            try {
+              const apiRes = await fetch(
+                `https://pixabay.com/api/?key=${encodeURIComponent(key)}&q=${encodeURIComponent(q)}&image_type=photo&orientation=${orientation === "portrait" ? "vertical" : "horizontal"}&per_page=3`,
+                { signal: AbortSignal.timeout(7000) }
+              );
+              if (apiRes.ok) {
+                const json: any = await apiRes.json();
+                const hits = Array.isArray(json.hits) ? json.hits : [];
+                hits.slice(0, 2).forEach((h: any) => {
+                  const imgUrl = h.largeImageURL || h.webformatURL;
+                  if (imgUrl) {
+                    results.push({
+                      id: `pb-${h.id}`,
+                      provider: "pixabay",
+                      type: "image",
+                      url: `/api/autoshorts/proxy-media?url=${encodeURIComponent(imgUrl)}`,
+                      previewUrl: imgUrl,
+                      query: q,
+                      width: h.imageWidth || 1080,
+                      height: h.imageHeight || 1920,
+                    });
+                  }
+                });
+                activeProvider = activeProvider === "pexels" ? "pexels_pixabay" : "pixabay";
+                break;
+              }
+            } catch {}
+            pbIdx++;
+          }
+        }
+      }
+
+      res.json({
+        provider: activeProvider,
+        keysConfigured: {
+          pexels: pexelsKeys.length,
+          pixabay: pixabayKeys.length,
+        },
+        items: results,
+      });
+    } catch (err: any) {
+      console.error("AutoShorts search-media error:", err);
+      res.status(500).json({ error: err?.message || "Failed to search stock media." });
+    }
+  });
+
+  app.get("/api/autoshorts/proxy-media", async (req, res) => {
+    try {
+      const targetUrl = String(req.query.url || "");
+      const parsed = new URL(targetUrl);
+      const allowedHosts = new Set([
+        "images.pexels.com",
+        "videos.pexels.com",
+        "pixabay.com",
+        "cdn.pixabay.com",
+        "images.unsplash.com",
+      ]);
+      if (parsed.protocol !== "https:" || !allowedHosts.has(parsed.hostname)) {
+        return res.status(403).json({ error: "Host not in verified stock media allowlist." });
+      }
+      const upstream = await fetch(parsed.toString(), { signal: AbortSignal.timeout(10000) });
+      if (!upstream.ok) {
+        return res.status(upstream.status).json({ error: "Upstream stock asset fetch failed." });
+      }
+      const contentType = upstream.headers.get("content-type") || "image/jpeg";
+      if (!contentType.startsWith("image/")) {
+        return res.status(400).json({ error: "Proxy supports image payloads only." });
+      }
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      res.setHeader("Content-Type", contentType);
+      res.setHeader("Cache-Control", "public, max-age=3600");
+      res.send(buf);
+    } catch (err: any) {
+      res.status(400).json({ error: err?.message || "Invalid media proxy request." });
+    }
+  });
+
+  app.post("/api/autoshorts/transcribe-audio", async (req, res) => {
+    try {
+      const { audioBase64, mimeType } = req.body || {};
+      if (!audioBase64) {
+        return res.status(400).json({ error: "audioBase64 is required for transcription." });
+      }
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({ error: "GEMINI_API_KEY is not configured on the server." });
+      }
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+      const cleanBase64 = String(audioBase64).replace(/^data:[^;]+;base64,/, "");
+      const response = await ai.models.generateContent({
+        model: "gemini-3.5-transcribe",
+        contents: [
+          {
+            parts: [
+              { inlineData: { mimeType: mimeType || "audio/wav", data: cleanBase64 } },
+              {
+                text: "Transcribe this audio accurately into standard SRT subtitle format with realistic timestamps (HH:MM:SS,mmm --> HH:MM:SS,mmm) split into punchy 4-8 word short-form caption segments. Return ONLY the SRT text."
+              }
+            ]
+          }
+        ]
+      });
+      const srtText = (response.text || "").trim();
+      res.json({ srtText });
+    } catch (err: any) {
+      console.error("AutoShorts transcribe-audio error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Audio transcription failed.")
+      });
+    }
+  });
+
+  // Programmatic REST API v1 endpoints matching standard AutoShorts task submission contract
+  app.post("/api/autoshorts/v1/videos", (req, res) => {
+    const body = req.body || {};
+    const subject = String(body.video_subject || "").trim();
+    if (!subject && !body.video_script) {
+      return res.status(400).json({ status: 400, message: "video_subject or video_script is required." });
+    }
+    const taskId = `ta_short_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const taskRecord = {
+      task_id: taskId,
+      state: 1,
+      progress: 100,
+      created_at: new Date().toISOString(),
+      params: {
+        video_subject: subject || "Custom Narration Short",
+        video_script: body.video_script || "",
+        video_terms: Array.isArray(body.video_terms) ? body.video_terms : [],
+        video_aspect: body.video_aspect || "9:16",
+        video_concat_mode: body.video_concat_mode || "random",
+        video_transition_mode: body.video_transition_mode || "Shuffle",
+        video_clip_duration: Number(body.video_clip_duration) || 4,
+        video_count: Number(body.video_count) || 1,
+        voice_name: body.voice_name || "en-US-ChristopherNeural",
+        voice_rate: Number(body.voice_rate) || 1.0,
+        bgm_type: body.bgm_type || "preset",
+        bgm_volume: Number(body.bgm_volume ?? 0.22),
+        subtitle_enabled: body.subtitle_enabled !== false,
+        subtitle_position: body.subtitle_position || "bottom",
+        n_threads: Number(body.n_threads) || 4,
+      },
+      message: "Task registered in TrueArtAvatar AutoShorts REST queue.",
+    };
+    autoShortsTasks.set(taskId, taskRecord);
+    res.json({ status: 200, data: { task_id: taskId, task: taskRecord } });
+  });
+
+  app.get("/api/autoshorts/v1/tasks/:taskId", (req, res) => {
+    const task = autoShortsTasks.get(req.params.taskId);
+    if (!task) {
+      return res.status(404).json({ status: 404, message: "Task ID not found." });
+    }
+    res.json({ status: 200, data: task });
   });
 
   // Vite middleware for development

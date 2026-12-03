@@ -117,6 +117,27 @@ export enum ChatMode {
   // 17. TrueArtAvatar Physical Key Notches Identifier & Pin-Tumbler Simulator
   PHYSICAL_KEY_NOTCH_SIMULATOR = 'physical_key_notch_simulator',
 
+  // 18. Pocket Voice TTS Studio (Rebranding pocket ttd to voice TTS)
+  POCKET_TTS_STUDIO = 'pocket_tts_studio',
+
+  // 19. TrueArtAvatar AI-Native Social Media Agent Team
+  SOCIAL_MEDIA_AGENT_TEAM = 'social_media_agent_team',
+
+  // 20. TrueArtAvatar Cinematic Flow (movieflow.ai counterpart)
+  TRUEART_MOVIE_FLOW_STUDIO = 'trueart_movie_flow_studio',
+
+  // 21. TrueArtAvatar Vocal Practice Studio (riyazdaily.com counterpart)
+  TRUEART_VOCAL_PRACTICE_STUDIO = 'trueart_vocal_practice_studio',
+
+  // 22. TrueArtAvatar AI Portrait & Product Photo Studio (Generic)
+  TRUEART_PORTRAIT_PHOTO_STUDIO = 'trueart_portrait_photo_studio',
+
+  // 23. TrueArtAvatar Engraving & Relief Studio (Dither, Halftone, Vector, G-Code, DXF & STL)
+  ENGRAVING_IMAGE_CREATOR = 'engraving_image_creator',
+
+  // 24. TrueArtAvatar AutoShorts Factory (Automated Script, Stock B-Roll, TTS, SRT, BGM Ducking & FFmpeg MP4)
+  AUTO_SHORTS_FACTORY = 'auto_shorts_factory',
+
   // --- Core Functional Modes (Used for internal routing or legacy) ---
   CHAT = 'chat',
   CODE_ASSISTANT = 'code_assistant',
@@ -604,13 +625,13 @@ export enum VideoResolution {
 }
 
 export enum AvailableTextModels {
-  FLASH = 'gemini-3.8-flash',
-  PRO = 'gemini-3-pro-preview',
-  FLASH_LITE = 'gemini-flash-lite-latest',
+  FLASH = 'gemini-4-hydrogen',
+  PRO = 'gemini-4-hydrogen',
+  FLASH_LITE = 'gemini-3.1-flash-lite',
 }
 
 export enum AvailableImageModels {
-  GEMINI_FLASH = 'gemini-3.8-flash',
+  GEMINI_FLASH = 'gemini-3.1-flash-lite-image',
   IMAGEN = 'imagen-4.0-generate-001',
 }
 

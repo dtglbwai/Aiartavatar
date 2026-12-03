@@ -1,12 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChatMode } from '../types';
+import { LEGACY_PIPELINES } from '../utils/legacyPipelines';
+import { Layers, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 
 interface SidebarProps {
   currentMode?: ChatMode;
   onNavigate?: (mode: ChatMode) => void;
+  isOpenMobile?: boolean;
+  onCloseMobile?: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentMode = ChatMode.DASHBOARD, onNavigate }) => {
+export const Sidebar: React.FC<SidebarProps> = ({
+  currentMode = ChatMode.DASHBOARD,
+  onNavigate,
+  isOpenMobile = false,
+  onCloseMobile,
+}) => {
   const navItems = [
     {
       mode: ChatMode.DASHBOARD,
@@ -107,63 +116,225 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentMode = ChatMode.DASHBOA
         </svg>
       ),
     },
+    {
+      mode: ChatMode.POCKET_TTS_STUDIO,
+      title: 'Pocket Voice TTS Studio',
+      icon: (
+        <svg className="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+        </svg>
+      ),
+    },
+    {
+      mode: ChatMode.SOCIAL_MEDIA_AGENT_TEAM,
+      title: 'TrueArtAvatar Social Media Agent Team',
+      icon: (
+        <svg className="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      ),
+    },
+    {
+      mode: ChatMode.TRUEART_MOVIE_FLOW_STUDIO,
+      title: 'TrueArtAvatar Cinematic Flow Studio',
+      icon: (
+        <svg className="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+        </svg>
+      ),
+    },
+    {
+      mode: ChatMode.TRUEART_VOCAL_PRACTICE_STUDIO,
+      title: 'TrueArtAvatar Vocal Practice Studio',
+      icon: (
+        <svg className="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+        </svg>
+      ),
+    },
+    {
+      mode: ChatMode.TRUEART_PORTRAIT_PHOTO_STUDIO,
+      title: 'TrueArtAvatar Portrait & Photo Studio',
+      icon: (
+        <svg className="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      ),
+    },
+    {
+      mode: ChatMode.ENGRAVING_IMAGE_CREATOR,
+      title: 'Engraving & Relief Studio',
+      icon: (
+        <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+      ),
+    },
+    {
+      mode: ChatMode.AUTO_SHORTS_FACTORY,
+      title: 'AutoShorts Factory',
+      icon: (
+        <svg className="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      ),
+    },
   ];
 
+  const [showLegacyInSidebar, setShowLegacyInSidebar] = useState(true);
+  const [isDesktopExpanded, setIsDesktopExpanded] = useState(false);
+  const showLabels = isOpenMobile || isDesktopExpanded;
+
+  const handleSelect = (mode: ChatMode) => {
+    onNavigate?.(mode);
+    onCloseMobile?.();
+  };
+
   return (
-    <aside className="w-20 bg-[#06070a] border-r border-gray-800/80 flex flex-col items-center py-4 justify-between select-none z-30 shadow-2xl">
-      {/* Brand Icon */}
-      <div className="flex flex-col items-center gap-1">
-        <button
-          onClick={() => onNavigate && onNavigate(ChatMode.DASHBOARD)}
-          className="relative group p-2.5 rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 shadow-lg shadow-indigo-500/25 hover:scale-105 transition-transform"
-          title="TrueArt Production Suite Home"
-        >
-          <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
-          </svg>
-          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#06070a] rounded-full animate-pulse" />
-        </button>
-        <span className="text-[9px] font-black tracking-widest text-indigo-400 uppercase font-mono mt-1">
-          TRUEART
-        </span>
-      </div>
-
-      {/* Direct Navigation Dock Items */}
-      <nav className="flex flex-col items-center gap-2.5 my-auto w-full px-2">
-        {navItems.map((item, index) => {
-          const isActive = currentMode === item.mode;
-          return (
-            <button
-              key={`sidebar-${item.mode}-${index}`}
-              onClick={() => onNavigate && onNavigate(item.mode)}
-              className={`group relative p-2.5 rounded-xl transition-all flex flex-col items-center justify-center w-12 h-12 ${
-                isActive
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 border border-indigo-400/40'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/80 border border-transparent'
-              }`}
-              title={item.title}
-            >
-              {item.icon}
-
-              {/* Floating Tooltip */}
-              <div className="absolute left-16 px-2.5 py-1 bg-gray-900 text-white text-xs font-semibold rounded-lg shadow-xl border border-gray-700 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
-                {item.title}
-              </div>
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* Bottom Status / User Indicator */}
-      <div className="flex flex-col items-center gap-2">
+    <>
+      {isOpenMobile && (
         <div
-          className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-900 to-purple-800 border border-indigo-500/40 flex items-center justify-center text-xs font-bold text-indigo-200 shadow cursor-pointer hover:border-indigo-400"
-          title="Studio Node: Online"
-        >
-          AI
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 md:hidden"
+          onClick={onCloseMobile}
+        />
+      )}
+
+      <aside
+        className={`${
+          isOpenMobile
+            ? 'fixed inset-y-0 left-0 flex w-64 px-3'
+            : isDesktopExpanded
+            ? 'hidden md:flex w-64 px-3'
+            : 'hidden md:flex w-16 lg:w-20'
+        } h-full bg-[#06070a] border-r border-gray-800/80 flex-col items-center py-4 justify-between select-none z-50 shadow-2xl shrink-0 transition-all`}
+      >
+        {/* Brand Icon & Desktop Expand Toggle */}
+        <div className="flex flex-col items-center gap-1.5 shrink-0 pb-2 border-b border-white/5 w-full">
+          <div className={`flex items-center w-full ${showLabels ? 'justify-between px-1' : 'justify-center'}`}>
+            <button
+              onClick={() => handleSelect(ChatMode.DASHBOARD)}
+              className="relative group w-11 h-11 rounded-2xl overflow-hidden border border-indigo-500/40 shadow-lg shadow-indigo-500/25 hover:scale-105 transition-transform bg-black shrink-0"
+              title="TrueArtAvatar Production Suite Home"
+            >
+              <img
+                src="/assets/aistudio/file_0000000008ac81fa94eca0a5bb136b35_8c9b23b7.png"
+                alt="TrueArtAvatar Logo"
+                className="w-full h-full object-contain p-0.5"
+              />
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#06070a] rounded-full animate-pulse" />
+            </button>
+
+            {isDesktopExpanded && !isOpenMobile && (
+              <span className="text-xs font-black tracking-wider text-white truncate">
+                TrueArtAvatar
+              </span>
+            )}
+
+            {!isOpenMobile && (
+              <button
+                onClick={() => setIsDesktopExpanded((prev) => !prev)}
+                className="hidden md:flex p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition shrink-0"
+                title={isDesktopExpanded ? 'Collapse Menu Bar' : 'Expand Menu Bar'}
+                aria-label={isDesktopExpanded ? 'Collapse Menu Bar' : 'Expand Menu Bar'}
+              >
+                {isDesktopExpanded ? (
+                  <PanelLeftClose className="w-3.5 h-3.5" />
+                ) : (
+                  <PanelLeftOpen className="w-3.5 h-3.5" />
+                )}
+              </button>
+            )}
+          </div>
+          {!showLabels && (
+            <span className="text-[9px] font-black tracking-widest text-indigo-400 uppercase font-mono mt-0.5">
+              TRUEART
+            </span>
+          )}
         </div>
-      </div>
-    </aside>
+
+        {/* Scrollable Navigation Dock Items */}
+        <nav className="flex-1 w-full overflow-y-auto scrollbar-none py-3 flex flex-col items-center gap-2 min-h-0">
+          {navItems.map((item, index) => {
+            const isActive = currentMode === item.mode;
+            return (
+              <button
+                key={`sidebar-${item.mode}-${index}`}
+                onClick={() => handleSelect(item.mode)}
+                className={`group relative rounded-xl transition-all flex items-center shrink-0 ${
+                  showLabels
+                    ? 'w-full px-3 py-2.5 gap-3 justify-start text-left'
+                    : 'w-11 h-11 p-2.5 justify-center'
+                } ${
+                  isActive
+                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 border border-indigo-400/40'
+                    : 'text-gray-400 hover:text-white hover:bg-gray-800/80 border border-transparent'
+                }`}
+                title={item.title}
+              >
+                <span className="shrink-0">{item.icon}</span>
+                {showLabels && (
+                  <span className="text-xs font-semibold truncate">{item.title}</span>
+                )}
+              </button>
+            );
+          })}
+
+          {/* Legacy Pipelines Menu Section */}
+          <div className="w-full pt-2 mt-2 border-t border-white/10 flex flex-col items-center gap-1.5">
+            <button
+              onClick={() => {
+                if (!showLabels) {
+                  setIsDesktopExpanded(true);
+                  setShowLegacyInSidebar(true);
+                } else {
+                  setShowLegacyInSidebar((prev) => !prev);
+                }
+              }}
+              className={`flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-indigo-300 hover:text-white py-1 px-2 rounded-lg w-full ${
+                showLabels ? 'justify-between' : 'flex-col'
+              }`}
+              title="Toggle All Legacy Pipelines"
+            >
+              <span className="flex items-center gap-1">
+                <Layers className="w-3.5 h-3.5" />
+                {showLabels && <span>Legacy Pipelines ({LEGACY_PIPELINES.length})</span>}
+              </span>
+              {!showLabels && <span className="text-[8px] font-mono">LEGACY</span>}
+            </button>
+
+            {showLegacyInSidebar &&
+              LEGACY_PIPELINES.map((item, idx) => (
+                <button
+                  key={`sidebar-legacy-${idx}-${item.label}`}
+                  onClick={() => handleSelect(item.mode)}
+                  className={`group relative rounded-xl transition-all flex items-center shrink-0 ${
+                    showLabels
+                      ? 'w-full px-3 py-2 gap-2.5 justify-start text-left'
+                      : 'w-10 h-10 p-2 justify-center'
+                  } text-gray-400 hover:text-white hover:bg-gray-800/80 border border-transparent`}
+                  title={item.label}
+                >
+                  <span className="shrink-0">{item.icon}</span>
+                  {showLabels && (
+                    <span className="text-xs font-medium truncate">{item.label}</span>
+                  )}
+                </button>
+              ))}
+          </div>
+        </nav>
+
+        {/* Bottom Status Indicator */}
+        <div className="flex flex-col items-center gap-2 pt-2 border-t border-white/5 w-full shrink-0">
+          <div
+            className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-900 to-purple-800 border border-indigo-500/40 flex items-center justify-center text-xs font-bold text-indigo-200 shadow cursor-pointer hover:border-indigo-400"
+            title="Studio Node: Online"
+          >
+            AI
+          </div>
+        </div>
+      </aside>
+    </>
   );
 };
 

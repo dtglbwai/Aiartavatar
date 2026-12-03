@@ -3,8 +3,8 @@ import { AvailableVideoModels, ImageAspectRatio, VideoAspectRatio, VideoResoluti
 
 export const API_KEY_ENV_VAR = 'API_KEY';
 
-export const GEMINI_FLASH_MODEL = 'gemini-3.8-flash';
-export const GEMINI_PRO_MODEL = 'gemini-3.8-flash';
+export const GEMINI_FLASH_MODEL = 'gemini-4-hydrogen';
+export const GEMINI_PRO_MODEL = 'gemini-4-hydrogen';
 export const GEMINI_FLASH_LITE_MODEL = 'gemini-3.1-flash-lite';
 export const GEMINI_LIVE_AUDIO_MODEL = 'gemini-3.8-live';
 export const IMAGEN_GENERATION_MODEL = 'imagen-3.0-generate-002';

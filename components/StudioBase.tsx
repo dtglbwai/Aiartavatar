@@ -50,19 +50,27 @@ const StudioBase: React.FC<StudioBaseProps> = ({ mode, title, requiredApis, chil
       const data = await response.json();
       
       const result = data.result || 'Failed to generate';
-      
-      await addDoc(collection(db, 'generations'), {
-        mode,
-        prompt,
-        result,
-        createdAt: serverTimestamp(),
-        userId: auth.currentUser?.uid
-      });
       setLastResult(result);
+
+      if (auth.currentUser?.uid) {
+        try {
+          await addDoc(collection(db, 'generations'), {
+            mode,
+            prompt,
+            result,
+            createdAt: serverTimestamp(),
+            userId: auth.currentUser.uid
+          });
+        } catch (firestoreErr) {
+          console.warn('History persistence skipped:', firestoreErr);
+        }
+      }
       return result;
     } catch (error) {
       console.error('Generation failed', error);
-      return 'Generation failed';
+      const errResult = 'Generation failed';
+      setLastResult(errResult);
+      return errResult;
     } finally {
       setLoading(false);
     }

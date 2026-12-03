@@ -427,7 +427,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               onClick={onNavigateToMoneyPrinter}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-teal-500/60 text-xs font-semibold text-gray-300 hover:text-teal-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> MoneyPrinter Turbo
+              <span>⚡</span> AutoShorts Factory
             </button>
           )}
           {onNavigateToYouTube && (
