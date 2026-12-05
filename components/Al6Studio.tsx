@@ -7,14 +7,14 @@ const Al6Studio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.AL6_STUDIO} title="Al6 AI Video Studio">
+    <StudioBase mode={ChatMode.AL6_STUDIO} title="TrueArtAvatar FrameAI Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 
             value={prompt} 
             onChange={e => setPrompt(e.target.value)} 
             className="w-full h-32 p-4 bg-gray-700 rounded-lg text-white" 
-            placeholder="Describe your video project for Al6 AI..." 
+            placeholder="Describe your video project for TrueArtAvatar FrameAI..." 
           />
           <button 
             onClick={() => handleGenerate(prompt)} 

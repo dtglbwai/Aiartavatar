@@ -52,51 +52,51 @@ interface TVProfile {
 const TV_PROFILES: TVProfile[] = [
   {
     id: 'google_tv',
-    name: 'Google TV / Chromecast',
-    os: 'Android 12 (Google TV)',
+    name: 'TrueArtAvatar SmartCast 4K',
+    os: 'SmartTV OS 12',
     icon: '📺',
     debloatPackages: [
-      { package: 'com.google.android.tvrecommendations', label: 'Google TV Sponsored Ads Rail', category: 'ads', risk: 'safe', description: 'Removes sponsored movie/show recommendation rows on home screen.' },
-      { package: 'com.google.android.apps.tv.launcherx', label: 'Stock Google TV Ad Launcher', category: 'launcher', risk: 'medium', description: 'Disables default home launcher to allow Apple TV style minimalist launcher.' },
-      { package: 'com.google.android.tv.stats', label: 'Google TV Usage & Analytics Telemetry', category: 'telemetry', risk: 'safe', description: 'Stops background diagnostic reporting to Google servers.' },
-      { package: 'com.google.android.videos', label: 'Google Play Movies & TV Preload', category: 'bloat', risk: 'safe', description: 'Removes pre-installed Google movie store app.' },
-      { package: 'com.google.android.youtube.tvunplugged', label: 'YouTube TV Ad Promotion Engine', category: 'ads', risk: 'safe', description: 'Disables YouTube TV trial nag popups on launcher.' },
-      { package: 'com.android.providers.telephony', label: 'Unused Mobile Telephony Service', category: 'bloat', risk: 'safe', description: 'Releases RAM used by unused cellular telephony service on TV.' }
+      { package: 'com.trueart.tvrecommendations', label: 'Home Sponsored Ads Rail', category: 'ads', risk: 'safe', description: 'Removes sponsored movie/show recommendation rows on home screen.' },
+      { package: 'com.trueart.tv.launcherx', label: 'Stock TV Ad Launcher', category: 'launcher', risk: 'medium', description: 'Disables default home launcher to allow TrueArtAvatar Minimalist TV launcher.' },
+      { package: 'com.trueart.tv.stats', label: 'Usage & Analytics Telemetry', category: 'telemetry', risk: 'safe', description: 'Stops background diagnostic reporting to telemetry servers.' },
+      { package: 'com.trueart.videos', label: 'Preloaded Movie Store App', category: 'bloat', risk: 'safe', description: 'Removes pre-installed movie storefront package.' },
+      { package: 'com.trueart.tvunplugged', label: 'Live TV Ad Promotion Engine', category: 'ads', risk: 'safe', description: 'Disables trial nag popups on launcher.' },
+      { package: 'com.smarttv.providers.telephony', label: 'Unused Mobile Telephony Service', category: 'bloat', risk: 'safe', description: 'Releases RAM used by unused cellular telephony service on TV.' }
     ]
   },
   {
     id: 'fire_tv',
-    name: 'Amazon Fire TV / Stick',
-    os: 'Fire OS 7 / 8',
+    name: 'TrueArtAvatar StreamStick Pro',
+    os: 'StreamOS 7 / 8',
     icon: '🔥',
     debloatPackages: [
-      { package: 'com.amazon.tv.launcher', label: 'Fire TV Banner Ads Launcher', category: 'launcher', risk: 'medium', description: 'Disables ad-heavy Fire TV UI banner rows.' },
-      { package: 'com.amazon.device.sale.service', label: 'Amazon Shopping & Ad Telemetry', category: 'telemetry', risk: 'safe', description: 'Blocks targeted ad tracking across Amazon apps.' },
-      { package: 'com.amazon.vizzini', label: 'Amazon Home Screen Auto-Play Ads', category: 'ads', risk: 'safe', description: 'Stops forced video auto-play ads on home boot.' },
-      { package: 'com.amazon.tv.nimba', label: 'Amazon IMDb TV / Freevee Nags', category: 'bloat', risk: 'safe', description: 'Disables Freevee promotional popups.' },
-      { package: 'com.amazon.shor.music', label: 'Amazon Music Background Daemon', category: 'bloat', risk: 'safe', description: 'Frees memory consumed by unused background music service.' }
+      { package: 'com.streamstick.tv.launcher', label: 'StreamStick Banner Ads Launcher', category: 'launcher', risk: 'medium', description: 'Disables ad-heavy UI banner rows.' },
+      { package: 'com.streamstick.sale.service', label: 'Shopping & Ad Telemetry', category: 'telemetry', risk: 'safe', description: 'Blocks targeted ad tracking across TV apps.' },
+      { package: 'com.streamstick.vizzini', label: 'Home Screen Auto-Play Ads', category: 'ads', risk: 'safe', description: 'Stops forced video auto-play ads on home boot.' },
+      { package: 'com.streamstick.nimba', label: 'Promotional Channel Nags', category: 'bloat', risk: 'safe', description: 'Disables ad-supported promotional popups.' },
+      { package: 'com.streamstick.music', label: 'Background Music Daemon', category: 'bloat', risk: 'safe', description: 'Frees memory consumed by unused background music service.' }
     ]
   },
   {
     id: 'sony_bravia',
-    name: 'Sony Bravia TV',
-    os: 'Android TV (Sony UI)',
+    name: 'TrueArtAvatar BraviaPro TV',
+    os: 'SmartTV OS (Cinema UI)',
     icon: '📺',
     debloatPackages: [
-      { package: 'com.sony.dtv.samba', label: 'Samba TV ACR Screen Tracker', category: 'telemetry', risk: 'safe', description: 'Blocks Samba TV automatic content recognition telemetry.' },
-      { package: 'com.sony.dtv.braviasync', label: 'Sony Marketing & Demo Mode', category: 'bloat', risk: 'safe', description: 'Removes store demo videos & Sony promotional push.' },
-      { package: 'com.sony.dtv.tvselect', label: 'Sony TV Select Ad Channel', category: 'ads', risk: 'safe', description: 'Removes sponsored channel row from channel guide.' }
+      { package: 'com.display.dtv.acr', label: 'ACR Screen Recognition Tracker', category: 'telemetry', risk: 'safe', description: 'Blocks automatic content recognition telemetry.' },
+      { package: 'com.display.dtv.demomode', label: 'Retail Marketing & Demo Mode', category: 'bloat', risk: 'safe', description: 'Removes store demo videos & promotional push.' },
+      { package: 'com.display.dtv.tvselect', label: 'Sponsored Guide Ad Channel', category: 'ads', risk: 'safe', description: 'Removes sponsored channel row from channel guide.' }
     ]
   },
   {
     id: 'shield_tv',
-    name: 'NVIDIA Shield TV',
-    os: 'Android TV 11 (Shield Experience)',
+    name: 'TrueArtAvatar ShieldBox Pro',
+    os: 'SmartTV OS 11 (Console)',
     icon: '🎮',
     debloatPackages: [
-      { package: 'com.nvidia.tegra.shieldtech', label: 'NVIDIA Feedback & Diagnostics', category: 'telemetry', risk: 'safe', description: 'Stops background telemetry sent to NVIDIA.' },
-      { package: 'com.google.android.tvrecommendations', label: 'Android TV Home Sponsored Row', category: 'ads', risk: 'safe', description: 'Removes Google sponsored app ad banners.' },
-      { package: 'com.nvidia.shield.remote.diagnostic', label: 'Shield Remote Usage Tracker', category: 'telemetry', risk: 'safe', description: 'Disables remote button click analytics.' }
+      { package: 'com.console.shieldtech', label: 'Hardware Feedback & Diagnostics', category: 'telemetry', risk: 'safe', description: 'Stops background telemetry sent to hardware servers.' },
+      { package: 'com.smarttv.tvrecommendations', label: 'Home Sponsored Banner Row', category: 'ads', risk: 'safe', description: 'Removes sponsored app ad banners.' },
+      { package: 'com.console.remote.diagnostic', label: 'Remote Usage Tracker', category: 'telemetry', risk: 'safe', description: 'Disables remote button click analytics.' }
     ]
   }
 ];
@@ -122,10 +122,10 @@ export const CleanYourTvStudio: React.FC = () => {
   const [selectedProfileId, setSelectedProfileId] = useState('google_tv');
   const [disabledPackages, setDisabledPackages] = useState<string[]>([]);
   const [searchFilter, setSearchFilter] = useState('');
-  const [logs, setLogs] = useState<string[]>(['[SYSTEM] Clean Your TV Engine initialized. Android Mobile ADB Bridge active.']);
+  const [logs, setLogs] = useState<string[]>(['[SYSTEM] TrueArtAvatar TVOps Engine initialized. Mobile ADB Bridge active.']);
 
   // AI Debloat Prompt & Response
-  const [tvModelInput, setTvModelInput] = useState('Google Chromecast with Google TV 4K');
+  const [tvModelInput, setTvModelInput] = useState('TrueArtAvatar SmartCast 4K TV Box');
   const [aiAnalysisResult, setAiAnalysisResult] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
@@ -209,15 +209,15 @@ export const CleanYourTvStudio: React.FC = () => {
   const handleRunAiAnalysis = async () => {
     if (!tvModelInput.trim()) return;
     setIsAnalyzing(true);
-    addLog(`Sending TV Model parameters to Gemini AI for deep debloat analysis...`);
+    addLog(`Sending TV Model parameters to TrueArtAvatar AI for deep debloat analysis...`);
 
     try {
-      const prompt = `Act as an expert Android TV / Smart TV systems engineer and ADB debloating master (Clean Your TV tool). 
+      const prompt = `Act as an expert Smart TV systems engineer and ADB debloating specialist (TrueArtAvatar TVOps tool). 
 Analyze this Smart TV model: "${tvModelInput}".
 Provide a structured breakdown including:
 1. Exact bloatware and telemetry packages safe to disable via ADB ('pm disable-user --user 0').
-2. Recommended minimalist Apple-TV style launchers (e.g. FLauncher, Projectivy).
-3. Recommended Pi-hole / NextDNS domain blocklist rules for telemetry endpoints.
+2. Recommended minimalist zero-ad home launchers.
+3. Recommended DNS domain blocklist rules for telemetry endpoints.
 4. Estimated RAM & CPU performance boost percentage.
 Format clearly with bold headers and bullet points.`;
 
@@ -226,7 +226,7 @@ Format clearly with bold headers and bullet points.`;
       addLog(`AI Analysis complete for ${tvModelInput}. Strategy generated.`);
     } catch (err: any) {
       console.error(err);
-      addLog(`AI Analysis error: ${err.message || 'Failed to query Gemini AI'}`);
+      addLog(`AI Analysis error: ${err.message || 'Failed to query TrueArtAvatar AI'}`);
     } finally {
       setIsAnalyzing(false);
     }
@@ -331,7 +331,7 @@ Format clearly with bold headers and bullet points.`;
     p.category.toLowerCase().includes(searchFilter.toLowerCase())
   );
 
-  const termuxCommand = `pkg update && pkg install nodejs android-tools git -y && npx cleanyourtv --ip ${ipAddress}`;
+  const termuxCommand = `pkg update && pkg install nodejs tv-bridge git -y && npx trueartavatar-tvops --ip ${ipAddress}`;
 
   const copyTermuxCode = () => {
     navigator.clipboard.writeText(termuxCommand);
@@ -349,7 +349,7 @@ Format clearly with bold headers and bullet points.`;
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black text-white tracking-tight">Clean Your TV</h1>
+              <h1 className="text-xl font-black text-white tracking-tight">TrueArtAvatar TVOps</h1>
               <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full">
                 Debloat & Performance Suite
               </span>
@@ -385,10 +385,10 @@ Format clearly with bold headers and bullet points.`;
       {/* Navigation Sub-Tabs */}
       <div className="bg-slate-900/60 border-b border-slate-800/80 px-6 py-2.5 flex items-center gap-2 overflow-x-auto scrollbar-none">
         {[
-          { id: 'mobile_mode', label: 'Android Phone Setup', icon: Smartphone },
+          { id: 'mobile_mode', label: 'Mobile Phone Setup', icon: Smartphone },
           { id: 'debloat', label: '1-Click Debloater', icon: Trash2 },
           { id: 'connect', label: 'Wireless ADB Pair', icon: Radio },
-          { id: 'launcher', label: 'Apple TV Launcher', icon: Grid },
+          { id: 'launcher', label: 'Minimalist TV Launcher', icon: Grid },
           { id: 'ai_analyzer', label: 'AI TV Analyzer', icon: Sparkles },
           { id: 'screen_clean', label: 'Screen Clean Mode', icon: Eye },
           { id: 'pixel_repair', label: 'Pixel Repair & OLED', icon: Zap },
@@ -415,7 +415,7 @@ Format clearly with bold headers and bullet points.`;
 
       {/* Main Workspace Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
-        {/* Tab 1: Android Phone Setup (Mobile Companion & Termux AI) */}
+        {/* Tab 1: Mobile Phone Setup (Mobile Companion & Termux AI) */}
         {activeTab === 'mobile_mode' && (
           <div className="space-y-6">
             <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-6">
@@ -425,11 +425,11 @@ Format clearly with bold headers and bullet points.`;
                     No PC Required
                   </span>
                   <h2 className="text-xl font-black text-white flex items-center gap-2">
-                    <Smartphone className="w-6 h-6 text-cyan-400" /> Clean Your TV from Android Phone
+                    <Smartphone className="w-6 h-6 text-cyan-400" /> Optimize Your TV from Mobile Phone
                   </h2>
                 </div>
                 <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-                  Run the entire debloat script directly from your Android phone or tablet over Wi-Fi using either a Mobile Companion App or a Mobile Termux Terminal.
+                  Run the entire debloat script directly from your phone or tablet over Wi-Fi using either a Mobile Companion App or a Mobile Terminal.
                 </p>
               </div>
 
@@ -447,9 +447,9 @@ Format clearly with bold headers and bullet points.`;
                     <span className="p-2 bg-cyan-500/20 text-cyan-400 rounded-xl font-bold text-xs">Option 1</span>
                     <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">Easiest</span>
                   </div>
-                  <h3 className="text-base font-bold text-white">Android Mobile Companion App</h3>
+                  <h3 className="text-base font-bold text-white">Mobile Companion App</h3>
                   <p className="text-xs text-slate-400">
-                    Use Tellyscope / WebADB direct bridge app on phone. Tap to pair TV over Wi-Fi and disable telemetry instantly.
+                    Use TrueArtAvatar WebADB direct bridge on phone. Tap to pair TV over Wi-Fi and disable telemetry instantly.
                   </p>
                 </button>
 
@@ -465,9 +465,9 @@ Format clearly with bold headers and bullet points.`;
                     <span className="p-2 bg-purple-500/20 text-purple-400 rounded-xl font-bold text-xs">Option 2</span>
                     <span className="text-[10px] font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full">AI Prompt Setup</span>
                   </div>
-                  <h3 className="text-base font-bold text-white">Mobile Termux Terminal AI Agent</h3>
+                  <h3 className="text-base font-bold text-white">Mobile Terminal AI Agent</h3>
                   <p className="text-xs text-slate-400">
-                    Run Node.js & Claude Code / AI terminal agents inside Termux on your phone to send custom code directly to TV.
+                    Run Node.js & TrueArtAvatar CodeCLI terminal agents on your phone to send custom commands directly to TV.
                   </p>
                 </button>
               </div>
@@ -485,7 +485,7 @@ Format clearly with bold headers and bullet points.`;
                         <span className="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center shrink-0">1</span>
                         <div>
                           <span className="font-bold text-white block">Connect to Same Wi-Fi</span>
-                          <span>Ensure your Android phone and Smart TV are connected to the exact same Wi-Fi network.</span>
+                          <span>Ensure your mobile phone and Smart TV are connected to the exact same Wi-Fi network.</span>
                         </div>
                       </div>
 
@@ -493,15 +493,15 @@ Format clearly with bold headers and bullet points.`;
                         <span className="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center shrink-0">2</span>
                         <div>
                           <span className="font-bold text-white block">Enable Wireless Debugging on TV</span>
-                          <span>In TV Settings → System → About → Click "Android TV OS Build" 7 times. Go to Developer Options and toggle ON "ADB Debugging" / "Wireless Debugging".</span>
+                          <span>In TV Settings → System → About → Click "SmartTV OS Build" 7 times. Go to Developer Options and toggle ON "ADB Debugging" / "Wireless Debugging".</span>
                         </div>
                       </div>
 
                       <div className="flex gap-3 items-start">
                         <span className="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center shrink-0">3</span>
                         <div>
-                          <span className="font-bold text-white block">Launch Tellyscope / WebADB App on Phone</span>
-                          <span>Enter your TV's Wi-Fi IP address (e.g. <code>{ipAddress}</code>) into the mobile app and tap Connect.</span>
+                          <span className="font-bold text-white block">Launch WebADB Bridge on Phone</span>
+                          <span>Enter your TV's Wi-Fi IP address (e.g. <code>{ipAddress}</code>) into the mobile bridge and tap Connect.</span>
                         </div>
                       </div>
 
@@ -539,17 +539,17 @@ Format clearly with bold headers and bullet points.`;
                 </div>
               )}
 
-              {/* Option 2 Detail: Termux Terminal Setup */}
+              {/* Option 2 Detail: Mobile Terminal Setup */}
               {mobileOption === 'termux' && (
                 <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-5">
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <Terminal className="w-4 h-4 text-purple-400" /> Option 2: Termux AI Setup Instructions
+                    <Terminal className="w-4 h-4 text-purple-400" /> Option 2: Mobile Terminal Setup Instructions
                   </h3>
 
                   <div className="space-y-4 text-xs text-slate-300">
                     <ol className="list-decimal list-inside space-y-2 text-slate-300">
-                      <li>Download and install <strong>Termux</strong> on your Android phone (available free on F-Droid).</li>
-                      <li>Open Termux and copy-paste the 1-click installation script command below:</li>
+                      <li>Open your mobile terminal shell environment.</li>
+                      <li>Copy-paste the 1-click installation script command below:</li>
                     </ol>
 
                     <div className="bg-black p-4 rounded-xl border border-slate-800 font-mono text-xs text-emerald-400 relative flex items-center justify-between gap-4">
@@ -564,7 +564,7 @@ Format clearly with bold headers and bullet points.`;
                     </div>
 
                     <p className="text-[11px] text-slate-400">
-                      Note: You don't need a laptop or computer! Termux runs Node.js natively on Android and communicates directly over your local Wi-Fi router to send ADB commands to your Smart TV.
+                      Note: You don't need a laptop or computer! Mobile shell runs Node.js natively and communicates directly over your local Wi-Fi router to send ADB commands to your Smart TV.
                     </p>
                   </div>
                 </div>
@@ -814,7 +814,7 @@ Format clearly with bold headers and bullet points.`;
                 <span className="font-bold text-white block">Quick Instructions to enable ADB on TV:</span>
                 <ol className="list-decimal list-inside space-y-1 text-slate-400">
                   <li>Go to TV Settings → System → About</li>
-                  <li>Click <strong>Android TV OS Build</strong> 7 times until Developer Mode unlocks</li>
+                  <li>Click <strong>SmartTV OS Build</strong> 7 times until Developer Mode unlocks</li>
                   <li>Go to Settings → Network & Internet → Note your TV's Wi-Fi IP Address</li>
                   <li>Turn ON <strong>ADB Debugging</strong> under Developer Options</li>
                   <li>Enter the IP address above and click Connect</li>
@@ -824,17 +824,17 @@ Format clearly with bold headers and bullet points.`;
           </div>
         )}
 
-        {/* Tab 4: Minimalist Apple TV Launcher Deployment */}
+        {/* Tab 4: Minimalist Zero-Ad TV Launcher Deployment */}
         {activeTab === 'launcher' && (
           <div className="space-y-6">
             <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                    <Grid className="w-5 h-5 text-indigo-400" /> Apple TV Style Minimalist Launcher
+                    <Grid className="w-5 h-5 text-indigo-400" /> TrueArtAvatar Minimalist TV Launcher
                   </h2>
                   <p className="text-xs text-slate-400">
-                    Replace stock ad-bloated TV home screen with clean zero-ad Apple TV aesthetic
+                    Replace stock ad-bloated TV home screen with a clean zero-ad minimalist grid
                   </p>
                 </div>
 
@@ -858,11 +858,11 @@ Format clearly with bold headers and bullet points.`;
 
                 <div className="relative z-10 grid grid-cols-5 gap-4 max-w-xl mx-auto my-auto w-full">
                   {[
-                    { label: 'YouTube', color: 'bg-rose-600' },
-                    { label: 'Netflix', color: 'bg-red-700' },
-                    { label: 'Prime', color: 'bg-blue-600' },
-                    { label: 'Plex', color: 'bg-amber-600' },
-                    { label: 'Spotify', color: 'bg-emerald-600' },
+                    { label: 'VidChannel', color: 'bg-rose-600' },
+                    { label: 'CineStream', color: 'bg-red-700' },
+                    { label: 'PrimePlay', color: 'bg-blue-600' },
+                    { label: 'MediaVault', color: 'bg-amber-600' },
+                    { label: 'AudioBeat', color: 'bg-emerald-600' },
                   ].map(app => (
                     <div
                       key={app.label}
@@ -877,14 +877,14 @@ Format clearly with bold headers and bullet points.`;
                 </div>
 
                 <div className="relative z-10 text-center text-[10px] text-slate-500">
-                  Clean Launcher Preset: Apple TV Grid • No telemetry • No sponsored rows
+                  Clean Launcher Preset: TrueArtAvatar TV Grid • No telemetry • No sponsored rows
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* Tab 5: AI TV Analyzer (Powered by Gemini) */}
+        {/* Tab 5: AI TV Analyzer */}
         {activeTab === 'ai_analyzer' && (
           <div className="space-y-6">
             <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-6">
@@ -893,7 +893,7 @@ Format clearly with bold headers and bullet points.`;
                   <Sparkles className="w-5 h-5 text-purple-400" /> AI TV Debloat & Performance Analyzer
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
-                  Enter your Smart TV model or brand. Gemini AI generates a custom debloat strategy and Pi-hole DNS blocklist.
+                  Enter your Smart TV model or series. TrueArtAvatar AI generates a custom debloat strategy and DNS telemetry blocklist.
                 </p>
               </div>
 
@@ -902,7 +902,7 @@ Format clearly with bold headers and bullet points.`;
                   type="text"
                   value={tvModelInput}
                   onChange={e => setTvModelInput(e.target.value)}
-                  placeholder="e.g. Sony Bravia XR 65X90K or Fire TV Stick 4K Max"
+                  placeholder="e.g. TrueArtAvatar SmartCast 4K or StreamStick Pro"
                   className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:ring-2 focus:ring-purple-500 outline-none"
                 />
 

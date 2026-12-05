@@ -59,7 +59,7 @@ const ELEVEN_VOICES: VoiceModel[] = [
     category: 'conversational',
     gender: 'male',
     accent: 'American',
-    description: 'Natural creator tone for YouTube Shorts, Reels, and casual vlog commentary.',
+    description: 'Natural creator tone for Shorts, Reels, and casual vlog commentary.',
     previewUrl: 'https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg'
   },
   {
@@ -102,7 +102,7 @@ const ElevenLabsStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.VOICE_AUDIO_STUDIO} title="ElevenLabs AI Voice Studio – Ultra-Realistic Text-to-Speech & Voice Cloning">
+    <StudioBase mode={ChatMode.VOICE_AUDIO_STUDIO} title="TrueArtAvatar VoiceClone – Text-to-Speech & Neural Voice Studio">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header */}
@@ -113,7 +113,7 @@ const ElevenLabsStudio: React.FC = () => {
                 <span>Hyper-Realistic Human Emotions</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Volume2 className="text-red-500 w-6 h-6" /> ElevenLabs Voice & Audio Lab
+                <Volume2 className="text-red-500 w-6 h-6" /> TrueArtAvatar VoiceClone Lab
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Synthesize human-grade speech in 29+ languages with fine emotional inflection, stability controls, and crystal-clear acoustic clarity.
@@ -139,7 +139,7 @@ const ElevenLabsStudio: React.FC = () => {
                 <textarea
                   value={text}
                   onChange={e => setText(e.target.value)}
-                  placeholder="Type or paste the speech text you want ElevenLabs to synthesize..."
+                  placeholder="Type or paste the speech text you want TrueArtAvatar VoiceClone to synthesize..."
                   className="w-full h-36 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs p-3 focus:outline-none focus:border-red-500 resize-none custom-scrollbar placeholder-gray-500"
                 />
 
@@ -299,7 +299,7 @@ const ElevenLabsStudio: React.FC = () => {
                   disabled={loading || !text.trim()}
                   className="w-full py-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 transition disabled:opacity-50"
                 >
-                  <Sparkles size={16} /> {loading ? 'Synthesizing ElevenLabs Voice...' : 'Generate Neural Voice Speech'}
+                  <Sparkles size={16} /> {loading ? 'Synthesizing VoiceClone Speech...' : 'Generate Neural Voice Speech'}
                 </button>
               </div>
             </div>

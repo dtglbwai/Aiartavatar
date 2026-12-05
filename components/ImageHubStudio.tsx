@@ -10,23 +10,23 @@ const ImageHubStudio: React.FC = () => {
   const [selectedTool, setSelectedTool] = useState<string | null>(null);
 
   const tools = [
-    { id: 'auto', name: 'AutoDraw', icon: <Palette />, component: <AutoDrawStudio /> },
-    { id: 'caricature', name: 'Caricature', icon: <Aperture />, component: <CaricatureStudio /> },
-    { id: 'free', name: 'Free Image', icon: <Image />, component: <FreeImageStudio /> },
+    { id: 'auto', name: 'TrueArtAvatar SketchPad', icon: <Palette />, component: <AutoDrawStudio /> },
+    { id: 'caricature', name: 'TrueArtAvatar Caricature', icon: <Aperture />, component: <CaricatureStudio /> },
+    { id: 'free', name: 'TrueArtAvatar OpenImg', icon: <Image />, component: <FreeImageStudio /> },
   ];
 
   if (selectedTool) {
     const tool = tools.find(t => t.id === selectedTool);
     return (
       <div className="space-y-4">
-        <button onClick={() => setSelectedTool(null)} className="text-blue-400 hover:text-blue-300">← Back to Image Hub</button>
+        <button onClick={() => setSelectedTool(null)} className="text-blue-400 hover:text-blue-300">← Back to TrueArtAvatar ImageHub</button>
         {tool?.component}
       </div>
     );
   }
 
   return (
-    <StudioBase mode={ChatMode.IMAGE_HUB} title="Image & Caricature Hub">
+    <StudioBase mode={ChatMode.IMAGE_HUB} title="TrueArtAvatar ImageHub Studio">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {tools.map(tool => (
           <button

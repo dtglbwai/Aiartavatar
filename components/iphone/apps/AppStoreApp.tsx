@@ -12,12 +12,12 @@ import {
 
 export const AppStoreApp: React.FC = () => {
   const [downloadingApp, setDownloadingApp] = useState<string | null>(null);
-  const [installedApps, setInstalledApps] = useState<string[]>(['Final Cut Camera']);
+  const [installedApps, setInstalledApps] = useState<string[]>(['TrueArt CineCam']);
 
   const appsList = [
     {
       id: 'fcc',
-      name: 'Final Cut Camera',
+      name: 'TrueArt CineCam',
       subtitle: 'Pro video capture & Live Multicam',
       category: 'Photo & Video',
       rating: '4.9 ★',
@@ -26,7 +26,7 @@ export const AppStoreApp: React.FC = () => {
     },
     {
       id: 'logic',
-      name: 'Logic Pro Remote',
+      name: 'TrueArt AudioMix Remote',
       subtitle: 'Mix & master multi-track sessions',
       category: 'Music',
       rating: '4.8 ★',
@@ -35,8 +35,8 @@ export const AppStoreApp: React.FC = () => {
     },
     {
       id: 'swift',
-      name: 'Swift Playgrounds',
-      subtitle: 'Learn to code real iOS apps',
+      name: 'TrueArt Code Studio',
+      subtitle: 'Build native TrueArtOS apps',
       category: 'Developer Tools',
       rating: '4.9 ★',
       icon: '🦅',
@@ -56,9 +56,9 @@ export const AppStoreApp: React.FC = () => {
     <div className="flex-1 flex flex-col bg-black text-white p-4 overflow-y-auto custom-scrollbar justify-between select-none">
       {/* Top Header */}
       <div className="flex items-center justify-between pb-2 border-b border-white/10">
-        <h2 className="text-xl font-black text-white">App Store</h2>
+        <h2 className="text-xl font-black text-white">TrueArt Store</h2>
         <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-bold text-xs">
-          
+          TA
         </div>
       </div>
 

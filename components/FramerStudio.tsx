@@ -7,7 +7,7 @@ const FramerStudio: React.FC = () => {
   const [brief, setBrief] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.FRAMER_STUDIO} title="Framer AI Generator">
+    <StudioBase mode={ChatMode.FRAMER_STUDIO} title="TrueArtAvatar WebFrame Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

@@ -138,12 +138,12 @@ Bookmark and try this today!
   const [newPlaylistTitle, setNewPlaylistTitle] = useState('');
   const [newTagInput, setNewTagInput] = useState('');
 
-  // Sync / Refresh Channel Data from YouTube Data API
+  // Sync / Refresh Channel Data from TrueArtAvatar VidChannel API
   const handleSyncChannel = () => {
     setIsSyncing(true);
-    setSyncMessage('Fetching latest channel metadata from Google YouTube Data API v3...');
+    setSyncMessage('Fetching latest channel metadata from TrueArtAvatar VidChannel Data API v3...');
     setTimeout(() => {
-      setSyncMessage('Validating OAuth 2.0 scopes [youtube.upload, youtube.readonly, youtube]...');
+      setSyncMessage('Validating OAuth 2.0 scopes [channel.upload, channel.readonly, channel.manage]...');
       setTimeout(() => {
         setSyncMessage('Synced successfully! 94 published videos, 128.4K subscribers active.');
         setTimeout(() => {
@@ -217,7 +217,7 @@ Bookmark and try this today!
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-red-400">
-                  YOUTUBE CHANNEL CONTROL CENTER
+                  TRUEARTAVATAR CHANNELOPS CONTROL CENTER
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -247,7 +247,7 @@ Bookmark and try this today!
               onClick={onNavigateToFacelessRecipe}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-amber-500/60 text-xs font-semibold text-gray-300 hover:text-amber-300 transition flex items-center gap-1.5"
             >
-              <span>🥘</span> Faceless Recipe Studio
+              <span>🥘</span> TrueArtAvatar CulinaryFX
             </button>
           )}
           {onNavigateToRemotion && (
@@ -255,7 +255,7 @@ Bookmark and try this today!
               onClick={onNavigateToRemotion}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Remotion Studio
+              <span>🎬</span> TrueArtAvatar CodeVid
             </button>
           )}
           <button
@@ -288,7 +288,7 @@ Bookmark and try this today!
             { id: 'upload_defaults', label: '⚙️ 9:16 Shorts Upload Defaults', badge: 'Auto-Publish' },
             { id: 'playlists', label: '📑 Category Playlists', badge: `${playlists.length} Lists` },
             { id: 'analytics', label: '📈 Live Telemetry & Growth', badge: '28.9M Views' },
-            { id: 'oauth_token', label: '🔐 OAuth API Scopes & Access', badge: 'Google Cloud' },
+            { id: 'oauth_token', label: '🔐 OAuth API Scopes & Access', badge: 'Cloud OAuth' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -310,7 +310,7 @@ Bookmark and try this today!
         </div>
 
         <div className="text-[11px] font-mono text-gray-400 hidden lg:block">
-          Project: <span className="text-red-400 font-bold">dtech-services-y65b1</span> (Google Cloud OAuth)
+          Project: <span className="text-red-400 font-bold">dtech-services-y65b1</span> (Cloud OAuth)
         </div>
       </nav>
 
@@ -370,17 +370,13 @@ Bookmark and try this today!
                 </div>
 
                 <div className="flex flex-col gap-2 w-full md:w-auto">
-                  <a
-                    href="https://studio.youtube.com"
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('upload_defaults')}
                     className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition"
                   >
-                    <span>Open YouTube Studio</span>
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
+                    <span>Open VidChannel Publish Queue</span>
+                  </button>
                   <button
                     onClick={() => handleCopy(channelProfile.id, 'channel_id')}
                     className="px-4 py-2 rounded-xl bg-gray-900 border border-gray-800 hover:border-gray-700 text-gray-300 text-xs font-semibold flex items-center justify-center gap-2 transition"
@@ -468,7 +464,7 @@ Bookmark and try this today!
                     <span>🏷️</span> Channel Keywords & Topic Tags
                   </h3>
                   <p className="text-xs text-gray-400">
-                    These tags are automatically indexed by YouTube's recommendation algorithm for recipe & culinary shorts.
+                    These tags are automatically indexed by TrueArtAvatar AlgoLab for recipe & culinary shorts.
                   </p>
 
                   <div className="flex gap-2">
@@ -584,7 +580,7 @@ Bookmark and try this today!
                       onChange={(e) => setUploadConfig({ ...uploadConfig, license: e.target.value as any })}
                       className="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-500"
                     >
-                      <option value="youtube">Standard YouTube License</option>
+                      <option value="youtube">Standard VidChannel License</option>
                       <option value="creativeCommon">Creative Commons - Attribution</option>
                     </select>
                   </div>
@@ -657,7 +653,7 @@ Bookmark and try this today!
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <span>📑</span> YouTube Playlists & Recipe Collections
+                  <span>📑</span> VidChannel Playlists & Recipe Collections
                 </h2>
                 <p className="text-xs text-gray-400 mt-0.5">
                   Organize AI-generated recipe shorts into binge-worthy playlists for higher session watch time.
@@ -699,7 +695,7 @@ Bookmark and try this today!
                   </div>
 
                   <button
-                    onClick={() => handleCopy(`https://youtube.com/playlist?list=${pl.id}`, pl.id)}
+                    onClick={() => handleCopy(`https://trueartavatar.studio/playlist/${pl.id}`, pl.id)}
                     className="p-2 rounded-xl bg-gray-800 text-gray-400 hover:text-white transition"
                     title="Copy Playlist Link"
                   >
@@ -781,27 +777,27 @@ Bookmark and try this today!
           <div className="max-w-4xl mx-auto space-y-6">
             <div className="rounded-2xl bg-gray-900/60 border border-gray-800 p-6 space-y-4">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <span>🔐</span> Active Google OAuth 2.0 Credentials
+                <span>🔐</span> Active TrueArtAvatar OAuth 2.0 Credentials
               </h3>
               <p className="text-xs text-gray-300 leading-relaxed">
-                Your application has provisioned authenticated OAuth scopes for YouTube Data API v3 and YouTube Partner Upload protocols in project <strong className="text-white">dtech-services-y65b1</strong>.
+                Your workspace has provisioned authenticated OAuth scopes for TrueArtAvatar VidChannel Data API v3 and automated upload protocols.
               </p>
 
               <div className="space-y-3 pt-2">
                 {[
                   {
-                    scope: 'https://www.googleapis.com/auth/youtube.upload',
-                    desc: 'Manage and upload your YouTube videos directly from Remotion / Faceless Video Studio.',
+                    scope: 'https://trueartavatar.studio/auth/channel.upload',
+                    desc: 'Manage and publish your rendered videos directly from TrueArtAvatar CodeVid & CulinaryFX.',
                     badge: 'Write / Upload',
                   },
                   {
-                    scope: 'https://www.googleapis.com/auth/youtube.readonly',
-                    desc: 'View your YouTube account details, playlists, and video engagement telemetry.',
+                    scope: 'https://trueartavatar.studio/auth/channel.readonly',
+                    desc: 'View your VidChannel account details, playlists, and video engagement telemetry.',
                     badge: 'Read Only',
                   },
                   {
-                    scope: 'https://www.googleapis.com/auth/youtube',
-                    desc: 'Manage your YouTube account settings, tags, thumbnails, and channel branding.',
+                    scope: 'https://trueartavatar.studio/auth/channel.manage',
+                    desc: 'Manage your VidChannel settings, tags, thumbnails, and channel branding.',
                     badge: 'Full Management',
                   },
                 ].map((sc, i) => (

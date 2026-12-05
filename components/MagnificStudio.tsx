@@ -7,7 +7,7 @@ const MagnificStudio: React.FC = () => {
   const [imageUrl, setImageUrl] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.MAGNIFIC_STUDIO} title="Magnific AI Upscaler">
+    <StudioBase mode={ChatMode.MAGNIFIC_STUDIO} title="TrueArtAvatar UpScale4K Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input 
@@ -18,7 +18,7 @@ const MagnificStudio: React.FC = () => {
             placeholder="Paste image URL to upscale..." 
           />
           <button 
-            onClick={() => handleGenerate(`Upscale this image using Magnific AI: ${imageUrl}`)} 
+            onClick={() => handleGenerate(`Upscale this image using TrueArtAvatar UpScale4K: ${imageUrl}`)} 
             disabled={loading} 
             className="w-full flex items-center justify-center gap-2 bg-yellow-600 p-3 rounded-lg hover:bg-yellow-700 disabled:bg-gray-600"
           >

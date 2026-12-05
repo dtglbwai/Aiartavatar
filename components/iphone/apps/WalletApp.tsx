@@ -24,7 +24,7 @@ export const WalletApp: React.FC = () => {
     <div className="flex-1 flex flex-col bg-black text-white p-4 overflow-y-auto custom-scrollbar justify-between select-none">
       {/* Top Header */}
       <div className="flex items-center justify-between pb-2">
-        <h2 className="text-xl font-black text-white">Apple Wallet</h2>
+        <h2 className="text-xl font-black text-white">TrueArt Wallet</h2>
         <button className="p-1.5 rounded-full bg-white/10 text-white">
           <Plus className="w-4 h-4" />
         </button>
@@ -39,7 +39,7 @@ export const WalletApp: React.FC = () => {
           {/* Card Chip & Sheen */}
           <div className="flex justify-between items-start">
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-sm font-black tracking-widest text-slate-800"> Card</span>
+              <span className="font-mono text-sm font-black tracking-widest text-slate-800">TA Card</span>
             </div>
             <div className="text-[10px] font-mono text-slate-600 font-bold">Titanium</div>
           </div>
@@ -47,7 +47,7 @@ export const WalletApp: React.FC = () => {
           <div className="absolute bottom-4 left-5 right-5 flex justify-between items-end">
             <div>
               <div className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Cardholder</div>
-              <div className="text-xs font-black tracking-wide text-slate-900">TIMOTHY D. COOK</div>
+              <div className="text-xs font-black tracking-wide text-slate-900">AARAV MEHTA</div>
             </div>
             <div className="text-[10px] font-mono font-bold text-slate-700">•••• 8419</div>
           </div>
@@ -81,7 +81,7 @@ export const WalletApp: React.FC = () => {
               <Key className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white">Apple Park Digital Key</div>
+              <div className="text-xs font-bold text-white">TrueArt Campus Digital Key</div>
               <div className="text-[10px] text-slate-400">Ultra-Wideband Express Mode</div>
             </div>
           </div>
@@ -102,7 +102,7 @@ export const WalletApp: React.FC = () => {
             className="px-4 py-2 bg-[#1c1c1e] hover:bg-[#2c2c2e] border border-white/20 rounded-full text-xs font-bold text-white flex items-center justify-center gap-2 mx-auto shadow-lg"
           >
             <ShieldCheck className="w-4 h-4 text-blue-400" />
-            <span>Double-Click Side Button for Apple Pay</span>
+            <span>Double-Click Side Button for TrueArt Pay</span>
           </button>
         )}
       </div>

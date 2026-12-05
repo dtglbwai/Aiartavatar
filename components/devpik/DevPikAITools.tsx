@@ -146,7 +146,7 @@ async function getDashboardMetrics(orgId: string): Promise<Record<string, number
 
   // --- AI Prompt Optimizer State ---
   const [roughPrompt, setRoughPrompt] = useState('create a react modal component with tailwind and animations');
-  const [targetModel, setTargetModel] = useState('Claude 3.7 / GPT-4o / Gemini');
+  const [targetModel, setTargetModel] = useState('TrueArtAvatar CodePro / OmniCore');
   const [strictSchema, setStrictSchema] = useState(true);
   const [optimizedResult, setOptimizedResult] = useState('');
 
@@ -187,7 +187,7 @@ Optimized for: ${targetModel}`;
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: promptText }] }],
-          systemInstruction: 'You are the DevPik AI Code Assistant. Provide concise, highly accurate developer code explanations, performance optimizations, and security audits.',
+          systemInstruction: 'You are the TrueArtAvatar DevKit AI Code Assistant. Provide concise, highly accurate developer code explanations, performance optimizations, and security audits.',
         }),
       });
 
@@ -268,7 +268,7 @@ This function computes the $n$-th Fibonacci sequence number using basic recursiv
           <Code2 className="w-4 h-4 text-emerald-400" />
           <span>AI Code Detector</span>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
-            DevPik Signature
+            TrueArtAvatar Signature
           </span>
         </button>
 
@@ -293,7 +293,7 @@ This function computes the $n$-th Fibonacci sequence number using basic recursiv
           }`}
         >
           <Bot className="w-4 h-4 text-purple-400" />
-          <span>Code Explainer & Optimizer Copilot</span>
+          <span>Code Explainer & Optimizer Assistant</span>
         </button>
       </div>
 
@@ -426,7 +426,7 @@ This function computes the $n$-th Fibonacci sequence number using basic recursiv
                 <Code2 className="w-8 h-8 text-gray-600 mb-2" />
                 <p className="text-xs font-mono">Click "Analyze Code Authenticity" to evaluate structural markers.</p>
                 <p className="text-[11px] text-gray-600 mt-1 max-w-xs">
-                  DevPik inspects perplexity burstiness, docstring symmetry, and LLM signature patterns client-side.
+                  TrueArtAvatar DevKit inspects perplexity burstiness, docstring symmetry, and LLM signature patterns client-side.
                 </p>
               </div>
             )}
@@ -462,9 +462,9 @@ This function computes the $n$-th Fibonacci sequence number using basic recursiv
                   onChange={(e) => setTargetModel(e.target.value)}
                   className="w-full bg-[#0d1117] border border-[#30363d] rounded-lg px-2.5 py-1.5 text-xs text-gray-200 font-mono focus:outline-none"
                 >
-                  <option value="Claude 3.7 / GPT-4o / Gemini">Claude 3.7 / GPT-4o / Gemini</option>
-                  <option value="DeepSeek R1 / Reasoning Models">DeepSeek R1 / Reasoning Models</option>
-                  <option value="Codestral / DeepSeek Coder">Codestral / Specialized Coder</option>
+                  <option value="TrueArtAvatar CodePro / OmniCore">TrueArtAvatar CodePro / OmniCore</option>
+                  <option value="TrueArtAvatar LogicR1 / Reasoning">TrueArtAvatar LogicR1 / Reasoning Models</option>
+                  <option value="TrueArtAvatar CodeSynth">TrueArtAvatar CodeSynth / Specialized Coder</option>
                 </select>
               </div>
 

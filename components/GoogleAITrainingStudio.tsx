@@ -7,7 +7,7 @@ const GoogleAITrainingStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.GOOGLE_AI_TRAINING_STUDIO} title="Google AI Training Studio">
+    <StudioBase mode={ChatMode.GOOGLE_AI_TRAINING_STUDIO} title="TrueArtAvatar TrainLab Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

@@ -144,8 +144,8 @@ Result: PASS (CTR Potential Score: 96/100)`,
   const discoverViralRecipes = async () => {
     setIsDiscovering(true);
     try {
-      const prompt = `Search online public web pages and YouTube for the latest, trending, different types of vegetarian cooking recipes (e.g. street food, gourmet, quick 15-minute meals, fusion dishes). 
-      Return a JSON array of 5 distinct recipes with the following keys: "id", "title", "views" (e.g. '1.5M'), "cuisine", "language" ('Hindi' or 'English'), "viralScore" (90-99), "thumbnail" (a valid Unsplash image URL for food). 
+      const prompt = `Search online public web pages and video trends for the latest, trending, different types of vegetarian cooking recipes (e.g. street food, gourmet, quick 15-minute meals, fusion dishes). 
+      Return a JSON array of 5 distinct recipes with the following keys: "id", "title", "views" (e.g. '1.5M'), "cuisine", "language" ('Hindi' or 'English'), "viralScore" (90-99), "thumbnail" (a valid food photo image URL). 
       Ensure all recipes are strictly 100% vegetarian. Return ONLY valid JSON array without extra markdown formatting.`;
       
       const { text } = await geminiService.generateTextAndImageContent(prompt, undefined, AvailableTextModels.FLASH, true);
@@ -182,9 +182,9 @@ Result: PASS (CTR Potential Score: 96/100)`,
     if (!recipeVideoUrl.trim()) return;
     setIsIngestingRecipe(true);
     try {
-      const prompt = `Analyze this YouTube recipe video link or topic: "${recipeVideoUrl}". 
+      const prompt = `Analyze this cooking video link or topic: "${recipeVideoUrl}". 
       Extract the recipe title, cuisine, and describe it as a vegetarian dish. 
-      Return a JSON object with keys: "title", "cuisine", "views" (e.g. '500K'), "viralScore" (95), "thumbnail" (Unsplash image URL). 
+      Return a JSON object with keys: "title", "cuisine", "views" (e.g. '500K'), "viralScore" (95), "thumbnail" (food photo image URL). 
       Return ONLY valid JSON without markdown formatting.`;
 
       const { text } = await geminiService.generateTextAndImageContent(prompt, undefined, AvailableTextModels.FLASH, true);
@@ -193,7 +193,7 @@ Result: PASS (CTR Potential Score: 96/100)`,
         parsed = JSON.parse(text.replace(/```json/g, '').replace(/```/g, '').trim());
       } catch {
         parsed = {
-          title: `Imported Recipe from YouTube Link`,
+          title: `Imported Recipe from VidChannel Link`,
           cuisine: 'Fusion',
           views: '750K',
           viralScore: 97,
@@ -236,18 +236,18 @@ Result: PASS (CTR Potential Score: 96/100)`,
     setGenerationLogs([]);
 
     const steps = [
-      `Initializing AI Agent for Vegetarian Niche: Cooking (${selectedRecipe.cuisine})`,
-      `Authenticating OAuth with Channel: ${channelLink}`,
-      `Scraping latest recipe details for "${selectedRecipe.title}" from YouTube & public web`,
-      `Applying YouTube Create™ Audio Cleanup: Removing background noise & leveling neural voice`,
+      `Initializing TrueArtAvatar Agent for Vegetarian Niche: Cooking (${selectedRecipe.cuisine})`,
+      `Authenticating Channel Connection: ${channelLink}`,
+      `Analyzing latest recipe details for "${selectedRecipe.title}" via TrueArtAvatar CookCut`,
+      `Applying TrueArtAvatar CookCut™ Audio Cleanup: Removing background noise & leveling neural voice`,
       `Syncing Copyright-Free Music Library: Beat-matching to cooking transitions`,
-      `Generating YT Create™ Kinetic Captions: Multi-language support (English/Hindi)`,
-      `Applying YouTube Agent Skills (Scripting & Retention Hook Engine)`,
+      `Generating CookCut™ Kinetic Captions: Multi-language support (English/Hindi)`,
+      `Applying TrueArtAvatar VideoAgent Skills (Scripting & Retention Hook Engine)`,
       `Generating high-retention faceless script in ${targetLanguage}`,
       `Searching viral-matched vegetarian B-roll footage and image assets`,
-      `Assembling vertical 9:16 video components with YT Create™ visual transitions`,
-      `Drafting SEO-optimized Title and Description for YouTube publishing`,
-      `Executing YouTube Data API v3 Multipart Upload to @sunderrajanklikar2613...`
+      `Assembling vertical 9:16 video components with CookCut™ visual transitions`,
+      `Drafting SEO-optimized Title and Description for VidChannel publishing`,
+      `Executing TrueArtAvatar VidChannel Upload to @sunderrajanklikar2613...`
     ];
 
     for (let i = 0; i < steps.length; i++) {
@@ -305,10 +305,10 @@ Result: PASS (CTR Potential Score: 96/100)`,
     setCliExecuting(true);
 
     try {
-      const prompt = `Act as an expert YouTube Channel Strategist and agent skill runner (YouTube Agent Skills CLI).
+      const prompt = `Act as an expert TrueArtAvatar VidChannel Strategist and agent skill runner (TrueArtAvatar VideoAgent Skills CLI).
 The creator has issued this command: "${rawCmd}".
 Constraint: Strictly 100% Vegetarian recipe content.
-Execute the skill thoroughly according to standard YouTube agent protocols (scripting, packaging, thumbnail linting, EDL). Format output cleanly in markdown.`;
+Execute the skill thoroughly according to standard TrueArtAvatar VideoAgent protocols (scripting, packaging, thumbnail linting, EDL). Format output cleanly in markdown.`;
 
       const response = await geminiService.chat(prompt, []);
       setCliLogs(prev => [
@@ -353,7 +353,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div>
-              <h3 className="text-xl font-black text-white">Published to YouTube!</h3>
+              <h3 className="text-xl font-black text-white">Published to TrueArtAvatar VidChannel!</h3>
               <p className="text-xs text-slate-400 mt-1">
                 Successfully uploaded to <strong className="text-emerald-400">@sunderrajanklikar2613</strong>
               </p>
@@ -369,7 +369,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                 rel="noreferrer"
                 className="flex-1 py-3 bg-red-600 hover:bg-red-500 text-white rounded-2xl font-black text-xs shadow-xl flex items-center justify-center gap-2"
               >
-                <Youtube className="w-4 h-4" /> Open Channel on YouTube
+                <Youtube className="w-4 h-4" /> Open Channel
               </a>
               <button
                 onClick={() => { setLatestPublished(null); setActiveTab('published'); }}
@@ -393,9 +393,9 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
           <div>
             <div className="flex items-center gap-2">
               <ChefHat className="w-6 h-6 text-orange-500" />
-              <h1 className="text-xl font-black text-white uppercase tracking-tight">Autonomous AI Cooking Studio</h1>
+              <h1 className="text-xl font-black text-white uppercase tracking-tight">TrueArtAvatar CookStudio</h1>
             </div>
-            <p className="text-[10px] text-emerald-400 font-mono mt-0.5">YouTube Link Ingestion & Studio Workflow • Connected to @sunderrajanklikar2613</p>
+            <p className="text-[10px] text-emerald-400 font-mono mt-0.5">VidChannel Link Ingestion & Studio Workflow • Connected to @sunderrajanklikar2613</p>
           </div>
         </div>
 
@@ -406,7 +406,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
             className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition-all"
           >
             {isDiscovering ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-            {isDiscovering ? 'Searching YouTube...' : 'Search Latest YouTube Recipes'}
+            {isDiscovering ? 'Searching Recipes...' : 'Search Latest Trending Recipes'}
           </button>
           <a
             href="https://youtube.com/@sunderrajanklikar2613?si=yKTx6cfIO70lT7qY"
@@ -424,7 +424,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
         {/* Left Sidebar: Discovery & Agent Config */}
         <aside className="w-80 border-r border-white/10 bg-[#060812] flex flex-col overflow-y-auto shrink-0">
           <div className="p-4 border-b border-white/5 space-y-3">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Paste YouTube Recipe Video</h3>
+            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Paste VidChannel Recipe Video</h3>
             <div className="space-y-2">
               <div className="relative">
                 <LinkIcon className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" />
@@ -432,7 +432,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                   type="text"
                   value={recipeVideoUrl}
                   onChange={(e) => setRecipeVideoUrl(e.target.value)}
-                  placeholder="https://www.youtube.com/watch?v=..."
+                  placeholder="Paste video URL or ID..."
                   className="w-full bg-black/40 border border-white/15 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition shadow-inner"
                 />
               </div>
@@ -449,7 +449,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
 
           <div className="p-4 border-b border-white/5">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Latest YouTube Recipes</h3>
+              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Latest Trending Recipes</h3>
               <button 
                 onClick={discoverViralRecipes}
                 disabled={isDiscovering}
@@ -494,12 +494,12 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
             
             <div className="space-y-4">
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase mb-2 block">YouTube Channel Link</label>
+                <label className="text-[10px] font-bold text-slate-500 uppercase mb-2 block">VidChannel Target Link</label>
                 <input
                   type="text"
                   value={channelLink}
                   onChange={(e) => setChannelLink(e.target.value)}
-                  placeholder="https://youtube.com/@sunderrajanklikar2613"
+                  placeholder="@sunderrajanklikar2613"
                   className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition-all shadow-inner"
                 />
               </div>
@@ -564,7 +564,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                   className="flex-1 py-4 bg-orange-600 hover:bg-orange-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-black rounded-2xl shadow-xl shadow-orange-900/20 transition-all flex items-center justify-center gap-2 group"
                 >
                   {isGenerating ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Zap className="w-5 h-5 group-hover:scale-110 transition-transform" />}
-                  Direct Upload to YouTube
+                  Direct Upload to VidChannel
                 </button>
               </div>
             </div>
@@ -577,10 +577,10 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
             {[
               { id: 'discovery', label: 'Discovery Feed' },
               { id: 'preview', label: 'Video Preview' },
-              { id: 'yt_create', label: 'YT Create™ Toolkit' },
+              { id: 'yt_create', label: 'TrueArtAvatar CookCut™' },
               { id: 'projects', label: `Project Folder (${draftProjects.length})` },
-              { id: 'opus_engine', label: 'Opus 5.5 Engine' },
-              { id: 'agent_skills', label: 'YouTube Studio / Agent Skills (/yt-*)' },
+              { id: 'opus_engine', label: 'TrueArtAvatar AgentCore' },
+              { id: 'agent_skills', label: 'VidChannel / Agent Skills (/yt-*)' },
               { id: 'published', label: `Published Videos (${publishedVideos.length})` }
             ].map(tab => (
               <button
@@ -601,10 +601,10 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                 <div>
                   <h3 className="text-base font-bold text-white flex items-center gap-2">
                     <Zap className="w-4 h-4 text-orange-400" />
-                    YouTube Create™ Features & Technology
+                    TrueArtAvatar CookCut™ Features & Technology
                   </h3>
                   <p className="text-xs text-slate-400 mt-1">
-                    Integrated YouTube Create™ mobile-first editing technology for professional cooking videos.
+                    Integrated TrueArtAvatar CookCut™ mobile-first editing technology for professional cooking videos.
                   </p>
                 </div>
 
@@ -636,7 +636,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                     </div>
                     <div>
                       <div className="text-sm font-bold text-white">Global Auto-Captioning</div>
-                      <div className="text-[11px] text-slate-400">Powered by YouTube Create™ transcription engine in 32+ languages.</div>
+                      <div className="text-[11px] text-slate-400">Powered by TrueArtAvatar CookCut™ transcription engine in 32+ languages.</div>
                     </div>
                   </div>
                   <button className="px-5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold transition">
@@ -650,7 +650,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                   <div>
                     <h3 className="text-lg font-bold text-white flex items-center gap-2">
                       <FolderOpen className="w-5 h-5 text-indigo-400" />
-                      YT Create Project Folder
+                      TrueArtAvatar CookCut™ Project Folder
                     </h3>
                     <p className="text-xs text-slate-400 mt-1">
                       Manage your cooking video drafts, assets, and project files before finalizing for upload.
@@ -687,7 +687,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                               <FileVideo className="w-3 h-3" /> {proj.assetsCount} Assets
                             </span>
                             <span className="flex items-center gap-1 text-[10px] text-slate-500">
-                              <Zap className="w-3 h-3 text-orange-400" /> YT Create™ Sync
+                              <Zap className="w-3 h-3 text-orange-400" /> CookCut™ Sync
                             </span>
                           </div>
                         </div>
@@ -738,7 +738,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                 <div>
                   <h3 className="text-base font-bold text-white flex items-center gap-2">
                     <Bot className="w-4 h-4 text-purple-400" />
-                    Opus 5.5 Agentic Engine
+                    TrueArtAvatar AgentCore 5.5
                   </h3>
                   <p className="text-xs text-slate-400 mt-1">
                     Advanced agentic orchestration for high-fidelity video generation.
@@ -747,7 +747,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
 
                 <div className="bg-[#080b18] p-6 rounded-3xl border border-white/10 space-y-4">
                   <div className="text-xs text-slate-300 font-mono">
-                    <span className="text-purple-400">OpusAgent</span>: Ready to structure your cooking project. Paste a script or describe your video concept.
+                    <span className="text-purple-400">CookAgent</span>: Ready to structure your cooking project. Paste a script or describe your video concept.
                   </div>
                   <textarea 
                     className="w-full h-32 bg-black/40 border border-white/15 rounded-xl p-4 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500"
@@ -763,10 +763,10 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                 <div>
                   <h3 className="text-base font-bold text-white flex items-center gap-2">
                     <Terminal className="w-4 h-4 text-emerald-400" />
-                    YouTube Studio & Agent Skills (`/yt-*`)
+                    TrueArtAvatar VidChannel & Agent Skills (`/yt-*`)
                   </h3>
                   <p className="text-xs text-slate-400 mt-1">
-                    Advanced YouTube Studio automation workflows: script hook optimizer, packaging linter, retention surgery, and automated EDL formatting for vegetarian recipes.
+                    Advanced VidChannel automation workflows: script hook optimizer, packaging linter, retention surgery, and automated EDL formatting for vegetarian recipes.
                   </p>
                 </div>
 
@@ -827,10 +827,10 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                   <div>
                     <h3 className="text-lg font-bold text-white flex items-center gap-2">
                       <Youtube className="w-5 h-5 text-red-500" />
-                      Successfully Published YouTube Videos (@sunderrajanklikar2613)
+                      Successfully Published VidChannel Videos (@sunderrajanklikar2613)
                     </h3>
                     <p className="text-xs text-slate-400 mt-1">
-                      All autonomous vegetarian cooking videos published directly to your YouTube channel.
+                      All autonomous vegetarian cooking videos published directly to your VidChannel feed.
                     </p>
                   </div>
                   <a
@@ -881,7 +881,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                           target="_blank"
                           rel="noreferrer"
                           className="p-2 bg-red-600 hover:bg-red-500 text-white rounded-xl transition"
-                          title="Open on YouTube"
+                          title="Open on VidChannel"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -932,7 +932,7 @@ Execute the skill thoroughly according to standard YouTube agent protocols (scri
                     {isGenerating && (
                       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-8 text-center">
                         <div className="w-16 h-16 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mb-6" />
-                        <h3 className="text-white font-black text-xl mb-2">Agent is Publishing to YouTube...</h3>
+                        <h3 className="text-white font-black text-xl mb-2">Agent is Publishing to VidChannel...</h3>
                         <p className="text-slate-400 text-xs">Uploading {selectedRecipe?.cuisine} vegetarian masterpiece to @sunderrajanklikar2613</p>
                       </div>
                     )}

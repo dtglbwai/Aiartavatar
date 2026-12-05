@@ -26,7 +26,7 @@ const ExpressVideoCreator: React.FC<ExpressVideoCreatorProps> = ({ onGenerate, i
     // Viral Short State
     const [topic, setTopic] = useState('');
     const [vibe, setVibe] = useState('Funny & Fast-Paced');
-    const [platform, setPlatform] = useState('TikTok/Reels');
+    const [platform, setPlatform] = useState('Vertical 9:16 Reels');
 
     // Explainer State
     const [explainerTopic, setExplainerTopic] = useState('');
@@ -71,7 +71,7 @@ const ExpressVideoCreator: React.FC<ExpressVideoCreatorProps> = ({ onGenerate, i
         <div className="flex-1 flex flex-col items-center justify-start p-4 bg-gray-800 overflow-y-auto custom-scrollbar">
             <div className="w-full max-w-3xl bg-gray-900/50 p-6 rounded-2xl shadow-lg border border-gray-700/50">
                 <div className="text-center mb-6">
-                    <h1 className="text-2xl font-bold text-white">Express Video Creator</h1>
+                    <h1 className="text-2xl font-bold text-white">TrueArtAvatar ExpressVid Studio</h1>
                     <p className="text-md text-gray-400 mt-2">Turn ideas into videos instantly.</p>
                 </div>
 
@@ -102,9 +102,9 @@ const ExpressVideoCreator: React.FC<ExpressVideoCreatorProps> = ({ onGenerate, i
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-2">Platform</label>
                                     <select value={platform} onChange={e => setPlatform(e.target.value)} className="w-full p-3 bg-gray-700 rounded-lg">
-                                        <option>TikTok/Reels</option>
-                                        <option>YouTube Shorts</option>
-                                        <option>Snapchat Spotlight</option>
+                                        <option>Vertical 9:16 Reels</option>
+                                        <option>Short-Form 9:16</option>
+                                        <option>Spotlight Vertical</option>
                                     </select>
                                 </div>
                             </div>

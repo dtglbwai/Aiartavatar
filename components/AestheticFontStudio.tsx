@@ -177,7 +177,7 @@ const AESTHETIC_FONTS: FontSpec[] = [
     family: "'Plus Jakarta Sans', sans-serif",
     category: 'Sans-Serif',
     vibe: 'Clean Silicon Valley Product UI, Fresh & Crisp',
-    tags: ['SaaS Clean', 'Modern UI', 'Apple Aesthetic', 'Geometric'],
+    tags: ['SaaS Clean', 'Modern UI', 'Minimalist Glass', 'Geometric'],
     samplePhrase: 'Next-Generation Design Engineering',
     weights: [300, 400, 600, 700, 800],
     googleFontImport: "family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800",
@@ -430,7 +430,7 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
                   AESTHETIC FONT & THEME ENGINE
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[10px] font-bold">
-                  OPEN-SOURCE WEB FONTS
+                  STUDIO WEB FONTS
                 </span>
               </div>
               <div className="text-sm font-bold text-white flex items-center gap-2">
@@ -447,7 +447,7 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
               onClick={onNavigateToRemotion}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Remotion Video Overlays
+              <span>🎬</span> TrueArtAvatar CodeVid Overlays
             </button>
           )}
           {onNavigateToCampaignAuto && (
@@ -493,7 +493,7 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
         </div>
 
         <div className="text-[11px] font-mono text-gray-400 hidden sm:block">
-          Google Fonts Engine: <span className="text-purple-400">100% Free for Commercial Use</span>
+          TrueArtAvatar TypeEngine: <span className="text-purple-400">100% Free for Commercial Use</span>
         </div>
       </nav>
 
@@ -973,7 +973,7 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Component Mockup 1: YouTube / TikTok Video Overlay Card */}
+              {/* Component Mockup 1: Short-Form Video Overlay Card */}
               <div className="bg-[#0b0e18] rounded-3xl border border-gray-800 p-6 space-y-4">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-white flex items-center gap-2">
@@ -1165,7 +1165,7 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
                   Kinetic Typography & Social Video Subtitle Presets
                 </h2>
                 <p className="text-xs text-gray-400 mt-1">
-                  High-retention animated text presets optimized for TikTok, Instagram Reels, YouTube Shorts, and Remotion CLI renderers.
+                  High-retention animated text presets optimized for vertical short-form reels, social channels, and TrueArtAvatar CodeVid CLI renderers.
                 </p>
               </div>
 
@@ -1173,7 +1173,7 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {[
                   { id: 'glow_pulse', label: '⚡ Neon Glow Pulse' },
-                  { id: 'hormozi_pop', label: '🔥 Hormozi Pop-In' },
+                  { id: 'hormozi_pop', label: '🔥 Kinetic Yellow Pop-In' },
                   { id: 'wave', label: '🌊 Gradient Wave' },
                   { id: 'glitch', label: '👾 Cyber Glitch' },
                   { id: 'typewriter', label: '⌨️ Terminal Typewriter' },
@@ -1256,11 +1256,11 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
                 )}
               </div>
 
-              {/* Code Snippet for Remotion & React */}
+              {/* Code Snippet for CodeVid & React */}
               <div className="bg-gray-950 rounded-2xl border border-gray-800 p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-gray-400">
-                    React / Remotion Overlay Component Code
+                    React / TrueArtAvatar CodeVid Overlay Code
                   </span>
                   <button
                     onClick={() => handleCopyCode(
@@ -1296,11 +1296,11 @@ export const AestheticFontStudio: React.FC<AestheticFontStudioProps> = ({
                   1-Click Typography CSS & Tailwind Token Exporter
                 </h2>
                 <p className="text-xs text-gray-400 mt-1">
-                  Copy ready-to-paste Google Font imports, Tailwind CSS config extensions, and global typography stylesheet rules.
+                  Copy ready-to-paste Web Font imports, Tailwind CSS config extensions, and global typography stylesheet rules.
                 </p>
               </div>
 
-              {/* Box 1: HTML Head Google Fonts Link */}
+              {/* Box 1: HTML Head Font Preload Link */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">

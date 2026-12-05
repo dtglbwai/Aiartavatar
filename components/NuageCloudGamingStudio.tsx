@@ -62,35 +62,35 @@ const NUAGE_CATALOG: GameItem[] = [
     title: 'Cyberpunk 2077: Phantom Liberty',
     coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80',
     bannerImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200&auto=format&fit=crop&q=80',
-    publisher: 'CD PROJEKT RED',
+    publisher: 'TrueArtAvatar GameWorks',
     genre: 'Open-World Action RPG',
     size: '70 GB (Pre-installed)',
     rating: '9.8 / 10',
     isInstantPlay: true,
     rayTracing: true,
     fpsTarget: '4K @ 120 FPS',
-    summary: 'Explore Night City and Dogtown in full Path Tracing Overdrive mode. Streamed live via Proton Linux Cloud hardware with zero download delay.'
+    summary: 'Explore Night City and Dogtown in full Path Tracing Overdrive mode. Streamed live via TrueArtAvatar CloudLinux Rig hardware with zero download delay.'
   },
   {
     id: 'witcher-3',
-    title: 'The Witcher 3: Wild Hunt (Next-Gen)',
+    title: 'Wild Hunt Chronicles (Next-Gen)',
     coverImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80',
     bannerImage: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?w=1200&auto=format&fit=crop&q=80',
-    publisher: 'CD PROJEKT RED',
+    publisher: 'TrueArtAvatar GameWorks',
     genre: 'Action RPG / Fantasy',
     size: '55 GB (Pre-installed)',
     rating: '9.9 / 10',
     isInstantPlay: true,
     rayTracing: true,
     fpsTarget: '1440p @ 120 FPS',
-    summary: 'Geralt of Rivia’s epic journey enhanced with RT global illumination and instant Steam cloud save sync.'
+    summary: 'Epic fantasy journey enhanced with RT global illumination and instant TrueArtAvatar CloudSync save sync.'
   },
   {
     id: 'elden-ring',
-    title: 'Elden Ring: Shadow of the Erdtree',
+    title: 'Shadow of the Citadel',
     coverImage: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&auto=format&fit=crop&q=80',
     bannerImage: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=1200&auto=format&fit=crop&q=80',
-    publisher: 'FromSoftware',
+    publisher: 'TrueArtAvatar RealmForge',
     genre: 'Souls-like / Action RPG',
     size: '60 GB (Pre-installed)',
     rating: '9.9 / 10',
@@ -101,31 +101,31 @@ const NUAGE_CATALOG: GameItem[] = [
   },
   {
     id: 'black-myth-wukong',
-    title: 'Black Myth: Wukong',
+    title: 'Mythic Journey: Wukong',
     coverImage: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&auto=format&fit=crop&q=80',
     bannerImage: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1200&auto=format&fit=crop&q=80',
-    publisher: 'Game Science',
+    publisher: 'TrueArtAvatar MythLab',
     genre: 'Action RPG / Mythological',
     size: '130 GB (Pre-installed)',
     rating: '9.7 / 10',
     isInstantPlay: true,
     rayTracing: true,
     fpsTarget: '4K @ 90 FPS',
-    summary: 'Experience Chinese mythology powered by Unreal Engine 5 with full nanite geometry streamed seamlessly.'
+    summary: 'Experience classic mythology powered by TrueArtAvatar 3D Engine 5 with full geometry streamed seamlessly.'
   },
   {
     id: 'gta-v',
-    title: 'Grand Theft Auto V: Enhanced',
+    title: 'Metro Heist V: Enhanced',
     coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80',
     bannerImage: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1200&auto=format&fit=crop&q=80',
-    publisher: 'Rockstar Games',
+    publisher: 'TrueArtAvatar MetroStudios',
     genre: 'Action / Crime / Multiplayer',
     size: '105 GB (Pre-installed)',
     rating: '9.7 / 10',
     isInstantPlay: true,
     rayTracing: true,
     fpsTarget: '4K @ 120 FPS',
-    summary: 'High-octane Los Santos heist adventures with direct controller keymapping and zero local storage impact.'
+    summary: 'High-octane heist adventures with direct controller keymapping and zero local storage impact.'
   }
 ];
 
@@ -145,22 +145,23 @@ export const NuageCloudGamingStudio: React.FC = () => {
   const [bitrate, setBitrate] = useState(54.8);
   const [fps, setFps] = useState(120);
   const [packetLoss, setPacketLoss] = useState(0.0);
-  const [serverNode, setServerNode] = useState('US-East (Virginia Proton Rig)');
+  const [serverNode, setServerNode] = useState('US-East (Virginia CloudRig)');
   const [decoderLatency, setDecoderLatency] = useState(2.3);
   const [renderLatency, setRenderLatency] = useState(4.1);
 
   // Controller / Audio / Session timer
   const [controllerConnected, setControllerConnected] = useState(false);
-  const [controllerName, setControllerName] = useState('DualSense Wireless Controller');
+  const [controllerName, setControllerName] = useState('TrueArtAvatar ProPad Wireless Controller');
   const [virtualTouchOverlay, setVirtualTouchOverlay] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [sessionMinutesLeft, setSessionMinutesLeft] = useState(355);
   const [activeTab, setActiveTab] = useState<'stream' | 'catalog' | 'telemetry' | 'steam_sync' | 'settings'>('stream');
 
-  // Steam Account Link state
+  // CloudSync Account Link state
   const [steamLinked, setSteamLinked] = useState(true);
   const [steamUser, setSteamUser] = useState('CyberSamurai_2077');
   const [saveSlotNotes, setSaveSlotNotes] = useState<string>('Dogtown - Black Sapphire Infiltration (Level 54)');
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   // Cyberpunk 2077 In-Game Interactive State
   const [playerSpeed, setPlayerSpeed] = useState(95);
@@ -540,7 +541,7 @@ export const NuageCloudGamingStudio: React.FC = () => {
         // 7. Cloud Stream Watermark / Live Telemetry
         ctx.font = '11px monospace';
         ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-        ctx.fillText(`nuage.games • Proton Linux RTX 4090 • ${streamCodec} ${streamQuality} @ ${fpsSetting} FPS`, canvas.width - 480, 40);
+        ctx.fillText(`TrueArtAvatar CloudRig • CloudLinux GPU 24GB • ${streamCodec} ${streamQuality} @ ${fpsSetting} FPS`, canvas.width - 520, 40);
 
         // Micro telemetry updates
         if (step % 25 === 0) {
@@ -583,13 +584,13 @@ export const NuageCloudGamingStudio: React.FC = () => {
     const dataUrl = canvasRef.current.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `nuage-cyberpunk-2077-${Date.now()}.png`;
+    a.download = `trueartavatar-cloudrig-${Date.now()}.png`;
     a.click();
   };
 
   return (
     <div ref={containerRef} className="flex-1 flex flex-col bg-[#070811] text-slate-100 min-h-screen overflow-y-auto custom-scrollbar font-sans">
-      {/* Top Nuage Header */}
+      {/* Top CloudRig Header */}
       <header className="w-full bg-[#0c0d1c]/95 backdrop-blur-md border-b border-slate-800/80 px-6 py-3.5 sticky top-0 z-30 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-yellow-400 to-rose-500 flex items-center justify-center shadow-lg shadow-cyan-900/30">
@@ -597,14 +598,14 @@ export const NuageCloudGamingStudio: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black text-white tracking-tight">nuage.games</h1>
-              <span className="text-xs text-slate-500 font-mono">/play/cyberpunk-2077</span>
+              <h1 className="text-xl font-black text-white tracking-tight">TrueArtAvatar CloudRig</h1>
+              <span className="text-xs text-slate-500 font-mono">/play/neon-city-2077</span>
               <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded-full flex items-center gap-1">
-                <Zap className="w-3 h-3 text-cyan-400" /> WebRTC Proton Rig
+                <Zap className="w-3 h-3 text-cyan-400" /> WebRTC CloudRig
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Low-Latency Browser Cloud Gaming • Ray Tracing Overdrive • Steam Cloud Save Sync
+              Low-Latency Browser Cloud Gaming • Ray Tracing Overdrive • TrueArtAvatar CloudSync Saves
             </p>
           </div>
         </div>
@@ -633,14 +634,14 @@ export const NuageCloudGamingStudio: React.FC = () => {
           {steamLinked ? (
             <div className="flex items-center gap-2 bg-blue-600/20 border border-blue-500/30 px-3 py-1.5 rounded-xl text-xs font-bold text-blue-300">
               <UserCheck className="w-3.5 h-3.5 text-blue-400" />
-              <span>Steam: {steamUser}</span>
+              <span>CloudSync: {steamUser}</span>
             </div>
           ) : (
             <button
               onClick={() => setSteamLinked(true)}
               className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all shadow-md"
             >
-              Link Steam Account
+              Link CloudSync Account
             </button>
           )}
         </div>
@@ -652,7 +653,7 @@ export const NuageCloudGamingStudio: React.FC = () => {
           { id: 'stream', label: 'Play Station (Live Stream)', icon: Gamepad2 },
           { id: 'catalog', label: 'AAA Game Library', icon: Layers },
           { id: 'telemetry', label: 'Cloud Rig Telemetry', icon: Activity },
-          { id: 'steam_sync', label: 'Steam Cloud Saves', icon: HardDrive },
+          { id: 'steam_sync', label: 'CloudSync Saves', icon: HardDrive },
           { id: 'settings', label: 'Stream & Video Codec', icon: Sliders },
         ].map(tab => {
           const Icon = tab.icon;
@@ -687,7 +688,7 @@ export const NuageCloudGamingStudio: React.FC = () => {
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="font-bold text-white line-clamp-1">{selectedGame.title}</span>
                   <span className="px-2 py-0.5 bg-yellow-400/10 text-yellow-400 border border-yellow-400/30 text-[10px] font-extrabold rounded-md uppercase">
-                    RT Overdrive • DLSS 3.7
+                    RT Overdrive • SuperScale 3.7
                   </span>
                 </div>
 
@@ -934,10 +935,10 @@ export const NuageCloudGamingStudio: React.FC = () => {
                 </div>
                 <div className="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
                   <span className="text-[10px] text-slate-400 block">Cloud Rig GPU</span>
-                  <span className="font-bold text-purple-400 line-clamp-1">RTX 4090 24GB</span>
+                  <span className="font-bold text-purple-400 line-clamp-1">CloudRig GPU 24GB</span>
                 </div>
                 <div className="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 col-span-2 sm:col-span-1">
-                  <span className="text-[10px] text-slate-400 block">Steam Cloud Save</span>
+                  <span className="text-[10px] text-slate-400 block">CloudSync Save</span>
                   <span className="font-bold text-emerald-400 flex items-center justify-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Synced
                   </span>
@@ -955,7 +956,7 @@ export const NuageCloudGamingStudio: React.FC = () => {
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
                   <Layers className="w-5 h-5 text-cyan-400" /> Pre-installed AAA Instant Play Catalog
                 </h2>
-                <p className="text-xs text-slate-400">Play games you own on Steam without downloading gigabytes of game files</p>
+                <p className="text-xs text-slate-400">Play games from your TrueArtAvatar CloudSync library without downloading gigabytes of files</p>
               </div>
 
               <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
@@ -986,7 +987,7 @@ export const NuageCloudGamingStudio: React.FC = () => {
                     </div>
                     {game.rayTracing && (
                       <div className="absolute top-2 right-2 bg-amber-500/80 px-2 py-0.5 rounded text-[10px] font-black text-black">
-                        RTX ON
+                        RT OVERDRIVE
                       </div>
                     )}
                   </div>
@@ -1014,7 +1015,7 @@ export const NuageCloudGamingStudio: React.FC = () => {
             <div className="bg-[#0d0e1c] border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-6">
               <div>
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-cyan-400" /> Proton Linux Cloud Rig Telemetry & Diagnostics
+                  <Activity className="w-5 h-5 text-cyan-400" /> TrueArtAvatar CloudLinux Rig Telemetry & Diagnostics
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
                   Live WebRTC stream statistics, encoder latency, packet jitter buffers, and GPU utilization
@@ -1027,10 +1028,10 @@ export const NuageCloudGamingStudio: React.FC = () => {
                     <Server className="w-4 h-4 text-cyan-400" /> Cloud Hardware Rig
                   </span>
                   <div className="space-y-1 text-xs">
-                    <p className="text-white font-bold">GPU: NVIDIA RTX 4090 24GB</p>
-                    <p className="text-slate-400">CPU: AMD EPYC 9654 (16 vCPUs)</p>
+                    <p className="text-white font-bold">GPU: TrueArtAvatar CloudGPU 24GB</p>
+                    <p className="text-slate-400">CPU: TrueArtAvatar vCPU Cluster (16 Cores)</p>
                     <p className="text-slate-400">RAM: 64 GB DDR5 ECC</p>
-                    <p className="text-emerald-400 font-mono">Proton GE 9.20 Active</p>
+                    <p className="text-emerald-400 font-mono">CloudLinux Runtime 9.20 Active</p>
                   </div>
                 </div>
 
@@ -1051,7 +1052,7 @@ export const NuageCloudGamingStudio: React.FC = () => {
                     <Zap className="w-4 h-4 text-amber-400" /> Video Pipeline
                   </span>
                   <div className="space-y-1 text-xs">
-                    <p className="text-white font-bold">Codec: {streamCodec} (NVENC Hardware)</p>
+                    <p className="text-white font-bold">Codec: {streamCodec} (CloudRig Hardware)</p>
                     <p className="text-slate-400">Decode Latency: {decoderLatency} ms</p>
                     <p className="text-slate-400">Render Latency: {renderLatency} ms</p>
                     <p className="text-amber-400 font-mono">Total Input Lag: 17.4 ms</p>
@@ -1062,27 +1063,34 @@ export const NuageCloudGamingStudio: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 4: Steam Cloud Saves & Save State Sync */}
+        {/* Tab 4: CloudSync Cloud Saves & Save State Sync */}
         {activeTab === 'steam_sync' && (
           <div className="max-w-3xl mx-auto space-y-6">
             <div className="bg-[#0d0e1c] border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-6">
               <div>
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <HardDrive className="w-5 h-5 text-blue-400" /> Steam Cloud Save State Synchronization
+                  <HardDrive className="w-5 h-5 text-blue-400" /> TrueArtAvatar CloudSync State Synchronization
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
-                  Nuage syncs directly with Valve Steam Cloud storage so your character levels, story progress, and achievements carry over from your PC.
+                  TrueArtAvatar CloudRig syncs directly with CloudSync storage so your character levels, story progress, and achievements carry over across sessions.
                 </p>
               </div>
+
+              {statusMessage && (
+                <div className="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-between">
+                  <span>{statusMessage}</span>
+                  <button onClick={() => setStatusMessage(null)} className="text-emerald-200 hover:text-white ml-4">Dismiss</button>
+                </div>
+              )}
 
               <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center font-bold text-blue-400">
-                      ST
+                      CS
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-white block">Steam Account Sync Status</span>
+                      <span className="text-xs font-bold text-white block">CloudSync Account Status</span>
                       <span className="text-[10px] text-slate-400">User: {steamUser}</span>
                     </div>
                   </div>
@@ -1095,11 +1103,11 @@ export const NuageCloudGamingStudio: React.FC = () => {
                 <div className="space-y-3 text-xs text-slate-300">
                   <div className="flex justify-between items-center py-2 border-b border-slate-800/50">
                     <div>
-                      <span className="font-bold text-white block">Cyberpunk 2077: Phantom Liberty</span>
+                      <span className="font-bold text-white block">Neon City 2077: Phantom Liberty</span>
                       <span className="text-slate-400 text-[11px]">{saveSlotNotes}</span>
                     </div>
                     <button
-                      onClick={() => alert('Save state exported to local .sav backup file!')}
+                      onClick={() => setStatusMessage('Save state exported to local .sav backup file.')}
                       className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white rounded-lg flex items-center gap-1"
                     >
                       <Download className="w-3.5 h-3.5" /> Export Save (.sav)
@@ -1108,16 +1116,16 @@ export const NuageCloudGamingStudio: React.FC = () => {
 
                   <div className="flex justify-between items-center py-2 border-b border-slate-800/50">
                     <div>
-                      <span className="font-bold text-white block">The Witcher 3: Wild Hunt</span>
-                      <span className="text-slate-400 text-[11px]">Novigrad - Blood & Wine Complete (Level 48)</span>
+                      <span className="font-bold text-white block">Wild Hunt Chronicles</span>
+                      <span className="text-slate-400 text-[11px]">Novigrad - Expansion Complete (Level 48)</span>
                     </div>
                     <span className="text-emerald-400 font-mono text-[11px]">Cloud Synced</span>
                   </div>
 
                   <div className="flex justify-between items-center py-2">
                     <div>
-                      <span className="font-bold text-white block">Elden Ring: Shadow of the Erdtree</span>
-                      <span className="text-slate-400 text-[11px]">Scadutree Avatar Defeated (Level 185)</span>
+                      <span className="font-bold text-white block">Shadow of the Citadel</span>
+                      <span className="text-slate-400 text-[11px]">Citadel Guardian Defeated (Level 185)</span>
                     </div>
                     <span className="text-emerald-400 font-mono text-[11px]">Cloud Synced</span>
                   </div>
@@ -1127,16 +1135,16 @@ export const NuageCloudGamingStudio: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 5: Stream Quality & Proton Hardware Settings */}
+        {/* Tab 5: Stream Quality & CloudRig Hardware Settings */}
         {activeTab === 'settings' && (
           <div className="max-w-3xl mx-auto space-y-6">
             <div className="bg-[#0d0e1c] border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-6">
               <div>
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Sliders className="w-5 h-5 text-indigo-400" /> Nuage Stream & Hardware Preferences
+                  <Sliders className="w-5 h-5 text-indigo-400" /> TrueArtAvatar CloudRig Stream & Hardware Preferences
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
-                  Customize resolution targets, ray tracing presets, and DLSS frame generation mode
+                  Customize resolution targets, ray tracing presets, and SuperScale frame generation mode
                 </p>
               </div>
 

@@ -110,9 +110,9 @@ export interface InterAgentMessage {
 const DEFAULT_SKILLS: AgentSkill[] = [
   {
     id: 'skill-remotion-video',
-    name: 'remotion-video-compiler',
+    name: 'codevid-react-compiler',
     version: '4.1.0',
-    description: 'Programmatic React Remotion timeline builder, Alex Hormozi captions, audio beat waveforms & 4K rendering.',
+    description: 'Programmatic TrueArtAvatar CodeVid timeline builder, Kinetic bold captions, audio beat waveforms & 4K rendering.',
     category: 'Video & Media',
     icon: '🎬',
     enabled: true,
@@ -139,7 +139,7 @@ const DEFAULT_SKILLS: AgentSkill[] = [
     id: 'skill-social-publisher',
     name: 'omnichannel-publisher',
     version: '1.8.0',
-    description: 'Auto-formats YouTube metadata, chapter timestamps, TikTok 9:16 aspect ratios & viral thumbnail prompts.',
+    description: 'Auto-formats TrueArtAvatar VidChannel metadata, chapter timestamps, 9:16 Vertical Shorts & viral thumbnail prompts.',
     category: 'Social & Publishing',
     icon: '📱',
     enabled: true,
@@ -155,9 +155,9 @@ const DEFAULT_SKILLS: AgentSkill[] = [
   },
   {
     id: 'skill-voice-sync',
-    name: 'elevenlabs-voice-sync',
+    name: 'trueartavatar-voice-sync',
     version: '2.0.0',
-    description: 'Neural voiceover synthesis, phonetic lip-sync timecodes & pitch-locked background Foley ducking.',
+    description: 'TrueArtAvatar VoiceSynth narration, phonetic lip-sync timecodes & pitch-locked background Foley ducking.',
     category: 'Video & Media',
     icon: '🎙️',
     enabled: true,
@@ -181,8 +181,8 @@ const INITIAL_AGENTS: AgentNode[] = [
     tokensProcessed: 142050,
     heartbeatIntervalSec: 60,
     checklist: {
-      currentObjective: 'Oversee Q3 Autonomous YouTube production cadence & treasury margin.',
-      activeMemoryContext: 'Company Goal: Reach 100k subscribers with 100% autonomous Remotion videos.',
+      currentObjective: 'Oversee Q3 Autonomous VidChannel production cadence & treasury margin.',
+      activeMemoryContext: 'Company Goal: Reach 100k subscribers with 100% autonomous TrueArtAvatar CodeVid videos.',
       lastCheckpoint: 'Approved weekly sprint budget allocation ($150 total cap).',
       nextStep: 'Poll department reports on latest viral video completion.',
     },
@@ -196,36 +196,36 @@ const INITIAL_AGENTS: AgentNode[] = [
     model: 'claude-3-7-sonnet',
     avatarColor: 'from-blue-600 to-indigo-700',
     status: 'executing',
-    systemPrompt: 'You lead video creation. Direct the Remotion engineer and script architect to produce 60fps high-retention video pipelines.',
+    systemPrompt: 'You lead video creation. Direct the TrueArtAvatar CodeVid engineer and script architect to produce 60fps high-retention video pipelines.',
     skills: ['skill-remotion-video', 'skill-voice-sync', 'skill-research-deep'],
     dailyBudgetUsd: 40.0,
     spentTodayUsd: 12.30,
     tokensProcessed: 320900,
     heartbeatIntervalSec: 30,
     checklist: {
-      currentObjective: 'Coordinate 3-part Remotion tech breakdown series with speed ramp transitions.',
+      currentObjective: 'Coordinate 3-part TrueArtAvatar CodeVid tech breakdown series with speed ramp transitions.',
       activeMemoryContext: 'Drafting script hooks and allocating timeline frame budget.',
       lastCheckpoint: 'Received topic brief from Trend Research agent.',
-      nextStep: 'Instruct Remotion Video Lead to generate React composition code.',
+      nextStep: 'Instruct CodeVid Lead to generate React composition code.',
     },
   },
   {
     id: 'agent-remotion-lead',
     name: 'Kobe Codec',
-    role: 'Remotion React Engineer',
+    role: 'TrueArtAvatar CodeVid Engineer',
     department: 'Engineering & Video',
     reportsTo: 'agent-vp-prod',
     model: 'codex',
     avatarColor: 'from-indigo-500 to-purple-600',
     status: 'executing',
-    systemPrompt: 'You specialize in programmatic video creation using Remotion, CSS transitions, Bézier speed ramps, and Alex Hormozi captions.',
+    systemPrompt: 'You specialize in programmatic video creation using TrueArtAvatar CodeVid, CSS transitions, Bézier speed ramps, and Kinetic Bold captions.',
     skills: ['skill-remotion-video', 'skill-code-executor'],
     dailyBudgetUsd: 30.0,
     spentTodayUsd: 14.85,
     tokensProcessed: 485100,
     heartbeatIntervalSec: 15,
     checklist: {
-      currentObjective: 'Compile Remotion TSX bundle with dynamic audio waveform and spring physics.',
+      currentObjective: 'Compile CodeVid TSX bundle with dynamic audio waveform and spring physics.',
       activeMemoryContext: 'Composition: 1080x1920 60fps, 450 frames total.',
       lastCheckpoint: 'Interpolated keyframes for 4.5x -> 0.25x speed ramp.',
       nextStep: 'Trigger preview render artifact and send for governance sign-off.',
@@ -240,7 +240,7 @@ const INITIAL_AGENTS: AgentNode[] = [
     model: 'deepseek-v3',
     avatarColor: 'from-emerald-500 to-teal-700',
     status: 'idle',
-    systemPrompt: 'You scrape YouTube trending metadata, identify viral hook patterns, and output structured intelligence briefs.',
+    systemPrompt: 'You analyze TrueArtAvatar VidChannel trending metadata, identify viral hook patterns, and output structured intelligence briefs.',
     skills: ['skill-research-deep'],
     dailyBudgetUsd: 20.0,
     spentTodayUsd: 4.10,
@@ -269,7 +269,7 @@ const INITIAL_AGENTS: AgentNode[] = [
     tokensProcessed: 98000,
     heartbeatIntervalSec: 30,
     checklist: {
-      currentObjective: 'Validate all generated Remotion compositions and render artifacts for syntax errors.',
+      currentObjective: 'Validate all generated CodeVid compositions and render artifacts for syntax errors.',
       activeMemoryContext: 'Audit rule: Reject any code with unresolved TypeScript imports or missing font assets.',
       lastCheckpoint: 'Audited Task #PC-102: Pass with 0 security violations.',
       nextStep: 'Monitor pending approvals inbox for new asset submissions.',
@@ -280,8 +280,8 @@ const INITIAL_AGENTS: AgentNode[] = [
 const INITIAL_TASKS: PaperclipTask[] = [
   {
     id: 'PC-101',
-    title: 'Generate Viral Remotion Video: "Why AI Agents Are Taking Over 2026"',
-    description: 'Produce full 60fps automated YouTube Short with programmatic scene changes, Hormozi yellow captions, and beat-drop speed ramping.',
+    title: 'Generate Viral CodeVid Sequence: "Why AI Agents Are Taking Over 2026"',
+    description: 'Produce full 60fps automated TrueArtAvatar Vertical Short with programmatic scene changes, Kinetic yellow captions, and beat-drop speed ramping.',
     status: 'in_progress',
     priority: 'P0',
     assignedAgentId: 'agent-remotion-lead',
@@ -299,8 +299,8 @@ const INITIAL_TASKS: PaperclipTask[] = [
         name: 'AI_Agents_2026_Composition.tsx',
         type: 'video_remotion',
         timestamp: '2 mins ago',
-        content: `// Programmatic Remotion Composition
-import { Composition, Sequence, interpolate, spring, useCurrentFrame } from 'remotion';
+        content: `// Programmatic TrueArtAvatar CodeVid Composition
+import { Composition, Sequence, interpolate, spring, useCurrentFrame } from '@trueartavatar/codevid';
 
 export const ViralAIAgents = () => {
   const frame = useCurrentFrame();
@@ -320,7 +320,7 @@ export const ViralAIAgents = () => {
   {
     id: 'PC-102',
     title: 'Autonomous Research Brief: "Zero-Human AI Companies & Multi-Agent ROI"',
-    description: 'Scrape and synthesize top 25 GitHub agent platforms, compile cost-per-task benchmarks, and format actionable executive summary.',
+    description: 'Synthesize top 25 agent workflows, compile cost-per-task benchmarks, and format actionable executive summary.',
     status: 'done',
     priority: 'P1',
     assignedAgentId: 'agent-researcher',
@@ -340,14 +340,14 @@ export const ViralAIAgents = () => {
         timestamp: '15 mins ago',
         content: `# Executive Intelligence Brief: Zero-Human AI Companies
 - **Key Finding**: Multi-agent organizations operating on heartbeat protocols achieve 84% lower operational overhead.
-- **Top Paradigm**: Persistent file-based checklist memory prevents the "Memento Man" stateless agent problem.
-- **Video Production Metric**: React Remotion automation cuts production cycles from 6 hours to 42 seconds.`,
+- **Top Paradigm**: Persistent file-based checklist memory prevents stateless agent drift.
+- **Video Production Metric**: TrueArtAvatar CodeVid automation cuts production cycles from 6 hours to 42 seconds.`,
       },
     ],
   },
   {
     id: 'PC-103',
-    title: 'Deploy Token Budget Circuit Breaker for Remotion 4K Render Engine',
+    title: 'Deploy Token Budget Circuit Breaker for CodeVid 4K Render Engine',
     description: 'Inject token-budget-guardrail skill into Kobe Codec to prevent runaway GPU compute loops during high-resolution frame rasterization.',
     status: 'review_gate',
     priority: 'P0',
@@ -363,7 +363,7 @@ export const ViralAIAgents = () => {
   },
   {
     id: 'PC-104',
-    title: 'Batch Generate 10 YouTube Shorts Thumbnails with High CTR Styling',
+    title: 'Batch Generate 10 Vertical Shorts Thumbnails with High CTR Styling',
     description: 'Create high-contrast, expressive facial expression prompts and bold overlay typography for automated A/B testing.',
     status: 'ready',
     priority: 'P2',
@@ -403,7 +403,7 @@ const INITIAL_LOGS: HeartbeatLog[] = [
     agentId: 'agent-remotion-lead',
     agentName: 'Kobe Codec',
     type: 'thought',
-    message: 'Analyzing Hormozi subtitle timing: Keyframe at frame 140 coincides with audio transient peak. Applying 3.5x speed ramp deceleration.',
+    message: 'Analyzing Kinetic subtitle timing: Keyframe at frame 140 coincides with audio transient peak. Applying 3.5x speed ramp deceleration.',
   },
   {
     id: 'log-4',
@@ -433,8 +433,8 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
   const [activeTab, setActiveTab] = useState<'org_chart' | 'task_kanban' | 'heartbeat_engine' | 'skills_registry' | 'governance_gate' | 'artifacts_vault' | 'agent_comms'>('task_kanban');
 
   // Core State
-  const [companyName, setCompanyName] = useState('Acme Autonomous Media Inc.');
-  const [companyMission, setCompanyMission] = useState('Build a self-sustaining, zero-human autonomous YouTube & AI video creation media empire.');
+  const [companyName, setCompanyName] = useState('TrueArtAvatar Autonomous Media');
+  const [companyMission, setCompanyMission] = useState('Build a self-sustaining, zero-human autonomous TrueArtAvatar VidChannel & AI video creation media empire.');
   const [isEditingMission, setIsEditingMission] = useState(false);
   const [treasuryBalance, setTreasuryBalance] = useState(14820.45);
   const [hourlyBurnRate, setHourlyBurnRate] = useState(3.68);
@@ -457,7 +457,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
     {
       id: 'app-1',
       taskId: 'PC-103',
-      taskTitle: 'Deploy Token Budget Circuit Breaker for Remotion 4K Render Engine',
+      taskTitle: 'Deploy Token Budget Circuit Breaker for CodeVid 4K Render Engine',
       agentId: 'agent-governor',
       agentName: 'Sentry Sentinel',
       type: 'skill_injection',
@@ -543,7 +543,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
     // Pick random heartbeat thought or tool execution
     const sampleThoughts = [
       `Heartbeat pulse: Checked persistent checklist. Active objective: "${workingAgent.checklist.currentObjective}".`,
-      `Executed tool: remotion-video-compiler with parameters { fps: 60, resolution: "1080x1920" }.`,
+      `Executed tool: codevid-react-compiler with parameters { fps: 60, resolution: "1080x1920" }.`,
       `Audited token spend: consumed 420 tokens. Total daily spend: $${(workingAgent.spentTodayUsd + 0.05).toFixed(2)}.`,
       `Memory state checkpointed to file-backed storage (solved stateless agent context retention).`,
     ];
@@ -589,7 +589,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
     setActiveStepText(`[Heartbeat 2/4] Injecting runtime skills [${task.skillsRequired.join(', ')}]...`);
     await new Promise((r) => setTimeout(r, 1100));
 
-    setActiveStepText(`[Heartbeat 3/4] Synthesizing Remotion composition and Hormozi captions...`);
+    setActiveStepText(`[Heartbeat 3/4] Synthesizing TrueArtAvatar CodeVid composition and Kinetic captions...`);
     await new Promise((r) => setTimeout(r, 1200));
 
     setActiveStepText(`[Heartbeat 4/4] Emitting video artifact and updating persistent memory state...`);
@@ -611,7 +611,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
                   name: `${task.title.slice(0, 24).replace(/\s+/g, '_')}_Final.mp4`,
                   type: 'video_remotion',
                   timestamp: 'Just now',
-                  content: `// Remotion Render Ready\n// FPS: 60 | 4K UHD | Speed Ramping: 4.5x -> 0.25x\nexport default { status: 'rendered', durationSec: 15 };`,
+                  content: `// TrueArtAvatar CodeVid Render Ready\n// FPS: 60 | 4K UHD | Speed Ramping: 4.5x -> 0.25x\nexport default { status: 'rendered', durationSec: 15 };`,
                 },
               ],
             }
@@ -630,7 +630,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
     const newTask: PaperclipTask = {
       id: `PC-${100 + tasks.length + 1}`,
       title: newTaskTitle,
-      description: newTaskDesc || 'Autonomous execution requested via Paperclip human control plane.',
+      description: newTaskDesc || 'Autonomous execution requested via TrueArtAvatar SwarmOps control plane.',
       status: 'ready',
       priority: newTaskPriority,
       assignedAgentId: newTaskAgentId,
@@ -670,7 +670,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
       checklist: {
         currentObjective: 'Onboarding completed. Ready for first ticket assignment.',
         activeMemoryContext: 'Initialized agent persona and memory scratchpad.',
-        lastCheckpoint: 'Agent hired into Paperclip org chart.',
+        lastCheckpoint: 'Agent hired into TrueArtAvatar SwarmOps org chart.',
         nextStep: 'Poll Ready column on Kanban board.',
       },
     };
@@ -725,7 +725,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-indigo-400">
-                  PAPERCLIP AI
+                  TRUEARTAVATAR SWARMOPS
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
                   v2.0 Orchestrator
@@ -883,7 +883,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
               onClick={onNavigateToRemotion}
               className="px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-[11px] font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1"
             >
-              <span>🎬</span> Remotion Studio
+              <span>🎬</span> TrueArtAvatar CodeVid
             </button>
           )}
           {onNavigateToSpeedRamp && (
@@ -1545,7 +1545,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
                 <span>Output Artifacts Vault</span>
               </h2>
               <p className="text-xs text-gray-400">
-                Inspect, download, and review Remotion video compositions, intelligence reports, and code deliverables.
+                Inspect, download, and review TrueArtAvatar CodeVid compositions, intelligence reports, and code deliverables.
               </p>
             </div>
 
@@ -1703,10 +1703,10 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
                   onChange={(e) => setNewAgentModel(e.target.value as ModelProvider)}
                   className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500"
                 >
-                  <option value="claude-3-7-sonnet">Claude 3.7 Sonnet (Reasoning)</option>
-                  <option value="codex">OpenAI Codex (React / Remotion)</option>
-                  <option value="gemini-3-8-flash">Gemini 3.8 Flash (Ultra Latency)</option>
-                  <option value="deepseek-v3">DeepSeek V3 (Deep Research)</option>
+                  <option value="claude-3-7-sonnet">TrueArtAvatar Reasoner Pro (Architecture)</option>
+                  <option value="codex">TrueArtAvatar CodeGen (React / CodeVid)</option>
+                  <option value="gemini-3-8-flash">TrueArtAvatar FlashEngine (Ultra Latency)</option>
+                  <option value="deepseek-v3">TrueArtAvatar DeepSearch (Deep Research)</option>
                 </select>
               </div>
 
@@ -1782,7 +1782,7 @@ export const PaperclipStudio: React.FC<PaperclipStudioProps> = ({
                   value={newTaskDesc}
                   onChange={(e) => setNewTaskDesc(e.target.value)}
                   rows={3}
-                  placeholder="Specify frame duration, Remotion parameters, caption styles, etc."
+                  placeholder="Specify frame duration, CodeVid parameters, caption styles, etc."
                   className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500"
                 />
               </div>

@@ -8,7 +8,7 @@ const FlairStudio: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
 
   return (
-    <StudioBase mode={ChatMode.FLAIR_STUDIO} title="Flair Product Studio">
+    <StudioBase mode={ChatMode.FLAIR_STUDIO} title="TrueArtAvatar ProdStage Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <div className="border-2 border-dashed border-gray-600 p-8 text-center rounded-lg">

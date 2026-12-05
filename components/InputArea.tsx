@@ -135,7 +135,7 @@ const InputArea: React.FC<InputAreaProps> = ({
       case ChatMode.VIDEO_ANALYSIS: return 'Ask a question about the uploaded video... (Cmd+Enter)';
       case ChatMode.VIDEO_EXTENSION: return 'Describe what should happen next... (Cmd+Enter)';
       case ChatMode.TTS_CONVERT: return 'Enter text to convert to speech... (Cmd+Enter)';
-      case ChatMode.YOUTUBE_VIEWER: return 'Discuss the YouTube video... (Cmd+Enter)';
+      case ChatMode.YOUTUBE_VIEWER: return 'Discuss the TrueArtAvatar VidChannel video... (Cmd+Enter)';
       default: return 'Enter your prompt... (Cmd+Enter to send)';
     }
   }, [currentMode]);
@@ -320,7 +320,7 @@ const InputArea: React.FC<InputAreaProps> = ({
           </div>
           <div className="flex items-center space-x-2">
             <input type="checkbox" id="search-grounding" checked={useSearchGrounding} onChange={e => setUseSearchGrounding(e.target.checked)} className="form-checkbox h-4 w-4 text-blue-600 bg-gray-700 border-gray-600 rounded" />
-            <label htmlFor="search-grounding">Use Google Search</label>
+            <label htmlFor="search-grounding">Use Web Search Grounding</label>
           </div>
           {selectedTextModel === AvailableTextModels.PRO && !usePerformanceMode && (
             <div className="flex items-center space-x-2">
@@ -385,7 +385,7 @@ const InputArea: React.FC<InputAreaProps> = ({
           <div className="flex flex-col space-y-2">
             <label htmlFor="video-model" className="font-semibold">Video Model</label>
             <select id="video-model" value={selectedVideoModel} onChange={e => setSelectedVideoModel(e.target.value as AvailableVideoModels)} className="bg-gray-700 p-2 rounded-md">
-              {Object.values(AvailableVideoModels).map(m => <option key={m} value={m}>{m.replace(/_/g, ' ').replace('veo', 'Veo').replace('hq', 'HQ')}</option>)}
+              {Object.values(AvailableVideoModels).map(m => <option key={m} value={m}>{m.replace(/_/g, ' ').replace('veo', 'TrueArtAvatar Motion').replace('hq', 'HQ')}</option>)}
             </select>
           </div>
           <div className="flex flex-col space-y-2">

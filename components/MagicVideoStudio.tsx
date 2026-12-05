@@ -92,7 +92,7 @@ const MagicVideoStudio: React.FC<MagicVideoStudioProps> = ({ onGenerate, isSendi
     const [expressMode, setExpressMode] = useState<'viral-short' | 'explainer' | 'quote-video' | 'product-ad'>('viral-short');
     const [expressTopic, setExpressTopic] = useState('');
     const [expressVibe, setExpressVibe] = useState('Funny & Fast-Paced');
-    const [expressPlatform, setExpressPlatform] = useState('TikTok/Reels');
+    const [expressPlatform, setExpressPlatform] = useState('Vertical Shorts/Reels');
     
     // Character Video
     const [characterBrief, setCharacterBrief] = useState<CharacterVideoBrief>({
@@ -269,7 +269,7 @@ const MagicVideoStudio: React.FC<MagicVideoStudioProps> = ({ onGenerate, isSendi
                     <FormField label="Film Stock / Look">
                         <select value={motionBrief.filmStock} onChange={e => setMotionBrief({...motionBrief, filmStock: e.target.value})} className="w-full p-2.5 bg-gray-700 rounded-lg text-sm text-white focus:ring-2 focus:ring-purple-500 outline-none border border-gray-600">
                             <option>Digital Clean (Modern)</option>
-                            <option>Kodak Portra 400</option>
+                            <option>35mm Warm Cinema 400</option>
                             <option>Black & White Noir</option>
                             <option>Vintage 16mm Grain</option>
                             <option>VHS Glitch</option>

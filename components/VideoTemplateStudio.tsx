@@ -13,7 +13,7 @@ const VideoTemplateStudio: React.FC = () => {
   ];
 
   return (
-    <StudioBase mode={ChatMode.VIDEO_CREATION_STUDIO} title="Video Template Studio">
+    <StudioBase mode={ChatMode.VIDEO_CREATION_STUDIO} title="TrueArtAvatar VidTmpl Studio">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {templates.map(template => (
           <button

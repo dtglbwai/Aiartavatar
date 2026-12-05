@@ -7,7 +7,7 @@ const GoogleLabsStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.GOOGLE_LABS_STUDIO} title="Google Labs Playground">
+    <StudioBase mode={ChatMode.GOOGLE_LABS_STUDIO} title="TrueArtAvatar ExpLabs Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

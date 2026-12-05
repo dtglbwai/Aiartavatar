@@ -116,7 +116,7 @@ export const DynamicIsland: React.FC<DynamicIslandProps> = ({
           ) : (
             <div className="flex items-center justify-between text-xs">
               <span className="flex items-center gap-1.5 text-amber-300 font-bold">
-                <Sparkles className="w-4 h-4" /> Apple Intelligence
+                <Sparkles className="w-4 h-4" /> TrueArtAvatar Intelligence
               </span>
               <span className="text-[10px] text-slate-400">Ready</span>
             </div>
@@ -152,7 +152,7 @@ export const DynamicIsland: React.FC<DynamicIslandProps> = ({
             </div>
           ) : siriGlow ? (
             <div className="flex items-center justify-center w-full gap-1 text-[10px] font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300">
-              <Sparkles className="w-3 h-3 text-pink-400" /> Siri
+              <Sparkles className="w-3 h-3 text-pink-400" /> TrueArt Assist
             </div>
           ) : (
             <div className="w-full flex items-center justify-center">

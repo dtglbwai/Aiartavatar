@@ -10,23 +10,23 @@ const AdHubStudio: React.FC = () => {
   const [selectedTool, setSelectedTool] = useState<string | null>(null);
 
   const tools = [
-    { id: 'copy', name: 'Ad Copy', icon: <FileText />, component: <AdCopyStudio /> },
-    { id: 'creative', name: 'Ad Creative', icon: <LayoutTemplate />, component: <AdCreativeStudio /> },
-    { id: 'gen', name: 'Ad Generator', icon: <Megaphone />, component: <AdGeneratorStudio /> },
+    { id: 'copy', name: 'TrueArtAvatar AdCopy', icon: <FileText />, component: <AdCopyStudio /> },
+    { id: 'creative', name: 'TrueArtAvatar AdFX', icon: <LayoutTemplate />, component: <AdCreativeStudio /> },
+    { id: 'gen', name: 'TrueArtAvatar AdGen', icon: <Megaphone />, component: <AdGeneratorStudio /> },
   ];
 
   if (selectedTool) {
     const tool = tools.find(t => t.id === selectedTool);
     return (
       <div className="space-y-4">
-        <button onClick={() => setSelectedTool(null)} className="text-blue-400 hover:text-blue-300">← Back to Ad Hub</button>
+        <button onClick={() => setSelectedTool(null)} className="text-blue-400 hover:text-blue-300">← Back to TrueArtAvatar AdsHub</button>
         {tool?.component}
       </div>
     );
   }
 
   return (
-    <StudioBase mode={ChatMode.AD_HUB} title="Ad Creation Hub">
+    <StudioBase mode={ChatMode.AD_HUB} title="TrueArtAvatar AdsHub Studio">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {tools.map(tool => (
           <button

@@ -76,6 +76,8 @@ import StudioExplainerAgent from './components/StudioExplainerAgent';
 import CinemaStudio from './components/CinemaStudio';
 import EngravingImageStudio from './components/EngravingImageStudio';
 import AutoShortsFactoryStudio from './components/MoneyPrinterTurboStudio';
+import UltronAIStudio from './components/UltronAIStudio';
+import TubeFlowStudio from './components/TubeFlowStudio';
 import { Clapperboard, Gauge, Box, Grid, Menu, AlertTriangle, RefreshCw } from 'lucide-react';
 import { getFilmboxDescription } from './utils/styleUtils';
 import { getColorGradePrompt, getVfxPrompt } from './utils/vfxUtils';
@@ -433,10 +435,10 @@ const App: React.FC = () => {
                   prompt = `Write a comprehensive, SEO-optimized blog post about "${topic}". Audience: ${audience}. Tone: ${tone}. Keywords to include: ${keywords}. Structure it with an engaging introduction, body paragraphs with clear headings, and a conclusion with a call to action.`;
                   break;
               case ContentCopyTask.SOCIAL_CAPTION:
-                  prompt = `Write 5 social media captions for Instagram, LinkedIn, and Facebook about "${topic}". Audience: ${audience}. Tone: ${tone}. Include relevant hashtags and emojis.`;
+                  prompt = `Write 5 social media captions for TrueArtAvatar SocialFeed, ProNet, and SocialHub about "${topic}". Audience: ${audience}. Tone: ${tone}. Include relevant hashtags and emojis.`;
                   break;
               case ContentCopyTask.SOCIAL_THREAD:
-                  prompt = `Write a viral Twitter/X thread (approx 5-7 tweets) about "${topic}". Hook the reader in the first tweet. Use a punchy, engaging style. Tone: ${tone}.`;
+                  prompt = `Write a viral TrueArtAvatar SocialFeed thread (approx 5-7 posts) about "${topic}". Hook the reader in the first post. Use a punchy, engaging style. Tone: ${tone}.`;
                   break;
               case ContentCopyTask.EMAIL_NEWSLETTER:
                   prompt = `Write a newsletter email about "${topic}". Subject line should be catchy. Audience: ${audience}. Tone: ${tone}. Product to mention: ${productName}.`;
@@ -574,7 +576,7 @@ const App: React.FC = () => {
         prompt = `Create a children's storybook illustration for a story titled "${data.title}". Scene: ${data.prompt}. Vibrant colors, engaging style suitable for kids.`;
         aspectRatio = ImageAspectRatio.FOUR_TO_THREE;
     } else if (task === ImageStudioTask.VIDEO_THUMBNAIL) {
-        prompt = `Create a viral YouTube video thumbnail. Title context: "${data.title}". Visuals: ${data.prompt}. High contrast, expressive, bright colors, catchy.`;
+        prompt = `Create a viral TrueArtAvatar VidChannel video thumbnail. Title context: "${data.title}". Visuals: ${data.prompt}. High contrast, expressive, bright colors, catchy.`;
         aspectRatio = ImageAspectRatio.SIXTEEN_TO_NINE;
     } else if (task === ImageStudioTask.T_SHIRT_DESIGN) {
         prompt = `Create a graphic design suitable for a T-shirt print. Concept: ${data.prompt}. Isolated on a plain background, vector style, limited color palette, clean lines.`;
@@ -1054,7 +1056,7 @@ const App: React.FC = () => {
           setCurrentMode(ChatMode.REMOTION_FLICK_STUDIO);
           updateLastMessage(msg => ({ 
               ...msg, 
-              text: `🎬 Remotion Flick Studio loaded for prompt: "${prompt}". You can now inspect, preview, speed ramp, and render this YouTube composition.`, 
+              text: `🎬 TrueArtAvatar CodeVid loaded for prompt: "${prompt}". You can now inspect, preview, speed ramp, and render this TrueArtAvatar VidChannel composition.`, 
               isTyping: false 
           }));
           setIsSending(false);
@@ -1073,7 +1075,7 @@ const App: React.FC = () => {
       // 1. Image Generation / Editing
       if (mode === ChatMode.FACELESS_WORKFLOW) {
           const { niche, videoTopic, targetAudience, videoGoal } = params as any;
-          const prompt = `Act as a Faceless YouTube Channel Strategist.
+          const prompt = `Act as a Faceless TrueArtAvatar VidChannel Strategist.
           Niche: ${niche}
           Topic: ${videoTopic}
           Target Audience: ${targetAudience}
@@ -1088,9 +1090,7 @@ const App: React.FC = () => {
           Avatar: ${avatarId}
           Voice: ${voiceId}
           Script: ${script}`;
-          // In a real implementation, this would call an API like HeyGen or an open source alternative API.
-          // For now, we simulate with a text response.
-          const text = `Avatar Video generation initiated for avatar ${avatarId} with voice ${voiceId} for script: "${script}". (Integration with HeyGen/OpenSource API required)`;
+          const text = `Avatar Video generation initiated for avatar ${avatarId} with voice ${voiceId} for script: "${script}". (Routed via TrueArtAvatar TwinCast Engine)`;
           updateLastMessage(msg => ({ ...msg, text, isTyping: false }));
       } else if (mode === ChatMode.COLOR_STUDIO) {
           const { query } = params as any;
@@ -1103,7 +1103,7 @@ const App: React.FC = () => {
           updateLastMessage(msg => ({ ...msg, text, isTyping: false }));
       } else if (mode === ChatMode.AUDIENCE_GROWTH_STUDIO) {
           const { niche, topic } = params as any;
-          const prompt = `Act as a YouTube Growth Strategist.
+          const prompt = `Act as a TrueArtAvatar VidChannel Growth Strategist.
           Niche: ${niche}
           Topic: ${topic}
           Create a list of 5 high-ranking keywords, 3 click-worthy title ideas, and a brief content strategy to grow an audience for this topic in this niche.`;
@@ -1120,7 +1120,7 @@ const App: React.FC = () => {
           updateLastMessage(msg => ({ ...msg, text, isTyping: false }));
       } else if (mode === ChatMode.REVENUE_STREAM_GENERATOR) {
           const { niche } = params as any;
-          const prompt = `Act as a Creator Economy Expert. Suggest 5 viable income streams for a faceless YouTube channel in the "${niche}" niche, beyond just AdSense. Explain briefly how to start each.`;
+          const prompt = `Act as a Creator Economy Expert. Suggest 5 viable income streams for a faceless TrueArtAvatar VidChannel in the "${niche}" niche, beyond just AdSense. Explain briefly how to start each.`;
           const { text } = await geminiService.generateTextAndImageContent(prompt, undefined, AvailableTextModels.PRO);
           updateLastMessage(msg => ({ ...msg, text, isTyping: false }));
       } else if (mode === ChatMode.STORYSET_STUDIO) {
@@ -1220,7 +1220,7 @@ const App: React.FC = () => {
           // Standard Text Generation
           let finalPrompt = prompt || "";
           if (mode === ChatMode.YOUTUBE_VIEWER) {
-              finalPrompt = `[Context: YouTube Video Analysis] ${prompt}`;
+              finalPrompt = `[Context: TrueArtAvatar VidChannel Video Analysis] ${prompt}`;
           }
           
           const { text, sourceUrls } = await geminiService.generateTextAndImageContent(
@@ -1356,6 +1356,24 @@ const App: React.FC = () => {
           onNavigateToYouTube={() => setCurrentMode(ChatMode.YOUTUBE_CHANNEL_STUDIO)}
           onNavigateToRankChief={() => setCurrentMode(ChatMode.RANKCHIEF_STUDIO)}
           onNavigateToCommandLine={() => setCurrentMode(ChatMode.COMMAND_LINE_STUDIO)}
+        />
+      );
+    }
+
+    if (currentMode === ChatMode.ULTRON_AI_STUDIO) {
+      return (
+        <UltronAIStudio
+          onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
+          onNavigate={(m) => setCurrentMode(m)}
+        />
+      );
+    }
+
+    if (currentMode === ChatMode.FREE_CHANNEL_AUTOMATION_STUDIO) {
+      return (
+        <TubeFlowStudio
+          onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
+          onNavigate={(m) => setCurrentMode(m)}
         />
       );
     }

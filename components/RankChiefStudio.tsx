@@ -60,7 +60,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
   const [activeTab, setActiveTab] = useState<RankChiefTab>('audit_engine');
 
   // Global Website Audit State
-  const [targetUrl, setTargetUrl] = useState<string>('https://rankchief.in');
+  const [targetUrl, setTargetUrl] = useState<string>('https://trueartavatar.app');
   const [isAuditing, setIsAuditing] = useState<boolean>(false);
   const [auditProgress, setAuditProgress] = useState<number>(100);
   const [auditStatusMsg, setAuditStatusMsg] = useState<string | null>(null);
@@ -122,7 +122,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
       status: 'passed',
       score: 98,
       details: '100% responsive fluid layout. Touch targets meet 48x48px minimum guidelines. Zero horizontal scroll overflow.',
-      recommendation: 'Fully compliant with Google Mobile-First Indexing.',
+      recommendation: 'Fully compliant with Search Engine Mobile-First Indexing.',
     },
     {
       id: 'aud-7',
@@ -145,10 +145,10 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
   ]);
 
   // On-Page Meta Tag Optimizer State
-  const [metaTitle, setMetaTitle] = useState<string>('RankChief • Premier Digital Marketing & SEO Growth Agency');
-  const [metaDescription, setMetaDescription] = useState<string>('Supercharge your search rankings, organic traffic, and conversion revenue with RankChief. Full-stack Technical SEO, Content Strategy, PPC & Authority Building.');
+  const [metaTitle, setMetaTitle] = useState<string>('TrueArtAvatar RankSEO • Digital Marketing & SEO Growth Suite');
+  const [metaDescription, setMetaDescription] = useState<string>('Supercharge your search rankings, organic traffic, and conversion revenue with TrueArtAvatar RankSEO. Full-stack Technical SEO, Content Strategy, PPC & Authority Building.');
   const [metaSlug, setMetaSlug] = useState<string>('services/seo-growth-optimization');
-  const [focusKeyword, setFocusKeyword] = useState<string>('Digital Marketing SEO Agency');
+  const [focusKeyword, setFocusKeyword] = useState<string>('Digital Marketing SEO Suite');
   const [schemaType, setSchemaType] = useState<'Organization' | 'LocalBusiness' | 'FAQPage' | 'Article' | 'Recipe'>('LocalBusiness');
 
   // Keyword Research & Rank Tracker State
@@ -175,7 +175,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
       serpFeatures: ['Site Links', 'Reviews Rating'],
     },
     {
-      keyword: 'youtube video seo optimization services',
+      keyword: 'video channel seo optimization services',
       volume: '18,200/mo',
       difficulty: 36,
       cpc: '$1.85',
@@ -185,7 +185,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
       serpFeatures: ['Video Carousel', 'Top Stories'],
     },
     {
-      keyword: 'local seo google business profile ranking',
+      keyword: 'local seo business profile ranking',
       volume: '22,400/mo',
       difficulty: 39,
       cpc: '$3.10',
@@ -195,7 +195,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
       serpFeatures: ['Local Pack Map', 'Knowledge Panel'],
     },
     {
-      keyword: 'faceless youtube video automation recipes',
+      keyword: 'faceless video automation recipes',
       volume: '27,500/mo',
       difficulty: 31,
       cpc: '$1.20',
@@ -226,37 +226,37 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
 
   const [backlinks, setBacklinks] = useState<BacklinkItem[]>([
     {
-      domain: 'techcrunch.com',
-      pageUrl: 'https://techcrunch.com/growth-marketing-tools-2026',
+      domain: 'techpress-editorial.org',
+      pageUrl: 'https://techpress-editorial.org/growth-marketing-tools-2026',
       da: 92,
-      anchorText: 'RankChief SEO Growth Suite',
+      anchorText: 'TrueArtAvatar RankSEO Growth Suite',
       type: 'Dofollow',
       spamScore: 1,
       firstSeen: '2025-11-12',
     },
     {
-      domain: 'hubspot.com',
-      pageUrl: 'https://blog.hubspot.com/marketing/organic-traffic-strategies',
+      domain: 'growthplaybook.io',
+      pageUrl: 'https://blog.growthplaybook.io/marketing/organic-traffic-strategies',
       da: 93,
-      anchorText: 'technical SEO agency',
+      anchorText: 'technical SEO platform',
       type: 'Dofollow',
       spamScore: 0,
       firstSeen: '2025-12-04',
     },
     {
-      domain: 'searchengineland.com',
-      pageUrl: 'https://searchengineland.com/local-seo-ranking-factors-india',
+      domain: 'searchjournal.net',
+      pageUrl: 'https://searchjournal.net/local-seo-ranking-factors',
       da: 89,
-      anchorText: 'Google business profile ranking',
+      anchorText: 'Local business profile ranking',
       type: 'Dofollow',
       spamScore: 1,
       firstSeen: '2026-01-18',
     },
     {
-      domain: 'medium.com',
-      pageUrl: 'https://medium.com/@marketingguru/viral-faceless-video-seo-hacks',
+      domain: 'creatorpress.blog',
+      pageUrl: 'https://creatorpress.blog/viral-faceless-video-seo-hacks',
       da: 95,
-      anchorText: 'Desi culinary shorts automation',
+      anchorText: 'Culinary shorts automation',
       type: 'Nofollow',
       spamScore: 2,
       firstSeen: '2026-02-01',
@@ -264,7 +264,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
   ]);
 
   // Local SEO State
-  const [businessName, setBusinessName] = useState<string>('RankChief Digital Marketing & SEO Agency');
+  const [businessName, setBusinessName] = useState<string>('TrueArtAvatar RankSEO Studio');
   const [businessAddress, setBusinessAddress] = useState<string>('Sector 62, Cyber Park, Noida, Uttar Pradesh 201309, India');
   const [businessPhone, setBusinessPhone] = useState<string>('+91 98765 43210');
   const [businessCategory, setBusinessCategory] = useState<string>('Marketing Agency / SEO Consultant');
@@ -301,7 +301,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
 
     setTimeout(() => {
       setAuditProgress(45);
-      setAuditStatusMsg('Executing Headless Chrome Lighthouse performance and Core Web Vitals audit...');
+      setAuditStatusMsg('Executing Headless Performance & Core Web Vitals audit...');
       setTimeout(() => {
         setAuditProgress(80);
         setAuditStatusMsg('Parsing DOM tree, Schema.org microdata, heading hierarchy, and robots.txt directives...');
@@ -355,10 +355,10 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
             },
           ],
           sameAs: [
-            'https://facebook.com/rankchief',
-            'https://twitter.com/rankchief',
-            'https://linkedin.com/company/rankchief',
-            'https://youtube.com/@rankchief',
+            'https://trueartavatar.app/social',
+            'https://trueartavatar.app/updates',
+            'https://trueartavatar.app/company',
+            'https://trueartavatar.app/video',
           ],
         },
         null,
@@ -372,10 +372,10 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
           mainEntity: [
             {
               '@type': 'Question',
-              name: 'How does RankChief improve search rankings?',
+              name: 'How does TrueArtAvatar RankSEO improve search rankings?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'RankChief combines technical SEO audits, semantic on-page optimization, high-authority backlink acquisition, and Core Web Vitals acceleration to rank for high-intent keywords.',
+                text: 'TrueArtAvatar RankSEO combines technical SEO audits, semantic on-page optimization, high-authority backlink acquisition, and Core Web Vitals acceleration to rank for high-intent keywords.',
               },
             },
             {
@@ -400,11 +400,11 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
           description: metaDescription,
           author: {
             '@type': 'Organization',
-            name: 'RankChief Editorial Team',
+            name: 'TrueArtAvatar RankSEO Editorial Team',
           },
           publisher: {
             '@type': 'Organization',
-            name: 'RankChief',
+            name: 'TrueArtAvatar RankSEO',
             logo: {
               '@type': 'ImageObject',
               url: `${targetUrl}/logo.png`,
@@ -450,14 +450,14 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-blue-400">
-                  TRUEARTAVATAR RANKCHIEF • DIGITAL MARKETING & SEO GROWTH SUITE
+                  TRUEARTAVATAR RANKSEO • DIGITAL MARKETING & SEO GROWTH SUITE
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-300 text-[10px] font-bold">
                   ENTERPRISE SEO & SERP TOOLKIT
                 </span>
               </div>
               <div className="text-sm font-bold text-white flex items-center gap-2">
-                <span>Technical Audit • On-Page • Keywords • Backlinks • Local SEO • YouTube & PPC</span>
+                <span>Technical Audit • On-Page • Keywords • Backlinks • Local SEO • Video & PPC</span>
               </div>
             </div>
           </div>
@@ -470,7 +470,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
               onClick={onNavigateToYouTube}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-red-500/60 text-xs font-semibold text-gray-300 hover:text-red-300 transition flex items-center gap-1.5"
             >
-              <span>🔴</span> YouTube Channel
+              <span>🔴</span> TrueArtAvatar VidChannel
             </button>
           )}
           {onNavigateToFacelessRecipe && (
@@ -478,7 +478,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
               onClick={onNavigateToFacelessRecipe}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-amber-500/60 text-xs font-semibold text-gray-300 hover:text-amber-300 transition flex items-center gap-1.5"
             >
-              <span>🥘</span> Faceless Recipe Studio
+              <span>🥘</span> TrueArtAvatar CulinaryFX
             </button>
           )}
           {onNavigateToCommandLine && (
@@ -486,7 +486,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
               onClick={onNavigateToCommandLine}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-cyan-500/60 text-xs font-semibold text-gray-300 hover:text-cyan-300 transition flex items-center gap-1.5"
             >
-              <span>💻</span> CLI Shell
+              <span>💻</span> TrueArtAvatar TermCLI
             </button>
           )}
         </div>
@@ -500,8 +500,8 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
             { id: 'onpage_content', label: '📝 On-Page & Schema Builder', badge: 'SERP Live' },
             { id: 'keyword_tracker', label: '📊 Keyword Research & SERP Ranks', badge: `${keywordsList.length} Ranked` },
             { id: 'backlinks_authority', label: '🔗 Backlinks & Domain Authority', badge: `DA ${domainAuthority}` },
-            { id: 'local_seo', label: '📍 Local SEO & Google Business', badge: 'Map 3-Pack' },
-            { id: 'youtube_seo', label: '🎬 YouTube Video & Shorts SEO', badge: 'High CTR' },
+            { id: 'local_seo', label: '📍 Local SEO & Map Pack', badge: 'Map 3-Pack' },
+            { id: 'youtube_seo', label: '🎬 Video Channel & Shorts SEO', badge: 'High CTR' },
             { id: 'ppc_roi', label: '💰 PPC Ads & ROAS Calculator', badge: `${calculatedRoas}x ROAS` },
             { id: 'client_reports', label: '📄 Client Audit PDF Generator', badge: 'White-Label' },
           ].map((tab) => (
@@ -541,7 +541,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="space-y-1 max-w-xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 font-mono text-xs font-bold border border-blue-500/30">
-                    <span>⚡ RANKCHIEF LIVE SITE CRAWLER & LIGHTHOUSE AUDITOR</span>
+                    <span>⚡ TRUEARTAVATAR RANKSEO LIVE SITE CRAWLER & PERFORMANCE AUDITOR</span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-white">
                     Full-Stack Technical SEO Health & Speed Audit
@@ -615,7 +615,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
               <div className="p-5 rounded-2xl bg-gray-900/60 border border-gray-800 space-y-2">
                 <div className="flex items-center justify-between text-xs text-gray-400">
                   <span>Indexed Pages</span>
-                  <span className="text-blue-400 font-bold">Google Validated</span>
+                  <span className="text-blue-400 font-bold">Search Validated</span>
                 </div>
                 <div className="text-2xl font-black text-white font-mono">142 Pages</div>
                 <div className="text-[11px] text-emerald-400 font-medium">0 Broken 404 Links</div>
@@ -637,7 +637,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
                 <span className="flex items-center gap-2">
                   <span>📋</span> Diagnostic Crawl Checklist ({auditItems.length} Factors Audited)
                 </span>
-                <span className="text-xs text-gray-400 font-normal">RankChief Algorithmic Inspector</span>
+                <span className="text-xs text-gray-400 font-normal">TrueArtAvatar RankSEO Algorithmic Inspector</span>
               </h3>
 
               <div className="space-y-3">
@@ -752,22 +752,22 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
                 </div>
               </div>
 
-              {/* Right: Live Google SERP Snippet Preview */}
+              {/* Right: Live Search SERP Snippet Preview */}
               <div className="rounded-2xl bg-gray-900/60 border border-gray-800 p-6 space-y-4">
                 <h3 className="text-sm font-bold text-white flex items-center justify-between">
                   <span className="flex items-center gap-2">
-                    <span>🌐</span> Real-Time Google SERP Snippet Preview
+                    <span>🌐</span> Real-Time Search SERP Snippet Preview
                   </span>
                   <span className="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold">
                     Desktop & Mobile
                   </span>
                 </h3>
 
-                {/* Google Search Result Box */}
+                {/* Search Result Box */}
                 <div className="p-5 rounded-2xl bg-black border border-gray-800 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <div className="w-4 h-4 rounded-full bg-blue-600 flex items-center justify-center text-[9px] font-bold text-white">
-                      R
+                      TA
                     </div>
                     <span className="text-[11px] text-gray-300 font-mono">{targetUrl} › {metaSlug}</span>
                   </div>
@@ -820,7 +820,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
                     <span>✨</span> Schema.org JSON-LD Structured Data Builder
                   </h3>
                   <p className="text-xs text-gray-400 mt-0.5">
-                    Generate rich snippets for Google Search (LocalBusiness, Organization, FAQPage, Article, Recipe).
+                    Generate rich snippets for Search Engine Results (LocalBusiness, Organization, FAQPage, Article, Recipe).
                   </p>
                 </div>
 
@@ -1116,7 +1116,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
                 <div className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex items-center justify-between">
                   <div>
                     <div className="text-xs font-bold text-emerald-300">NAP Consistency Score: {napConsistency}%</div>
-                    <div className="text-[11px] text-gray-400">Synced across Google Maps, Justdial, Bing Places, IndiaMart</div>
+                    <div className="text-[11px] text-gray-400">Synced across Regional Business Directories & Map Packs</div>
                   </div>
                   <span className="text-2xl">🗺️</span>
                 </div>
@@ -1125,7 +1125,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
               {/* Local 3-Pack SERP Simulator */}
               <div className="rounded-2xl bg-gray-900/60 border border-gray-800 p-6 space-y-4">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span>🗺️</span> Google Maps Local 3-Pack Preview
+                  <span>🗺️</span> Local Map 3-Pack Preview
                 </h3>
 
                 <div className="p-5 rounded-2xl bg-black border border-gray-800 space-y-3">
@@ -1156,7 +1156,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
         )}
 
         {/* ============================================================ */}
-        {/* TAB 6: YOUTUBE & VIDEO SEO SUITE */}
+        {/* TAB 6: VIDEO CHANNEL & SHORTS SEO SUITE */}
         {/* ============================================================ */}
         {activeTab === 'youtube_seo' && (
           <div className="max-w-7xl mx-auto space-y-6">
@@ -1164,7 +1164,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
               {/* Title & Tag Optimizer */}
               <div className="rounded-2xl bg-gray-900/60 border border-gray-800 p-6 space-y-4">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span>🎬</span> YouTube Video Title & High-CTR Hook Grader
+                  <span>🎬</span> Video Title & High-CTR Hook Grader
                 </h3>
 
                 <div>
@@ -1210,7 +1210,7 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
                 </div>
               </div>
 
-              {/* YouTube Shorts SEO Description */}
+              {/* Shorts SEO Description */}
               <div className="rounded-2xl bg-gray-900/60 border border-gray-800 p-6 space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -1226,20 +1226,20 @@ export const RankChiefStudio: React.FC<RankChiefStudioProps> = ({
 0:20 - 💨 Live Charcoal Dhungar Smoke Infusion
 0:26 - 🫓 Garlic Naan Dip & Final Plating
 
-Subscribe for daily viral Indian food recipes!
-#Shorts #IndianFood #CookingHacks #ButterChicken #StreetFood`}
+Subscribe for daily viral recipes!
+#Shorts #CulinaryFX #CookingHacks #ButterChicken #StreetFood`}
                     className="w-full bg-gray-950 border border-gray-800 rounded-xl p-3 text-xs text-gray-300 font-mono leading-relaxed"
                   />
                 </div>
 
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-gray-400">Optimized for YouTube Shorts Algorithm 2026</span>
+                  <span className="text-xs text-gray-400">Optimized for Short-Form Discovery 2026</span>
                   {onNavigateToYouTube && (
                     <button
                       onClick={onNavigateToYouTube}
                       className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition"
                     >
-                      Publish to YouTube Studio →
+                      Publish to TrueArtAvatar VidChannel →
                     </button>
                   )}
                 </div>
@@ -1369,7 +1369,7 @@ Subscribe for daily viral Indian food recipes!
 
                 <button
                   onClick={() => {
-                    const reportText = `# RANKCHIEF.IN SEO AUDIT & GROWTH REPORT
+                    const reportText = `# TRUEARTAVATAR RANKSEO AUDIT & GROWTH REPORT
 Target Domain: ${targetUrl}
 Generated: ${new Date().toLocaleDateString()}
 Overall SEO Health: ${healthScore}/100 (Grade A+)
@@ -1383,14 +1383,14 @@ Overall SEO Health: ${healthScore}/100 (Grade A+)
 ## TOP ACTIONABLE RECOMMENDATIONS
 1. Inject FAQPage & LocalBusiness Schema JSON-LD on high-intent service pages.
 2. Convert 3 legacy PNG hero images to WebP/AVIF to shave 400ms off mobile load.
-3. Accelerate backlink outreach for target keyword "technical seo audit agency".
-4. Scale 9:16 recipe shorts syndication to capture top 3 video carousels.
+3. Accelerate backlink outreach for target keyword "technical seo audit suite".
+4. Scale 9:16 shorts syndication to capture top 3 video carousels.
 
-Report generated by RankChief Growth Suite.`;
+Report generated by TrueArtAvatar RankSEO Growth Suite.`;
                     const element = document.createElement('a');
                     const file = new Blob([reportText], { type: 'text/markdown' });
                     element.href = URL.createObjectURL(file);
-                    element.download = `RankChief-SEO-Audit-${targetUrl.replace(/[^a-z0-9]/gi, '-')}.md`;
+                    element.download = `TrueArtAvatar-RankSEO-Audit-${targetUrl.replace(/[^a-z0-9]/gi, '-')}.md`;
                     element.click();
                   }}
                   className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-xs shadow-lg shadow-blue-500/30 hover:scale-105 transition flex items-center gap-2"
@@ -1404,7 +1404,7 @@ Report generated by RankChief Growth Suite.`;
               <div className="p-6 rounded-2xl bg-black border border-gray-800 font-mono text-xs text-gray-300 space-y-4">
                 <div className="border-b border-gray-800 pb-4 flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-bold text-blue-400">RANKCHIEF.IN EXECUTIVE AUDIT REPORT</h4>
+                    <h4 className="text-sm font-bold text-blue-400">TRUEARTAVATAR RANKSEO EXECUTIVE AUDIT REPORT</h4>
                     <p className="text-[11px] text-gray-500">Domain: {targetUrl} • Client Health Grade: A+</p>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 font-bold text-xs">
@@ -1431,7 +1431,7 @@ Report generated by RankChief Growth Suite.`;
                   <div className="font-bold text-gray-200">30-Day Growth Roadmap:</div>
                   <p>1. Technical: Resolve missing FAQPage schema and WebP image compression.</p>
                   <p>2. Content: Publish 4 high-authority pillar articles targeting "{keywordQuery || 'digital marketing services'}".</p>
-                  <p>3. Video SEO: Deploy automated 9:16 Shorts with timestamped chapters for YouTube SERP visibility.</p>
+                  <p>3. Video SEO: Deploy automated 9:16 Shorts with timestamped chapters for Video SERP visibility.</p>
                 </div>
               </div>
             </div>

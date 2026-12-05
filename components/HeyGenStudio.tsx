@@ -82,7 +82,7 @@ const HeyGenStudio: React.FC = () => {
   const [script, setScript] = useState('Welcome back creators! Today we are exploring how to automate high-converting video production in seconds with AI avatars.');
 
   return (
-    <StudioBase mode={ChatMode.HEYGEN_STUDIO} title="HeyGen AI Avatar Studio – 4K Digital Twins & Photorealistic Presenters">
+    <StudioBase mode={ChatMode.HEYGEN_STUDIO} title="TrueArtAvatar TwinCast – 4K Digital Twins & Photorealistic Presenters">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header Bar */}
@@ -93,7 +93,7 @@ const HeyGenStudio: React.FC = () => {
                 <span>Hyper-Realistic Lip Sync</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Bot className="text-blue-400 w-6 h-6" /> HeyGen AI Avatar Studio
+                <Bot className="text-blue-400 w-6 h-6" /> TrueArtAvatar TwinCast Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Produce studio-grade talking avatars, multilingual video presentations, and viral Shorts with pixel-perfect lip synchronization.
@@ -340,7 +340,7 @@ const HeyGenStudio: React.FC = () => {
                   disabled={loading || !script.trim()}
                   className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition disabled:opacity-50"
                 >
-                  <Sparkles size={16} /> {loading ? 'Synthesizing Avatar Video...' : 'Generate 4K HeyGen Video'}
+                  <Sparkles size={16} /> {loading ? 'Synthesizing Avatar Video...' : 'Generate 4K TwinCast Video'}
                 </button>
               </div>
             </div>

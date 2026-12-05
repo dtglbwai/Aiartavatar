@@ -10,16 +10,16 @@ const KlingMotionStudio: React.FC = () => {
     const result = await studioService.processRequest('KlingMotionStudio', 'Generate', { hasFile: !!file });
     setIsGenerating(false);
     if (result.success) {
-        alert('Kling Motion generation initiated!');
+        console.log('TrueArtAvatar KinMotion generation initiated!');
     } else {
-        alert(`Error: ${result.error}`);
+        console.warn(`Error: ${result.error}`);
     }
   };
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Kling Motion Control</h1>
-      <p className="mb-6 text-gray-600">Create smooth cinematic AI videos with advanced motion control.</p>
+      <h1 className="text-2xl font-bold mb-4">TrueArtAvatar KinMotion Control</h1>
+      <p className="mb-6 text-gray-400">Create smooth cinematic AI videos with advanced motion control.</p>
       
       <div className="p-4 border rounded shadow">
         <div className="mb-4">

@@ -71,7 +71,7 @@ export const AIFreeForeverPhotoEditor: React.FC = () => {
   const handleDownloadResult = () => {
     const link = document.createElement('a');
     link.href = selectedSample.processedUrl;
-    link.download = `aifreeforever-${activeTool}-${selectedSample.id}.png`;
+    link.download = `trueartavatar-photo-${activeTool}-${selectedSample.id}.png`;
     link.target = '_blank';
     link.click();
   };
@@ -107,7 +107,7 @@ export const AIFreeForeverPhotoEditor: React.FC = () => {
           { id: 'upscaler', label: 'AI Image Upscaler & Blurry Fixer', icon: <Maximize2 className="w-4 h-4" /> },
           { id: 'colorizer', label: 'Vintage B&W Colorizer', icon: <Palette className="w-4 h-4" /> },
           { id: 'sticker', label: 'Transparent Sticker Maker', icon: <Sticker className="w-4 h-4" /> },
-          { id: 'grok_edit', label: 'Grok Conversational Editor', icon: <Sparkles className="w-4 h-4" /> },
+          { id: 'grok_edit', label: 'TrueArtAvatar Conversational Editor', icon: <Sparkles className="w-4 h-4" /> },
         ].map((tool) => (
           <button
             key={tool.id}
@@ -180,7 +180,7 @@ export const AIFreeForeverPhotoEditor: React.FC = () => {
                 value={grokPrompt}
                 onChange={(e) => setGrokPrompt(e.target.value)}
                 rows={3}
-                placeholder="What changes would you like Grok Imagine to make?"
+                placeholder="What changes would you like TrueArtAvatar ImageAI to make?"
                 className="w-full p-2.5 bg-black/60 border border-gray-800 rounded-xl text-xs text-white resize-none"
               />
             </div>

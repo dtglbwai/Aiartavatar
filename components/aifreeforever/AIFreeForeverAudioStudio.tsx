@@ -33,7 +33,7 @@ const AI_VOICES: VoiceOption[] = [
 export const AIFreeForeverAudioStudio: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'tts' | 'stt'>('tts');
   const [selectedVoice, setSelectedVoice] = useState<VoiceOption>(AI_VOICES[0]);
-  const [ttsText, setTtsText] = useState('AIFreeForever provides unlimited, high-fidelity AI audio synthesis with zero sign-up or subscription barriers.');
+  const [ttsText, setTtsText] = useState('TrueArtAvatar VoxFree provides unlimited, high-fidelity AI audio synthesis with zero sign-up or subscription barriers.');
   const [speakingRate, setSpeakingRate] = useState(1.0);
   const [pitch, setPitch] = useState(1.0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -41,7 +41,7 @@ export const AIFreeForeverAudioStudio: React.FC = () => {
 
   // STT State
   const [isRecording, setIsRecording] = useState(false);
-  const [sttTranscript, setSttTranscript] = useState('Click "Start Voice Recording" to dictate text live using OpenAI Whisper speech recognition algorithms, or paste an audio sample.');
+  const [sttTranscript, setSttTranscript] = useState('Click "Start Voice Recording" to dictate text live using TrueArtAvatar Neural STT speech recognition algorithms, or paste an audio sample.');
   const recognitionRef = useRef<any>(null);
 
   // Audio Canvas Waveform
@@ -112,7 +112,7 @@ export const AIFreeForeverAudioStudio: React.FC = () => {
       if (voices.length > 0) {
         const matchingVoice = voices.find(v => 
           v.name.toLowerCase().includes(selectedVoice.name.toLowerCase()) ||
-          (selectedVoice.gender === 'Female' && (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Google US English')))
+          (selectedVoice.gender === 'Female' && (v.name.includes('Female') || v.name.includes('Samantha') || v.lang === 'en-US'))
         );
         if (matchingVoice) utterance.voice = matchingVoice;
       }
@@ -185,7 +185,7 @@ export const AIFreeForeverAudioStudio: React.FC = () => {
     setIsRecording(true);
     setSttTranscript('Listening through microphone... [Transcribing live audio]');
     setTimeout(() => {
-      setSttTranscript('This is a live transcription demonstration processed through OpenAI Whisper speech recognition. Audio fidelity is analyzed in real time with high syntactic precision.');
+      setSttTranscript('This is a live transcription demonstration processed through TrueArtAvatar Neural STT speech recognition. Audio fidelity is analyzed in real time with high syntactic precision.');
       setIsRecording(false);
     }, 3500);
   };
@@ -233,7 +233,7 @@ export const AIFreeForeverAudioStudio: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `aifreeforever-${selectedVoice.id}.wav`;
+    a.download = `trueartavatar-voxfree-${selectedVoice.id}.wav`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -245,10 +245,10 @@ export const AIFreeForeverAudioStudio: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 text-emerald-400 font-semibold text-xs uppercase tracking-wider">
             <Volume2 className="w-4 h-4" />
-            <span>AI Voice & Audio Studio • 100% Free Forever</span>
+            <span>TrueArtAvatar VoxFree Studio • 100% Free Forever</span>
           </div>
           <h2 className="text-xl font-bold text-white mt-1">
-            10 Flagship AI Voices Text-to-Speech & Whisper Transcription
+            10 Flagship AI Voices Text-to-Speech & Neural STT Transcription
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
             Featuring Bella, Adam, Nicole, Echo, Sarah, Onyx, Sky, Eric, Nova & Michael with zero usage limits or subscriptions.
@@ -284,7 +284,7 @@ export const AIFreeForeverAudioStudio: React.FC = () => {
           }`}
         >
           <Mic className="w-4 h-4" />
-          <span>Whisper Speech-to-Text Dictation</span>
+          <span>TrueArtAvatar Speech-to-Text Dictation</span>
         </button>
       </div>
 
@@ -444,7 +444,7 @@ export const AIFreeForeverAudioStudio: React.FC = () => {
           <div className="bg-gray-900/90 border border-gray-800 rounded-2xl p-5 space-y-4 shadow-xl flex flex-col justify-between">
             <div>
               <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block mb-2">
-                OpenAI Whisper Voice Transcription
+                TrueArtAvatar Neural STT Voice Transcription
               </label>
               <p className="text-xs text-gray-400 mb-4 leading-relaxed">
                 Record your voice directly through the microphone. Our system converts speech into punctuation-accurate formatted text in real time.

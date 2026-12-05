@@ -7,7 +7,7 @@ const UizardStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.UIZARD_STUDIO} title="Uizard Design Studio">
+    <StudioBase mode={ChatMode.UIZARD_STUDIO} title="TrueArtAvatar UIProto Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

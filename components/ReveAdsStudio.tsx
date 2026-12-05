@@ -8,7 +8,7 @@ const ReveAdsStudio: React.FC = () => {
   const [aspectRatio, setAspectRatio] = useState('1:1');
 
   return (
-    <StudioBase mode={ChatMode.REVE_ADS_STUDIO} title="Reve AI Ads Studio" requiredApis={['reve']}>
+    <StudioBase mode={ChatMode.REVE_ADS_STUDIO} title="TrueArtAvatar AdGenFX Studio" requiredApis={['reve']}>
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

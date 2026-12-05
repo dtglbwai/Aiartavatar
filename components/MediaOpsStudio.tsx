@@ -37,7 +37,7 @@ export type MediaOpsTab =
 
 export interface WireItem {
   id: string;
-  source: 'Reuters' | 'AP News' | 'Bloomberg' | 'TechWire' | 'Local Wire';
+  source: 'GlobalWire' | 'DeskWire' | 'MarketWire' | 'TechWire' | 'Local Wire';
   headline: string;
   timeAgo: string;
   velocity: number; // percentage spike
@@ -93,6 +93,7 @@ export default function MediaOpsStudio({ onBack }: { onBack?: () => void }) {
   const [studioClock, setStudioClock] = useState<string>('');
   const [utcClock, setUtcClock] = useState<string>('');
   const [isCopied, setIsCopied] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   // Live Studio OnAir states
   const [activeVideoFeed, setActiveVideoFeed] = useState<'cam1' | 'cam2' | 'guest' | 'vt' | 'graphics'>('cam1');
@@ -181,7 +182,7 @@ export default function MediaOpsStudio({ onBack }: { onBack?: () => void }) {
   const [wireFeed, setWireFeed] = useState<WireItem[]>([
     {
       id: 'wire-1',
-      source: 'Reuters',
+      source: 'GlobalWire',
       headline: 'Geneva delegates conclude landmark multinational compute governance talks',
       timeAgo: '4m ago',
       velocity: 94,
@@ -192,7 +193,7 @@ export default function MediaOpsStudio({ onBack }: { onBack?: () => void }) {
     },
     {
       id: 'wire-2',
-      source: 'Bloomberg',
+      source: 'MarketWire',
       headline: 'Semiconductor equities rally following multilateral export clarification',
       timeAgo: '12m ago',
       velocity: 82,
@@ -214,7 +215,7 @@ export default function MediaOpsStudio({ onBack }: { onBack?: () => void }) {
     },
     {
       id: 'wire-4',
-      source: 'AP News',
+      source: 'DeskWire',
       headline: 'Energy grid operators welcome nuclear-compute co-location guidelines',
       timeAgo: '31m ago',
       velocity: 64,
@@ -244,7 +245,7 @@ export default function MediaOpsStudio({ onBack }: { onBack?: () => void }) {
       webArticle: 'GENEVA — In an unprecedented convergence of global superpowers, the 2026 International Treaty on Advanced Compute and Resilient Infrastructure was signed this evening at the Palais des Nations...',
     },
     durationSec: 184,
-    channels: ['TrueArtAvatar TV', 'YouTube Live', 'X Video', 'LinkedIn Live'],
+    channels: ['TrueArtAvatar TV', 'TrueArtAvatar VidChannel Live', 'TrueArtAvatar SocialFeed', 'TrueArtAvatar ProNet Live'],
     complianceCleared: true,
     legalSignOff: 'Approved by Legal Council (Ref #LGL-9921)',
     factCheckScore: 98,
@@ -375,8 +376,8 @@ Tone requested: ${flowXTone}.
 Output JSON format with:
 1. headlines: array of 5 distinct newsroom headlines (Hard Lead, Curiosity Hook, SEO Lead, Short TV Ticker, Digital Feature)
 2. tvScript: complete broadcast studio read with [CAM 1], [CAM 2], [LOWER THIRD], and talent cues.
-3. socialX: tweet/thread lead with hashtags.
-4. youtubeTitle: high CTR YouTube video title.
+3. socialX: short social feed post/thread lead with hashtags.
+4. youtubeTitle: high CTR VidChannel video title.
 5. tiktokHook: 40-word vertical short script hook.`;
 
         const res = await ai.models.generateContent({
@@ -803,6 +804,12 @@ Output JSON format with:
 
       {/* --- MAIN CONTENT AREA --- */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+        {statusMessage && (
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-xs font-mono">
+            <span>{statusMessage}</span>
+            <button onClick={() => setStatusMessage(null)} className="text-emerald-300 hover:text-white font-bold">Dismiss</button>
+          </div>
+        )}
         
         {/* ============================================================== */}
         {/* MODULE 1: SHOW RADAR (News Discovery & Competitive Radar)     */}
@@ -861,7 +868,7 @@ Output JSON format with:
               <div className="bg-[#120B1E] border border-white/10 rounded-xl p-4">
                 <div className="text-xs text-slate-400 font-mono">VERIFIED WIRE STREAMS</div>
                 <div className="text-2xl font-bold text-white mt-1">28 Active</div>
-                <div className="text-xs text-slate-500 mt-1">Reuters, AP, Bloomberg, TechWire</div>
+                <div className="text-xs text-slate-500 mt-1">GlobalWire, DeskWire, MarketWire, TechWire</div>
               </div>
 
               <div className="bg-[#120B1E] border border-white/10 rounded-xl p-4">
@@ -989,7 +996,7 @@ Output JSON format with:
                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
                     <div>
                       <div className="font-semibold text-white">FEED C • New York Financial Floor</div>
-                      <div className="text-slate-400 font-mono text-[11px]">RTMP Pull: cdn.nasdaq.internal/feed</div>
+                      <div className="text-slate-400 font-mono text-[11px]">RTMP Pull: cdn.marketwire.internal/feed</div>
                     </div>
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                   </div>
@@ -1025,7 +1032,7 @@ Output JSON format with:
                 </div>
 
                 <div className="text-[11px] text-slate-400 bg-white/5 p-3 rounded-xl">
-                  Automated Intake Operations: Proxy video generation (720p H.264), loudness normalization (-14 LUFS), Whisper speech-to-text transcript, deepfake detection pass.
+                  Automated Intake Operations: Proxy video generation (720p H.264), loudness normalization (-14 LUFS), TrueArtAvatar Speech-to-Text transcript, authenticity check pass.
                 </div>
               </div>
 
@@ -1249,10 +1256,10 @@ Output JSON format with:
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                {/* Platform: X / Twitter */}
+                {/* Platform: TrueArtAvatar SocialFeed */}
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
                   <div className="flex items-center justify-between font-mono text-slate-400">
-                    <span className="font-bold text-white">X / Twitter</span>
+                    <span className="font-bold text-white">TrueArtAvatar SocialFeed</span>
                     <span>234 / 280 chars</span>
                   </div>
                   <p className="text-slate-300">{activePackage.socialCopy.x}</p>
@@ -1260,14 +1267,14 @@ Output JSON format with:
                     onClick={() => copyToClipboard(activePackage.socialCopy.x, 'x')}
                     className="text-[11px] text-rose-400 hover:text-rose-300 font-medium flex items-center gap-1"
                   >
-                    Copy Tweet Copy
+                    Copy Feed Copy
                   </button>
                 </div>
 
-                {/* Platform: YouTube */}
+                {/* Platform: TrueArtAvatar VidChannel */}
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
                   <div className="flex items-center justify-between font-mono text-slate-400">
-                    <span className="font-bold text-white">YouTube Broadcast</span>
+                    <span className="font-bold text-white">TrueArtAvatar VidChannel</span>
                     <span>Optimized Title</span>
                   </div>
                   <p className="text-slate-300">{activePackage.socialCopy.youtube}</p>
@@ -1275,14 +1282,14 @@ Output JSON format with:
                     onClick={() => copyToClipboard(activePackage.socialCopy.youtube, 'yt')}
                     className="text-[11px] text-rose-400 hover:text-rose-300 font-medium flex items-center gap-1"
                   >
-                    Copy YouTube Title
+                    Copy VidChannel Title
                   </button>
                 </div>
 
-                {/* Platform: TikTok / Reels */}
+                {/* Platform: TrueArtAvatar Vertical Shorts */}
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
                   <div className="flex items-center justify-between font-mono text-slate-400">
-                    <span className="font-bold text-white">Shorts & TikTok</span>
+                    <span className="font-bold text-white">TrueArtAvatar Vertical Shorts</span>
                     <span>Hook & Visuals</span>
                   </div>
                   <p className="text-slate-300">{activePackage.socialCopy.tiktok}</p>
@@ -1294,10 +1301,10 @@ Output JSON format with:
                   </button>
                 </div>
 
-                {/* Platform: LinkedIn / Web CMS */}
+                {/* Platform: TrueArtAvatar ProNet / Web CMS */}
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
                   <div className="flex items-center justify-between font-mono text-slate-400">
-                    <span className="font-bold text-white">LinkedIn Executive</span>
+                    <span className="font-bold text-white">TrueArtAvatar ProNet</span>
                     <span>Policy Analysis</span>
                   </div>
                   <p className="text-slate-300">{activePackage.socialCopy.linkedin}</p>
@@ -2185,21 +2192,21 @@ Output JSON format with:
                     icon: '📡',
                   },
                   {
-                    name: 'YouTube Special Report (Live / VOD)',
+                    name: 'TrueArtAvatar VidChannel Special Report (Live / VOD)',
                     format: '4K UltraHD / Rec.709 with Chapters',
                     status: 'Ready to Stream',
                     sched: 'Tonight, 19:00 CET',
                     icon: '▶️',
                   },
                   {
-                    name: 'X / Twitter Breaking Feed',
+                    name: 'TrueArtAvatar SocialFeed Breaking Desk',
                     format: 'Video Thread + Fast Native Video',
                     status: 'Ready to Post',
                     sched: 'Instant Dispatch',
-                    icon: '🐦',
+                    icon: '📰',
                   },
                   {
-                    name: 'Instagram Reels & TikTok Shorts',
+                    name: 'TrueArtAvatar Vertical Shorts & Reels',
                     format: '9:16 Vertical Video + Burned-in Captions',
                     status: 'Optimized',
                     sched: 'Scheduled (Prime 20:00)',
@@ -2233,7 +2240,7 @@ Output JSON format with:
                       </span>
                       <button
                         onClick={() => {
-                          alert(`Publish command sent to ${dest.name}!`);
+                          setStatusMessage(`Publish command dispatched to ${dest.name}.`);
                         }}
                         className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs flex items-center gap-1 shadow"
                       >
@@ -2321,7 +2328,7 @@ Output JSON format with:
 
                   <div className="pt-2 border-t border-white/5 flex items-center gap-2">
                     <button
-                      onClick={() => alert(`Downloading asset ${asset.id} in full quality...`)}
+                      onClick={() => setStatusMessage(`Master asset ${asset.id} (${asset.type}) queued for download.`)}
                       className="flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium flex items-center justify-center gap-1.5 transition-all"
                     >
                       <Download className="w-3.5 h-3.5" />

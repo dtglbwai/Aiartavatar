@@ -15,7 +15,7 @@ const AvatarVideoStudio: React.FC<AvatarVideoStudioProps> = ({ onGenerate, isSen
 
     return (
         <div className="p-6 bg-gray-800 rounded-lg text-white">
-            <h2 className="text-2xl font-bold mb-4">Avatar Video Studio</h2>
+            <h2 className="text-2xl font-bold mb-4">TrueArtAvatar AvatarVid Studio</h2>
             <div className="space-y-4">
                 <div>
                     <label className="block text-sm font-medium mb-1">Avatar ID</label>
@@ -51,10 +51,8 @@ const AvatarVideoStudio: React.FC<AvatarVideoStudioProps> = ({ onGenerate, isSen
                 >
                     {isSending ? 'Generating Video...' : 'Generate Avatar Video'}
                 </button>
-                <div className="text-center text-sm mt-4">
-                    <a href="https://app.notion.com/p/LongCat-Video-Avatar-1-5-The-Free-Open-Source-HeyGen-Alternative-39a13313097a811faab5dee5cde98d06" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
-                        ✅ Full Guide: Free Open Source HeyGen Alternative
-                    </a>
+                <div className="text-center text-sm mt-4 text-emerald-400 font-medium">
+                    ✅ Powered by TrueArtAvatar AvatarVid Synthesis Engine
                 </div>
             </div>
         </div>

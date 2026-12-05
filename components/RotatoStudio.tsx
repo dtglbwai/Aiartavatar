@@ -13,7 +13,7 @@ const RotatoStudio: React.FC<RotatoStudioProps> = ({ onGenerate, isSending }) =>
 
   return (
     <div className="flex flex-col h-full bg-gray-900 text-white p-4">
-      <h2 className="text-2xl font-bold mb-4">Rotato Studio</h2>
+      <h2 className="text-2xl font-bold mb-4">TrueArtAvatar Mockup3D Studio</h2>
       
       <div className="flex-1 bg-gray-800 rounded-lg overflow-hidden relative">
         <Canvas shadows camera={{ position: [0, 0, 5], fov: 50 }}>
@@ -32,8 +32,8 @@ const RotatoStudio: React.FC<RotatoStudioProps> = ({ onGenerate, isSending }) =>
       <div className="mt-4 p-4 bg-gray-800 rounded-lg">
         <label className="block mb-2">Device</label>
         <select value={device} onChange={e => setDevice(e.target.value)} className="w-full p-2 bg-gray-700 rounded mb-4">
-          <option value="iphone">iPhone</option>
-          <option value="macbook">MacBook</option>
+          <option value="iphone">TrueArtAvatar Mobile Frame</option>
+          <option value="macbook">TrueArtAvatar Desktop Frame</option>
         </select>
         
         <label className="block mb-2">Rotation</label>

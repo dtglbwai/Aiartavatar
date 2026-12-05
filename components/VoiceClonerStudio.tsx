@@ -98,9 +98,9 @@ export const VoiceClonerStudio: React.FC = () => {
             <Mic className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-white">Neural Voice Profile & TTS Studio</h1>
+            <h1 className="text-xl font-black text-white">TrueArtAvatar VoiceClone & TTS Studio</h1>
             <p className="text-xs text-slate-400">
-              Analyze reference speaker audio with Gemini multimodal acoustic profiling and synthesize real speech via Gemini TTS.
+              Analyze reference speaker audio with TrueArtAvatar multimodal acoustic profiling and synthesize real speech via TrueArtAvatar Neural Audio.
             </p>
           </div>
         </header>

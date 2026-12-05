@@ -17,7 +17,7 @@ const PhotoroomStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.PHOTOROOM_STUDIO} title="Photo Room Studio">
+    <StudioBase mode={ChatMode.PHOTOROOM_STUDIO} title="TrueArtAvatar CutoutPro Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <button 

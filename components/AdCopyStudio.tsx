@@ -7,7 +7,7 @@ const AdCopyStudio: React.FC = () => {
   const [product, setProduct] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.AD_COPY_STUDIO} title="Ad Copy Generator">
+    <StudioBase mode={ChatMode.AD_COPY_STUDIO} title="TrueArtAvatar AdCopy Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

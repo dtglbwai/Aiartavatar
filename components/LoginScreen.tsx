@@ -59,12 +59,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
         </div>
 
         <div className="mt-6 pt-4 border-t border-gray-800 text-[11px] font-mono text-gray-400 space-y-0.5">
-          <div>Ownership ID: <span className="text-gray-200 font-semibold">SGSR14061977820DLVR</span></div>
-          <div>
-            <a href="mailto:dtglbw@gmail.com" className="text-blue-400 hover:underline">
-              dtglbw@gmail.com
-            </a>
-          </div>
+          <div>System ID: <span className="text-gray-200 font-semibold">TRUEART-PROD-2026</span></div>
         </div>
       </div>
     </div>

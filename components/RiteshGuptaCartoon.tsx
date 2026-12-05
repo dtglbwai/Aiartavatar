@@ -21,7 +21,7 @@ const RiteshGuptaCartoon: React.FC<RiteshGuptaCartoonProps> = ({ onGenerate }) =
       <div className="w-full max-w-2xl bg-gray-900/50 p-6 rounded-2xl shadow-lg border border-gray-700/50">
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-white">Ritesh Gupta Cartoon Generator</h1>
-          <p className="text-md text-gray-400 mt-2">Create a fun cartoon for a Facebook post!</p>
+          <p className="text-md text-gray-400 mt-2">Create a fun cartoon for a social post!</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

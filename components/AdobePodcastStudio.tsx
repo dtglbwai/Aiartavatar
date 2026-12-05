@@ -245,7 +245,7 @@ const AdobePodcastStudio: React.FC = () => {
           <Mic className="w-5 h-5 text-cyan-300" />
         </div>
         <div>
-          <h2 className="text-xl font-black text-white">Voice Polish & De-Echo Studio</h2>
+          <h2 className="text-xl font-black text-white">TrueArtAvatar PodClean Studio</h2>
           <p className="text-xs text-slate-400">
             Real Web Audio speech enhancement DSP: de-rumble high-pass, boxiness cut, presence EQ, de-esser, downward de-echo gate, and broadcast compression.
           </p>
@@ -385,7 +385,7 @@ const AdobePodcastStudio: React.FC = () => {
 
       {aiReport && (
         <div className="bg-[#0d1122] p-4 rounded-xl border border-purple-500/30 space-y-1.5">
-          <div className="text-xs font-bold text-purple-300">Gemini Acoustic Engineering Report</div>
+          <div className="text-xs font-bold text-purple-300">TrueArtAvatar PodClean Acoustic Report</div>
           <div className="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">{aiReport}</div>
         </div>
       )}

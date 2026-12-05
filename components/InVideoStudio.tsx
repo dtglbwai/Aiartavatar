@@ -7,13 +7,13 @@ import {
 } from 'lucide-react';
 
 const WORKFLOW_TYPES = [
-  { id: 'youtube_explainer', name: 'YouTube Long Explainer', icon: Tv, desc: 'Structured 5-10 min documentary video with automatic chapter B-Roll.' },
-  { id: 'viral_short', name: 'TikTok / Shorts / Reels', icon: Film, desc: 'High-pacing 9:16 vertical video with kinetic captions & hook.' },
-  { id: 'script_to_video', name: 'Script-to-Video Generator', icon: Type, desc: 'Paste your raw text and let InVideo auto-select stock clips & music.' }
+  { id: 'youtube_explainer', name: 'Long-Form Explainer', icon: Tv, desc: 'Structured 5-10 min documentary video with automatic chapter B-Roll.' },
+  { id: 'viral_short', name: 'Vertical 9:16 Reels & Shorts', icon: Film, desc: 'High-pacing 9:16 vertical video with kinetic captions & hook.' },
+  { id: 'script_to_video', name: 'Script-to-Video Generator', icon: Type, desc: 'Paste your raw text and let TrueArtAvatar ScriptVid auto-select stock clips & music.' }
 ];
 
 const CAPTION_STYLES = [
-  { id: 'hormozi', name: '🔥 Hormozi Viral Yellow/Green', preview: 'bg-yellow-400 text-black font-black' },
+  { id: 'hormozi', name: '🔥 Bold Viral Yellow/Green', preview: 'bg-yellow-400 text-black font-black' },
   { id: 'cinematic_minimal', name: '🎬 Clean Cinematic White Box', preview: 'bg-black/80 text-white font-medium' },
   { id: 'neon_gradient', name: '✨ Neon Cyan & Purple Glow', preview: 'bg-gradient-to-r from-cyan-400 to-pink-500 text-black font-bold' }
 ];
@@ -28,7 +28,7 @@ const InVideoStudio: React.FC = () => {
   const [targetAudience, setTargetAudience] = useState('Content Creators & Tech Enthusiasts');
 
   return (
-    <StudioBase mode={ChatMode.INVIDEO_STUDIO} title="InVideo AI – Automated Text-to-Video & Faceless Engine">
+    <StudioBase mode={ChatMode.INVIDEO_STUDIO} title="TrueArtAvatar ScriptVid Studio">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header */}
@@ -39,14 +39,14 @@ const InVideoStudio: React.FC = () => {
                 <span>Full Faceless Video Engine</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Film className="text-emerald-400 w-6 h-6" /> InVideo AI Copilot Studio
+                <Film className="text-emerald-400 w-6 h-6" /> TrueArtAvatar ScriptVid Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Transform any prompt into a complete published video with auto-generated scripts, matching 4K stock B-roll, realistic voiceovers, and subtitles.
               </p>
             </div>
             <div className="flex items-center gap-2 bg-black/40 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs text-emerald-300">
-              <CheckCircle className="w-4 h-4 text-emerald-400" /> iStock & Storyblocks Integrated
+              <CheckCircle className="w-4 h-4 text-emerald-400" /> TrueArtAvatar Stock & B-Roll Integrated
             </div>
           </div>
 
@@ -92,7 +92,7 @@ const InVideoStudio: React.FC = () => {
                 <textarea
                   value={topic}
                   onChange={e => setTopic(e.target.value)}
-                  placeholder="Describe what your video should be about (e.g. 'Create a high retention YouTube short about how dopamine detox can double productivity...')"
+                  placeholder="Describe what your video should be about (e.g. 'Create a high retention vertical short about how focus rituals double productivity...')"
                   className="w-full h-32 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs p-3 focus:outline-none focus:border-emerald-500 resize-none custom-scrollbar placeholder-gray-500"
                 />
 
@@ -105,7 +105,7 @@ const InVideoStudio: React.FC = () => {
                       className="w-full bg-gray-800 border border-gray-700 rounded-xl p-2.5 text-white focus:outline-none focus:border-emerald-500"
                     >
                       <option value="Energetic & Engaging">🔥 Energetic & High-Retention Hook</option>
-                      <option value="Authoritative Documentary">🎙️ Authoritative BBC/Vox Documentary</option>
+                      <option value="Authoritative Documentary">🎙️ Authoritative Editorial Documentary</option>
                       <option value="Humorous & Casual">😂 Casual, Witty & Humorous</option>
                       <option value="Emotional & Inspiring">✨ Cinematic, Emotional & Inspiring</option>
                     </select>
@@ -198,7 +198,7 @@ const InVideoStudio: React.FC = () => {
                   disabled={loading || !topic.trim()}
                   className="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition disabled:opacity-50"
                 >
-                  <Sparkles size={16} /> {loading ? 'Compiling InVideo Project...' : 'Generate Full AI Video'}
+                  <Sparkles size={16} /> {loading ? 'Compiling TrueArtAvatar ScriptVid Project...' : 'Generate Full AI Video'}
                 </button>
               </div>
             </div>

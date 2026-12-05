@@ -63,7 +63,7 @@ const FEATURED_VIDEOS: CuratedVideo[] = [
     id: 'vid-3',
     youtubeId: 'bJ0f_p-yK8U',
     title: 'How The Best Creators Master Storytelling & Retention',
-    channel: 'Creator Masterclass',
+    channel: 'TrueArtAvatar Creator Academy',
     channelSubs: '2.45M Subscribers',
     views: '2,150,000',
     likes: '145,000',
@@ -71,7 +71,7 @@ const FEATURED_VIDEOS: CuratedVideo[] = [
     duration: '18:50',
     category: 'Creator Strategy',
     thumbnail: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&auto=format&fit=crop&q=80',
-    description: 'Reverse engineering YouTube retention graphs: opening 5-second curiosity hooks, open loops, pace acceleration, and algorithmic distribution.',
+    description: 'Reverse engineering TrueArtAvatar VidChannel retention graphs: opening 5-second curiosity hooks, open loops, pace acceleration, and algorithmic distribution.',
   },
 ];
 
@@ -171,7 +171,7 @@ Result: PASS (CTR Potential Score: 94/100)`,
   const [pipelineProgress, setPipelineProgress] = useState<number>(100);
   const [pipelineStep, setPipelineStep] = useState<string>('Idle • All Skills Ready');
   const [pipelineLogs, setPipelineLogs] = useState<string[]>([
-    '[Agent Init] YouTube Agent Skills Engine v2.4 initialized with LangChain & CrewAI orchestration.',
+    '[Agent Init] TrueArtAvatar VideoAgent Skills Engine v2.4 initialized with TrueArtAvatar AgentEngine orchestration.',
     '[Ingestion] Loaded video metadata: "Building Production Autonomous AI Agents with Tool Calling".',
     '[Captions] Timed transcript parsed (342 speech events across 2 speakers).',
     '[Segmentation] 6 high-retention chapters identified with average retention index of 91.4%.',
@@ -184,13 +184,14 @@ Result: PASS (CTR Potential Score: 94/100)`,
   // Search filter inside transcript
   const [transcriptSearch, setTranscriptSearch] = useState<string>('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [statusBanner, setStatusBanner] = useState<string | null>(null);
 
   // Q&A Agent interaction
   const [qaInput, setQaInput] = useState<string>('');
   const [qaMessages, setQaMessages] = useState<Array<{ sender: 'user' | 'agent'; text: string; timestamp?: string }>>([
     {
       sender: 'agent',
-      text: 'Hello! I am your YouTube Agent. I have fully indexed this entire video, including its timestamps, speaker statements, and core takeaways. Ask me anything about the content, or request specific quotes!',
+      text: 'Hello! I am your TrueArtAvatar VideoAgent. I have fully indexed this entire video, including its timestamps, speaker statements, and core takeaways. Ask me anything about the content, or request specific quotes!',
     },
     {
       sender: 'user',
@@ -198,7 +199,7 @@ Result: PASS (CTR Potential Score: 94/100)`,
     },
     {
       sender: 'agent',
-      text: 'At [08:35], the speaker emphasizes that production agents should strictly use externalized, append-only SQLite or Postgres state persistence rather than in-memory context windows, ensuring reliable resumption after API timeouts.',
+      text: 'At [08:35], the speaker emphasizes that production agents should strictly use externalized, append-only TrueArtAvatar EventStore or SQL state persistence rather than in-memory context windows, ensuring reliable resumption after API timeouts.',
       timestamp: '08:35',
     },
   ]);
@@ -245,7 +246,7 @@ Result: PASS (CTR Potential Score: 94/100)`,
       rationale: 'Contrarian statement that challenges common developer habit, high emotional resonance, strong punchy pacing.',
       scriptExcerpt: 'You need append-only durable event stores. If your agent crashes at step 14, you should resume from step 14 without paying token costs for steps 1 through 13 all over again.',
       framingStyle: 'Dynamic 9:16 Face Centering with fast zoom cuts on key punchlines.',
-      captionPreset: 'Alex Hormozi Yellow / Red Bold with 2-word burst animations.',
+      captionPreset: 'TrueArtAvatar Bold Yellow / Red with 2-word burst animations.',
       bRollPrompt: 'Animated database crash graphic turning into clean green checkmark flowchart.',
     },
     {
@@ -255,9 +256,9 @@ Result: PASS (CTR Potential Score: 94/100)`,
       duration: '48s',
       viralScore: 93,
       rationale: 'Curiosity gap hook, specifies exact failure percentage (20%), gives immediate solution.',
-      scriptExcerpt: 'It is not the model intelligence—it is the schema! When an LLM misses a comma in JSON, standard code breaks. Adding automatic Zod retries took our reliability to 99.7%.',
+      scriptExcerpt: 'It is not the model intelligence—it is the schema! When an LLM misses a comma in JSON, standard code breaks. Adding automatic schema retries took our reliability to 99.7%.',
       framingStyle: 'Split screen: Top 50% speaker face, Bottom 50% live code terminal error.',
-      captionPreset: 'MrBeast White Bold with animated yellow highlight outline.',
+      captionPreset: 'TrueArtAvatar Impact White Bold with animated yellow highlight outline.',
       bRollPrompt: 'Cinematic code editor zooming in on red syntax squiggles.',
     },
     {
@@ -269,7 +270,7 @@ Result: PASS (CTR Potential Score: 94/100)`,
       rationale: 'Actionable rule of thumb, counter-intuitive recommendation that sparks debate in comments.',
       scriptExcerpt: 'When you give an agent 20 tools, its decision space explodes. Decompose it into 5 specialized workers with 2-3 tools each, and accuracy skyrockets.',
       framingStyle: '9:16 Minimalist cinematic framing with blurred background.',
-      captionPreset: 'Clean Modern Helvetica Neue with smooth sliding transitions.',
+      captionPreset: 'TrueArtAvatar Clean Sans with smooth sliding transitions.',
       bRollPrompt: 'Futuristic robotic arm choosing between tools on a high-tech assembly line.',
     },
   ], []);
@@ -330,8 +331,8 @@ Result: PASS (CTR Potential Score: 94/100)`,
     const newVideo: CuratedVideo = {
       id: `custom-${Date.now()}`,
       youtubeId: extractedId,
-      title: `Analyzed YouTube Video (${extractedId})`,
-      channel: 'Verified YouTube Creator',
+      title: `Analyzed VidChannel Video (${extractedId})`,
+      channel: 'Verified TrueArtAvatar Creator',
       channelSubs: '500K Subscribers',
       views: '320,000',
       likes: '18,500',
@@ -339,7 +340,7 @@ Result: PASS (CTR Potential Score: 94/100)`,
       duration: '22:15',
       category: 'Science & Technology',
       thumbnail: `https://img.youtube.com/vi/${extractedId}/hqdefault.jpg`,
-      description: 'Ingested by autonomous YouTube Agent Skills engine from public URL.',
+      description: 'Ingested by autonomous TrueArtAvatar VideoAgent Skills engine from video URL.',
     };
 
     setActiveVideo(newVideo);
@@ -411,11 +412,11 @@ Result: PASS (CTR Potential Score: 94/100)`,
 
   // Generate complete Markdown report
   const generateMarkdownReport = () => {
-    return `# YouTube Agent Skills Intelligence Report
+    return `# TrueArtAvatar VideoAgent Intelligence Report
 **Video Title:** ${activeVideo.title}
 **Channel:** ${activeVideo.channel} (${activeVideo.channelSubs})
 **Duration:** ${activeVideo.duration} | **Views:** ${activeVideo.views} | **Likes:** ${activeVideo.likes}
-**Source URL:** https://www.youtube.com/watch?v=${activeVideo.youtubeId}
+**Video ID:** ${activeVideo.youtubeId}
 
 ---
 
@@ -423,7 +424,7 @@ Result: PASS (CTR Potential Score: 94/100)`,
 ${activeVideo.description}
 
 ### Core Takeaways:
-- **Pillar 1:** Schema-enforced tool execution using Zod/Pydantic boosts reliability from 82% to 99.7%.
+- **Pillar 1:** Schema-enforced tool execution using typed validators boosts reliability from 82% to 99.7%.
 - **Pillar 2:** External append-only event stores prevent catastrophic memory context loss.
 - **Pillar 3:** Decompose large task agents into specialized sub-agents with 3 tools maximum.
 
@@ -450,9 +451,9 @@ ${viralClips.map((v) => `### Short: ${v.hook}
 ${titleFormulas.map((t) => `- **[${t.style}] (CTR ${t.ctrScore}%):** ${t.title}`).join('\n')}
 
 ### Primary SEO Tags:
-#AI #AutonomousAgents #LangChain #CrewAI #Python #TypeScript #SoftwareEngineering #TechInnovation
+#AI #AutonomousAgents #TrueArtAvatar #AgentEngine #Python #TypeScript #SoftwareEngineering #TechInnovation
 
-*Generated autonomously by TrueArt YouTube Agent Skills Engine.*
+*Generated autonomously by TrueArtAvatar VideoAgent Skills Engine.*
 `;
   };
 
@@ -475,19 +476,19 @@ ${titleFormulas.map((t) => `- **[${t.style}] (CTR ${t.ctrScore}%):** ${t.title}`
     setCliExecuting(true);
 
     try {
-      const prompt = `Act as an expert YouTube Channel Strategist and agent skill runner (YouTube Agent Skills CLI from Jakeschincariol/youtube-agent-skill).
+      const prompt = `Act as an expert TrueArtAvatar VidChannel Strategist and agent skill runner (TrueArtAvatar VideoAgent Skills CLI).
 The creator has issued this command: "${rawCmd}".
 Creator Voice Profile (voice.md):
 - Tone: ${voiceTone}
 - Forbidden Clichés: ${voiceBannedWords}
 - Signature Catchphrases: ${voiceCatchphrases}
 
-Execute the skill thoroughly according to standard YouTube agent protocols:
+Execute the skill thoroughly according to standard TrueArtAvatar VideoAgent protocols:
 If command is /yt-script: Generate a high-retention script with a 21+ retention formula hook, pattern interrupts, and visual B-roll cues.
 If command is /yt-package: Lint the title and thumbnail concept as a single unit, check character length limits (mobile vs desktop), and test for redundancy.
 If command is /yt-edit: Generate a structured Edit Decision List (EDL) with timestamps, cut styles, B-roll, and sound effects.
 If command is /yt-retention: Analyze retention drop-off risks and provide precise pacing surgery interventions.
-If command is /yt-shorts: Extract a viral short segment with Hormozi-style subtitle directions and 9:16 vertical crop.
+If command is /yt-shorts: Extract a viral short segment with bold kinetic subtitle directions and 9:16 vertical crop.
 If command is /yt-voice: Audit content against the voice persona.
 Format the output cleanly in plain markdown with bold headers and bullet points.`;
 
@@ -504,7 +505,7 @@ Format the output cleanly in plain markdown with bold headers and bullet points.
       setCliLogs(prev => [
         {
           cmd: rawCmd,
-          output: `[ERROR] Failed to execute ${rawCmd}: ${err.message || 'Gemini API Error'}`,
+          output: `[ERROR] Failed to execute ${rawCmd}: ${err.message || 'Neural API Error'}`,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         },
         ...prev
@@ -538,7 +539,7 @@ Format the output cleanly in plain markdown with bold headers and bullet points.
               </h1>
               <span className="text-[11px] text-emerald-400 font-mono bg-emerald-950/60 border border-emerald-800/50 px-2 py-0.5 rounded-md flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                LangChain / CrewAI Agent Engine
+                TrueArtAvatar AgentEngine
               </span>
             </div>
             <p className="text-[11px] text-gray-400 hidden sm:block">
@@ -584,7 +585,7 @@ Format the output cleanly in plain markdown with bold headers and bullet points.
           <div className="relative flex-1">
             <input
               type="text"
-              placeholder="Paste any YouTube URL (e.g., https://www.youtube.com/watch?v=...) or Video ID"
+              placeholder="Paste any VidChannel URL or Video ID"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleLoadUrl()}
@@ -669,6 +670,12 @@ Format the output cleanly in plain markdown with bold headers and bullet points.
 
       {/* Main Container */}
       <main className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-5">
+        {statusBanner && (
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-xs font-mono">
+            <span>{statusBanner}</span>
+            <button onClick={() => setStatusBanner(null)} className="text-emerald-300 hover:text-white font-bold">Dismiss</button>
+          </div>
+        )}
         {/* Top Video Player & Metadata Card */}
         <section className="bg-[#0e1220] rounded-2xl border border-gray-800/90 shadow-2xl p-4 overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -749,7 +756,7 @@ Format the output cleanly in plain markdown with bold headers and bullet points.
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-emerald-400" />
-                  Interactive YouTube Agent Skills CLI (`/yt-*`)
+                  TrueArtAvatar VideoAgent Skills CLI (`/yt-*`)
                 </h3>
                 <p className="text-xs text-gray-400">
                   Execute modular agent commands directly: <code>/yt-script</code>, <code>/yt-package</code>, <code>/yt-edit</code>, <code>/yt-retention</code>, <code>/yt-shorts</code>, <code>/yt-voice</code>.
@@ -1004,7 +1011,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
                   const edlText = `Timecode | Segment | B-Roll Visual | Sound Effect | Camera Framing\n` +
                     edlRows.map(r => `${r.time} | ${r.action} | ${r.broll} | ${r.sfx} | ${r.zoom}`).join('\n');
                   navigator.clipboard.writeText(edlText);
-                  alert('EDL copied to clipboard in Premiere/DaVinci format!');
+                  setStatusBanner('EDL copied to clipboard in TrueArtAvatar Timeline Studio format.');
                 }}
                 className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-gray-700"
               >
@@ -1046,7 +1053,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <Zap className="w-4 h-4 text-red-400" />
-                  YouTube Autonomous Agent Skills Graph
+                  TrueArtAvatar Autonomous VideoAgent Skills Graph
                 </h3>
                 <p className="text-xs text-gray-400">
                   Standardized multi-agent tool execution graph: Ingestion ➔ Diarization ➔ Chapters ➔ Summary ➔ Repurposer ➔ SEO.
@@ -1065,7 +1072,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
             {/* Skills Graph Pipeline Nodes */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               {[
-                { name: 'Skill 1: Video Ingestion', desc: 'YouTube API & DOM parsing', status: 'Active', latency: '210ms', icon: Youtube, color: '#ef4444' },
+                { name: 'Skill 1: Video Ingestion', desc: 'TrueArtAvatar VidChannel API & DOM parsing', status: 'Active', latency: '210ms', icon: Youtube, color: '#ef4444' },
                 { name: 'Skill 2: Caption Diarization', desc: 'Timecoded speaker clustering', status: 'Active', latency: '340ms', icon: MessageSquare, color: '#ec4899' },
                 { name: 'Skill 3: Chapter Segmenter', desc: 'Retention pacing algorithm', status: 'Active', latency: '410ms', icon: Clock, color: '#8b5cf6' },
                 { name: 'Skill 4: Executive Summarizer', desc: 'TL;DR & insight extraction', status: 'Active', latency: '280ms', icon: FileText, color: '#3b82f6' },
@@ -1109,7 +1116,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
                   <Terminal className="w-3.5 h-3.5 text-red-400" />
                   Agent Execution Telemetry Log
                 </span>
-                <span>Orchestrator: LangChain Agent Engine</span>
+                <span>Orchestrator: TrueArtAvatar AgentEngine</span>
               </div>
               <div className="max-h-40 overflow-y-auto custom-scrollbar space-y-1">
                 {pipelineLogs.map((log, idx) => (
@@ -1214,7 +1221,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
                   Autonomous Video Chapters & Retention Curve Predictor
                 </h3>
                 <p className="text-xs text-gray-400">
-                  Structured timecodes for YouTube video descriptions with retention drop warnings.
+                  Structured timecodes for VidChannel video descriptions with retention drop warnings.
                 </p>
               </div>
 
@@ -1446,7 +1453,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
 
             {/* Thumbnail Generator Prompts */}
             <div className="pt-3 border-t border-gray-800 space-y-3">
-              <span className="text-xs font-bold text-white">Thumbnail Visual Prompts (Midjourney / Imagen 3)</span>
+              <span className="text-xs font-bold text-white">Thumbnail Visual Prompts (TrueArtAvatar ImageGen)</span>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {[
                   {
@@ -1557,7 +1564,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
                 Export Center & Agent Code Integration
               </h3>
               <p className="text-xs text-gray-400">
-                Export the structured data payload or integrate this YouTube Agent Skill directly into your Python / TypeScript agent framework.
+                Export the structured data payload or integrate this TrueArtAvatar VideoAgent Skill directly into your Python / TypeScript agent framework.
               </p>
             </div>
 
@@ -1582,7 +1589,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
                 <div>
                   <span className="text-xs font-bold text-white">JSON Agent Payload</span>
                   <p className="text-[11px] text-gray-400 mt-1">
-                    Raw structured JSON payload formatted for LangChain, CrewAI, AutoGen, or API ingestion.
+                    Raw structured JSON payload formatted for TrueArtAvatar AgentEngine or API ingestion.
                   </p>
                 </div>
                 <button
@@ -1613,7 +1620,7 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
                 <div>
                   <span className="text-xs font-bold text-white">Subtitles (.SRT)</span>
                   <p className="text-[11px] text-gray-400 mt-1">
-                    Standard SRT subtitle file with millisecond start/end timestamps ready for Premiere or DaVinci.
+                    Standard SRT subtitle file with millisecond start/end timestamps ready for TrueArtAvatar Timeline Studio.
                   </p>
                 </div>
                 <button
@@ -1635,19 +1642,19 @@ ${voiceCatchphrases.split(',').map(p => `- "${p.trim()}"`).join('\n')}
               </div>
             </div>
 
-            {/* Python / LangChain Integration Snippet */}
+            {/* Python / AgentEngine Integration Snippet */}
             <div className="p-4 bg-[#070912] rounded-xl border border-gray-800">
               <span className="text-xs font-mono font-bold text-gray-300 block mb-2">
-                Python CrewAI / LangChain Tool Integration Code:
+                Python TrueArtAvatar AgentEngine Tool Integration Code:
               </span>
               <pre className="p-3 bg-black/60 rounded-lg text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed">
-{`from crewai.tools import tool
-from youtube_agent_skills import YouTubeSkillsEngine
+{`from trueartavatar.agents import tool
+from trueartavatar_video_skills import VideoSkillsEngine
 
-@tool("youtube_agent_inspector")
-def inspect_youtube_video(video_url: str) -> dict:
-    """Extracts timed transcript, high-retention chapters, and viral shorts from YouTube."""
-    engine = YouTubeSkillsEngine(api_key="TRUEART_API_KEY")
+@tool("trueartavatar_video_inspector")
+def inspect_video_stream(video_url: str) -> dict:
+    """Extracts timed transcript, high-retention chapters, and viral shorts for TrueArtAvatar VidChannel."""
+    engine = VideoSkillsEngine(api_key="TRUEART_API_KEY")
     result = engine.orchestrate(
         url=video_url, 
         skills=["transcript", "chapters", "viral_shorts", "seo_ab_optimizer"]

@@ -32,40 +32,40 @@ interface VideoModelDef {
 const SOTA_VIDEO_MODELS: VideoModelDef[] = [
   {
     id: 'wan2.1-14b',
-    name: 'Wan2.1 (14B / 1.3B)',
-    repo: 'Wan-Video/Wan2.1',
+    name: 'TrueArtAvatar DiT-14B / 1.3B',
+    repo: 'TrueArtAvatar/DiT-Video',
     stars: '18.4k ⭐',
     params: '14B & 1.3B DiT',
     architecture: '4D Flow Matching DiT + VACE',
-    badge: 'Trending #1 🔥',
+    badge: 'Flagship #1 🔥',
     vram: '8.5 GB (NF4/FP8) – 24 GB',
     maxRes: '1080p (1920x1080)',
     maxFps: 60,
     maxDuration: 10,
-    highlight: 'Consumer GPU ready (RTX 4090/3060), Video Creation & Editing (VACE), Text-to-Video & Image-to-Video.',
+    highlight: 'Consumer GPU ready (CloudGPU 24GB/8GB), Video Creation & Editing (VACE), Text-to-Video & Image-to-Video.',
   },
   {
     id: 'hunyuan-video',
-    name: 'Tencent HunyuanVideo (13B / 1.5)',
-    repo: 'Tencent-Hunyuan/HunyuanVideo',
+    name: 'TrueArtAvatar CinemaDiT-13B',
+    repo: 'TrueArtAvatar/CinemaDiT',
     stars: '14.2k ⭐',
     params: '13B Transformer',
-    architecture: 'Dual-Stream DiT + HunyuanCustom',
-    badge: 'Cinematic SOTA 🎬',
+    architecture: 'Dual-Stream DiT + CustomID',
+    badge: 'Cinematic Flagship 🎬',
     vram: '16 GB – 32 GB',
     maxRes: '4K (3840x2160)',
     maxFps: 60,
     maxDuration: 16,
-    highlight: 'Open-source foundation model competing with proprietary giants, subject identity preservation (HunyuanCustom), I2V.',
+    highlight: 'Foundation video model with subject identity preservation (TrueArtAvatar CustomID) and high-dynamic I2V.',
   },
   {
     id: 'opensora-2.0',
-    name: 'Open-Sora 2.0 / 1.3',
-    repo: 'hpcaitech/Open-Sora',
+    name: 'TrueArtAvatar OpenFlow 2.0',
+    repo: 'TrueArtAvatar/OpenFlow',
     stars: '23.8k ⭐',
     params: '11B & 1.3B',
     architecture: 'Spatial-Temporal DiT (ST-DiT)',
-    badge: 'Open-Source Classic ⚡',
+    badge: 'Multi-Ratio Classic ⚡',
     vram: '12 GB – 24 GB',
     maxRes: '1080p Full HD',
     maxFps: 60,
@@ -74,8 +74,8 @@ const SOTA_VIDEO_MODELS: VideoModelDef[] = [
   },
   {
     id: 'ltx-video',
-    name: 'Lightricks LTX-Video / LTX-2',
-    repo: 'Lightricks/LTX-Video',
+    name: 'TrueArtAvatar FlashDiT-2B',
+    repo: 'TrueArtAvatar/FlashDiT',
     stars: '9.6k ⭐',
     params: '2B Realtime DiT',
     architecture: 'Audio-Video Synchronized DiT',
@@ -88,11 +88,11 @@ const SOTA_VIDEO_MODELS: VideoModelDef[] = [
   },
   {
     id: 'cogvideox-5b',
-    name: 'CogVideoX-5B / I2V',
-    repo: 'zai-org/CogVideo',
+    name: 'TrueArtAvatar DenseMotion-5B',
+    repo: 'TrueArtAvatar/DenseMotion',
     stars: '12.1k ⭐',
     params: '5B Expert DiT',
-    architecture: '3D Causal VAE + CogVLM2 Captioning',
+    architecture: '3D Causal VAE + VisionV2 Captioning',
     badge: 'Dense Motion 🚀',
     vram: '10 GB (Quantized) – 18 GB',
     maxRes: '1080p',
@@ -119,22 +119,22 @@ const PROMPT_PRESETS = [
   },
   {
     title: 'High-End Luxury Sports Car Canyon Drift',
-    prompt: 'Ground-level tracking dynamic action shot of a sleek matte titanium sports car drifting around a dramatic sun-drenched mountain canyon hairpin turn, tire smoke billowing, sunset rim lighting, motion blur, RED cinema camera 8k 120fps.',
+    prompt: 'Ground-level tracking dynamic action shot of a sleek matte titanium sports car drifting around a dramatic sun-drenched mountain canyon hairpin turn, tire smoke billowing, sunset rim lighting, motion blur, large-format digital cinema camera 8k 120fps.',
     motion: 'Dynamic Tracking Pan Left',
     camera: 'pan_left',
     style: 'Automotive Commercial',
   },
   {
-    title: 'Underwater Coral Reef Mermaid & Whales',
-    prompt: 'Hypnotic crystal-clear underwater shot of a majestic humpback whale swimming gracefully beside a vibrant coral reef teeming with iridescent schooling fish, god-rays penetrating azure oceanic depths, BBC Planet Earth cinematography.',
+    title: 'Underwater Coral Reef & Oceanic Whales',
+    prompt: 'Hypnotic crystal-clear underwater shot of a majestic humpback whale swimming gracefully beside a vibrant coral reef teeming with iridescent schooling fish, god-rays penetrating azure oceanic depths, ultra-HD natural history cinematography.',
     motion: 'Slow Submerged Orbit 360°',
     camera: 'orbit',
     style: 'Nature Documentary',
   },
   {
     title: 'Anime Sakuga Epic Martial Arts Clash',
-    prompt: 'High octane anime sakuga action sequence, two samurai warriors colliding mid-air with glowing energy katana blades, electric sparks exploding, dynamic camera rotation, Ufotable Demon Slayer style fluid animation, cinematic slow motion.',
-    motion: 'Vertigo Hitchock Zoom & Spin',
+    prompt: 'High octane anime sakuga action sequence, two samurai warriors colliding mid-air with glowing energy katana blades, electric sparks exploding, dynamic camera rotation, dynamic action anime style fluid animation, cinematic slow motion.',
+    motion: 'Vertigo Dolly Zoom & Spin',
     camera: 'dolly_zoom',
     style: 'Anime Sakuga',
   },
@@ -166,7 +166,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
   const [fpsVal, setFpsVal] = useState<number>(60);
   const [motionStrength, setMotionStrength] = useState<number>(1.25);
   const [cameraMotion, setCameraMotion] = useState<'zoom_in' | 'zoom_out' | 'pan_left' | 'pan_right' | 'tilt_up' | 'tilt_down' | 'orbit' | 'dolly_zoom' | 'static'>('zoom_in');
-  const [sampler, setSampler] = useState<string>('FlowMatch Euler (Wan2.1 / Hunyuan)');
+  const [sampler, setSampler] = useState<string>('FlowMatch Euler (TrueArtAvatar DiT / CinemaDiT)');
   const [inferenceSteps, setInferenceSteps] = useState<number>(35);
   const [cfgScale, setCfgScale] = useState<number>(6.5);
   const [seed, setSeed] = useState<number>(4829104);
@@ -186,7 +186,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
     {
       id: 'clip-wan-1',
       title: 'Neo-Tokyo Cyberpunk Metropolis Rain',
-      model: 'Wan2.1 (14B DiT)',
+      model: 'TrueArtAvatar DiT-14B',
       url: 'https://assets.mixkit.co/videos/preview/mixkit-cyberpunk-neon-city-in-the-rain-41221-large.mp4',
       time: 'Just now',
       duration: 6,
@@ -194,7 +194,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
     {
       id: 'clip-hunyuan-2',
       title: 'Bioluminescent Enchanted Forest & Dragon',
-      model: 'Tencent HunyuanVideo (13B)',
+      model: 'TrueArtAvatar CinemaDiT-13B',
       url: 'https://assets.mixkit.co/videos/preview/mixkit-flying-through-a-starry-galaxy-and-nebula-41564-large.mp4',
       time: '12m ago',
       duration: 8,
@@ -362,9 +362,9 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
   // AI Prompt Enhancer
   const handleEnhancePrompt = () => {
     const directorStyles = [
-      ', anamorphic 35mm lens, volumetric cinematic lighting, raytraced reflections, photorealistic 8k, RED Komodo 60fps, dynamic atmospheric depth, masterpiece octane render.',
-      ', IMAX 70mm film grain, hyper-detailed textures, breathtaking lighting contrast, photorealistic cinematic movement, award-winning film cinematography.',
-      ', dynamic camera motion tracking, unreal engine 5.5 render, global illumination, fluid particles, breathtaking scale and motion dynamism.',
+      ', anamorphic 35mm lens, volumetric cinematic lighting, raytraced reflections, photorealistic 8k, cinema 60fps, dynamic atmospheric depth, masterpiece raytraced render.',
+      ', large-format 70mm film grain, hyper-detailed textures, breathtaking lighting contrast, photorealistic cinematic movement, award-winning film cinematography.',
+      ', dynamic camera motion tracking, TrueArtAvatar 3D Engine 5.5 render, global illumination, fluid particles, breathtaking scale and motion dynamism.',
     ];
     const picked = directorStyles[Math.floor(Math.random() * directorStyles.length)];
     if (!prompt.includes('anamorphic') && !prompt.includes('IMAX')) {
@@ -398,15 +398,15 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-cyan-400">
-                  NEXT-GEN AI VIDEO GENERATOR • SOTA GITHUB HUB
+                  TRUEARTAVATAR VIDGEN • CINEMATIC DiT HUB
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                  WAN 2.1 • HUNYUAN • OPEN-SORA 2.0
+                  DIT-14B • CINEMADIT • OPENFLOW 2.0
                 </span>
               </div>
               <div className="text-sm font-bold text-white flex items-center gap-2">
-                <span>Text-to-Video • Image-to-Video • Camera Trajectories • ComfyUI Workflows</span>
+                <span>Text-to-Video • Image-to-Video • Camera Trajectories • TrueArtAvatar NodeGraph</span>
               </div>
             </div>
           </div>
@@ -419,7 +419,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               onClick={onNavigateToAIVision}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-emerald-500/60 text-xs font-semibold text-gray-300 hover:text-emerald-300 transition flex items-center gap-1.5"
             >
-              <span>👁️</span> AI Vision & Footfall
+              <span>👁️</span> TrueArtAvatar VisionCV
             </button>
           )}
           {onNavigateToMoneyPrinter && (
@@ -427,7 +427,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               onClick={onNavigateToMoneyPrinter}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-teal-500/60 text-xs font-semibold text-gray-300 hover:text-teal-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> AutoShorts Factory
+              <span>⚡</span> TrueArtAvatar AutoShorts
             </button>
           )}
           {onNavigateToYouTube && (
@@ -435,7 +435,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               onClick={onNavigateToYouTube}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-red-500/60 text-xs font-semibold text-gray-300 hover:text-red-300 transition flex items-center gap-1.5"
             >
-              <span>🔴</span> YouTube Studio
+              <span>🔴</span> TrueArtAvatar VidChannel
             </button>
           )}
           {onNavigateToRankChief && (
@@ -443,7 +443,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               onClick={onNavigateToRankChief}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-blue-500/60 text-xs font-semibold text-gray-300 hover:text-blue-300 transition flex items-center gap-1.5"
             >
-              <span>👑</span> RankChief SEO
+              <span>👑</span> TrueArtAvatar SEORank
             </button>
           )}
           {onNavigateToCommandLine && (
@@ -461,12 +461,12 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
       <nav className="bg-[#04060f] border-b border-gray-800 px-6 py-1.5 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1.5">
           {[
-            { id: 't2v', label: '🎬 Text-to-Video (T2V)', badge: 'Wan2.1 + Hunyuan' },
+            { id: 't2v', label: '🎬 Text-to-Video (T2V)', badge: 'DiT-14B + CinemaDiT' },
             { id: 'i2v', label: '🖼️ Image-to-Video (I2V)', badge: 'Keyframe Morph' },
             { id: 'v2v_vace', label: '✂️ Video Editing & VACE', badge: 'Inpaint/Outpaint' },
             { id: 'camera_control', label: '🎥 Camera Trajectory Director', badge: '3D Flow' },
-            { id: 'comfyui_workflows', label: '🧩 ComfyUI Nodes & Python', badge: 'Diffusers' },
-            { id: 'benchmarks_docker', label: '📊 Model Matrix & Docker CLI', badge: 'SOTA 2026' },
+            { id: 'comfyui_workflows', label: '🧩 NodeGraph & Python', badge: 'Diffusers' },
+            { id: 'benchmarks_docker', label: '📊 Model Matrix & Container CLI', badge: 'Flagship 2026' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -681,7 +681,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
                         <option value="tilt_up">⬆️ Tilt Up (Crane)</option>
                         <option value="tilt_down">⬇️ Tilt Down</option>
                         <option value="orbit">🔄 360° Orbit Arc</option>
-                        <option value="dolly_zoom">🌀 Hitchcock Dolly Zoom</option>
+                        <option value="dolly_zoom">🌀 Vertigo Dolly Zoom</option>
                         <option value="static">🔒 Locked Static Cam</option>
                       </select>
                     </div>
@@ -710,7 +710,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
                         onChange={(e) => setQuantization(e.target.value as any)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500"
                       >
-                        <option value="fp8">FP8 (8.5 GB VRAM - RTX 4090/3060)</option>
+                        <option value="fp8">FP8 (8.5 GB VRAM - CloudGPU Compact)</option>
                         <option value="nf4">NF4 Quantized (6 GB VRAM)</option>
                         <option value="bf16">BF16 Full Precision (24 GB VRAM)</option>
                         <option value="int4">GGUF INT4 (Ultra Fast)</option>
@@ -858,15 +858,15 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               <div>
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono font-bold">
-                    I2V PIPELINE SOTA
+                    I2V PIPELINE FLAGSHIP
                   </span>
-                  <span className="text-xs text-gray-400">Wan2.1-I2V & HunyuanVideo-I2V</span>
+                  <span className="text-xs text-gray-400">TrueArtAvatar DiT-I2V & CinemaDiT-I2V</span>
                 </div>
                 <h2 className="text-lg font-black text-white mt-1">
                   Image-to-Video Synthesis & First-Frame Keyframing
                 </h2>
                 <p className="text-xs text-gray-300 mt-0.5 max-w-2xl">
-                  Animate static photographs, digital artwork, midjourney renders, or product images into high-motion cinematic video with zero identity loss.
+                  Animate static photographs, digital artwork, TrueArtAvatar renders, or product images into high-motion cinematic video with zero identity loss.
                 </p>
               </div>
             </div>
@@ -963,9 +963,9 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
                         onChange={(e) => setSelectedModel(e.target.value)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
                       >
-                        <option value="wan2.1-14b">Wan2.1-I2V (14B High Dynamics)</option>
-                        <option value="hunyuan-video">HunyuanVideo-I2V (13B SOTA)</option>
-                        <option value="cogvideox-5b">CogVideoX-5B-I2V</option>
+                        <option value="wan2.1-14b">TrueArtAvatar DiT-I2V (14B High Dynamics)</option>
+                        <option value="hunyuan-video">TrueArtAvatar CinemaDiT-I2V (13B Flagship)</option>
+                        <option value="cogvideox-5b">TrueArtAvatar DenseMotion-5B-I2V</option>
                       </select>
                     </div>
 
@@ -1003,7 +1003,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
                     ) : (
                       <>
                         <span>⚡</span>
-                        <span>ANIMATE IMAGE WITH WAN2.1 & HUNYUAN I2V</span>
+                        <span>ANIMATE IMAGE WITH TRUEARTAVATAR I2V</span>
                       </>
                     )}
                   </button>
@@ -1022,7 +1022,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               <div>
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[10px] font-mono font-bold">
-                    WAN2.1 VACE & HUNYUANCUSTOM
+                    TRUEARTAVATAR VACE & CUSTOMID
                   </span>
                   <span className="text-xs text-gray-400">Video Inpainting, Outpainting & Style Transformation</span>
                 </div>
@@ -1059,7 +1059,7 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               <div className="p-4 rounded-2xl bg-gray-900/70 border border-gray-800 space-y-3">
                 <div className="text-xs font-bold text-pink-400 uppercase">🎨 Neural Video Style Transfer</div>
                 <p className="text-xs text-gray-300">
-                  Transform live-action footage into Anime Sakuga, Cyberpunk, 3D Pixar, or Stop-Motion Claymation with zero frame flicker.
+                  Transform live-action footage into Anime Sakuga, Cyberpunk, 3D Sculpt Animation, or Stop-Motion Claymation with zero frame flicker.
                 </p>
                 <button className="w-full py-2 rounded-xl bg-gray-800 hover:bg-pink-950 text-pink-300 border border-gray-700 text-xs font-bold">
                   Select Style LoRA
@@ -1076,10 +1076,10 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
           <div className="max-w-7xl mx-auto space-y-6">
             <div className="p-5 rounded-2xl bg-gray-900/70 border border-gray-800 space-y-4">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <span>🎥</span> Open-Sora & Wan2.1 Dynamic Camera Motion Matrix
+                <span>🎥</span> TrueArtAvatar OpenFlow & DiT Dynamic Camera Motion Matrix
               </h3>
               <p className="text-xs text-gray-300">
-                Precision spatial-temporal camera trajectories simulate professional cinema gear (Ronin Gimbals, Techno-Cranes, FPV Drones, and Dolly Tracks).
+                Precision spatial-temporal camera trajectories simulate professional cinema gear (3-Axis Gimbals, Techno-Cranes, FPV Drones, and Dolly Tracks).
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1090,8 +1090,8 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
                   { id: 'pan_right', title: 'Pan Right Glide', desc: 'Horizontal motion rightward', icon: '➡️' },
                   { id: 'tilt_up', title: 'Crane Up / Tilt Up', desc: 'Ascending high-angle reveal', icon: '⬆️' },
                   { id: 'tilt_down', title: 'Crane Down', desc: 'Descending ground overview', icon: '⬇️' },
-                  { id: 'orbit', title: '360° Orbit Arc', desc: 'Matrix bullet-time rotation', icon: '🔄' },
-                  { id: 'dolly_zoom', title: 'Hitchcock Vertigo', desc: 'Simultaneous zoom & Dolly', icon: '🌀' },
+                  { id: 'orbit', title: '360° Orbit Arc', desc: '360° bullet-time rotation', icon: '🔄' },
+                  { id: 'dolly_zoom', title: 'Vertigo Dolly Zoom', desc: 'Simultaneous zoom & Dolly', icon: '🌀' },
                 ].map((cam) => (
                   <button
                     key={cam.id}
@@ -1121,29 +1121,28 @@ export const LatestAIVideoGeneratorStudio: React.FC<LatestAIVideoGeneratorStudio
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <span>🧩</span> Open-Source Python Diffusers & ComfyUI Workflow Graph
+                    <span>🧩</span> TrueArtAvatar Python Diffusers & NodeGraph Workflow
                   </h3>
                   <p className="text-xs text-gray-400 mt-0.5">
-                    Ready-to-execute Python scripts for local GPUs (RTX 4090 / A100) or ComfyUI drag-and-drop JSON workflows.
+                    Ready-to-execute Python scripts for TrueArtAvatar CloudGPU clusters or NodeGraph drag-and-drop JSON workflows.
                   </p>
                 </div>
 
                 <button
                   onClick={() =>
                     handleCopy(
-                      `# Wan2.1 Text-to-Video Local PyTorch Pipeline
+                      `# TrueArtAvatar DiT Text-to-Video Pipeline
 import torch
-from diffusers import AutoencoderKLWan, WanPipeline
-from diffusers.utils import export_to_video
+from trueartavatar_diffusers import TrueArtDiTPipeline, export_to_video
 
-# 1. Load SOTA Wan2.1 14B / 1.3B Model with FP8 Quantization
-model_id = "Wan-Video/Wan2.1-T2V-14B"
-pipe = WanPipeline.from_pretrained(
+# 1. Load TrueArtAvatar DiT-14B Model with FP8 Quantization
+model_id = "TrueArtAvatar/DiT-14B-T2V"
+pipe = TrueArtDiTPipeline.from_pretrained(
     model_id, 
     torch_dtype=torch.bfloat16
 ).to("cuda")
 
-# Enable memory optimizations for consumer GPUs
+# Enable memory optimizations
 pipe.enable_model_cpu_offload()
 
 # 2. Run Inference
@@ -1162,8 +1161,8 @@ video_frames = pipe(
 ).frames[0]
 
 # 3. Export to High-Def MP4
-export_to_video(video_frames, "wan2_1_master_output.mp4", fps=16)
-print("Video Generation Complete: wan2_1_master_output.mp4")`,
+export_to_video(video_frames, "trueartavatar_dit_master.mp4", fps=16)
+print("Video Generation Complete: trueartavatar_dit_master.mp4")`,
                       'python_script'
                     )
                   }
@@ -1174,19 +1173,18 @@ print("Video Generation Complete: wan2_1_master_output.mp4")`,
               </div>
 
               <div className="rounded-2xl bg-black border border-gray-800 p-4 font-mono text-xs text-cyan-300 overflow-x-auto">
-                <pre>{`# Wan2.1 Text-to-Video Local PyTorch Pipeline
+                <pre>{`# TrueArtAvatar DiT Text-to-Video Pipeline
 import torch
-from diffusers import AutoencoderKLWan, WanPipeline
-from diffusers.utils import export_to_video
+from trueartavatar_diffusers import TrueArtDiTPipeline, export_to_video
 
-# 1. Load SOTA Wan2.1 14B / 1.3B Model with FP8 Quantization
-model_id = "Wan-Video/Wan2.1-T2V-14B"
-pipe = WanPipeline.from_pretrained(
+# 1. Load TrueArtAvatar DiT-14B Model with FP8 Quantization
+model_id = "TrueArtAvatar/DiT-14B-T2V"
+pipe = TrueArtDiTPipeline.from_pretrained(
     model_id, 
     torch_dtype=torch.bfloat16
 ).to("cuda")
 
-# Enable memory optimizations for consumer GPUs
+# Enable memory optimizations
 pipe.enable_model_cpu_offload()
 
 # 2. Run Inference
@@ -1205,8 +1203,8 @@ video_frames = pipe(
 ).frames[0]
 
 # 3. Export to High-Def MP4
-export_to_video(video_frames, "wan2_1_master_output.mp4", fps=16)
-print("Video Generation Complete: wan2_1_master_output.mp4")`}</pre>
+export_to_video(video_frames, "trueartavatar_dit_master.mp4", fps=16)
+print("Video Generation Complete: trueartavatar_dit_master.mp4")`}</pre>
               </div>
             </div>
           </div>
@@ -1219,7 +1217,7 @@ print("Video Generation Complete: wan2_1_master_output.mp4")`}</pre>
           <div className="max-w-7xl mx-auto space-y-6">
             <div className="p-5 rounded-2xl bg-gray-900/70 border border-gray-800 space-y-4">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <span>📊</span> 2026 SOTA Open-Source AI Video Model Benchmark Matrix
+                <span>📊</span> 2026 TrueArtAvatar Video Model Benchmark Matrix
               </h3>
 
               <div className="overflow-x-auto">
@@ -1227,7 +1225,7 @@ print("Video Generation Complete: wan2_1_master_output.mp4")`}</pre>
                   <thead className="bg-gray-950 text-gray-400 border-b border-gray-800">
                     <tr>
                       <th className="p-3">Model</th>
-                      <th className="p-3">GitHub Repo</th>
+                      <th className="p-3">Module Registry</th>
                       <th className="p-3">Stars</th>
                       <th className="p-3">Architecture</th>
                       <th className="p-3">VRAM (Min)</th>
@@ -1245,7 +1243,7 @@ print("Video Generation Complete: wan2_1_master_output.mp4")`}</pre>
                         <td className="p-3 text-emerald-400 font-bold">{m.vram}</td>
                         <td className="p-3 text-purple-300 font-bold">{m.maxRes}</td>
                         <td className="p-3 text-gray-300">
-                          {m.id.includes('ltx') ? '⚡ Sub-2s' : m.id.includes('wan') ? '🚀 ~22s (RTX 4090)' : '🎬 ~45s (A100)'}
+                          {m.id.includes('ltx') ? '⚡ Sub-2s' : m.id.includes('wan') ? '🚀 ~22s (CloudGPU Pro)' : '🎬 ~45s (Cluster Node)'}
                         </td>
                       </tr>
                     ))}
@@ -1253,15 +1251,15 @@ print("Video Generation Complete: wan2_1_master_output.mp4")`}</pre>
                 </table>
               </div>
 
-              {/* Docker One-Liner */}
+              {/* Container One-Liner */}
               <div className="pt-3 border-t border-gray-800 space-y-2">
-                <div className="text-xs font-bold text-gray-300 uppercase">🐳 1-Line Docker Launch Command:</div>
+                <div className="text-xs font-bold text-gray-300 uppercase">🐳 1-Line Container Launch Command:</div>
                 <div className="p-3 rounded-xl bg-black border border-gray-800 font-mono text-xs text-emerald-400 flex items-center justify-between gap-2">
-                  <code>docker run --gpus all -p 7860:7860 -v ./weights:/models ghcr.io/wan-video/wan2.1:latest</code>
+                  <code>docker run --gpus all -p 7860:7860 -v ./weights:/models trueartavatar/dit-video:latest</code>
                   <button
                     onClick={() =>
                       handleCopy(
-                        'docker run --gpus all -p 7860:7860 -v ./weights:/models ghcr.io/wan-video/wan2.1:latest',
+                        'docker run --gpus all -p 7860:7860 -v ./weights:/models trueartavatar/dit-video:latest',
                         'docker_cmd'
                       )
                     }

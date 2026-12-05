@@ -24,8 +24,8 @@ export const AutoCaptionStudio: React.FC = () => {
             <Type className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-white">Kinetic Auto-Caption Studio</h1>
-            <p className="text-xs text-slate-400">Burn animated word-by-word subtitles onto vertical video clips with viral typography</p>
+            <h1 className="text-xl font-black text-white">TrueArtAvatar KineticCap Studio</h1>
+            <p className="text-xs text-slate-400">Burn animated word-by-word subtitles onto vertical video clips with high-retention typography</p>
           </div>
         </header>
 
@@ -46,11 +46,11 @@ export const AutoCaptionStudio: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs text-slate-400">Viral Typography Preset:</label>
+              <label className="text-xs text-slate-400">Kinetic Typography Preset:</label>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'hormozi', name: 'Hormozi Yellow/Red' },
-                  { id: 'mrbeast', name: 'MrBeast Pop Bold' },
+                  { id: 'hormozi', name: 'TrueArtAvatar Bold Yellow/Red' },
+                  { id: 'mrbeast', name: 'TrueArtAvatar Pop Bold' },
                   { id: 'minimalist', name: 'Minimalist Clean' },
                   { id: 'neon', name: 'Cyber Neon Glow' },
                 ].map((p) => (
@@ -90,7 +90,7 @@ export const AutoCaptionStudio: React.FC = () => {
             {!isRendering && (
               <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-slate-950 rounded-xl border border-slate-800 text-center relative overflow-hidden">
                 <span className="text-[10px] text-slate-500 uppercase tracking-widest block mb-4">
-                  Live Kinetic Caption Preview ({captionPreset})
+                  Live Kinetic Caption Preview ({captionPreset === 'hormozi' ? 'Bold Yellow/Red' : captionPreset === 'mrbeast' ? 'Pop Bold' : captionPreset})
                 </span>
 
                 <div className="my-auto font-black text-xl uppercase tracking-wider space-y-1">

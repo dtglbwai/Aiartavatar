@@ -6,7 +6,7 @@ import { Smile } from 'lucide-react';
 const LordiconStudio: React.FC = () => {
   const [query, setQuery] = useState('');
   return (
-    <StudioBase mode={ChatMode.LORDICON_STUDIO} title="Lordicon Animations">
+    <StudioBase mode={ChatMode.LORDICON_STUDIO} title="TrueArtAvatar IconAnim Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input type="text" value={query} onChange={e => setQuery(e.target.value)} className="w-full p-3 bg-gray-700 rounded-lg text-white" placeholder="Search animated icons..." />

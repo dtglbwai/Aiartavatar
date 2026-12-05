@@ -7,7 +7,7 @@ const GhostDownloaderStudio: React.FC = () => {
   const [url, setUrl] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.GHOST_DOWNLOADER_STUDIO} title="Ghost Content Downloader">
+    <StudioBase mode={ChatMode.GHOST_DOWNLOADER_STUDIO} title="TrueArtAvatar MediaFetch Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input 
@@ -15,7 +15,7 @@ const GhostDownloaderStudio: React.FC = () => {
             value={url} 
             onChange={e => setUrl(e.target.value)} 
             className="w-full p-4 bg-gray-700 rounded-lg text-white" 
-            placeholder="Enter Ghost blog post/page URL..." 
+            placeholder="Enter article or media page URL..." 
           />
           <button 
             onClick={() => handleGenerate(url)} 

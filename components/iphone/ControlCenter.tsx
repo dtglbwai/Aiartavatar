@@ -71,7 +71,7 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
     <div className="absolute inset-0 bg-black/80 backdrop-blur-3xl p-5 z-50 flex flex-col justify-between overflow-y-auto custom-scrollbar select-none animate-in fade-in zoom-in-95 duration-200">
       {/* Top Header */}
       <div className="flex items-center justify-between text-xs text-slate-300 font-bold pb-2">
-        <span className="text-white">Control Center • iOS 18</span>
+        <span className="text-white">Control Center • TrueArtOS 18</span>
         <button onClick={onClose} className="p-1 rounded-full bg-white/20 hover:bg-white/30 text-white">
           <X className="w-4 h-4" />
         </button>

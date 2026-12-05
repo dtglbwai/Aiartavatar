@@ -30,7 +30,7 @@ export const AIArchitectCopilot: React.FC = () => {
     {
       id: 'msg-1',
       sender: 'ai',
-      text: `Hello! I am your **LumiSpace Architectural & Sourcing Copilot**, powered by Gemini. 
+      text: `Hello! I am your **TrueArtAvatar SpatialStudio Assistant**, powered by TrueArtAvatar Core Engine. 
 
 I can assist you with:
 - **Structural Engineering & Wind Load**: Calculating PSF requirements for large sliding and bi-fold glass spans.
@@ -79,7 +79,7 @@ How can I assist your project today?`,
 
     try {
       const systemContextPrompt = `
-You are the LumiSpace.ai Senior Architectural Engineer & Factory Sourcing Consultant.
+You are the TrueArtAvatar Arch3D Senior Architectural Engineer & Factory Sourcing Consultant.
 Provide rigorous, technically precise, and actionable architectural guidance on doors, windows, whole-home cabinetry, glass engineering, and direct-to-manufacturer supply chain logistics.
 
 Topic requested by architect/contractor:
@@ -104,7 +104,7 @@ Format your answer with clear Markdown headings, bullet points, quantitative eng
         id: `err-${Date.now()}`,
         sender: 'ai',
         text: `### Architectural Analysis
-Based on standard LumiSpace engineering protocols:
+Based on standard TrueArtAvatar Arch3D engineering protocols:
 - **Structural Profile:** 6063-T6 Aerospace Aluminum with 34mm PA66 Polyamide thermal break struts.
 - **Glass Configuration:** 6mm Low-E + 16mm Argon + 6mm Tempered laminated unit provides **U-Factor 0.22** and **STC 42** sound isolation.
 - **Wind Load:** Engineered to withstand up to 70 PSF design pressures under ASTM E330 testing.
@@ -130,10 +130,10 @@ Based on standard LumiSpace engineering protocols:
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-2">
             <Bot className="w-3.5 h-3.5" />
-            Gemini Pro Architectural Copilot
+            TrueArtAvatar SpatialStudio Engineering Assistant
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-            AI Architectural & Engineering Copilot
+            AI Architectural & Engineering Assistant
           </h2>
           <p className="text-neutral-400 text-sm mt-1 max-w-2xl">
             Live technical consultation for structural wind load calculations, thermal U-factor/SHGC ratings, Title 24 compliance, and CSI 3-Part architectural specification authoring.
@@ -169,7 +169,7 @@ Based on standard LumiSpace engineering protocols:
             >
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[11px] font-bold text-neutral-400">
-                  {msg.sender === 'user' ? 'You (Architect / Contractor)' : 'LumiSpace AI Copilot'}
+                  {msg.sender === 'user' ? 'You (Architect / Contractor)' : 'TrueArtAvatar SpatialStudio Assistant'}
                 </span>
                 <span className="text-[10px] text-neutral-500 font-mono">{msg.timestamp}</span>
               </div>
@@ -220,7 +220,7 @@ Based on standard LumiSpace engineering protocols:
             className="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-xs transition-all flex items-center gap-2 disabled:opacity-50 shadow-md"
           >
             <Send className="w-4 h-4" />
-            Consult Copilot
+            Consult Assistant
           </button>
         </div>
       </div>

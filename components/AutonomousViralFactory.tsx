@@ -58,9 +58,9 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
 
   // Scheduler State
   const [seriesList] = useState<VideoSeries[]>([
-    { id: 's1', name: 'Reddit Tales', niche: 'True Stories', status: 'active', nextPost: 'In 2h 14m', stats: { views: '12.4k', likes: '1.2k' } },
+    { id: 's1', name: 'Forum Thread Tales', niche: 'True Stories', status: 'active', nextPost: 'In 2h 14m', stats: { views: '12.4k', likes: '1.2k' } },
     { id: 's2', name: 'History Uncut', niche: 'Education', status: 'active', nextPost: 'Tomorrow 9:00 AM', stats: { views: '8.1k', likes: '900' } },
-    { id: 's3', name: 'Crypto Pulse', niche: 'Finance', status: 'paused', nextPost: 'On Hold', stats: { views: '45.2k', likes: '4.5k' } },
+    { id: 's3', name: 'Market Pulse', niche: 'Finance', status: 'paused', nextPost: 'On Hold', stats: { views: '45.2k', likes: '4.5k' } },
   ]);
 
   const handleGenerateScript = async () => {
@@ -141,7 +141,7 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
               <div className="space-y-4">
                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Select Content Niche</label>
                 <div className="grid grid-cols-2 gap-2">
-                  {['Daily Trivia', 'Reddit Stories', 'Horror/Scary', 'Facts & History', 'Motivation', 'Product Showcase'].map(n => (
+                  {['Daily Trivia', 'Forum Stories', 'Mystery & Suspense', 'Facts & History', 'Motivation', 'Product Showcase'].map(n => (
                     <button
                       key={n}
                       onClick={() => setNiche(n)}
@@ -160,7 +160,7 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { id: 'preset', label: 'Preset Scripts', icon: <History className="w-3.5 h-3.5" /> },
-                    { id: 'reddit', label: 'Reddit Threads', icon: <MessageSquare className="w-3.5 h-3.5" /> },
+                    { id: 'reddit', label: 'Story Threads', icon: <MessageSquare className="w-3.5 h-3.5" /> },
                     { id: 'trending', label: 'Trending Topics', icon: <TrendingUp className="w-3.5 h-3.5" /> },
                     { id: 'custom', label: 'Custom Prompt', icon: <Bot className="w-3.5 h-3.5" /> }
                   ].map(s => (
@@ -183,7 +183,7 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
                 <textarea
                   value={prompt}
                   onChange={(e) => setAiPrompt(e.target.value)}
-                  placeholder="e.g., A funny Reddit story about a gym fail, or top 5 facts about Mars..."
+                  placeholder="e.g., A funny story about a gym fail, or top 5 facts about Mars..."
                   className="w-full bg-black/40 border border-white/15 rounded-2xl p-4 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-rose-500 transition-all shadow-inner resize-none h-32"
                 />
               </div>
@@ -243,7 +243,7 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 { id: 'ai_gen', label: 'AI Generative', icon: <ImageIcon className="w-6 h-6" />, desc: 'Custom visuals for every scene' },
-                { id: 'gameplay', label: 'Gameplay Loops', icon: <Gamepad2 className="w-6 h-6" />, desc: 'GTA, Minecraft, Subway Surfers' },
+                { id: 'gameplay', label: 'Kinetic Loops', icon: <Gamepad2 className="w-6 h-6" />, desc: 'Arcade Parkour, Voxel Runner, Drift Loops' },
                 { id: 'aesthetic', label: 'Aesthetic / Relax', icon: <Zap className="w-6 h-6" />, desc: 'Satisfying, nature, luxury' },
                 { id: 'lyric', label: 'Lyric / Abstract', icon: <Music className="w-6 h-6" />, desc: 'Animated text-centric backgrounds' }
               ].map(type => (
@@ -272,17 +272,22 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
                     
                     {bgStyle === 'gameplay' && (
                       <div className="space-y-4">
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Select Gameplay Loop</label>
+                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Select Kinetic Loop</label>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                          {['gta', 'minecraft', 'subway', 'sand'].map(g => (
+                          {[
+                            { id: 'gta', label: 'Stunt Drift' },
+                            { id: 'minecraft', label: 'Voxel Parkour' },
+                            { id: 'subway', label: 'Rail Runner' },
+                            { id: 'sand', label: 'Kinetic Sand' },
+                          ].map(g => (
                             <button
-                              key={g}
-                              onClick={() => setGameplayType(g as any)}
-                              className={`px-4 py-3 rounded-2xl border text-xs font-bold transition-all capitalize ${
-                                gameplayType === g ? 'bg-rose-600 border-rose-400 text-white' : 'bg-white/5 border-white/5 text-slate-400'
+                              key={g.id}
+                              onClick={() => setGameplayType(g.id as any)}
+                              className={`px-4 py-3 rounded-2xl border text-xs font-bold transition-all ${
+                                gameplayType === g.id ? 'bg-rose-600 border-rose-400 text-white' : 'bg-white/5 border-white/5 text-slate-400'
                               }`}
                             >
-                              {g.replace(/_/g, ' ')}
+                              {g.label}
                             </button>
                           ))}
                         </div>
@@ -375,7 +380,7 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   { id: 'v1', name: 'James', tag: 'Deep Narrator', vibe: 'Documentary' },
-                  { id: 'v2', name: 'Sarah', tag: 'Fast-paced', vibe: 'TikTok / Viral' },
+                  { id: 'v2', name: 'Sarah', tag: 'Fast-paced', vibe: 'Short-Form / Viral' },
                   { id: 'v3', name: 'Marcus', tag: 'Deep Calm', vibe: 'Philosophy' },
                   { id: 'v4', name: 'Elena', tag: 'Expressive', vibe: 'Storytelling' }
                 ].map(v => (
@@ -546,7 +551,7 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
           <div className="space-y-8 animate-in fade-in duration-500">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
-                { name: 'Reddit-to-Video', icon: <MessageSquare className="w-5 h-5" />, desc: 'Convert Reddit threads into viral storytelling videos' },
+                { name: 'Thread-to-Video', icon: <MessageSquare className="w-5 h-5" />, desc: 'Convert discussion threads into viral storytelling videos' },
                 { name: 'Article-to-Video', icon: <FileText className="w-5 h-5" />, desc: 'Transform blog posts and news into engaging shorts' },
                 { name: 'Website-to-Video', icon: <Globe className="w-5 h-5" />, desc: 'Generate marketing videos from any website URL' },
                 { name: 'Script-to-Video', icon: <Bot className="w-5 h-5" />, desc: 'High-quality video from a single text prompt' },
@@ -555,7 +560,7 @@ export const AutonomousViralFactory: React.FC<{ onBack?: () => void; initialTab?
                 { name: 'Vocal Stem Splitter', icon: <Music className="w-5 h-5" />, desc: 'Isolate or remove background music from voice' },
                 { name: 'Color Grade Suite', icon: <Zap className="w-5 h-5" />, desc: 'Apply cinematic Teal & Orange or Noir LUTs' },
                 { name: '24/7 Social Poster', icon: <Share2 className="w-5 h-5" />, desc: 'Hands-free automated multi-platform publishing' },
-                { name: 'Trend Analyzer', icon: <TrendingUp className="w-5 h-5" />, desc: 'Scrape TikTok and Instagram for high-velocity sounds and niches' },
+                { name: 'Trend Analyzer', icon: <TrendingUp className="w-5 h-5" />, desc: 'Analyze TrueArtAvatar SocialFeed and Reels for high-velocity sounds and niches' },
                 { name: 'AI Hook Generator', icon: <Flame className="w-5 h-5" />, desc: 'Generate 10+ viral hook variations for any script' },
                 { name: 'Niche Researcher', icon: <Search className="w-5 h-5" />, desc: 'Discover low-competition, high-CPM faceless niches' },
               ].map((tool, i) => (

@@ -7,7 +7,7 @@ const MossSoundEffectStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.MOSS_SOUND_EFFECT_STUDIO} title="MOSS Sound Effect Generator">
+    <StudioBase mode={ChatMode.MOSS_SOUND_EFFECT_STUDIO} title="TrueArtAvatar SFXGen Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

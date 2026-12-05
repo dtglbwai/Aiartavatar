@@ -29,6 +29,6 @@ const StudioAgent: React.FC<StudioProps> = ({ title, description }) => {
   );
 };
 
-export const SoraStudio: React.FC = () => <StudioAgent mode={ChatMode.SORA_STUDIO} title="Sora Studio" description="Complex scene generation and narrative depth." />;
-export const VeoStudio: React.FC = () => <StudioAgent mode={ChatMode.VEO_STUDIO} title="Veo Studio" description="Cinematic B-roll and physical environment simulations." />;
-export const KlingStudio: React.FC = () => <StudioAgent mode={ChatMode.KLING_STUDIO} title="Kling Studio" description="Advanced human physics and complex motion transfer." />;
+export const SoraStudio: React.FC = () => <StudioAgent mode={ChatMode.SORA_STUDIO} title="TrueArtAvatar WorldSim Studio" description="Complex scene generation and narrative depth." />;
+export const VeoStudio: React.FC = () => <StudioAgent mode={ChatMode.VEO_STUDIO} title="TrueArtAvatar CineHD Studio" description="Cinematic B-roll and physical environment simulations." />;
+export const KlingStudio: React.FC = () => <StudioAgent mode={ChatMode.KLING_STUDIO} title="TrueArtAvatar PhysVid Studio" description="Advanced human physics and complex motion transfer." />;

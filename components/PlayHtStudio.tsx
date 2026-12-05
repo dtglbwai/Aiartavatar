@@ -10,15 +10,15 @@ const PlayHtStudio: React.FC = () => {
     const result = await studioService.processRequest('PlayHtStudio', 'Generate', { text });
     setIsGenerating(false);
     if (result.success) {
-        alert('Voice generated!');
+        console.log('Voice generated!');
     } else {
-        alert(`Error: ${result.error}`);
+        console.warn(`Error: ${result.error}`);
     }
   };
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Play.ht Voice Studio</h1>
+      <h1 className="text-2xl font-bold mb-4">TrueArtAvatar SpeechIO Studio</h1>
       <textarea value={text} onChange={(e) => setText(e.target.value)} className="w-full h-32 p-4 border rounded" placeholder="Enter text..." />
       <button onClick={handleGenerate} disabled={isGenerating} className="mt-4 bg-green-600 text-white px-4 py-2 rounded">
         {isGenerating ? 'Generating...' : 'Generate Voice'}

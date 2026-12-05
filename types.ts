@@ -138,6 +138,12 @@ export enum ChatMode {
   // 24. TrueArtAvatar AutoShorts Factory (Automated Script, Stock B-Roll, TTS, SRT, BGM Ducking & FFmpeg MP4)
   AUTO_SHORTS_FACTORY = 'auto_shorts_factory',
 
+  // 25. TrueArtAvatar UltronAI (8-Step Agentic Assistant: VoiceTTS, CoreBrain, VidChannel, CalendarOps, Calls, Stocks & MemVault)
+  ULTRON_AI_STUDIO = 'ultron_ai_studio',
+
+  // 26. TrueArtAvatar TubeFlow (5-Step Free-Tier Channel Automation Chain & Monetization Guard)
+  FREE_CHANNEL_AUTOMATION_STUDIO = 'free_channel_automation_studio',
+
   // --- Core Functional Modes (Used for internal routing or legacy) ---
   CHAT = 'chat',
   CODE_ASSISTANT = 'code_assistant',

@@ -558,7 +558,7 @@ export const FacelessRecipeStudio: React.FC<FacelessRecipeStudioProps> = ({
   // Online Real-Time Scraper Simulator
   const handleFetchOnlineTrends = () => {
     setIsScrapingOnline(true);
-    setOnlineScrapeStatus('Connecting to YouTube Shorts, Instagram Reels & Swiggy Food Trends API...');
+    setOnlineScrapeStatus('Connecting to TrueArtAvatar VidChannel Shorts & Culinary Trends API...');
     setTimeout(() => {
       setOnlineScrapeStatus('Scraping top 50 viral Indian street food and homestyle culinary videos...');
       setTimeout(() => {
@@ -809,10 +809,10 @@ export const FacelessRecipeStudio: React.FC<FacelessRecipeStudioProps> = ({
   // Active scene
   const activeScene = scenes[currentSceneIndex] || scenes[0];
 
-  // Remotion Code Generator
+  // TrueArtAvatar CodeVid Generator
   const generateRemotionCode = () => {
-    return `// Remotion 9:16 Faceless Video Component for "${activeRecipe.name}"
-import { Composition, Sequence, spring, interpolate, useCurrentFrame, useVideoConfig, Audio } from 'remotion';
+    return `// TrueArtAvatar CodeVid 9:16 Faceless Video Component for "${activeRecipe.name}"
+import { Composition, Sequence, spring, interpolate, useCurrentFrame, useVideoConfig, Audio } from '@trueartavatar/codevid';
 import React from 'react';
 
 export const ${activeRecipe.name.replace(/[^a-zA-Z0-9]/g, '')}Reel: React.FC = () => {
@@ -921,7 +921,7 @@ const SceneSlide: React.FC<{ scene: any }> = ({ scene }) => {
               onClick={onNavigateToYouTube}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-red-500/60 text-xs font-semibold text-gray-300 hover:text-red-300 transition flex items-center gap-1.5"
             >
-              <span>🔴</span> YouTube Channel
+              <span>🔴</span> TrueArtAvatar VidChannel
             </button>
           )}
           {onNavigateToCommandLine && (
@@ -937,7 +937,7 @@ const SceneSlide: React.FC<{ scene: any }> = ({ scene }) => {
               onClick={onNavigateToCreatorTrio}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-amber-500/60 text-xs font-semibold text-gray-300 hover:text-amber-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> Creator Trio
+              <span>⚡</span> TrueArtAvatar TrioKit
             </button>
           )}
           {onNavigateToRemotion && (
@@ -945,7 +945,7 @@ const SceneSlide: React.FC<{ scene: any }> = ({ scene }) => {
               onClick={onNavigateToRemotion}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Remotion Studio
+              <span>🎬</span> TrueArtAvatar CodeVid
             </button>
           )}
         </div>
@@ -961,7 +961,7 @@ const SceneSlide: React.FC<{ scene: any }> = ({ scene }) => {
             { id: 'recipe_deconstruct', label: '📋 Paste Any Recipe ➔ AI Video Deconstructor', badge: '1-Click Auto' },
             { id: 'video_studio', label: '🎬 9:16 Faceless Video Player & Voice Director', badge: 'Live Simulator' },
             { id: 'storyboard_editor', label: '📑 Multi-Scene Storyboard & Shot Timings', badge: `${scenes.length} Scenes` },
-            { id: 'export_center', label: '🚀 Export Suite (Remotion TSX • MP4 • Social Kit)', badge: 'Ready' },
+            { id: 'export_center', label: '🚀 Export Suite (CodeVid TSX • MP4 • Social Kit)', badge: 'Ready' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -1280,7 +1280,7 @@ Method:
                     <option value="asmr_whisper">🧘 ASMR Whispering Chef (Calm & Sizzling)</option>
                     <option value="desi_aunty">👵 Desi Aunty / Dadi (Warm & Authentic)</option>
                     <option value="masterchef_pro">👨‍🍳 MasterChef Culinary Instructor (Technical)</option>
-                    <option value="genz_fast">⚡ Gen-Z Fast 30s Paced (TikTok/Shorts)</option>
+                    <option value="genz_fast">⚡ Gen-Z Fast 30s Paced (Vertical Shorts)</option>
                   </select>
                 </div>
               </div>
@@ -1477,7 +1477,7 @@ Method:
                         onChange={(e) => setCaptionTheme(e.target.value as any)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-500"
                       >
-                        <option value="hormozi_glowing">🔥 Alex Hormozi Kinetic Yellow</option>
+                        <option value="hormozi_glowing">🔥 Kinetic Yellow Glow Bold</option>
                         <option value="street_food_neon">⚡ Mumbai Neon Cyan</option>
                         <option value="royal_gold_serif">👑 Royal Mughlai Gold Serif</option>
                         <option value="clean_minimal">✨ Clean Studio Sans</option>
@@ -1492,9 +1492,9 @@ Method:
                         onChange={(e) => setAspectRatio(e.target.value as any)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
                       >
-                        <option value="9:16">9:16 (TikTok / Reels / Shorts)</option>
-                        <option value="1:1">1:1 (Instagram Feed Square)</option>
-                        <option value="16:9">16:9 (YouTube Widescreen)</option>
+                        <option value="9:16">9:16 (Vertical Shorts / Reels)</option>
+                        <option value="1:1">1:1 (SocialFeed Square)</option>
+                        <option value="16:9">16:9 (VidChannel Widescreen)</option>
                       </select>
                     </div>
 
@@ -1790,7 +1790,7 @@ Method:
                     Export Ready-to-Publish Video Packages
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-300">
-                    Render your 9:16 video package, copy Remotion component code, or copy viral social media captions with auto-generated hashtags.
+                    Render your 9:16 video package, copy TrueArtAvatar CodeVid component code, or copy viral social media captions with auto-generated hashtags.
                   </p>
                 </div>
 
@@ -1815,18 +1815,18 @@ Method:
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Left Column: Remotion TSX Code */}
+              {/* Left Column: TrueArtAvatar CodeVid TSX Code */}
               <div className="lg:col-span-7 bg-[#0b0e1a] rounded-3xl border border-gray-800 p-6 space-y-4 shadow-xl flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-bold text-white">⚛️ React Remotion TSX Code</h3>
+                    <h3 className="text-sm font-bold text-white">⚛️ React CodeVid TSX Code</h3>
                     <p className="text-xs text-gray-400 font-mono">100% Valid Automated 9:16 Video Timeline Component</p>
                   </div>
                   <button
                     onClick={() => handleCopy(generateRemotionCode(), 'copy-remotion')}
                     className="px-3 py-1.5 rounded-xl bg-gray-950 border border-gray-800 text-xs font-mono text-amber-300 hover:text-white transition"
                   >
-                    {copiedKey === 'copy-remotion' ? '✓ Copied TSX!' : '📋 Copy Remotion Code'}
+                    {copiedKey === 'copy-remotion' ? '✓ Copied TSX!' : '📋 Copy CodeVid Code'}
                   </button>
                 </div>
 
@@ -1839,18 +1839,18 @@ Method:
                     onClick={onNavigateToRemotion}
                     className="w-full py-2.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-bold text-indigo-300 transition flex items-center justify-center gap-2"
                   >
-                    <span>🎬 Open in Full Remotion Studio</span>
+                    <span>🎬 Open in TrueArtAvatar CodeVid</span>
                   </button>
                 )}
               </div>
 
-              {/* Right Column: Social Media Caption & Ideogram Thumbnail Prompt */}
+              {/* Right Column: Social Media Caption & TypeGen Thumbnail Prompt */}
               <div className="lg:col-span-5 space-y-5">
                 {/* Social Media Caption Kit */}
                 <div className="bg-[#0b0e1a] rounded-3xl border border-gray-800 p-5 space-y-3 shadow-xl">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-mono font-bold text-amber-400 uppercase">
-                      📱 Viral Social Media Kit (YouTube / Reels)
+                      📱 Viral Social Media Kit (VidChannel / Shorts)
                     </h3>
                     <button
                       onClick={() =>
@@ -1874,11 +1874,11 @@ Method:
                   </div>
                 </div>
 
-                {/* 3D Ideogram Thumbnail Prompt */}
+                {/* 3D TypeGen Thumbnail Prompt */}
                 <div className="bg-[#0b0e1a] rounded-3xl border border-gray-800 p-5 space-y-3 shadow-xl">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-mono font-bold text-cyan-400 uppercase">
-                      🔤 Ideogram 3D Thumbnail Prompt
+                      🔤 TrueArtAvatar TypeGen 3D Thumbnail Prompt
                     </h3>
                     <button
                       onClick={() =>
@@ -1902,7 +1902,7 @@ Method:
                       onClick={onNavigateToCreatorTrio}
                       className="w-full py-2 rounded-xl bg-gray-900 border border-gray-800 hover:border-amber-500/60 text-xs font-bold text-amber-300 transition flex items-center justify-center gap-1.5"
                     >
-                      <span>🔤 Generate in Ideogram Engine</span>
+                      <span>🔤 Generate in TrueArtAvatar TypeGen</span>
                     </button>
                   )}
                 </div>

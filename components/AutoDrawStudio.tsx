@@ -169,10 +169,10 @@ const AutoDrawStudio: React.FC<AutoDrawStudioProps> = ({ onSuggest, onFinalize, 
         {/* Info & Side Panel */}
         <div className="w-full md:w-80 flex flex-col gap-4 bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl">
             <h2 className="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
-                AutoDraw Feature
+                TrueArtAvatar SketchDraw
             </h2>
             <p className="text-sm text-gray-400 leading-relaxed">
-                Experience the magic of AutoDraw. Sketch your idea roughly, and let Gemini recognize your intent. Click a suggestion to replace your sketch with a professional masterpiece.
+                Experience the magic of TrueArtAvatar SketchDraw. Sketch your idea roughly, and let TrueArtAvatar Neural Vision recognize your intent. Click a suggestion to replace your sketch with a professional masterpiece.
             </p>
             
             <div className="mt-4 p-4 bg-gray-900/50 rounded-xl border border-gray-700 flex flex-col gap-3">
@@ -184,7 +184,7 @@ const AutoDrawStudio: React.FC<AutoDrawStudioProps> = ({ onSuggest, onFinalize, 
                     {isRecognizing ? 'Analyzing...' : 'Identify Drawing'}
                 </button>
                 <div className="text-[10px] text-gray-500 text-center uppercase tracking-widest font-bold">
-                    Powered by Gemini 1.5 Flash
+                    Powered by TrueArtAvatar Neural Vision
                 </div>
             </div>
 

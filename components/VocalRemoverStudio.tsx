@@ -912,7 +912,7 @@ export const VocalRemoverStudio: React.FC<VocalRemoverStudioProps> = ({
               className="px-3 py-1.5 rounded-lg bg-red-950/50 hover:bg-red-900/60 border border-red-700/50 text-red-300 text-xs font-semibold flex items-center gap-1.5 transition"
             >
               <Radio className="w-3.5 h-3.5" />
-              YouTube Studio
+              TrueArtAvatar VideoTube
             </button>
           )}
           <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-rose-600 hover:from-indigo-500 hover:to-rose-500 text-white text-xs font-bold shadow-md shadow-indigo-600/30 flex items-center gap-1.5 transition active:scale-95">

@@ -224,18 +224,18 @@ const PixabayMediaStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.PIXABAY_MEDIA_STUDIO} title="Pixabay – Free Stock Photos, Videos, BGM & SFX Studio">
+    <StudioBase mode={ChatMode.PIXABAY_MEDIA_STUDIO} title="TrueArtAvatar 4KStock – Royalty-Free Photos, Videos, BGM & SFX">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Top Banner */}
           <div className="bg-gradient-to-r from-emerald-950 via-gray-900 to-teal-950 border border-emerald-500/30 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-emerald-400 font-bold uppercase tracking-widest text-xs mb-1">
-                <span className="px-2 py-0.5 bg-emerald-500/20 border border-emerald-500/40 rounded-full">🥈 Website #2</span>
-                <span>Royalty-Free Media Vault</span>
+                <span className="px-2 py-0.5 bg-emerald-500/20 border border-emerald-500/40 rounded-full">4K Stock Vault</span>
+                <span>Royalty-Free Media Library</span>
               </div>
               <h1 className="text-2xl md:text-3xl font-extrabold text-white flex items-center gap-2">
-                <Video className="text-emerald-400 w-7 h-7" /> Pixabay Media & Stock Studio
+                <Video className="text-emerald-400 w-7 h-7" /> TrueArtAvatar 4KStock Studio
               </h1>
               <p className="text-gray-300 text-sm mt-1 max-w-2xl">
                 Unlimited Free Stock Videos (4K/HD), Royalty-Free Photos, Background Music (BGM), and Sound Effects (SFX) with instant 1-click downloads.
@@ -407,18 +407,18 @@ const PixabayMediaStudio: React.FC = () => {
                   <span>AI Stock B-Roll & Audio Matcher</span>
                 </div>
                 <p className="text-xs text-gray-400">
-                  Paste your video script or scene description. Pixabay AI will auto-curate exact matching 4K Stock Clips, Background Music, and SFX cue markers!
+                  Paste your video script or scene description. TrueArtAvatar 4KStock will auto-curate exact matching 4K Stock Clips, Background Music, and SFX cue markers!
                 </p>
 
                 <textarea
                   value={scriptInput}
                   onChange={e => setScriptInput(e.target.value)}
-                  placeholder="Paste your voiceover script or YouTube Shorts/Reels topic (e.g. 'In this video we reveal 3 daily habits of billionaire founders...')"
+                  placeholder="Paste your voiceover script or Vertical Shorts topic (e.g. 'In this video we reveal 3 daily habits of tech founders...')"
                   className="w-full h-32 bg-gray-800 border border-gray-700 rounded-xl text-white text-xs p-3 focus:outline-none focus:border-emerald-500 placeholder-gray-500 custom-scrollbar resize-none"
                 />
 
                 <button
-                  onClick={() => handleGenerate(`Generate Pixabay AI B-Roll & Soundtrack Curation Blueprint for Script: "${scriptInput || 'Viral Motivational Tech Short'}". Provide exact B-Roll video queries, background music mood recommendations (BPM/Instrument), SFX placement timing (whooshes, popups, hits), and stock download keywords.`)}
+                  onClick={() => handleGenerate(`Generate TrueArtAvatar 4KStock B-Roll & Soundtrack Curation Blueprint for Script: "${scriptInput || 'Motivational Tech Short'}". Provide exact B-Roll video queries, background music mood recommendations (BPM/Instrument), SFX placement timing (whooshes, popups, hits), and stock download keywords.`)}
                   disabled={loading}
                   className="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition"
                 >
@@ -442,7 +442,7 @@ const PixabayMediaStudio: React.FC = () => {
                   </div>
                   <div className="flex justify-between text-gray-300">
                     <span className="text-gray-500">License:</span>
-                    <span className="text-emerald-400 font-semibold">Pixabay Free License</span>
+                    <span className="text-emerald-400 font-semibold">TrueArtAvatar Royalty-Free License</span>
                   </div>
                 </div>
                 <button

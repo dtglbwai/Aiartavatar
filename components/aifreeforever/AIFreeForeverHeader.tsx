@@ -80,14 +80,14 @@ export const AIFreeForeverHeader: React.FC<AIFreeForeverHeaderProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-2xl font-black tracking-tight bg-gradient-to-r from-white via-gray-100 to-emerald-300 bg-clip-text text-transparent">
-                    TrueArtAvatar FreeAI
+                    TrueArtAvatar FreeHub
                   </h1>
                   <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full">
                     Free AI Engine
                   </span>
                 </div>
                 <p className="text-xs text-gray-400 mt-0.5">
-                  Over 1,000+ Unlimited AI Tools Powered by GPT-5.2, Claude 3.7, Gemini 2.5, DeepSeek R1 & Flux 2
+                  Over 1,000+ Unlimited AI Tools Powered by TrueArtAvatar OmniCore, CodePro, FlashCore, LogicR1 & Flux Studio
                 </p>
               </div>
             </div>
@@ -98,13 +98,13 @@ export const AIFreeForeverHeader: React.FC<AIFreeForeverHeaderProps> = ({
                 <Zap className="w-3 h-3 text-emerald-400" /> Active Engines:
               </span>
               {[
-                'GPT-5.2 Omni',
-                'Claude 3.7 Sonnet',
-                'Gemini 2.5 Flash',
-                'DeepSeek R1',
-                'Grok 3',
-                'Flux 2 Pro',
-                'Nano Banana',
+                'TrueArtAvatar OmniCore',
+                'TrueArtAvatar CodePro',
+                'TrueArtAvatar FlashCore',
+                'TrueArtAvatar LogicR1',
+                'TrueArtAvatar CandidCore',
+                'TrueArtAvatar Flux Studio',
+                'TrueArtAvatar NanoArt',
               ].map((model) => (
                 <span
                   key={model}

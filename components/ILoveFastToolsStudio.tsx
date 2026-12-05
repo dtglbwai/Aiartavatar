@@ -80,7 +80,7 @@ export const ILoveFastToolsStudio: React.FC<ILoveFastToolsStudioProps> = ({ onBa
     { id: 'pdf_text_extract', name: 'Extract Text from PDF', category: 'pdf', icon: FileCheck, desc: 'Instantly parse textual content, word metrics, and metadata from PDF files.' },
     // Image
     { id: 'image_compressor', name: 'Fast Image Compressor', category: 'image', icon: Sliders, badge: 'Instant', desc: 'Compress JPG, PNG, and WebP images locally with live visual quality and size savings.' },
-    { id: 'image_resizer', name: 'Image Resizer & Crop', category: 'image', icon: ImageIcon, desc: 'Resize images to social media aspect ratios (Instagram, YouTube, Twitter) or custom px.' },
+    { id: 'image_resizer', name: 'Image Resizer & Crop', category: 'image', icon: ImageIcon, desc: 'Resize images to social media aspect ratios (9:16 Vertical, 16:9 Widescreen, 1:1 Square) or custom px.' },
     { id: 'image_format_convert', name: 'Image Format Converter', category: 'image', icon: RefreshCw, desc: 'Fast client-side format conversion between JPG, PNG, WebP, and SVG.' },
     { id: 'color_palette_extract', name: 'Color Palette Extractor', category: 'image', icon: Palette, desc: 'Extract dominant color palettes and HEX/RGB/HSL values from any uploaded image.' },
     { id: 'qr_barcode_generator', name: 'QR Code Generator', category: 'image', icon: QrCode, desc: 'Generate customized QR codes for URLs, WiFi, Contact vCards, and WhatsApp messages.' },
@@ -97,7 +97,7 @@ export const ILoveFastToolsStudio: React.FC<ILoveFastToolsStudioProps> = ({ onBa
     { id: 'bmr_tdee_calculator', name: 'BMR & Calorie Calculator', category: 'health', icon: Activity, desc: 'Determine Basal Metabolic Rate and daily maintenance, cutting, and bulking calorie targets.' },
     { id: 'unit_converter', name: 'Universal Unit Converter', category: 'health', icon: ArrowUpDown, desc: 'Instant multi-metric conversion for Length, Weight, Temperature, Speed, and Digital Data.' },
     // AI
-    { id: 'ai_copilot', name: 'FastTools AI Copilot', category: 'ai', icon: Bot, badge: 'Smart AI', desc: 'Gemini-assisted financial planning, debt payoff roadmap, tax strategy, and document advisor.' },
+    { id: 'ai_copilot', name: 'TrueArtAvatar FastAssist AI', category: 'ai', icon: Bot, badge: 'Smart AI', desc: 'TrueArtAvatar-assisted financial planning, debt payoff roadmap, tax strategy, and document advisor.' },
   ];
 
   const filteredTools = useMemo(() => {
@@ -528,7 +528,7 @@ export const ILoveFastToolsStudio: React.FC<ILoveFastToolsStudioProps> = ({ onBa
           messages: [
             {
               role: 'system',
-              content: 'You are the TrueArtAvatar FastTools AI Copilot. Provide concise, mathematically accurate, highly actionable advice on finance, loan prepayments, wealth building, tax saving, image optimization, or PDF workflow best practices.'
+              content: 'You are the TrueArtAvatar FastAssist AI Advisor. Provide concise, mathematically accurate, highly actionable advice on finance, loan prepayments, wealth building, tax saving, image optimization, or PDF workflow best practices.'
             },
             {
               role: 'user',
@@ -639,7 +639,7 @@ export const ILoveFastToolsStudio: React.FC<ILoveFastToolsStudioProps> = ({ onBa
               { key: 'image', label: 'Image & Media', count: 5, icon: ImageIcon },
               { key: 'developer', label: 'Developer & Data', count: 6, icon: Code },
               { key: 'health', label: 'Health & Lifestyle', count: 4, icon: HeartPulse },
-              { key: 'ai', label: 'FastAI Copilot', count: 1, icon: Bot },
+              { key: 'ai', label: 'FastAssist AI', count: 1, icon: Bot },
             ].map(cat => {
               const Icon = cat.icon;
               const isSelected = activeCategory === cat.key;
@@ -1721,7 +1721,7 @@ export const ILoveFastToolsStudio: React.FC<ILoveFastToolsStudioProps> = ({ onBa
                   <Bot className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">FastTools AI Financial & Utility Copilot</h2>
+                  <h2 className="text-xl font-bold text-white">TrueArtAvatar FastTools AI Financial & Utility Assistant</h2>
                   <p className="text-xs text-slate-400 mt-0.5">
                     Ask questions on loan optimization, tax deductions, investment plans, and digital tools.
                   </p>
@@ -1742,7 +1742,7 @@ export const ILoveFastToolsStudio: React.FC<ILoveFastToolsStudioProps> = ({ onBa
                   className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold transition flex items-center gap-2 disabled:opacity-50"
                 >
                   {isAiLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                  <span>{isAiLoading ? 'Analyzing Calculations...' : 'Ask AI Copilot'}</span>
+                  <span>{isAiLoading ? 'Analyzing Calculations...' : 'Ask FastAssist AI'}</span>
                 </button>
               </div>
 

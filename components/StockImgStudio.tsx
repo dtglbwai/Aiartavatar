@@ -7,7 +7,7 @@ const StockImgStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.STOCKIMG_STUDIO} title="StockImg AI">
+    <StudioBase mode={ChatMode.STOCKIMG_STUDIO} title="TrueArtAvatar StockGen Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

@@ -4,14 +4,28 @@ import { db, auth } from '../services/firebase';
 import { Generation } from '../types';
 import { Bot, Zap, History, Loader2 } from 'lucide-react';
 
+const API_LABEL_MAP: Record<string, string> = {
+  gemini: 'TrueArtAvatar Core-API',
+  elevenlabs: 'TrueArtAvatar Voice-API',
+  runway: 'TrueArtAvatar Motion-API',
+  reve: 'TrueArtAvatar Ads-API',
+};
+
+const normalizeStudioTitle = (rawTitle: string): string => {
+  if (!rawTitle) return 'TrueArtAvatar Studio';
+  if (rawTitle.startsWith('TrueArtAvatar')) return rawTitle;
+  return `TrueArtAvatar ${rawTitle}`;
+};
+
 interface StudioBaseProps {
   mode: string;
   title: string;
-  requiredApis?: ('gemini' | 'elevenlabs' | 'runway')[];
+  requiredApis?: ('gemini' | 'elevenlabs' | 'runway' | 'reve')[];
   children: ((handleGenerate: (prompt: string) => Promise<string>, loading: boolean) => React.ReactNode) | React.ReactNode;
 }
 
 const StudioBase: React.FC<StudioBaseProps> = ({ mode, title, requiredApis, children }) => {
+  const displayTitle = normalizeStudioTitle(title);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<Generation[]>([]);
   const [lastResult, setLastResult] = useState<any>(null);
@@ -19,7 +33,7 @@ const StudioBase: React.FC<StudioBaseProps> = ({ mode, title, requiredApis, chil
 
   useEffect(() => {
     // In a real app, this would fetch from Firestore/User Settings
-    setConnections({ gemini: false, elevenlabs: false, runway: false });
+    setConnections({ gemini: false, elevenlabs: false, runway: false, reve: false });
   }, []);
 
   const isConnected = !requiredApis || requiredApis.every(api => connections[api]);
@@ -126,12 +140,12 @@ const renderResult = (result: any) => {
 
 return (
     <div className="p-8 bg-gray-950 min-h-screen text-gray-100 space-y-8">
-      <h1 className="text-3xl font-bold">{title}</h1>
+      <h1 className="text-3xl font-bold">{displayTitle}</h1>
       
       {!isConnected ? (
         <div className="bg-yellow-900/20 p-8 rounded-xl border border-yellow-700 text-center">
             <h2 className="text-xl font-bold text-yellow-500 mb-2">API Connection Required</h2>
-            <p className="mb-4">This studio requires {requiredApis?.join(', ')} APIs to function.</p>
+            <p className="mb-4">This studio requires {requiredApis?.map(api => API_LABEL_MAP[api] || `TrueArtAvatar ${api}-API`).join(', ')} to function.</p>
             <button 
                 onClick={() => {
                     // Simulate connection for now

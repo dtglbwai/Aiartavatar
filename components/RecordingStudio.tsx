@@ -283,7 +283,7 @@ const RecordingStudio: React.FC<RecordingStudioProps> = ({
             className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:opacity-60 text-white text-xs font-bold flex items-center justify-center gap-2 transition"
           >
             {isAnalyzing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-            <span>{isAnalyzing ? 'Analyzing Pitch, Timing & Tone...' : 'Analyze Vocal Performance with Gemini AI'}</span>
+            <span>{isAnalyzing ? 'Analyzing Pitch, Timing & Tone...' : 'Analyze Vocal Performance with TrueArtAvatar AI'}</span>
           </button>
 
           {analysisText && (

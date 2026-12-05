@@ -7,9 +7,9 @@ import {
 } from 'lucide-react';
 
 const RUNWAY_MODELS = [
-  { id: 'gen3_alpha', name: 'Runway Gen-3 Alpha', badge: 'Flagship 4K', desc: 'Industry-leading cinematic motion, ultra-realistic physics, and photorealism' },
-  { id: 'gen2', name: 'Runway Gen-2', badge: 'High Speed', desc: 'Standard AI video diffusion with fine temporal consistency' },
-  { id: 'act_one', name: 'Act-One Performance', badge: 'Facial Capture', desc: 'Transfers human facial performance and expression to 3D characters' }
+  { id: 'gen3_alpha', name: 'TrueArtAvatar MotionFX Alpha', badge: 'Flagship 4K', desc: 'Industry-leading cinematic motion, ultra-realistic physics, and photorealism' },
+  { id: 'gen2', name: 'TrueArtAvatar MotionFX Core', badge: 'High Speed', desc: 'Standard AI video diffusion with fine temporal consistency' },
+  { id: 'act_one', name: 'MotionFX Performance', badge: 'Facial Capture', desc: 'Transfers human facial performance and expression to 3D characters' }
 ];
 
 const CINEMATIC_STYLES = [
@@ -51,7 +51,7 @@ const RunwayStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.RUNWAY_STUDIO} title="RunwayML Studio – Gen-3 Alpha Cinematic Video Engine">
+    <StudioBase mode={ChatMode.RUNWAY_STUDIO} title="TrueArtAvatar MotionFX – Gen-3 Alpha Cinematic Video Engine">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header Banner */}
@@ -59,10 +59,10 @@ const RunwayStudio: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 text-red-400 font-bold uppercase tracking-widest text-xs mb-1">
                 <span className="px-2 py-0.5 bg-red-500/20 border border-red-500/40 rounded-full">Hollywood Grade</span>
-                <span>Gen-3 Alpha Motion Control</span>
+                <span>MotionFX Camera & Brush Control</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Film className="text-red-500 w-6 h-6" /> RunwayML AI Video Studio
+                <Film className="text-red-500 w-6 h-6" /> TrueArtAvatar MotionFX Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Transform text, images, and camera direction vectors into high-fidelity cinematic video shots with fine motion brush controls.
@@ -78,7 +78,7 @@ const RunwayStudio: React.FC = () => {
                     selectedModel === m.id ? 'bg-red-600 text-white shadow' : 'text-gray-400 hover:text-gray-200'
                   }`}
                 >
-                  {m.name.split(' ')[1] || m.name}
+                  {m.name.split(' ').slice(1).join(' ') || m.name}
                 </button>
               ))}
             </div>
@@ -95,7 +95,7 @@ const RunwayStudio: React.FC = () => {
                     <Wand2 size={14} className="text-red-400" /> Cinematic Prompt & Scene Direction
                   </h3>
                   <span className="text-[10px] text-red-400 bg-red-400/10 px-2 py-0.5 rounded border border-red-400/20">
-                    Gen-3 Enhanced
+                    MotionFX Enhanced
                   </span>
                 </div>
 
@@ -299,7 +299,7 @@ const RunwayStudio: React.FC = () => {
                   disabled={loading || !prompt.trim()}
                   className="w-full py-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 transition disabled:opacity-50"
                 >
-                  <Film size={16} /> {loading ? 'Rendering Runway Gen-3 Video...' : 'Generate Runway Gen-3 Video'}
+                  <Film size={16} /> {loading ? 'Rendering TrueArtAvatar MotionFX Video...' : 'Generate TrueArtAvatar MotionFX Video'}
                 </button>
               </div>
             </div>

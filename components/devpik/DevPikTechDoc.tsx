@@ -21,10 +21,10 @@ export const DevPikTechDoc: React.FC = () => {
           </div>
           <div>
             <h2 className="text-base font-bold text-white tracking-tight">
-              DevPik System Architecture & Technology Standards
+              TrueArtAvatar DevKit Architecture & Technology Standards
             </h2>
             <p className="text-xs text-gray-400">
-              Technical foundations, client-side privacy paradigms, and engineering insights by Muhammad Tayyab (Mergemain)
+              Technical foundations, client-side privacy paradigms, and engineering insights inside TrueArtAvatar Studio
             </p>
           </div>
         </div>
@@ -32,10 +32,10 @@ export const DevPikTechDoc: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="p-4 rounded-xl bg-[#0d1117] border border-[#21262d] space-y-2">
             <span className="text-emerald-400 font-bold flex items-center gap-1.5">
-              <Layers className="w-4 h-4" /> Next.js 16 & React
+              <Layers className="w-4 h-4" /> React 19 & Tailwind v4
             </span>
             <p className="text-gray-400 text-[11px] leading-relaxed">
-              Engineered with modern Next.js App Router conventions and zero-runtime Tailwind CSS v4 for sub-millisecond interactivity.
+              Engineered with modular React architecture and zero-runtime Tailwind CSS v4 for sub-millisecond interactivity.
             </p>
           </div>
 
@@ -67,7 +67,7 @@ export const DevPikTechDoc: React.FC = () => {
             The Case for Browser-First Developer Tooling
           </h3>
           <p className="text-gray-400 text-[11px] leading-relaxed">
-            Many traditional online utilities send source code, authentication tokens, and private database dumps to cloud backends for formatting. DevPik inverts this paradigm by executing all AST parsing, minification, cryptographic hashing, and regex evaluation directly inside the V8/SpiderMonkey browser thread.
+            Many traditional online utilities send source code, authentication tokens, and private database dumps to cloud backends for formatting. TrueArtAvatar DevKit inverts this paradigm by executing all AST parsing, minification, cryptographic hashing, and regex evaluation directly inside the V8/SpiderMonkey browser thread.
           </p>
           <ul className="space-y-1.5 text-gray-300 text-[11px] pt-1">
             <li className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export const DevPikTechDoc: React.FC = () => {
             AI Code Detection Heuristics
           </h3>
           <p className="text-gray-400 text-[11px] leading-relaxed">
-            Instruction-tuned LLMs exhibit distinct statistical patterns: uniform line-length distributions, repetitive defensive error handling, hyper-structured JSDoc headers, and low syntactic burstiness. DevPik calculates standard deviations across AST nodes to give developers an objective authenticity score.
+            Instruction-tuned LLMs exhibit distinct statistical patterns: uniform line-length distributions, repetitive defensive error handling, hyper-structured JSDoc headers, and low syntactic burstiness. TrueArtAvatar DevKit calculates standard deviations across AST nodes to give developers an objective authenticity score.
           </p>
           <div className="bg-[#0d1117] p-2.5 rounded-lg border border-[#21262d] text-emerald-300 text-[10px]">
             Burstiness Score = σ(token_length_variance) / μ(statement_density)

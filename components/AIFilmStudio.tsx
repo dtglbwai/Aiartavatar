@@ -27,13 +27,13 @@ const SHOT_TYPE_OPTIONS = [
 const AIFilmStudio: React.FC = () => {
   const [filmTitle, setFilmTitle] = useState('THE NEON AWAKENING');
   const [genre, setGenre] = useState('Sci-Fi / Cyberpunk Thriller');
-  const [colorGrade, setColorGrade] = useState('Moody Teal & Orange Blade Runner Look');
+  const [colorGrade, setColorGrade] = useState('Moody Teal & Orange Neo-Noir Look');
   const [shots, setShots] = useState<FilmShot[]>([
     {
       id: 'shot-1',
       shotType: 'establishing',
       actionPrompt: 'A vast cyberpunk metropolis covered in dense volumetric rain and neon billboards. Holographic fish swim through skyscrapers.',
-      dialogue: 'Narrator: In 2088, silence was the rarest commodity in New Neo-Tokyo.',
+      dialogue: 'Narrator: In 2088, silence was the rarest commodity in Neo-Metropolis.',
       sfx: 'Distant siren, rain patter on metal, heavy bass braam',
       cameraMovement: 'Slow crane down from cloud level',
       durationSeconds: 4
@@ -82,18 +82,18 @@ const AIFilmStudio: React.FC = () => {
   const totalRuntime = shots.reduce((sum, s) => sum + s.durationSeconds, 0);
 
   return (
-    <StudioBase mode={ChatMode.AIFILM_STUDIO} title="AI Film Studio – Cinematic Movie Production & Multi-Shot Director">
+    <StudioBase mode={ChatMode.AIFILM_STUDIO} title="TrueArtAvatar FilmCraft Studio">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header */}
           <div className="bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-950 border border-indigo-500/30 p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
             <div>
               <div className="flex items-center gap-2 text-indigo-400 font-bold uppercase tracking-widest text-xs mb-1">
-                <span className="px-2 py-0.5 bg-indigo-500/20 border border-indigo-500/40 rounded-full">AI Movie Production Suite</span>
+                <span className="px-2 py-0.5 bg-indigo-500/20 border border-indigo-500/40 rounded-full">TrueArtAvatar FilmCraft Suite</span>
                 <span>Shot-by-Shot Storyboard</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Clapperboard className="text-indigo-400 w-6 h-6" /> AI Film & Cinematic Director Studio
+                <Clapperboard className="text-indigo-400 w-6 h-6" /> TrueArtAvatar FilmCraft Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Direct complete cinematic movie trailers, dramatic short films, and commercial scenes with multi-shot storyboarding and Foley sound design.

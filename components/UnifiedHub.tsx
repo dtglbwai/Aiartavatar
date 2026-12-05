@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { ChatMode } from '../types';
 import {
   Video,
@@ -29,7 +29,6 @@ import {
   Gamepad2,
   PlaySquare,
   FileText,
-  Database,
   Search,
   Grid,
   Gauge,
@@ -39,194 +38,99 @@ import {
   Cloud,
   Compass,
   Clapperboard,
-  Workflow,
-  Sun,
   Monitor,
-  Calendar,
-  MessageSquare,
-  Globe,
-  ChefHat
+  ChefHat,
+  KeyRound,
+  Volume2,
+  Users,
+  ArrowLeft,
+  ArrowRight,
+  X,
 } from 'lucide-react';
-import MediaOpsStudio from './MediaOpsStudio';
-import VocalRemoverStudio from './VocalRemoverStudio';
-import ImageHubStudio from './ImageHubStudio';
-import AdHubStudio from './AdHubStudio';
-import CommandLineStudio from './CommandLineStudio';
-import YouTubeChannelStudio from './YouTubeChannelStudio';
-import { LumiSpaceStudio } from './LumiSpaceStudio';
-import MusicComposer from './MusicComposer';
-import DesignStudio from './CreatorView';
-import TrueArtAvatarFPVStudio from './TrueArtAvatarFPVStudio';
-import CinemaStudio from './CinemaStudio';
-import OpenScreenStudio from './OpenScreenStudio';
-import AutonomousViralFactory from './AutonomousViralFactory';
-import AutonomousCookingStudio from './AutonomousCookingStudio';
 
-// Unified Studio Imports
-import WritingRoom from './ScriptWriter';
-import ContentCopyStudio from './ContentCopyStudio';
-import AdCreativeStudio from './AdCreativeStudio';
-import SocialGrowthStudio from './SocialGrowthStudio';
-import { SoraStudio, VeoStudio, KlingStudio } from './CinematicEngineStudios';
-import { StoryflowStudio, LtxStudio, HigsfieldStudio } from './PreProductionStudios';
-import { AutodeskFlowStudio, SwitchXStudio } from './VFXStudios';
-import { PipelineHubStudio, VirtualProductionStudio, ProductionTrackerStudio } from './CinemaStudioSuite';
-import AutoDrawStudio from './AutoDrawStudio';
-import TrueArtAvatar from './TrueArtAvatar';
-import FacelessWorkflow from './FacelessWorkflow';
-import AvatarVideoStudio from './AvatarVideoStudio';
-import ColorStudio from './ColorStudio';
-import AudienceGrowthStudio from './AudienceGrowthStudio';
-import MonetizationTracker from './MonetizationTracker';
-import RevenueStreamGenerator from './RevenueStreamGenerator';
-import StorysetStudio from './StorysetStudio';
-import TypingClubStudio from './TypingClubStudio';
-import TtsStudio from './TtsStudio';
-import VideoAiStudio from './VideoAiStudio';
-import MusicStudio from './MusicStudio';
-import RotatoStudio from './RotatoStudio';
-import VidnozStudio from './VidnozStudio';
-import HookVaultStudio from './HookVaultStudio';
-import ApparelAgent from './ApparelAgent';
-import PosterAgent from './PosterAgent';
-import VideoAgent from './VideoAgent';
-import KaraokeStudio from './KaraokeStudio';
-import DeepBrainStudio from './DeepBrainStudio';
-import HardwareRegistryStudio from './HardwareRegistryStudio';
-import FormatConverterStudio from './FormatConverterStudio';
-import BackupStudio from './BackupStudio';
-import PromptLibraryStudio from './PromptLibraryStudio';
-import AdGeneratorStudio from './AdGeneratorStudio';
-import TripoAiStudio from './TripoAiStudio';
-import VideoSoftDevStudio from './VideoSoftDevStudio';
-import GeniallyStudio from './GeniallyStudio';
-import VideoCreationHub from './VideoCreationHub';
-import OnlineEarningHub from './OnlineEarningHub';
-import SuperSimpleStudio from './SuperSimpleStudio';
-import TensetStudio from './TensetStudio';
-import SuperVideoHub from './SuperVideoHub';
-import RoxyMixerStudio from './RoxyMixerStudio';
-import MemeStudio from './MemeStudio';
-import MinimaxStudio from './MinimaxStudio';
-import HailouStudio from './HailouStudio';
-import LumaStudio from './LumaStudio';
-import UdioStudio from './UdioStudio';
-import EyeMatchStudio from './EyeMatchStudio';
-import FaceMatchStudio from './FaceMatchStudio';
-import HeyGenStudio from './HeyGenStudio';
-import SynthesiaStudio from './SynthesiaStudio';
-import Wan2GPStudio from './Wan2GPStudio';
-import ReveAdsStudio from './ReveAdsStudio';
-import FreeVideoEditorHubStudio from './FreeVideoEditorHubStudio';
-import CosmosStudio from './CosmosStudio';
-import PixabayMediaStudio from './PixabayMediaStudio';
-import AutoAEStudio from './AutoAEStudio';
-import WinningHunterStudio from './WinningHunterStudio';
-import RemoteJobsStudio from './RemoteJobsStudio';
-import AdCopyStudio from './AdCopyStudio';
-import ImageEnhancementStudio from './ImageEnhancementStudio';
-import AdDesignStudio from './AdDesignStudio';
-import MagnificStudio from './MagnificStudio';
-import FramerStudio from './FramerStudio';
-import StockImgStudio from './StockImgStudio';
-import FacebookAdLibraryStudio from './FacebookAdLibraryStudio';
-import FileUtilityStudio from './FileUtilityStudio';
-import TrendResearchStudio from './TrendResearchStudio';
-import MagicEraserStudio from './MagicEraserStudio';
-import FridayStudio from './FridayStudio';
-import AIToolsDirectoryStudio from './AIToolsDirectoryStudio';
-import UrlShortenerStudio from './UrlShortenerStudio';
-import OxoloStudio from './OxoloStudio';
-import FreeImageStudio from './FreeImageStudio';
-import TypingMindStudio from './TypingMindStudio';
-import WinRunnerStudio from './WinRunnerStudio';
-import LoadRunnerStudio from './LoadRunnerStudio';
-import QTPStudio from './QTPStudio';
-import OpenUIStudio from './OpenUIStudio';
-import PngMakerStudio from './PngMakerStudio';
-import TheStocksStudio from './TheStocksStudio';
-import AdobePodcastStudio from './AdobePodcastStudio';
-import MixkitStudio from './MixkitStudio';
-import JitterStudio from './JitterStudio';
-import GithubStudio from './GithubStudio';
-import InVideoStudio from './InVideoStudio';
-import RunwayStudio from './RunwayStudio';
-import LlamaVideoEditingStudio from './LlamaVideoEditingStudio';
-import LTXCinemagraphStudio from './LTXCinemagraphStudio';
-import MossSoundEffectStudio from './MossSoundEffectStudio';
-import ContentCreationStudio from './ContentCreationStudio';
-import PromptifyStudio from './PromptifyStudio';
-import GoogleLabsStudio from './GoogleLabsStudio';
-import TrendsStudio from './TrendsStudio';
-import PhotoroomStudio from './PhotoroomStudio';
-import MazwaiStudio from './MazwaiStudio';
-import GoogleAITrainingStudio from './GoogleAITrainingStudio';
-import FishAIStudio from './FishAIStudio';
-import WingsAIStudio from './WingsAIStudio';
-import ImagePi7Studio from './ImagePi7Studio';
-import ToolFKStudio from './ToolFKStudio';
-import GhostDownloaderStudio from './GhostDownloaderStudio';
-import PicsManStudio from './PicsManStudio';
-import PolotnoStudio from './PolotnoStudio';
-import UizardStudio from './UizardStudio';
-import MagicLightStudio from './MagicLightStudio';
-import Sp3ResearchStudio from './Sp3ResearchStudio';
-import VideoCreationStudio from './VideoCreationStudio';
-import PaperclipStudio from './PaperclipStudio';
-import CampaignAutoStudio from './CampaignAutoStudio';
-import CreatorTvStudio from './CreatorTvStudio';
-import AestheticFontStudio from './AestheticFontStudio';
-import CreatorTrioStudio from './CreatorTrioStudio';
-import FacelessRecipeStudio from './FacelessRecipeStudio';
-import YouTubeAlgorithmStudio from './YouTubeAlgorithmStudio';
-import InflameAIStudio from './InflameAIStudio';
-import CleanYourTvStudio from './CleanYourTvStudio';
-import NuageCloudGamingStudio from './NuageCloudGamingStudio';
-import EmulatorGamesZoneStudio from './EmulatorGamesZoneStudio';
+// Core Mega-Studio Consolidated Modules
+import CinemaStudio from './CinemaStudio';
+import TrueArtMovieFlowStudio from './TrueArtMovieFlowStudio';
+import OpenScreenStudio from './OpenScreenStudio';
 import HyperMotionVideoStudio from './HyperMotionVideoStudio';
-import OmniRouteStudio from './OmniRouteStudio';
-import GoogleFlowStudio from './GoogleFlowStudio';
-import FlairStudio from './FlairStudio';
-import OmniVideoStudio from './OmniVideoStudio';
-import PicsStudio from './PicsStudio';
-import VoiceAudioStudio from './VoiceAudioStudio';
-import PomelliStudio from './PomelliStudio';
-import StitchStudio from './StitchStudio';
-import OpalStudio from './OpalStudio';
-import GeminiSparkStudio from './GeminiSparkStudio';
-import CodeMenderStudio from './CodeMenderStudio';
-import AlphaEvolveStudio from './AlphaEvolveStudio';
-import AgentPlatformStudio from './AgentPlatformStudio';
-import GeminiRoboticsStudio from './GeminiRoboticsStudio';
-import OmniFlashStudio from './OmniFlashStudio';
-import AmieStudio from './AmieStudio';
-import GeminiDataAgentsStudio from './GeminiDataAgentsStudio';
-import LogoHubStudio from './LogoHubStudio';
-import SoundHubStudio from './SoundHubStudio';
+import MediaOpsStudio from './MediaOpsStudio';
+import VibeMotionStudio from './VibeMotionStudio';
 import LatestAIVideoGeneratorStudio from './LatestAIVideoGeneratorStudio';
 import RemotionFlickStudio from './RemotionFlickStudio';
 import SpeedRampingStudio from './SpeedRampingStudio';
-import RankChiefStudio from './RankChiefStudio';
-import { DevPikStudio } from './DevPikStudio';
-import YouTubeAgentSkillsStudio from './YouTubeAgentSkillsStudio';
-import MoneyPrinterTurboStudio from './MoneyPrinterTurboStudio';
-import ViralShortsSeries from './ViralShortsSeries';
-import AppleIPhoneStudio from './AppleIPhoneStudio';
+import AutoAEStudio from './AutoAEStudio';
+import CosmosStudio from './CosmosStudio';
+import { SoraStudio, VeoStudio, KlingStudio } from './CinematicEngineStudios';
+import RunwayStudio from './RunwayStudio';
+import HeyGenStudio from './HeyGenStudio';
+import SynthesiaStudio from './SynthesiaStudio';
+import CinematographyMasteryStudio from './CinematographyMasteryStudio';
+
+import PocketTtsStudio from './PocketTtsStudio';
+import TrueArtAvatarMusicStudio from './TrueArtAvatarMusicStudio';
+import TrueArtVocalPracticeStudio from './TrueArtVocalPracticeStudio';
+import VocalRemoverStudio from './VocalRemoverStudio';
 import AudioStudio from './AudioStudio';
-import VibeMotionStudio from './VibeMotionStudio';
+import MusicComposer from './MusicComposer';
+import MusicStudio from './MusicStudio';
+import AdobePodcastStudio from './AdobePodcastStudio';
+import KaraokeStudio from './KaraokeStudio';
+import UdioStudio from './UdioStudio';
+import VoiceClonerStudio from './VoiceClonerStudio';
+
+import TrueArtPortraitPhotoStudio from './TrueArtPortraitPhotoStudio';
+import { ArtmaIoStudio } from './ArtmaIoStudio';
+import EngravingImageStudio from './EngravingImageStudio';
+import ImageHubStudio from './ImageHubStudio';
 import CaricatureStudio from './CaricatureStudio';
+import DesignStudio from './CreatorView';
+import AutoDrawStudio from './AutoDrawStudio';
+import TrueArtAvatar from './TrueArtAvatar';
+import MagnificStudio from './MagnificStudio';
+import MagicEraserStudio from './MagicEraserStudio';
+import UizardStudio from './UizardStudio';
+
+import TubeFlowStudio from './TubeFlowStudio';
+import MoneyPrinterTurboStudio from './MoneyPrinterTurboStudio';
+import AutonomousViralFactory from './AutonomousViralFactory';
+import AutonomousCookingStudio from './AutonomousCookingStudio';
+import YouTubeChannelStudio from './YouTubeChannelStudio';
+import YouTubeAgentSkillsStudio from './YouTubeAgentSkillsStudio';
+import YouTubeAlgorithmStudio from './YouTubeAlgorithmStudio';
+import ContentCopyStudio from './ContentCopyStudio';
 import ScriptToScreenStudio from './ScriptToScreenStudio';
 import SmartReframingStudio from './SmartReframingStudio';
 import AutoCaptionStudio from './AutoCaptionStudio';
-import VoiceClonerStudio from './VoiceClonerStudio';
-import CinematographyMasteryStudio from './CinematographyMasteryStudio';
-import EngravingImageStudio from './EngravingImageStudio';
+
+import SocialMediaAgentTeamStudio from './SocialMediaAgentTeamStudio';
+import AdHubStudio from './AdHubStudio';
+import RankChiefStudio from './RankChiefStudio';
+import InflameAIStudio from './InflameAIStudio';
+import CampaignAutoStudio from './CampaignAutoStudio';
+import AdCreativeStudio from './AdCreativeStudio';
+
+import UltronAIStudio from './UltronAIStudio';
+import AIToolsDirectoryStudio from './AIToolsDirectoryStudio';
+import PhysicalKeyNotchSimulator from './PhysicalKeyNotchSimulator';
+import CommandLineStudio from './CommandLineStudio';
+import { DevPikStudio } from './DevPikStudio';
+import PaperclipStudio from './PaperclipStudio';
+import GithubStudio from './GithubStudio';
+import FormatConverterStudio from './FormatConverterStudio';
+import CleanYourTvStudio from './CleanYourTvStudio';
+import OpalStudio from './OpalStudio';
+import GeminiSparkStudio from './GeminiSparkStudio';
+
+import EmulatorGamesZoneStudio from './EmulatorGamesZoneStudio';
+import NuageCloudGamingStudio from './NuageCloudGamingStudio';
+import { LumiSpaceStudio } from './LumiSpaceStudio';
+import AppleIPhoneStudio from './AppleIPhoneStudio';
+import TrueArtAvatarFPVStudio from './TrueArtAvatarFPVStudio';
 
 interface UnifiedHubProps {
   mode: ChatMode;
   onBack: () => void;
   onNavigate: (mode: ChatMode) => void;
-  // Handlers from App.tsx
   isSending?: boolean;
   onGenerateDesign?: (payload: any) => void;
   onMusicTask?: (payload: any) => void;
@@ -238,144 +142,233 @@ interface UnifiedHubProps {
   onGenerateVideo?: (task: any, payload: any) => void;
 }
 
-const UnifiedHub: React.FC<UnifiedHubProps> = ({ 
-  mode, 
-  onBack, 
+interface HubTool {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: string;
+  icon: React.ReactNode;
+  accentColor: string;
+  component: React.ReactNode;
+}
+
+const HUB_META: Record<string, { title: string; subtitle: string }> = {
+  [ChatMode.VIDEO_PRO_SUITE]: {
+    title: 'TrueArtAvatar VidPro',
+    subtitle: 'Consolidated 12-stage cinema pipeline, storyboarding, GPU screen capture, VFX, and broadcast motion tools.',
+  },
+  [ChatMode.AUDIO_VOICE_LAB]: {
+    title: 'TrueArtAvatar VocLab',
+    subtitle: 'Consolidated neural speech synthesis, chord & fretboard theory, vocal coaching, stem splitting, and DSP mastering.',
+  },
+  [ChatMode.VISUAL_DESIGN_STUDIO]: {
+    title: 'TrueArtAvatar DesignHub',
+    subtitle: 'Consolidated identity-locked portraits, AI artwork generation, vector logos, laser/CNC CAM, and 4K upscaling.',
+  },
+  [ChatMode.SOCIAL_CONTENT_FACTORY]: {
+    title: 'TrueArtAvatar SocialFX',
+    subtitle: 'Consolidated 5-step channel automation, AutoShorts synthesis, faceless pipelines, captions, and 9:16 reframing.',
+  },
+  [ChatMode.GROWTH_MARKETING_MATRIX]: {
+    title: 'TrueArtAvatar GrowthMX',
+    subtitle: 'Consolidated multi-agent social teams, SERP SEO audits, automated campaigns, creator UGC, and ad creatives.',
+  },
+  [ChatMode.AUTOMATION_ENGINEERING_LAB]: {
+    title: 'TrueArtAvatar AutoLab',
+    subtitle: 'Consolidated UltronAI 8-step operator, TaskDir stack matrix, KeyCAD simulator, TermCLI, DevKit, and FFmpeg transcoding.',
+  },
+  [ChatMode.VIRTUAL_SPATIAL_REALITY]: {
+    title: 'TrueArtAvatar SpatialXR',
+    subtitle: 'Consolidated retro console emulation, cloud gaming rigs, 3D architecture, mobile lab, and FPV flight simulation.',
+  },
+};
+
+const LEGACY_MODE_REDIRECT: Partial<Record<ChatMode, { hub: ChatMode; toolId: string }>> = {
+  [ChatMode.OPEN_SCREEN_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'opensource_screen' },
+  [ChatMode.CINEMATOGRAPHY_MASTERY]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cinematography' },
+  [ChatMode.MEDIAOPS_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'mediaops' },
+  [ChatMode.LATEST_AI_VIDEO_GENERATOR_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'videogen' },
+  [ChatMode.REMOTION_FLICK_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'flick' },
+  [ChatMode.SPEED_RAMPING_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'speedramp' },
+  [ChatMode.COSMOS_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cosmos' },
+  [ChatMode.GOOGLE_FLOW_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cineflow' },
+  [ChatMode.NVIDIA_KIMODO_VISION_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'vibemotion' },
+  [ChatMode.VOCAL_REMOVER_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'vocalremover' },
+  [ChatMode.VOICE_AUDIO_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'voicetts' },
+  [ChatMode.AIFREEFOREVER_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'artgen' },
+  [ChatMode.DEPTH_OF_FIELD_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'photopro' },
+  [ChatMode.SKETCH_TO_ANIMATION_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'autodraw' },
+  [ChatMode.AESTHETIC_FONT_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'imagehub' },
+  [ChatMode.AUTONOMOUS_VIRAL_FACTORY]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'viral_factory' },
+  [ChatMode.MONEY_PRINTER_TURBO_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'moneyprinter' },
+  [ChatMode.YOUTUBE_CHANNEL_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'ytchannel' },
+  [ChatMode.YOUTUBE_AGENT_SKILLS_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'ytagent' },
+  [ChatMode.YOUTUBE_ALGORITHM_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'ytalgo' },
+  [ChatMode.PIXABAY_MEDIA_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'moneyprinter' },
+  [ChatMode.RANKCHIEF_STUDIO]: { hub: ChatMode.GROWTH_MARKETING_MATRIX, toolId: 'rankchief' },
+  [ChatMode.INFLAME_AI_STUDIO]: { hub: ChatMode.GROWTH_MARKETING_MATRIX, toolId: 'inflame' },
+  [ChatMode.CAMPAIGN_AUTO_STUDIO]: { hub: ChatMode.GROWTH_MARKETING_MATRIX, toolId: 'campaign' },
+  [ChatMode.DEVPIK_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'devpik' },
+  [ChatMode.ILOVEFASTTOOLS_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'devpik' },
+  [ChatMode.COMMAND_LINE_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'cli' },
+  [ChatMode.PAPERCLIP_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'paperclip' },
+  [ChatMode.OMNI_ROUTE_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'opal' },
+  [ChatMode.CREATOR_TV_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'cleanyourtv' },
+  [ChatMode.LUMISPACE_STUDIO]: { hub: ChatMode.VIRTUAL_SPATIAL_REALITY, toolId: 'lumispace' },
+  [ChatMode.APPLE_IPHONE_STUDIO]: { hub: ChatMode.VIRTUAL_SPATIAL_REALITY, toolId: 'iphone' },
+};
+
+const UnifiedHub: React.FC<UnifiedHubProps> = ({
+  mode,
+  onBack,
   onNavigate,
   isSending,
   onGenerateDesign,
   onMusicTask,
   onVocalFeedback,
-  onWritingTask,
   onContentCopyTask,
   addMessage,
   messages,
-  onGenerateVideo
+  onGenerateVideo,
 }) => {
-  const [activeSubTool, setActiveSubTool] = useState<string | null>(null);
+  const redirect = LEGACY_MODE_REDIRECT[mode];
+  const effectiveMode = redirect?.hub ?? mode;
+  const [activeSubTool, setActiveSubTool] = useState<string | null>(redirect?.toolId ?? null);
+  const [toolFilter, setToolFilter] = useState<string>('');
 
   useEffect(() => {
-    setActiveSubTool(null);
+    const nextRedirect = LEGACY_MODE_REDIRECT[mode];
+    setActiveSubTool(nextRedirect?.toolId ?? null);
+    setToolFilter('');
   }, [mode]);
 
-  // Define tools for each Mega-Hub with rich graphical Lucide icons
-  const hubTools: Record<string, { id: string; name: string; subtitle: string; icon: React.ReactNode; accentColor: string; component: React.ReactNode }[]> = {
+  const hubTools: Record<string, HubTool[]> = {
     [ChatMode.VIDEO_PRO_SUITE]: [
-      { id: 'hypermotion', name: 'HyperMotion Codec Suite', subtitle: 'Deterministic HTML5 clip timeline, static linter & FFmpeg MP4/WebM compiler', icon: <Video className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <HyperMotionVideoStudio /> },
-      { id: 'mediaops', name: 'MediaOps Broadcast', subtitle: 'Broadcast newsroom automation & multi-stage switcher', icon: <Radio className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#e11d48', component: <MediaOpsStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'vibemotion', name: 'VibeMotion Pro', subtitle: 'Cinematic camera kinematics & motion synthesis', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fb7185', component: <VibeMotionStudio onBack={() => setActiveSubTool(null)} onGenerate={onGenerateVideo as any} isSending={isSending} /> },
-      { id: 'videogen', name: 'AI Video Gen Hub', subtitle: 'Wan 2.1, Kling, Sora, Veo multi-engine generator', icon: <Film className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <LatestAIVideoGeneratorStudio onBack={() => setActiveSubTool(null)} onGenerate={onGenerateVideo as any} isSending={isSending} /> },
-      { id: 'flick', name: 'Flick Motion', subtitle: 'Remotion /flick programmatic video generator', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <RemotionFlickStudio onBack={() => setActiveSubTool(null)} onNavigateToSpeedRamp={() => setActiveSubTool('speedramp')} /> },
-      { id: 'speedramp', name: 'Speed Ramp Pro', subtitle: 'Dynamic velocity curves, optical flow & keyframes', icon: <Gauge className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <SpeedRampingStudio onBack={() => setActiveSubTool(null)} onNavigateToRemotion={() => setActiveSubTool('flick')} /> },
-      { id: 'autoae', name: 'Motion Graphics FX', subtitle: 'After Effects style kinetic overlays & particle FX', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutoAEStudio /> },
-      { id: 'cosmos', name: 'Cosmos 3D Lab', subtitle: 'Spatial camera tracking & world-space coordinates', icon: <Cuboid className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <CosmosStudio /> },
-      { id: 'sora', name: 'Sora Cinematic', subtitle: 'High-definition physical world generative video', icon: <Video className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <SoraStudio /> },
-      { id: 'veo', name: 'Veo 3.1 HQ Engine', subtitle: 'Google DeepMind 1080p cinematic video pipeline', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <VeoStudio /> },
-      { id: 'kling', name: 'Kling AI 1.5', subtitle: 'Up to 2-minute dynamic simulation & physics', icon: <Film className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <KlingStudio /> },
-      { id: 'runway', name: 'Runway Gen-3', subtitle: 'Motion brush control & camera trajectories', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#14b8a6', component: <RunwayStudio /> },
-      { id: 'heygen', name: 'HeyGen Avatars', subtitle: 'Talking head video & 120+ language lip sync', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <HeyGenStudio /> },
-      { id: 'synthesia', name: 'Synthesia Studio', subtitle: 'Enterprise training & presentation presenters', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#0ea5e9', component: <SynthesiaStudio /> },
-      { id: 'cinematography', name: 'Cinematography Mastery', subtitle: 'Lighting designer, camera rigs & technical breakdowns', icon: <Clapperboard className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#4f46e5', component: <CinematographyMasteryStudio /> },
-      { id: 'opensource_screen', name: 'OpenScreen Recording Studio', subtitle: 'GPU-accelerated screen recorder, AI demo generator & canvas editor', icon: <Monitor className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <OpenScreenStudio /> },
+      { id: 'cinepro', name: 'TrueArtAvatar CinePro', subtitle: '12-stage film production studio: script, cast, shoot plotter, LUT post, dubs & release', category: 'Cinema', icon: <Clapperboard className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <CinemaStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'cineflow', name: 'TrueArtAvatar CineFlow', subtitle: 'AI shot list breakdown, storyboard director & cinematic video generation', category: 'Cinema', icon: <Film className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#e11d48', component: <TrueArtMovieFlowStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'opensource_screen', name: 'TrueArtAvatar ScreenCam', subtitle: 'GPU-accelerated screen recorder, AI demo generator & watermark-free canvas', category: 'Capture', icon: <Monitor className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <OpenScreenStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'hypermotion', name: 'TrueArtAvatar HyperCodec', subtitle: 'Deterministic HTML5 clip timeline, static linter & FFmpeg MP4/WebM compiler', category: 'Render', icon: <Video className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <HyperMotionVideoStudio /> },
+      { id: 'mediaops', name: 'TrueArtAvatar MediaOps', subtitle: 'Broadcast newsroom automation & multi-stage switcher', category: 'Broadcast', icon: <Radio className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#e11d48', component: <MediaOpsStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'vibemotion', name: 'TrueArtAvatar VibeKin', subtitle: 'Cinematic camera kinematics & motion synthesis', category: 'Motion', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fb7185', component: <VibeMotionStudio onBack={() => setActiveSubTool(null)} onGenerate={onGenerateVideo as any} isSending={isSending} /> },
+      { id: 'videogen', name: 'TrueArtAvatar VidGen', subtitle: 'Multi-engine cinematic text-to-video & physics generator', category: 'Generative', icon: <Film className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <LatestAIVideoGeneratorStudio onBack={() => setActiveSubTool(null)} onGenerate={onGenerateVideo as any} isSending={isSending} /> },
+      { id: 'flick', name: 'TrueArtAvatar CodeVid', subtitle: 'Programmatic code-to-video motion generator', category: 'Code Video', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <RemotionFlickStudio onBack={() => setActiveSubTool(null)} onNavigateToSpeedRamp={() => setActiveSubTool('speedramp')} /> },
+      { id: 'speedramp', name: 'TrueArtAvatar SpeedFX', subtitle: 'Dynamic velocity curves, optical flow & keyframes', category: 'VFX', icon: <Gauge className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <SpeedRampingStudio onBack={() => setActiveSubTool(null)} onNavigateToRemotion={() => setActiveSubTool('flick')} /> },
+      { id: 'autoae', name: 'TrueArtAvatar MotionAE', subtitle: 'Kinetic overlays, title templates & particle FX', category: 'Motion', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutoAEStudio /> },
+      { id: 'cosmos', name: 'TrueArtAvatar Cosmos3D', subtitle: 'Spatial camera tracking & world-space coordinates', category: '3D Spatial', icon: <Cuboid className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <CosmosStudio /> },
+      { id: 'sora', name: 'TrueArtAvatar WorldSim', subtitle: 'High-definition physical world generative video', category: 'Generative', icon: <Video className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <SoraStudio /> },
+      { id: 'veo', name: 'TrueArtAvatar CineHD', subtitle: '1080p high-fidelity cinematic video pipeline', category: 'Generative', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <VeoStudio /> },
+      { id: 'kling', name: 'TrueArtAvatar PhysVid', subtitle: 'Up to 2-minute dynamic simulation & kinematics', category: 'Generative', icon: <Film className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <KlingStudio /> },
+      { id: 'runway', name: 'TrueArtAvatar MotionFX', subtitle: 'Motion brush control & camera trajectories', category: 'VFX', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#14b8a6', component: <RunwayStudio /> },
+      { id: 'heygen', name: 'TrueArtAvatar TwinCast', subtitle: 'Talking head video & 120+ language lip sync', category: 'Presenters', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <HeyGenStudio /> },
+      { id: 'synthesia', name: 'TrueArtAvatar SlideCast', subtitle: 'Enterprise training & presentation presenters', category: 'Presenters', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#0ea5e9', component: <SynthesiaStudio /> },
+      { id: 'cinematography', name: 'TrueArtAvatar CineCraft', subtitle: 'Lighting designer, camera rigs & technical breakdowns', category: 'Cinema', icon: <Clapperboard className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#4f46e5', component: <CinematographyMasteryStudio /> },
     ],
     [ChatMode.AUDIO_VOICE_LAB]: [
-      { id: 'vocalremover', name: 'VocalLab Stem Splitter', subtitle: 'Isolate vocals, bass, drums & instruments with AI', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <VocalRemoverStudio onBack={() => setActiveSubTool(null)} onNavigateToAudioStudio={() => setActiveSubTool('audiostudio')} /> },
-      { id: 'audiostudio', name: 'Audio Mastering Studio', subtitle: '10-band graphic EQ, compressor & spatial limiter', icon: <Sliders className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#d946ef', component: <AudioStudio /> },
-      { id: 'musiccomposer', name: 'AI Music Composer', subtitle: 'Multi-genre harmonic song generator with chords', icon: <Headphones className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <MusicComposer onGenerate={onMusicTask as any} onVocalFeedback={onVocalFeedback as any} /> },
-      { id: 'musicstudio', name: 'Multi-Track Recording', subtitle: 'Virtual DAW tracking & microphone input polish', icon: <Mic2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <MusicStudio isSending={isSending} /> },
-      { id: 'adobepodcast', name: 'Voice Polish & De-Echo', subtitle: 'Studio-grade neural voice enhancement & denoiser', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AdobePodcastStudio /> },
-      { id: 'karaoke', name: 'Karaoke Maker', subtitle: 'Synchronized lyric subtitles & instrumental track', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <KaraokeStudio /> },
-      { id: 'udio', name: 'High-Fidelity Song Synthesis', subtitle: 'Full-length vocal song synthesis with verses & drop', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <UdioStudio /> },
-      { id: 'voicecloner', name: 'Neural Voice Cloner', subtitle: 'Clone speaker voice from 30 seconds audio sample', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#d946ef', component: <VoiceClonerStudio /> },
+      { id: 'voicetts', name: 'TrueArtAvatar VoiceTTS', subtitle: 'Neural multi-voice speech synthesis, speed/pitch control & saved WAV scripts', category: 'Speech', icon: <Volume2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <PocketTtsStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'chordlab', name: 'TrueArtAvatar ChordLab', subtitle: 'Interactive fretboard, piano, 6-track backing band, tab player & tuner', category: 'Theory & Practice', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <TrueArtAvatarMusicStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'vocalcoach', name: 'TrueArtAvatar VocalCoach', subtitle: 'Sargam & alankar vocal drills, real-time pitch meter & daily practice streaks', category: 'Vocals', icon: <Headphones className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <TrueArtVocalPracticeStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'vocalremover', name: 'TrueArtAvatar VocSplit', subtitle: 'Isolate vocals, bass, drums & instruments with AI', category: 'Stem Split', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <VocalRemoverStudio onBack={() => setActiveSubTool(null)} onNavigateToAudioStudio={() => setActiveSubTool('audiostudio')} /> },
+      { id: 'audiostudio', name: 'TrueArtAvatar MasterDSP', subtitle: '10-band graphic EQ, compressor & spatial limiter', category: 'Mastering', icon: <Sliders className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#d946ef', component: <AudioStudio /> },
+      { id: 'musiccomposer', name: 'TrueArtAvatar Composer', subtitle: 'Multi-genre harmonic song generator with chords', category: 'Composition', icon: <Headphones className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <MusicComposer onGenerate={onMusicTask as any} onVocalFeedback={onVocalFeedback as any} /> },
+      { id: 'musicstudio', name: 'TrueArtAvatar TrackDAW', subtitle: 'Virtual DAW tracking & microphone input polish', category: 'DAW', icon: <Mic2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <MusicStudio isSending={isSending} /> },
+      { id: 'adobepodcast', name: 'TrueArtAvatar PodClean', subtitle: 'Studio-grade neural voice enhancement & denoiser', category: 'Speech', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AdobePodcastStudio /> },
+      { id: 'karaoke', name: 'TrueArtAvatar KaraokeFX', subtitle: 'Synchronized lyric subtitles & instrumental track', category: 'Vocals', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <KaraokeStudio /> },
+      { id: 'udio', name: 'TrueArtAvatar SongGen', subtitle: 'Full-length vocal song synthesis with verses & drop', category: 'Composition', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <UdioStudio /> },
+      { id: 'voicecloner', name: 'TrueArtAvatar VoiceClone', subtitle: 'Clone speaker voice from 30 seconds audio sample', category: 'Speech', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#d946ef', component: <VoiceClonerStudio /> },
     ],
     [ChatMode.VISUAL_DESIGN_STUDIO]: [
-      { id: 'imagehub', name: 'Visual DesignHub', subtitle: 'Multi-model generator, Ideogram v2 & Krea real-time', icon: <Palette className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <ImageHubStudio /> },
-      { id: 'caricature', name: 'Caricature Master Studio', subtitle: '12 world-class editorial styles (RK Laxman, Manjul)', icon: <Wand2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#c084fc', component: <CaricatureStudio onBack={() => setActiveSubTool(null)} onGenerate={(p) => onGenerateDesign?.({ task: 'caricature', data: p })} /> },
-      { id: 'creatorview', name: 'Vector Studio Canvas', subtitle: 'Node-based layout, vector logos & asset compositor', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <DesignStudio onGenerate={onGenerateDesign as any} isSending={isSending} messages={messages} /> },
-      { id: 'autodraw', name: 'AutoDraw AI Assistant', subtitle: 'Smart sketch-to-glyph symbol recognition', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutoDrawStudio isSending={isSending} onFinalize={(img) => addMessage?.({ id: Date.now().toString(), role: 'model', images: [img], text: 'Drawing refined!' })} /> },
-      { id: 'trueartavatar', name: 'TrueArt Avatar Gen', subtitle: 'Hyper-stylized avatar & portrait illustration', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <TrueArtAvatar onGenerate={(p: any) => onGenerateDesign?.({ task: 'generate', data: p })} isSending={isSending} addMessage={addMessage as any} /> },
-      { id: 'magnific', name: 'Magnific Super Upscaler', subtitle: 'Hallucinatory 4K detail enhancement & texture fix', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <MagnificStudio /> },
-      { id: 'magiceraser', name: 'Object & Mask Eraser', subtitle: 'Context-aware neural fill and unwanted subject wipe', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <MagicEraserStudio /> },
-      { id: 'uizard', name: 'UI & Wireframe Prototyper', subtitle: 'Screenshot to responsive mobile & web layout design', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <UizardStudio /> },
-      { id: 'engraving', name: 'Engraving & Relief Studio', subtitle: 'Laser dithering, vector halftone/crosshatch, GRBL G-code, DXF & 3D STL', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <EngravingImageStudio onBack={() => setActiveSubTool(null)} /> },
-    ],
-    [ChatMode.GROWTH_MARKETING_MATRIX]: [
-      { id: 'adhub', name: 'Omni Ads Hub', subtitle: 'Unified Meta, TikTok, and Google campaign manager', icon: <Target className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <AdHubStudio /> },
-      { id: 'rankchief', name: 'RankChief Enterprise SEO', subtitle: 'Full SERP audit, competitor gap analysis & keyword matrix', icon: <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#2563eb', component: <RankChiefStudio onBack={() => setActiveSubTool(null)} onNavigateToRemotion={() => setActiveSubTool('flick')} /> },
-      { id: 'inflame', name: 'Creator UGC Growth Hub', subtitle: 'High-converting viral hooks, briefs & creator matchmaking', icon: <Flame className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f97316', component: <InflameAIStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'campaign', name: 'Auto Campaign Engine', subtitle: 'Automate creative generation and A/B ad split testing', icon: <Megaphone className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#eab308', component: <CampaignAutoStudio onBack={() => setActiveSubTool(null)} onNavigateToPaperclip={() => setActiveSubTool('paperclip')} /> },
-      { id: 'adcreative', name: 'Ad Creative Studio', subtitle: 'Dynamic display banners with high-CTR typography', icon: <Image className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <AdCreativeStudio isSending={isSending} onGenerate={(brief) => onGenerateDesign?.({ task: 'banner', data: brief })} /> },
-    ],
-    [ChatMode.AUTOMATION_ENGINEERING_LAB]: [
-      { id: 'cli', name: 'CLI Terminal Emulator', subtitle: 'Direct terminal commands, scripts & system telemetry', icon: <Terminal className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <CommandLineStudio onBack={() => setActiveSubTool(null)} onNavigateToCreatorTrio={() => setActiveSubTool('creatortrio')} /> },
-      { id: 'devpik', name: 'DevSuite Utilities', subtitle: 'Regex tester, JSON formatter, base64 & token analyzers', icon: <Code className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <DevPikStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'paperclip', name: 'Agent Orchestrator', subtitle: 'Multi-agent goal decomposition & task automation', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <PaperclipStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'github', name: 'Git Repository Hub', subtitle: 'Branch management, commit tracking & CI/CD logs', icon: <Code className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <GithubStudio /> },
-      { id: 'format', name: 'File Conversion Matrix', subtitle: 'ffprobe stream inspector, FFmpeg MP4/WebM/ProRes/GIF transcoder & trim/speed/audio extraction', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <FormatConverterStudio /> },
-      { id: 'cleanyourtv', name: 'Clean Your TV (Wireless ADB)', subtitle: 'Debloater, Apple TV launcher, pixel repair & water eject', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <CleanYourTvStudio /> },
-      { id: 'aitools', name: 'OmniAI Task Directory', subtitle: '40+ models, task matcher & monthly software stack budget', icon: <Grid className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AIToolsDirectoryStudio /> },
-      { id: 'opal', name: 'Opal Intelligence', subtitle: 'Autonomous agent runtime & memory vector index', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#14b8a6', component: <OpalStudio /> },
-      { id: 'spark', name: 'Gemini Spark Lab', subtitle: 'Sub-millisecond reasoning & context window analyzer', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <GeminiSparkStudio /> },
-      { id: 'engraving_cam', name: 'Engraving CAM & G-Code', subtitle: 'DPI-calibrated PNG, millimeter SVG/DXF, GRBL .nc & relief STL export', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <EngravingImageStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'photopro', name: 'TrueArtAvatar PhotoPro', subtitle: 'Identity-locked AI headshots, product pedestal staging & retouching', category: 'Photography', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <TrueArtPortraitPhotoStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
+      { id: 'artgen', name: 'TrueArtAvatar ArtGen', subtitle: 'AI artwork generator, prompt enhancer, pro sketch canvas & upscaler', category: 'Generation', icon: <Palette className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#9333ea', component: <ArtmaIoStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'engraving', name: 'TrueArtAvatar EngraveCAM', subtitle: 'Laser dithering, vector halftone/crosshatch, GRBL G-code, DXF & 3D STL', category: 'CAM & Laser', icon: <Box className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <EngravingImageStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'imagehub', name: 'TrueArtAvatar ImageHub', subtitle: 'Multi-model generator, TypoGen & CanvasRT real-time', category: 'Generation', icon: <Palette className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <ImageHubStudio /> },
+      { id: 'caricature', name: 'TrueArtAvatar ToonLab', subtitle: '12 world-class editorial caricature styles', category: 'Illustration', icon: <Wand2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#c084fc', component: <CaricatureStudio onBack={() => setActiveSubTool(null)} onGenerate={(p) => onGenerateDesign?.({ task: 'caricature', data: p })} /> },
+      { id: 'creatorview', name: 'TrueArtAvatar VectorLab', subtitle: 'Node-based layout, vector logos & asset compositor', category: 'Vector', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <DesignStudio onGenerate={onGenerateDesign as any} isSending={isSending} messages={messages} /> },
+      { id: 'autodraw', name: 'TrueArtAvatar SketchAI', subtitle: 'Smart sketch-to-glyph symbol recognition', category: 'Illustration', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutoDrawStudio isSending={isSending} onFinalize={(img) => addMessage?.({ id: Date.now().toString(), role: 'model', images: [img], text: 'Drawing refined!' })} /> },
+      { id: 'trueartavatar', name: 'TrueArtAvatar PortraitAI', subtitle: 'Hyper-stylized avatar & portrait illustration', category: 'Illustration', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <TrueArtAvatar onGenerate={(p: any) => onGenerateDesign?.({ task: 'generate', data: p })} isSending={isSending} addMessage={addMessage as any} /> },
+      { id: 'magnific', name: 'TrueArtAvatar UpScale4K', subtitle: 'Hallucinatory 4K detail enhancement & texture fix', category: 'Enhance', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <MagnificStudio /> },
+      { id: 'magiceraser', name: 'TrueArtAvatar MaskErase', subtitle: 'Context-aware neural fill and unwanted subject wipe', category: 'Retouch', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <MagicEraserStudio /> },
+      { id: 'uizard', name: 'TrueArtAvatar UIProto', subtitle: 'Screenshot to responsive mobile & web layout design', category: 'UI Design', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <UizardStudio /> },
     ],
     [ChatMode.SOCIAL_CONTENT_FACTORY]: [
-      { id: 'ytchannel', name: 'Channel Commander', subtitle: 'Automated video publishing, title optimizer & metadata', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <YouTubeChannelStudio onBack={() => setActiveSubTool(null)} onNavigateToAlgorithmStandards={() => setActiveSubTool('ytalgo')} /> },
-      { id: 'ytagent', name: 'YouTube Video Agent', subtitle: 'Ingest and repurpose long-form videos into viral clips', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#dc2626', component: <YouTubeAgentSkillsStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'moneyprinter', name: 'AutoShorts Factory', subtitle: 'AI scripts, Pexels/Pixabay stock, neural TTS, SRT & FFmpeg MP4 render', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <MoneyPrinterTurboStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'faceless', name: 'Faceless Recipe Studio', subtitle: 'Automated cooking scripts, step animations & overlays', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <FacelessRecipeStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'ytalgo', name: 'Algorithm Standards Lab', subtitle: 'CTR benchmarks, retention graphs & thumbnail grading', icon: <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <YouTubeAlgorithmStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTubeStudio={() => setActiveSubTool('ytchannel')} /> },
-      { id: 'contentcopy', name: 'Viral Copy & Scripting', subtitle: 'Hook formulas, retention pacing & call-to-actions', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <ContentCopyStudio onGenerate={onContentCopyTask as any} isSending={isSending} /> },
-      { id: 'viralshorts', name: 'Viral Shorts Studio', subtitle: 'Kinetic captioning, sound effects & vertical pacing', icon: <Flame className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <ViralShortsSeries onGenerate={() => {}} isSending={isSending} /> },
-      { id: 'scripttoscreen', name: 'Script-to-Screen Assembler', subtitle: 'Automated storyboard, scene B-roll prompts & assembly', icon: <Wand2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <ScriptToScreenStudio /> },
-      { id: 'smartreframer', name: 'Smart AI Video Re-framer', subtitle: 'Intelligent subject tracking 16:9 to 9:16 vertical crop', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <SmartReframingStudio /> },
-      { id: 'autocaption', name: 'Kinetic Auto-Captioning', subtitle: 'Burn animated word-by-word subtitles onto video clips', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <AutoCaptionStudio /> },
-      { id: 'viral_factory', name: 'Autonomous Viral Factory', subtitle: '24/7 automated faceless video production pipeline', icon: <Flame className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <AutonomousViralFactory onBack={() => setActiveSubTool(null)} /> },
-      { id: 'cooking_agent', name: 'Autonomous Cooking Agent', subtitle: 'AI agent discovery of viral recipes with multi-language & YouTube', icon: <ChefHat className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f97316', component: <AutonomousCookingStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'tubeflow', name: 'TrueArtAvatar TubeFlow', subtitle: '5-step free-tier channel stack: ScriptCore, VoiceTTS, WhiskArt, CutLine & ThumbCraft', category: 'Channel Stack', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <TubeFlowStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
+      { id: 'moneyprinter', name: 'TrueArtAvatar AutoShorts', subtitle: 'AI scripts, stock B-roll pool, neural TTS, SRT & FFmpeg MP4 render', category: 'Shorts Synth', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#0ea5e9', component: <MoneyPrinterTurboStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTube={() => setActiveSubTool('ytchannel')} onNavigateToRankChief={() => onNavigate(ChatMode.GROWTH_MARKETING_MATRIX)} onNavigateToCommandLine={() => onNavigate(ChatMode.AUTOMATION_ENGINEERING_LAB)} /> },
+      { id: 'viral_factory', name: 'TrueArtAvatar ViralGen', subtitle: '24/7 automated faceless video production, ShortsLab & thread ingestion', category: 'Faceless Auto', icon: <Flame className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <AutonomousViralFactory onBack={() => setActiveSubTool(null)} /> },
+      { id: 'cooking_agent', name: 'TrueArtAvatar ChefAI', subtitle: 'Viral recipe discovery, faceless culinary scripts, subtitles & multi-language export', category: 'Niche Agent', icon: <ChefHat className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f97316', component: <AutonomousCookingStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'ytchannel', name: 'TrueArtAvatar ChannelOps', subtitle: 'Automated video publishing, title optimizer & metadata', category: 'Channel Ops', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <YouTubeChannelStudio onBack={() => setActiveSubTool(null)} onNavigateToAlgorithmStandards={() => setActiveSubTool('ytalgo')} /> },
+      { id: 'ytagent', name: 'TrueArtAvatar ClipAgent', subtitle: 'Ingest and repurpose long-form videos into viral clips', category: 'Repurpose', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#dc2626', component: <YouTubeAgentSkillsStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'ytalgo', name: 'TrueArtAvatar AlgoLab', subtitle: 'CTR benchmarks, retention graphs & thumbnail grading', category: 'Analytics', icon: <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <YouTubeAlgorithmStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTubeStudio={() => setActiveSubTool('ytchannel')} /> },
+      { id: 'contentcopy', name: 'TrueArtAvatar CopyHook', subtitle: 'Hook formulas, retention pacing & call-to-actions', category: 'Scripting', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <ContentCopyStudio onGenerate={onContentCopyTask as any} isSending={isSending} /> },
+      { id: 'scripttoscreen', name: 'TrueArtAvatar Script2Vid', subtitle: 'Automated storyboard, scene B-roll prompts & assembly', category: 'Assembly', icon: <Wand2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <ScriptToScreenStudio /> },
+      { id: 'smartreframer', name: 'TrueArtAvatar Reframe916', subtitle: 'Intelligent subject tracking 16:9 to 9:16 vertical crop', category: 'Repurpose', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <SmartReframingStudio /> },
+      { id: 'autocaption', name: 'TrueArtAvatar KineticCap', subtitle: 'Burn animated word-by-word subtitles onto video clips', category: 'Captions', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <AutoCaptionStudio /> },
+    ],
+    [ChatMode.GROWTH_MARKETING_MATRIX]: [
+      { id: 'agentops', name: 'TrueArtAvatar AgentOps', subtitle: 'Multi-agent social orchestrator, trend research, draft gate & CRM lead triage', category: 'Agent Team', icon: <Users className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#38bdf8', component: <SocialMediaAgentTeamStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'adhub', name: 'TrueArtAvatar AdsHub', subtitle: 'Unified social, short-form, and search campaign manager', category: 'Campaigns', icon: <Target className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <AdHubStudio /> },
+      { id: 'rankchief', name: 'TrueArtAvatar RankSEO', subtitle: 'Full SERP audit, competitor gap analysis & keyword matrix', category: 'SEO', icon: <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#2563eb', component: <RankChiefStudio onBack={() => setActiveSubTool(null)} onNavigateToRemotion={() => onNavigate(ChatMode.VIDEO_PRO_SUITE)} /> },
+      { id: 'inflame', name: 'TrueArtAvatar CreatorUGC', subtitle: 'High-converting viral hooks, briefs & creator matchmaking', category: 'Creator UGC', icon: <Flame className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f97316', component: <InflameAIStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'campaign', name: 'TrueArtAvatar CampMX', subtitle: 'Automate creative generation and A/B ad split testing', category: 'Automation', icon: <Megaphone className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#eab308', component: <CampaignAutoStudio onBack={() => setActiveSubTool(null)} onNavigateToPaperclip={() => onNavigate(ChatMode.AUTOMATION_ENGINEERING_LAB)} /> },
+      { id: 'adcreative', name: 'TrueArtAvatar AdFX', subtitle: 'Dynamic display banners with high-CTR typography', category: 'Creatives', icon: <Image className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <AdCreativeStudio isSending={isSending} onGenerate={(brief) => onGenerateDesign?.({ task: 'banner', data: brief })} /> },
+    ],
+    [ChatMode.AUTOMATION_ENGINEERING_LAB]: [
+      { id: 'ultronai', name: 'TrueArtAvatar UltronAI', subtitle: '8-step autonomous operator: VoiceTTS, MemVault, VidChannel, CalendarOps & Stocks', category: 'Operator', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <UltronAIStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
+      { id: 'aitools', name: 'TrueArtAvatar TaskDir', subtitle: '40+ modules, task matcher & monthly software stack budget calculator', category: 'Directory', icon: <Grid className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AIToolsDirectoryStudio /> },
+      { id: 'keycad', name: 'TrueArtAvatar KeyCAD', subtitle: 'Optical key notch caliper, pin-tumbler shear line simulator & MACS specs', category: 'Hardware CAD', icon: <KeyRound className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#38bdf8', component: <PhysicalKeyNotchSimulator onBack={() => setActiveSubTool(null)} /> },
+      { id: 'cli', name: 'TrueArtAvatar TermCLI', subtitle: 'Direct terminal commands, scripts & system telemetry', category: 'Terminal', icon: <Terminal className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <CommandLineStudio onBack={() => setActiveSubTool(null)} onNavigateToCreatorTrio={() => onNavigate(ChatMode.SOCIAL_CONTENT_FACTORY)} /> },
+      { id: 'devpik', name: 'TrueArtAvatar DevKit', subtitle: 'Regex tester, JSON formatter, base64 & token analyzers', category: 'Dev Tools', icon: <Code className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <DevPikStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'paperclip', name: 'TrueArtAvatar SwarmOps', subtitle: 'Multi-agent goal decomposition & task automation', category: 'Agents', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <PaperclipStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'github', name: 'TrueArtAvatar RepoHub', subtitle: 'Branch management, commit tracking & CI/CD logs', category: 'Repositories', icon: <Code className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <GithubStudio /> },
+      { id: 'format', name: 'TrueArtAvatar TranscodeMX', subtitle: 'ffprobe stream inspector, FFmpeg MP4/WebM/ProRes/GIF transcoder & trim/audio extraction', category: 'Media CLI', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <FormatConverterStudio /> },
+      { id: 'cleanyourtv', name: 'TrueArtAvatar TVOps', subtitle: 'Wireless ADB debloater, StreamTV launcher, pixel repair & water eject', category: 'Device Ops', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <CleanYourTvStudio /> },
+      { id: 'opal', name: 'TrueArtAvatar OpalCore', subtitle: 'Autonomous agent runtime & memory vector index', category: 'Runtime', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#14b8a6', component: <OpalStudio /> },
+      { id: 'spark', name: 'TrueArtAvatar SparkLab', subtitle: 'Sub-millisecond reasoning & context window analyzer', category: 'Reasoning', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <GeminiSparkStudio /> },
     ],
     [ChatMode.VIRTUAL_SPATIAL_REALITY]: [
-      { id: 'emulatorzone', name: 'Emulator Games Zone', subtitle: 'In-browser GBA, SNES, N64, Genesis, PS1 retro console engine', icon: <Gamepad2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <EmulatorGamesZoneStudio /> },
-      { id: 'nuage', name: 'Nuage Cloud Gaming', subtitle: 'Cyberpunk 2077 instant play via Proton Linux cloud rig', icon: <Cloud className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <NuageCloudGamingStudio /> },
-      { id: 'lumispace', name: 'LumiSpace 3D Studio', subtitle: 'Photorealistic architectural interior & spatial rendering', icon: <Box className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <LumiSpaceStudio onBack={() => setActiveSubTool(null)} /> },
-      { id: 'iphone', name: 'Virtual iPhone Lab', subtitle: 'Mobile screen inspector, simulator skin & responsive test', icon: <Smartphone className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <AppleIPhoneStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTube={() => setActiveSubTool('ytchannel')} /> },
-      { id: 'fpv', name: 'TrueArtAvatar FPV', subtitle: 'Browser-based FPV drone simulator, acro physics & flight school', icon: <Compass className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <TrueArtAvatarFPVStudio /> },
-    ],
-    [ChatMode.CINEMA_STUDIO]: [
-      { id: 'idea', name: 'Idea to Script & Casting', subtitle: 'Stages 01–04: Greenlight concept, screenplay, auditions & crew unit', icon: <Workflow className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <CinemaStudio initialStage="idea" /> },
-      { id: 'shooting', name: 'Shooting & Lighting Plotter', subtitle: 'Stage 05: On-set call sheet, camera focal lengths & 3-point lighting', icon: <Sun className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fbbf24', component: <CinemaStudio initialStage="shooting" /> },
-      { id: 'post', name: 'Post-Production & LUTs', subtitle: 'Stage 06: Rough cut EDL, live LUT color monitor & VFX tracker', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <CinemaStudio initialStage="post" /> },
-      { id: 'dubbing', name: 'Dubbing & Voiceover Booth', subtitle: 'Stages 07–08: Multilingual WAV dubs, neural VO & mic recording', icon: <Cpu className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <CinemaStudio initialStage="dubbing" /> },
-      { id: 'conclusion', name: 'Conclusion & Final Master', subtitle: 'Stage 09: Picture lock checklist, rolling credits FFmpeg MP4 render & Production Bible', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <CinemaStudio initialStage="conclusion" /> },
-      { id: 'promotion', name: 'Teaser, Trailer & Release Date', subtitle: 'Stages 10–12: 30s teaser, 120s trailer & premiere rollout countdown', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <CinemaStudio initialStage="promotion" /> },
-    ],
-    [ChatMode.CINEMATOGRAPHY_MASTERY]: [
-      { id: 'cinematography_main', name: 'Cinematography Mastery', subtitle: 'Pro filmmaking technical breakdowns & lighting studio', icon: <Clapperboard className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#4f46e5', component: <CinematographyMasteryStudio /> },
-      { id: 'lighting_designer', name: 'Lighting Designer', subtitle: 'Interactive 3-point and cinematic light plotter', icon: <Sun className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fbbf24', component: <CinematographyMasteryStudio /> },
-      { id: 'camera_sim', name: 'Camera Rig Simulator', subtitle: 'Kinematic movement & focal length visualizer', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <CinematographyMasteryStudio /> },
-    ],
-    [ChatMode.OPEN_SCREEN_STUDIO]: [
-      { id: 'opensource_screen', name: 'OpenScreen Recording Studio', subtitle: 'GPU-accelerated screen recorder, AI demo generator & canvas editor', icon: <Monitor className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <OpenScreenStudio /> },
-    ],
-    [ChatMode.AUTONOMOUS_VIRAL_FACTORY]: [
-      { id: 'script_engine', name: 'AI Story & Script Engine', subtitle: 'Convert niche ideas or Reddit threads into viral scripts', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <AutonomousViralFactory initialTab="create" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'visual_engine', name: 'Video Background Engine', subtitle: 'Gameplay loops, satisfying visuals & AI scene generation', icon: <Image className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#fb7185', component: <AutonomousViralFactory initialTab="visuals" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'voice_studio', name: 'Neural Voice & Narrator', subtitle: '120+ hyper-realistic voices with emotional inflection', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <AutonomousViralFactory initialTab="voice" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'social_scheduler', name: '24/7 Social Scheduler', subtitle: 'Automated hands-free publishing for TikTok, Reels & Shorts', icon: <Calendar className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <AutonomousViralFactory initialTab="scheduler" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'reddit_importer', name: 'Reddit Story Importer', subtitle: 'Fetch popular threads and real-life stories automatically', icon: <MessageSquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <AutonomousViralFactory initialTab="create" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'video_to_shorts', name: 'Video to Shorts', subtitle: 'Convert long-form videos into viral vertical clips', icon: <Video className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutonomousViralFactory initialTab="create" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'article_to_video', name: 'Article to Video', subtitle: 'Turn blog posts and news articles into engaging videos', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AutonomousViralFactory initialTab="create" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'website_to_video', name: 'Website to Video', subtitle: 'Generate promotional videos from any URL', icon: <Globe className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <AutonomousViralFactory initialTab="create" onBack={() => setActiveSubTool(null)} /> },
-      { id: 'viral_tools_matrix', name: '100+ Integrated Tools', subtitle: 'Stems, captions, color grades & social automators', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutonomousViralFactory initialTab="tools" onBack={() => setActiveSubTool(null)} /> },
+      { id: 'emulatorzone', name: 'TrueArtAvatar RetroEmu', subtitle: 'In-browser GBA, SNES, N64, Genesis, PS1 retro console engine', category: 'Emulation', icon: <Gamepad2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <EmulatorGamesZoneStudio /> },
+      { id: 'nuage', name: 'TrueArtAvatar CloudRig', subtitle: 'AAA game cloud streaming rig & path-traced telemetry simulation', category: 'Cloud Gaming', icon: <Cloud className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <NuageCloudGamingStudio /> },
+      { id: 'lumispace', name: 'TrueArtAvatar Arch3D', subtitle: 'Photorealistic architectural interior & spatial rendering', category: '3D Spatial', icon: <Box className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <LumiSpaceStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'iphone', name: 'TrueArtAvatar MobLab', subtitle: 'Mobile screen inspector, simulator skin & responsive test', category: 'Mobile Sim', icon: <Smartphone className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <AppleIPhoneStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTube={() => onNavigate(ChatMode.SOCIAL_CONTENT_FACTORY)} /> },
+      { id: 'fpv', name: 'TrueArtAvatar FPVSim', subtitle: 'Browser-based FPV drone simulator, acro physics & flight school', category: 'Drone Sim', icon: <Compass className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <TrueArtAvatarFPVStudio /> },
     ],
   };
 
-  const tools = hubTools[mode] || [];
+  const tools = useMemo(() => hubTools[effectiveMode] || [], [effectiveMode]);
+  const meta = HUB_META[effectiveMode] || {
+    title: `TrueArtAvatar • ${effectiveMode.replace(/_/g, ' ')}`,
+    subtitle: 'Select any specialized TrueArtAvatar workspace module below.',
+  };
+
+  const filteredTools = useMemo(() => {
+    const q = toolFilter.trim().toLowerCase();
+    if (!q) return tools;
+    return tools.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        t.subtitle.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q)
+    );
+  }, [tools, toolFilter]);
 
   if (activeSubTool) {
-    const tool = tools.find(t => t.id === activeSubTool);
+    const tool = tools.find((t) => t.id === activeSubTool);
     if (tool?.component) {
       return (
-        <div className="flex-1 flex flex-col min-h-0 h-full overflow-y-auto bg-[#050711]">
-          {tool.component}
+        <div className="flex-1 flex flex-col min-h-0 h-full bg-[#050711]">
+          <div className="px-4 py-2 border-b border-white/10 bg-[#080b18] flex items-center justify-between gap-3 shrink-0">
+            <button
+              onClick={() => setActiveSubTool(null)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/10 transition whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Back to {meta.title}</span>
+            </button>
+            <div className="text-xs font-mono text-slate-400 truncate">
+              <span className="text-slate-200 font-semibold">{tool.name}</span>
+              <span className="mx-2 text-slate-600">/</span>
+              <span>{tool.category}</span>
+            </div>
+          </div>
+          <div className="flex-1 min-h-0 overflow-y-auto">{tool.component}</div>
         </div>
       );
     }
@@ -384,65 +377,102 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
   return (
     <div className="flex-1 flex flex-col h-full bg-[#050711] p-6 lg:p-8 overflow-y-auto">
       <div className="max-w-7xl mx-auto w-full">
-        <header className="mb-8">
-          <button onClick={onBack} className="text-gray-400 hover:text-white mb-4 flex items-center gap-2 transition-colors font-semibold text-xs bg-gray-900/80 px-3 py-1.5 rounded-xl border border-gray-800">
-            <svg className="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Back to Dashboard
-          </button>
-          <div className="flex items-center gap-3">
-            <h1 className="text-3xl lg:text-4xl font-black text-white tracking-tight capitalize">
-              {mode.replace(/_/g, ' ')}
+        <header className="mb-7 pb-6 border-b border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <button
+              onClick={onBack}
+              className="text-slate-300 hover:text-white inline-flex items-center gap-2 transition-colors font-semibold text-xs bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/10 whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Back to StudioHub</span>
+            </button>
+
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={toolFilter}
+                onChange={(e) => setToolFilter(e.target.value)}
+                placeholder={`Filter ${tools.length} modules...`}
+                className="w-full bg-[#0a0d1d] border border-white/10 rounded-lg pl-9 pr-8 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
+              />
+              {toolFilter && (
+                <button
+                  onClick={() => setToolFilter('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                  aria-label="Clear filter"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-baseline gap-3">
+            <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">
+              {meta.title}
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-mono font-bold">
-              {tools.length} Pipelines
+            <span className="text-xs font-mono text-indigo-300 tabular-nums">
+              {filteredTools.length} / {tools.length} Modules
             </span>
           </div>
-          <p className="text-gray-400 mt-1.5 text-xs sm:text-sm">Select any specialized production workspace below to launch its interface.</p>
+          <p className="text-slate-400 mt-1.5 text-xs sm:text-sm max-w-3xl">{meta.subtitle}</p>
         </header>
 
-        {/* 3D Graphical Icon Tiles for Sub-tools */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {tools.map(tool => (
+        {filteredTools.length === 0 ? (
+          <div className="rounded-2xl border border-white/10 bg-[#0b0f20] p-10 text-center">
+            <p className="text-sm font-semibold text-white mb-1">No modules matched "{toolFilter}"</p>
+            <p className="text-xs text-slate-400 mb-4">Clear the filter to view all consolidated modules in {meta.title}.</p>
             <button
-              key={tool.id}
-              onClick={() => setActiveSubTool(tool.id)}
-              className="group relative p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-[#0e1227] to-[#070915] border border-white/10 hover:border-indigo-400/60 transition-all duration-300 text-left overflow-hidden shadow-xl hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-indigo-950/50 flex flex-col justify-between"
+              onClick={() => setToolFilter('')}
+              className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition whitespace-nowrap shrink-0"
             >
-              {/* Sheen highlight */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-              <div className="absolute -inset-full bg-gradient-to-r from-transparent via-white/10 to-transparent -rotate-45 group-hover:translate-x-full duration-1000 transition-transform pointer-events-none" />
+              Show All {tools.length} Modules
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredTools.map((tool) => (
+              <button
+                key={tool.id}
+                onClick={() => setActiveSubTool(tool.id)}
+                className="group relative p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-[#0e1227] to-[#070915] border border-white/10 hover:border-indigo-400/60 transition-all duration-300 text-left overflow-hidden shadow-xl hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-indigo-950/50 flex flex-col justify-between"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                <div className="absolute -inset-full bg-gradient-to-r from-transparent via-white/10 to-transparent -rotate-45 group-hover:translate-x-full duration-1000 transition-transform pointer-events-none" />
 
-              <div>
-                {/* Graphical 3D Icon Emblem */}
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center text-white mb-4 relative z-10 shadow-lg group-hover:scale-110 transition-transform duration-300"
-                  style={{
-                    background: `linear-gradient(135deg, ${tool.accentColor}, #4f46e5)`,
-                    boxShadow: `0 8px 20px -3px ${tool.accentColor}80, inset 0 1.5px 2px rgba(255,255,255,0.5)`,
-                  }}
-                >
-                  {tool.icon}
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-4 relative z-10">
+                    <div
+                      className="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform duration-300 shrink-0"
+                      style={{
+                        background: `linear-gradient(135deg, ${tool.accentColor}, #4f46e5)`,
+                        boxShadow: `0 8px 20px -3px ${tool.accentColor}80, inset 0 1.5px 2px rgba(255,255,255,0.5)`,
+                      }}
+                    >
+                      {tool.icon}
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 pt-1">
+                      {tool.category}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-bold text-white relative z-10 group-hover:text-cyan-300 transition-colors leading-tight">
+                    {tool.name}
+                  </h3>
+                  <p className="text-slate-400 mt-1.5 text-xs relative z-10 leading-relaxed">
+                    {tool.subtitle}
+                  </p>
                 </div>
 
-                <h3 className="text-lg font-black text-white relative z-10 group-hover:text-cyan-300 transition-colors leading-tight">
-                  {tool.name}
-                </h3>
-                <p className="text-slate-400 mt-1.5 text-xs relative z-10 leading-relaxed font-normal">
-                  {tool.subtitle}
-                </p>
-              </div>
-
-              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-indigo-400 text-xs font-bold uppercase tracking-wider relative z-10 group-hover:text-cyan-300">
-                <span>Launch Workspace</span> 
-                <svg className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
-            </button>
-          ))}
-        </div>
+                <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-indigo-400 text-xs font-semibold relative z-10 group-hover:text-cyan-300">
+                  <span>Open Workspace</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

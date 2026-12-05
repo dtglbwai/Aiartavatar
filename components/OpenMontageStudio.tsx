@@ -105,13 +105,13 @@ const PIPELINES: Pipeline[] = [
   {
     id: 'p11',
     name: '11. Multi-Platform Repurposing Engine',
-    description: 'Cuts long-form videos into 9:16 vertical clips optimized for TikTok, YouTube Shorts, and IG Reels.',
+    description: 'Cuts long-form videos into 9:16 vertical clips optimized for Shorts and Reels.',
     steps: ['Scene Segmentation', 'Smart Subject Tracking', 'Aspect Ratio Conversion', 'Platform Export'],
     status: 'idle'
   },
   {
     id: 'p12',
-    name: '12. Monty AI Director Agent',
+    name: '12. TrueArtAvatar Director Agent',
     description: 'Master agent orchestration that runs all 12 pipelines autonomously with live status logs.',
     steps: ['Goal Initialization', 'Agent Swarm Dispatch', 'Pipeline Orchestration', 'Final Master Render'],
     status: 'idle'
@@ -124,10 +124,10 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
   const [isRunningPipeline, setIsRunningPipeline] = useState(false);
   const [pipelineLogs, setPipelineLogs] = useState<string[]>([]);
   
-  // Monty AI Director Chat
+  // TrueArtAvatar AI Director Chat
   const [directorPrompt, setDirectorPrompt] = useState('');
   const [directorChat, setDirectorChat] = useState<{ role: 'user' | 'monty'; text: string }[]>([
-    { role: 'monty', text: "Hello! I am Monty the Clapper, your official OpenMontage AI Director. How can I help you orchestrate your video production pipeline today?" }
+    { role: 'monty', text: "Hello! I am your TrueArtAvatar CineFlow AI Director. How can I help you orchestrate your video production pipeline today?" }
   ]);
   const [isDirectorThinking, setIsDirectorThinking] = useState(false);
 
@@ -155,11 +155,11 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
     setIsDirectorThinking(true);
 
     try {
-      const systemPrompt = `You are Monty the Clapper, the official AI mascot and director of OpenMontage (the world's first open-source agentic video production system with 12 pipelines and 100+ tools). Answer professionally, creatively, and expertly about video production, agentic workflows, scriptwriting, and cinematography.`;
+      const systemPrompt = `You are the official TrueArtAvatar CineFlow AI Director (an autonomous agentic video production system with 12 pipelines and 100+ tools). Answer professionally, creatively, and expertly about video production, agentic workflows, scriptwriting, and cinematography.`;
       const { text } = await geminiService.generateTextAndImageContent(`${systemPrompt}\n\nUser: ${userText}`, undefined, AvailableTextModels.PRO);
       setDirectorChat(prev => [...prev, { role: 'monty', text: text || "I've analyzed your request and dispatched the agent swarm to handle your video production task." }]);
     } catch (err: any) {
-      setDirectorChat(prev => [...prev, { role: 'monty', text: "Monty here! I encountered a minor telemetry glitch, but our production pipelines are fully operational." }]);
+      setDirectorChat(prev => [...prev, { role: 'monty', text: "Director Agent here! I encountered a minor glitch, but our production pipelines are fully operational." }]);
     } finally {
       setIsDirectorThinking(false);
     }
@@ -175,7 +175,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-black text-white tracking-tight">OpenMontage Studio</h1>
+              <h1 className="text-base font-black text-white tracking-tight">TrueArtAvatar CineFlow Studio</h1>
               <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-mono font-bold">
                 Agentic Video System
               </span>
@@ -190,7 +190,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
             { id: 'pipelines', label: '12 Pipelines', icon: <Workflow className="w-3.5 h-3.5" /> },
             { id: 'tools', label: '100+ Tools', icon: <Cpu className="w-3.5 h-3.5" /> },
             { id: 'skills', label: '700+ Skills', icon: <FileText className="w-3.5 h-3.5" /> },
-            { id: 'director', label: 'Monty AI Director', icon: <Bot className="w-3.5 h-3.5" /> },
+            { id: 'director', label: 'Agentic Director', icon: <Bot className="w-3.5 h-3.5" /> },
           ].map(tab => (
             <button
               key={tab.id}
@@ -297,7 +297,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
           <div className="h-full overflow-y-auto custom-scrollbar space-y-6">
             <div>
               <h2 className="text-xl font-black text-white">100+ Integrated Production Tools</h2>
-              <p className="text-xs text-slate-400 mt-1">Categorized tool suite powering OpenMontage agentic workflows.</p>
+              <p className="text-xs text-slate-400 mt-1">Categorized tool suite powering TrueArtAvatar CineFlow agentic workflows.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -305,7 +305,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
                 { name: 'Script Analyzer Pro', category: 'Pre-Production', tools: '12 Tools' },
                 { name: 'Storyboard Generator', category: 'Pre-Production', tools: '8 Tools' },
                 { name: 'Character Rig Studio', category: 'Pre-Production', tools: '10 Tools' },
-                { name: 'Veo / Sora Video Engine', category: 'Production', tools: '15 Tools' },
+                { name: 'TrueArtAvatar CineHD / WorldSim', category: 'Production', tools: '15 Tools' },
                 { name: 'Multi-Angle Camera Switcher', category: 'Production', tools: '8 Tools' },
                 { name: 'Voice & Lip-Sync Studio', category: 'Production', tools: '12 Tools' },
                 { name: 'Stem & Vocal Isolator', category: 'Post-Production', tools: '10 Tools' },
@@ -340,7 +340,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
                 { title: 'Cinematic Framing & Lenses', count: '145 Files', desc: 'Focal length rules, prime lenses, anamorphic squeeze ratios, and camera movement physics.' },
-                { title: 'Advanced Prompt Engineering', count: '210 Files', desc: 'Structured prompts for Veo, Sora, Kling, and Wan 2.1 video generators.' },
+                { title: 'Advanced Prompt Engineering', count: '210 Files', desc: 'Structured prompts for TrueArtAvatar CineHD, WorldSim, PhysVid, and VidGen 2.1 generators.' },
                 { title: 'Audience Retention & Hooks', count: '180 Files', desc: 'Psychological triggers, pacing graphs, pattern interrupts, and CTR optimization formulas.' },
                 { title: 'Audio Mastering & Acoustics', count: '95 Files', desc: 'EQ curves, compression ratios, de-esser parameters, and spatial soundscapes.' },
                 { title: 'Color Theory & Grade Profiles', count: '70 Files', desc: 'Teal & orange palettes, film stocks, log curves, and color grading LUT mappings.' },
@@ -371,7 +371,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
                 🎬
               </div>
               <div>
-                <h3 className="text-xs font-black text-white">Monty the Clapper — AI Director</h3>
+                <h3 className="text-xs font-black text-white">TrueArtAvatar CineFlow — AI Director</h3>
                 <p className="text-[10px] text-emerald-400 font-mono">Online • Ready to orchestrate pipelines</p>
               </div>
             </div>
@@ -382,7 +382,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
                 <div key={i} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   {msg.role === 'monty' && (
                     <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-lg">
-                      M
+                      T
                     </div>
                   )}
                   <div className={`max-w-xl p-4 rounded-2xl text-xs leading-relaxed ${
@@ -396,9 +396,9 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
               ))}
               {isDirectorThinking && (
                 <div className="flex gap-3 items-center">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xs font-black">M</div>
+                  <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xs font-black">T</div>
                   <div className="p-3 bg-white/5 rounded-2xl border border-white/10 text-xs text-slate-400 animate-pulse">
-                    Monty is orchestrating agent pipelines...
+                    Director is orchestrating agent pipelines...
                   </div>
                 </div>
               )}
@@ -410,7 +410,7 @@ export const OpenMontageStudio: React.FC<{ onBack?: () => void }> = ({ onBack })
                 type="text"
                 value={directorPrompt}
                 onChange={(e) => setDirectorPrompt(e.target.value)}
-                placeholder="Ask Monty to plan a video, write a script, or run a pipeline..."
+                placeholder="Ask the Director to plan a video, write a script, or run a pipeline..."
                 className="flex-1 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-xs text-white focus:outline-none focus:border-indigo-500 transition-colors"
               />
               <button

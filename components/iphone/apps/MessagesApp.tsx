@@ -21,20 +21,20 @@ interface MessagesAppProps {
 }
 
 export const MessagesApp: React.FC<MessagesAppProps> = ({ contacts, onStartCall }) => {
-  const [selectedContact, setSelectedContact] = useState<string>('Craig Federighi');
+  const [selectedContact, setSelectedContact] = useState<string>('Rohan Kapoor');
   const [inThread, setInThread] = useState<boolean>(true);
   const [messageInput, setMessageInput] = useState('');
   const [messagesList, setMessagesList] = useState<Record<string, Array<{ sender: 'me' | 'them'; text: string; time: string; reaction?: string }>>>({
-    'Craig Federighi': [
-      { sender: 'them', text: 'Hey! Did you check the new A18 Pro neural engine benchmarks?', time: '9:30 AM' },
-      { sender: 'me', text: 'Yes! 38 TOPS is insane for on-device Apple Intelligence models.', time: '9:32 AM', reaction: '❤️' },
+    'Rohan Kapoor': [
+      { sender: 'them', text: 'Hey! Did you check the new T18 Pro neural engine benchmarks?', time: '9:30 AM' },
+      { sender: 'me', text: 'Yes! 38 TOPS is awesome for on-device TrueArtAvatar Intelligence models.', time: '9:32 AM', reaction: '❤️' },
       { sender: 'them', text: 'Wait until you test the new Camera Control visual intelligence!', time: '9:34 AM' }
     ],
-    'Tim Cook': [
+    'Aarav Mehta': [
       { sender: 'them', text: 'Good morning team. Ready for the keynote rehearsal?', time: '8:45 AM' },
       { sender: 'me', text: 'All hardware and software demos are running with 100% reliability.', time: '8:50 AM', reaction: '👍' }
     ],
-    'John Ternus': [
+    'Devika Nair': [
       { sender: 'them', text: 'The Grade 5 Titanium micro-blasted texture came out beautifully.', time: 'Yesterday' }
     ]
   });
@@ -130,7 +130,7 @@ export const MessagesApp: React.FC<MessagesAppProps> = ({ contacts, onStartCall 
               </div>
               <div>
                 <h4 className="text-xs font-bold text-white leading-tight">{selectedContact}</h4>
-                <span className="text-[10px] text-emerald-400 font-semibold">iMessage • Encrypted</span>
+                <span className="text-[10px] text-emerald-400 font-semibold">TrueArt Msg • Encrypted</span>
               </div>
             </div>
 
@@ -191,7 +191,7 @@ export const MessagesApp: React.FC<MessagesAppProps> = ({ contacts, onStartCall 
             </button>
             <input
               type="text"
-              placeholder="iMessage"
+              placeholder="TrueArt Msg"
               value={messageInput}
               onChange={e => setMessageInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleSendMessage()}

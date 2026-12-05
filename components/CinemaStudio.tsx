@@ -430,10 +430,10 @@ export const CinemaStudio: React.FC<CinemaStudioProps> = ({ onBack, initialStage
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || 'Failed to generate LTX shot sequence.');
+      if (!res.ok) throw new Error(data?.error || 'Failed to generate Visual Canvas shot sequence.');
       setLtxResult(data);
     } catch (err: any) {
-      setStageError(err?.message || 'LTX generation failed.');
+      setStageError(err?.message || 'Visual Canvas generation failed.');
     } finally {
       setIsLtxBusy(false);
     }
@@ -1802,7 +1802,7 @@ export const CinemaStudio: React.FC<CinemaStudioProps> = ({ onBack, initialStage
           </div>
 
           {!data ? (
-            <EmptyStageBanner subtitle="Write timed voiceover narration blocks with vocal direction cues and one-click Gemini neural speech synthesis." />
+            <EmptyStageBanner subtitle="Write timed voiceover narration blocks with vocal direction cues and one-click TrueArtAvatar Neural Audio synthesis." />
           ) : (
             <div className="space-y-3">
               <div className="bg-[#0b101e] border border-white/10 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">

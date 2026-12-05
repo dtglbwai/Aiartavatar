@@ -7,7 +7,7 @@ const WingsAIStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.WINGS_AI_STUDIO} title="Wings Workflow Studio">
+    <StudioBase mode={ChatMode.WINGS_AI_STUDIO} title="TrueArtAvatar WingOps Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

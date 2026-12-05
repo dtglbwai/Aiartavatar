@@ -18,7 +18,7 @@ const FileUtilityStudio: React.FC = () => {
   const fileInfo = getFileInfo();
 
   return (
-    <StudioBase mode={ChatMode.FILE_UTILITY_STUDIO} title="123Apps Utilities">
+    <StudioBase mode={ChatMode.FILE_UTILITY_STUDIO} title="TrueArtAvatar FileOps Studio">
       <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
         <label className="block p-3 bg-gray-700 rounded-lg text-white text-center cursor-pointer hover:bg-gray-600">
           <FileUp className="inline mr-2" /> Select File

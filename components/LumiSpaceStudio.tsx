@@ -86,7 +86,7 @@ export const LumiSpaceStudio: React.FC<LumiSpaceStudioProps> = ({ onBack }) => {
     { id: 'viewer_3d', label: '3D Interactive Viewer', icon: <Eye className="w-4 h-4 text-cyan-400" /> },
     { id: 'pricing_logistics', label: 'Factory Pricing & DDP Freight', icon: <DollarSign className="w-4 h-4 text-emerald-400" />, badge: `${bomItems.length}` },
     { id: 'contractor_portal', label: 'Contractor & CAD Portal', icon: <HardHat className="w-4 h-4" /> },
-    { id: 'ai_copilot', label: 'AI Architect Copilot', icon: <Bot className="w-4 h-4 text-amber-400" /> },
+    { id: 'ai_copilot', label: 'AI Architect Assistant', icon: <Bot className="w-4 h-4 text-amber-400" /> },
   ];
 
   return (
@@ -105,8 +105,8 @@ export const LumiSpaceStudio: React.FC<LumiSpaceStudioProps> = ({ onBack }) => {
           )}
 
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center font-black text-black text-lg shadow-lg shadow-amber-500/20">
-              L
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center font-black text-black text-sm shadow-lg shadow-amber-500/20">
+              TA
             </div>
             <div>
               <div className="flex items-center gap-2">

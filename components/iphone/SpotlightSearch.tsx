@@ -29,7 +29,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
     { id: 'messages', name: 'Messages', category: 'Communication' },
     { id: 'camera', name: 'Camera', category: 'Creativity' },
     { id: 'photos', name: 'Photos', category: 'Creativity' },
-    { id: 'safari', name: 'Safari', category: 'Utilities' },
+    { id: 'safari', name: 'TrueArt Browser', category: 'Utilities' },
     { id: 'music', name: 'Music', category: 'Entertainment' },
     { id: 'notes', name: 'Notes', category: 'Productivity' },
     { id: 'reminders', name: 'Reminders', category: 'Productivity' },
@@ -91,9 +91,9 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs font-bold text-slate-400 px-1">
             <span className="flex items-center gap-1 text-purple-400">
-              <Sparkles className="w-3.5 h-3.5" /> Siri Suggestions
+              <Sparkles className="w-3.5 h-3.5" /> TrueArt Assist Suggestions
             </span>
-            <span>iOS 18</span>
+            <span>TrueArtOS 18</span>
           </div>
 
           <div className="grid grid-cols-4 gap-2">

@@ -11,8 +11,8 @@ import {
 export const TranslateApp: React.FC = () => {
   const [sourceLang, setSourceLang] = useState<'English (US)' | 'Spanish' | 'Japanese' | 'French'>('English (US)');
   const [targetLang, setTargetLang] = useState<'English (US)' | 'Spanish' | 'Japanese' | 'French'>('Japanese');
-  const [sourceText, setSourceText] = useState('Where is the nearest Apple Store in Cupertino?');
-  const [translatedText, setTranslatedText] = useState('クパチーノで一番近いアップルストアはどこですか？ (Kupachīno de ichiban chikai Appuru Sutoa wa dokodesu ka?)');
+  const [sourceText, setSourceText] = useState('Where is the nearest TrueArtAvatar Studio in Tokyo?');
+  const [translatedText, setTranslatedText] = useState('東京で一番近いトゥルーアートスタジオはどこですか？ (Tōkyō de ichiban chikai TrueArt Sutajio wa dokodesu ka?)');
 
   const handleSwap = () => {
     const tempLang = sourceLang;

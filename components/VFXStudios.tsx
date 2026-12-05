@@ -25,5 +25,5 @@ const StudioAgent: React.FC<StudioProps> = ({ title, description }) => {
   );
 };
 
-export const AutodeskFlowStudio: React.FC = () => <StudioAgent mode={ChatMode.AUTODESK_FLOW_STUDIO} title="Autodesk Flow" description="Live-action to 3D character substitution." />;
-export const SwitchXStudio: React.FC = () => <StudioAgent mode={ChatMode.SWITCH_X_STUDIO} title="Switch X Studio" description="Complex VFX propagation and relighting." />;
+export const AutodeskFlowStudio: React.FC = () => <StudioAgent mode={ChatMode.AUTODESK_FLOW_STUDIO} title="TrueArtAvatar MeshSub Studio" description="Live-action to 3D character substitution." />;
+export const SwitchXStudio: React.FC = () => <StudioAgent mode={ChatMode.SWITCH_X_STUDIO} title="TrueArtAvatar RelightFX Studio" description="Complex VFX propagation and relighting." />;

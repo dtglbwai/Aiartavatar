@@ -13,7 +13,7 @@ const VidnozStudio: React.FC<VidnozStudioProps> = ({ onGenerate, isSending }) =>
 
   return (
     <div className="flex flex-col h-full bg-slate-900 text-white p-6">
-      <h2 className="text-3xl font-bold mb-6">Vidnoz AI Studio</h2>
+      <h2 className="text-3xl font-bold mb-6">TrueArtAvatar TalkCast Studio</h2>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1">
         <div className="bg-slate-800 p-6 rounded-xl border border-slate-700">

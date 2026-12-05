@@ -204,7 +204,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
   }, [activeCall]);
 
   // Messages Draft Target
-  const [selectedMessageContact, setSelectedMessageContact] = useState<string>('Craig Federighi');
+  const [selectedMessageContact, setSelectedMessageContact] = useState<string>('Rohan Kapoor');
 
   // Siri / Apple Intelligence State
   const [siriActive, setSiriActive] = useState<boolean>(false);
@@ -277,7 +277,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
       const response = await geminiService.askSiriAppleIntelligence(q, { app: activeApp });
       setSiriResponse(response);
     } catch (err) {
-      setSiriResponse("I'm ready with on-device Apple Intelligence models on your iPhone 16 Pro.");
+      setSiriResponse("I'm ready with on-device TrueArtAvatar Intelligence models on your TrueArt MobLab 16 Pro.");
     } finally {
       setSiriLoading(false);
     }
@@ -308,7 +308,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
     { id: 'messages', name: 'Messages', icon: MessageSquare, color: 'from-emerald-500 to-teal-600', badge: '2' },
     { id: 'camera', name: 'Camera', icon: Camera, color: 'from-slate-700 to-slate-900', badge: null },
     { id: 'photos', name: 'Photos', icon: ImageIcon, color: 'from-yellow-400 via-rose-500 to-purple-600', badge: null },
-    { id: 'safari', name: 'Safari', icon: Globe, color: 'from-blue-400 to-blue-600', badge: null },
+    { id: 'safari', name: 'TrueArt Browser', icon: Globe, color: 'from-blue-400 to-blue-600', badge: null },
     { id: 'music', name: 'Music', icon: Music, color: 'from-rose-500 via-pink-600 to-red-600', badge: null },
     { id: 'notes', name: 'Notes', icon: FileText, color: 'from-amber-400 to-amber-600', badge: null },
     { id: 'reminders', name: 'Reminders', icon: ListTodo, color: 'from-blue-500 to-indigo-600', badge: '3' },
@@ -346,14 +346,14 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-2">
-                Apple iPhone Virtual Ecosystem Studio
+                TrueArtAvatar MobLab Virtual Ecosystem Studio
               </h1>
               <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/30 rounded-full">
-                iPhone 16 Pro Max • iOS 18
+                MobLab 16 Pro Max • TrueArtOS 18
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Grade 5 Titanium Chassis • Dynamic Island • Apple Intelligence • Camera Control • Complete App Ecosystem
+              Grade 5 Titanium Chassis • Dynamic Island • TrueArtAvatar Intelligence • Camera Control • Complete App Ecosystem
             </p>
           </div>
         </div>
@@ -533,7 +533,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
                       >
                         <div className="space-y-0.5">
                           <div className="text-[10px] uppercase tracking-wider font-bold text-amber-300 flex items-center gap-1">
-                            <CloudSun className="w-3.5 h-3.5" /> Cupertino • Sunny
+                            <CloudSun className="w-3.5 h-3.5" /> TrueArt Hub • Sunny
                           </div>
                           <div className="text-3xl font-black text-white">74°</div>
                           <div className="text-[9px] text-white/70">H: 78° L: 56° • AQI 24 (Good)</div>
@@ -802,7 +802,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <Sparkles className="w-5 h-5 text-pink-400 animate-spin [animation-duration:6s]" />
-                            <span className="text-xs font-black text-white">Apple Intelligence • Siri</span>
+                            <span className="text-xs font-black text-white">TrueArtAvatar Intelligence • Assist</span>
                           </div>
                           <button onClick={() => setSiriActive(false)} className="p-1 rounded-full bg-white/10 text-white">
                             <X className="w-3.5 h-3.5" />
@@ -825,7 +825,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
                         <div className="flex items-center gap-2 bg-black/50 border border-white/15 rounded-full px-3 py-1.5">
                           <input
                             type="text"
-                            placeholder="Ask Siri anything..."
+                            placeholder="Ask TrueArt Assist anything..."
                             value={siriPrompt}
                             onChange={e => setSiriPrompt(e.target.value)}
                             onKeyDown={e => e.key === 'Enter' && handleTriggerSiri()}
@@ -860,10 +860,10 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
               <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                 <div className="flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-blue-400" />
-                  <h3 className="font-black text-white uppercase tracking-wider">iOS 18 Runtime Telemetry</h3>
+                  <h3 className="font-black text-white uppercase tracking-wider">TrueArtOS 18 Runtime Telemetry</h3>
                 </div>
                 <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold rounded-md">
-                  A18 Pro
+                  T18 Pro
                 </span>
               </div>
 
@@ -898,7 +898,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
                   onChange={e => setActionButtonAssignment(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
                 >
-                  <option value="siri">✨ Siri & Apple Intelligence</option>
+                  <option value="siri">✨ TrueArt Assist & Intelligence</option>
                   <option value="flashlight">🔦 Flashlight</option>
                   <option value="camera">📸 Instant Camera</option>
                   <option value="voicememos">🎙️ Voice Memo Record</option>
@@ -952,7 +952,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
 
               <div className="p-3 bg-blue-950/40 border border-blue-500/30 rounded-2xl text-[11px] text-blue-300 flex items-center gap-2">
                 <Info className="w-4 h-4 shrink-0 text-blue-400" />
-                <span>All 27 standard Apple iPhone apps, Dynamic Island activities, and gestures are fully interactive.</span>
+                <span>All 27 standard TrueArtAvatar MobLab apps, Dynamic Island activities, and gestures are fully interactive.</span>
               </div>
             </div>
           )}

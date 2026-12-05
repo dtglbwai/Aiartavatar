@@ -41,6 +41,7 @@ export const TrueArtAvatarFPVStudio: React.FC = () => {
   const [rcExpo, setRcExpo] = useState<number>(0.20);
   const [cameraTilt, setCameraTilt] = useState<number>(30);
   const [droneWeight, setDroneWeight] = useState<number>(249); // Grams (Cinewhoop / Micro)
+  const [profileSaved, setProfileSaved] = useState<boolean>(false);
 
   // Gamepad state
   const [gamepadConnected, setGamepadConnected] = useState<boolean>(false);
@@ -523,10 +524,13 @@ export const TrueArtAvatarFPVStudio: React.FC = () => {
                   </div>
 
                   <button
-                    onClick={() => alert('Rates & PID configuration saved successfully!')}
+                    onClick={() => {
+                      setProfileSaved(true);
+                      setTimeout(() => setProfileSaved(false), 2500);
+                    }}
                     className="mt-4 w-full py-2.5 rounded-xl bg-cyan-500 text-black font-bold text-xs hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20"
                   >
-                    Apply & Save Profile
+                    {profileSaved ? 'Rates & PID Profile Saved!' : 'Apply & Save Profile'}
                   </button>
                 </div>
               </div>

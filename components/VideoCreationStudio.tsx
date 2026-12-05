@@ -11,7 +11,7 @@ const VideoCreationStudio: React.FC = () => {
   const [assetSource, setAssetSource] = useState('Stock');
 
   return (
-    <StudioBase mode={ChatMode.VIDEO_CREATION_STUDIO} title="Unified AI Video Studio">
+    <StudioBase mode={ChatMode.VIDEO_CREATION_STUDIO} title="TrueArtAvatar VidSuite Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

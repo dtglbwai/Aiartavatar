@@ -7,7 +7,7 @@ const SkyperUIStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
   
   return (
-    <StudioBase mode={ChatMode.SKYPER_UI_STUDIO} title="Skyper UI Generator">
+    <StudioBase mode={ChatMode.SKYPER_UI_STUDIO} title="TrueArtAvatar CloudUI Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

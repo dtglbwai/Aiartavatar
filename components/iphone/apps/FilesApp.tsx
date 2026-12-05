@@ -14,10 +14,10 @@ export const FilesApp: React.FC = () => {
   const [currentFolder, setCurrentFolder] = useState<'iCloud' | 'OnMyIPhone'>('iCloud');
 
   const files = [
-    { name: 'WWDC25_Keynote_Script.pdf', size: '2.4 MB', date: 'Today, 9:15 AM', type: 'doc' },
-    { name: 'A18_Pro_Thermal_Model.usdz', size: '18.6 MB', date: 'Yesterday', type: '3d' },
-    { name: 'DolbyVision_Spatial_Clip.mov', size: '142 MB', date: 'Aug 28', type: 'video' },
-    { name: 'Apple_Intelligence_Architecture.sketch', size: '4.8 MB', date: 'Aug 24', type: 'sketch' }
+    { name: 'TrueArtDev25_Keynote_Script.pdf', size: '2.4 MB', date: 'Today, 9:15 AM', type: 'doc' },
+    { name: 'T18_Pro_Thermal_Model.usdz', size: '18.6 MB', date: 'Yesterday', type: '3d' },
+    { name: 'TrueHDR_Spatial_Clip.mov', size: '142 MB', date: 'Aug 28', type: 'video' },
+    { name: 'TrueArt_Intelligence_Architecture.sketch', size: '4.8 MB', date: 'Aug 24', type: 'sketch' }
   ];
 
   return (
@@ -47,7 +47,7 @@ export const FilesApp: React.FC = () => {
           >
             <div className="flex items-center gap-3">
               <Cloud className="w-5 h-5 text-sky-400" />
-              <span className="text-xs font-bold text-white">iCloud Drive</span>
+              <span className="text-xs font-bold text-white">TrueArt Cloud Drive</span>
             </div>
             <span className="text-[10px] text-slate-400 font-mono">1.8 TB of 2 TB</span>
           </button>
@@ -60,7 +60,7 @@ export const FilesApp: React.FC = () => {
           >
             <div className="flex items-center gap-3">
               <HardDrive className="w-5 h-5 text-slate-300" />
-              <span className="text-xs font-bold text-white">On My iPhone</span>
+              <span className="text-xs font-bold text-white">On My MobLab</span>
             </div>
             <span className="text-[10px] text-slate-400 font-mono">420 GB Available</span>
           </button>

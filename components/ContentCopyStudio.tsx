@@ -136,7 +136,7 @@ const ContentCopyStudio: React.FC<ContentCopyStudioProps> = ({ onGenerate, isSen
             {/* Sidebar */}
             <div className="w-64 bg-gray-800 border-r border-gray-700 flex flex-col overflow-y-auto custom-scrollbar">
                 <div className="p-6">
-                    <h2 className="text-xl font-bold text-white mb-1">Content Forge</h2>
+                    <h2 className="text-xl font-bold text-white mb-1">TrueArtAvatar CopyLab</h2>
                     <p className="text-xs text-gray-400">Professional Copywriting Suite</p>
                 </div>
 
@@ -148,7 +148,7 @@ const ContentCopyStudio: React.FC<ContentCopyStudioProps> = ({ onGenerate, isSen
 
                     <div className="px-4 py-2 text-xs font-bold text-gray-500 uppercase tracking-wider mt-4">Social Media</div>
                     <SidebarButton label="Social Captions" isActive={activeTask === ContentCopyTask.SOCIAL_CAPTION} onClick={() => { setActiveCategory('social'); handleTaskChange(ContentCopyTask.SOCIAL_CAPTION); }} />
-                    <SidebarButton label="Twitter/X Thread" isActive={activeTask === ContentCopyTask.SOCIAL_THREAD} onClick={() => { setActiveCategory('social'); handleTaskChange(ContentCopyTask.SOCIAL_THREAD); }} />
+                    <SidebarButton label="Short Thread" isActive={activeTask === ContentCopyTask.SOCIAL_THREAD} onClick={() => { setActiveCategory('social'); handleTaskChange(ContentCopyTask.SOCIAL_THREAD); }} />
 
                     <div className="px-4 py-2 text-xs font-bold text-gray-500 uppercase tracking-wider mt-4">Marketing & Ads</div>
                     <SidebarButton label="AIDA Framework" isActive={activeTask === ContentCopyTask.FRAMEWORK_AIDA} onClick={() => { setActiveCategory('ads'); handleTaskChange(ContentCopyTask.FRAMEWORK_AIDA); }} />
@@ -172,7 +172,7 @@ const ContentCopyStudio: React.FC<ContentCopyStudioProps> = ({ onGenerate, isSen
                         <p className="text-gray-400 mt-1">
                             {activeTask === ContentCopyTask.BLOG_FULL ? 'Generate a comprehensive, SEO-optimized blog post.' :
                              activeTask === ContentCopyTask.FRAMEWORK_AIDA ? 'Attention, Interest, Desire, Action marketing copy.' :
-                             activeTask === ContentCopyTask.SOCIAL_THREAD ? 'Turn a topic into an engaging Twitter/X thread.' :
+                             activeTask === ContentCopyTask.SOCIAL_THREAD ? 'Turn a topic into an engaging multi-post short thread.' :
                              'Fill in the details below to generate high-quality copy.'}
                         </p>
                     </div>

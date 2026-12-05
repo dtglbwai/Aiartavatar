@@ -33,6 +33,12 @@ export const SpeedRampingStudio: React.FC<SpeedRampingStudioProps> = ({
   const [motionBlurIntensity, setMotionBlurIntensity] = useState<number>(75); // 0 to 100%
   const [pitchCorrection, setPitchCorrection] = useState<boolean>(true);
   const [selectedPreset, setSelectedPreset] = useState<string>('whip-pan');
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  const showStatus = (msg: string) => {
+    setStatusMessage(msg);
+    setTimeout(() => setStatusMessage(null), 3000);
+  };
 
   // Keyframes for the velocity curve
   const [keyframes, setKeyframes] = useState<KeyframePoint[]>([
@@ -162,9 +168,9 @@ export const SpeedRampingStudio: React.FC<SpeedRampingStudioProps> = ({
     }
   };
 
-  // Generate Remotion code snippet for speed ramping
-  const speedRampRemotionSnippet = `// Remotion Speed Ramping Implementation
-import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+  // Generate TrueArtAvatar CodeVid snippet for speed ramping
+  const speedRampRemotionSnippet = `// TrueArtAvatar CodeVid Speed Ramping Implementation
+import { interpolate, useCurrentFrame, useVideoConfig } from '@trueartavatar/codevid';
 
 export const SpeedRampedVideo = () => {
   const frame = useCurrentFrame();
@@ -218,9 +224,9 @@ export const SpeedRampedVideo = () => {
           </div>
           <div>
             <h1 className="text-xl font-black tracking-tight text-white flex items-center gap-2">
-              SPEED RAMPING <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400">PRO SUITE</span>
+              TRUEARTAVATAR SPEEDFX <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400">PRO SUITE</span>
             </h1>
-            <p className="text-xs text-gray-400">Non-linear velocity curves, optical flow frame blending & Remotion time-warp sync</p>
+            <p className="text-xs text-gray-400">Non-linear velocity curves, optical flow frame blending & CodeVid time-warp sync</p>
           </div>
         </div>
 
@@ -232,7 +238,7 @@ export const SpeedRampedVideo = () => {
             <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
             </svg>
-            Remotion Flick Studio
+            TrueArtAvatar CodeVid Studio
           </button>
         </div>
       </div>
@@ -473,11 +479,11 @@ export const SpeedRampedVideo = () => {
           {/* Export Code Box */}
           <div className="bg-gray-900/60 p-3 rounded-xl border border-gray-800 text-xs">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-bold text-gray-300">Remotion Speed Curve Code</span>
+              <span className="font-bold text-gray-300">TrueArtAvatar CodeVid Speed Curve</span>
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(speedRampRemotionSnippet);
-                  alert('Speed ramping code snippet copied!');
+                  showStatus('Speed ramping code snippet copied to clipboard.');
                 }}
                 className="text-purple-400 hover:text-purple-300 font-bold"
               >
@@ -489,16 +495,22 @@ export const SpeedRampedVideo = () => {
             </pre>
           </div>
 
+          {statusMessage && (
+            <div className="px-3 py-2 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-200 text-xs font-medium">
+              {statusMessage}
+            </div>
+          )}
+
           {/* Export Formats */}
           <div className="space-y-2 mt-auto">
             <button
-              onClick={() => alert('Exporting Premiere Pro Speed Ramp XML & DaVinci Resolve EDL...')}
+              onClick={() => showStatus('Prepared TrueArtAvatar SpeedFX Timeline XML & ColorSuite EDL package.')}
               className="w-full py-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold text-xs rounded-xl border border-gray-700 flex items-center justify-center gap-2"
             >
               <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
-              Export Premiere XML / DaVinci EDL
+              Export Timeline XML / ColorSuite EDL
             </button>
           </div>
         </div>

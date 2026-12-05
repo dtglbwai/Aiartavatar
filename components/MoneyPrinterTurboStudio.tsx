@@ -430,7 +430,7 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
         return items;
       } else {
         setStatusNotice(
-          'No external Pexels/Pixabay keys provided — using crisp built-in procedural motion visuals. Add your keys in Scenes & Stock to pull live stock photography.'
+          'No external StockMedia keys provided — using crisp built-in procedural motion visuals. Add your keys in Scenes & Stock to pull live stock photography.'
         );
         appendLog('Zero external stock keys configured; procedural studio canvas active.');
         return mediaPool;
@@ -501,8 +501,8 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
           const samples = decodePcmBase64ToFloat32(data.audioBase64);
           setVoicePcmSamples(samples);
           setVoiceSampleRate(24000);
-          setVoiceStatus(`Gemini TTS synthesized ${(samples.length / 24000).toFixed(1)}s vocal track.`);
-          appendLog(`Gemini TTS audio cached (${(samples.length / 24000).toFixed(1)}s).`);
+          setVoiceStatus(`TrueArtAvatar Neural TTS synthesized ${(samples.length / 24000).toFixed(1)}s vocal track.`);
+          appendLog(`TrueArtAvatar Neural TTS audio cached (${(samples.length / 24000).toFixed(1)}s).`);
           // Play via WebAudio / mix
           const mix = synthesizeMasterMixWav(totalDurationSec, subtitleCues, config, samples, 24000, customBgmSamples);
           const url = URL.createObjectURL(new Blob([mix.wavBytes], { type: 'audio/wav' }));
@@ -514,9 +514,9 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
           }
           return;
         }
-        throw new Error(data.error || 'Gemini TTS unavailable');
+        throw new Error(data.error || 'TrueArtAvatar Neural TTS unavailable');
       } catch (err: any) {
-        setVoiceStatus(`Gemini TTS unavailable (${err.message}); falling back to browser neural speech.`);
+        setVoiceStatus(`TrueArtAvatar Neural TTS unavailable (${err.message}); falling back to browser neural speech.`);
       }
     }
 
@@ -1284,7 +1284,7 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
                   <div>
                     <h2 className="text-sm font-semibold text-white">Stock Media Sourcing & Local Pool</h2>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Query Pexels or Pixabay with automatic key rotation, upload custom clips, or render with procedural motion.
+                      Query TrueArtAvatar StockMedia A or B with automatic key rotation, upload custom clips, or render with procedural motion.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -1318,15 +1318,15 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
                       onChange={(e) => updateConfig('materialSource', e.target.value as any)}
                       className="w-full bg-[#090b10] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
                     >
-                      <option value="pexels_pixabay">Pexels + Pixabay Fallback</option>
-                      <option value="pexels">Pexels Only</option>
-                      <option value="pixabay">Pixabay Only</option>
+                      <option value="pexels_pixabay">TrueArtAvatar StockMedia Dual Pool</option>
+                      <option value="pexels">StockMedia Stream A Only</option>
+                      <option value="pixabay">StockMedia Stream B Only</option>
                       <option value="local">Local Uploaded Pool</option>
                       <option value="procedural">Procedural Motion Backdrop</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Pexels API Keys (comma-separated)</label>
+                    <label className="block text-xs text-slate-400 mb-1">StockMedia Stream A Keys (comma-separated)</label>
                     <input
                       type="password"
                       value={config.pexelsApiKeysRaw}
@@ -1336,7 +1336,7 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Pixabay API Keys (comma-separated)</label>
+                    <label className="block text-xs text-slate-400 mb-1">StockMedia Stream B Keys (comma-separated)</label>
                     <input
                       type="password"
                       value={config.pixabayApiKeysRaw}
@@ -1559,7 +1559,7 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
                       className="w-full bg-[#090b10] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
                     >
                       <option value="browser_neural">Browser Neural Speech Synthesis</option>
-                      <option value="gemini_tts">Gemini Neural Audio TTS</option>
+                      <option value="gemini_tts">TrueArtAvatar Neural Audio TTS</option>
                       <option value="custom_audio">Custom Uploaded Audio Track</option>
                     </select>
                   </div>
@@ -2110,7 +2110,7 @@ export const AutoShortsFactoryStudio: React.FC<AutoShortsStudioProps> = ({
                   <div>
                     <h2 className="text-sm font-semibold text-white">AutoShorts Configuration (`autoshorts.config.toml`)</h2>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Live TOML specification reflecting your active scene, voice, subtitle, and Pexels/Pixabay settings.
+                      Live TOML specification reflecting your active scene, voice, subtitle, and StockMedia pool settings.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">

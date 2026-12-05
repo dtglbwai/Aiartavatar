@@ -470,7 +470,7 @@ export const DoorWindowConfigurator: React.FC<DoorWindowConfiguratorProps> = ({ 
                   <Zap className="w-4 h-4 text-amber-400" />
                   <div>
                     <div className="text-xs font-bold text-white">Motorized Smart Concealed Track Drive</div>
-                    <div className="text-[11px] text-neutral-400">Whisper-quiet electric drive with Apple HomeKit & radar</div>
+                    <div className="text-[11px] text-neutral-400">Whisper-quiet electric drive with TrueArtAvatar HomeLink & radar</div>
                   </div>
                 </div>
                 <input
@@ -521,7 +521,7 @@ export const DoorWindowConfigurator: React.FC<DoorWindowConfiguratorProps> = ({ 
             <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 space-y-2">
               <div className="flex items-baseline justify-between">
                 <div>
-                  <div className="text-xs text-neutral-400">LumiSpace Factory Cost</div>
+                  <div className="text-xs text-neutral-400">TrueArtAvatar Arch3D Factory Cost</div>
                   <div className="text-3xl font-extrabold text-amber-400 font-mono tracking-tight">
                     ${factoryPriceUSD.toLocaleString()}
                   </div>

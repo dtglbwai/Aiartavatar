@@ -62,13 +62,13 @@ export const ShortcutsApp: React.FC = () => {
         })}
       </div>
 
-      {/* Siri Suggestions */}
+      {/* TrueArt Assist Suggestions */}
       <div className="p-3 bg-[#1c1c1e] rounded-2xl border border-white/10 space-y-1">
         <div className="flex items-center gap-1.5 text-[10px] text-pink-400 font-bold uppercase">
-          <Sparkles className="w-3.5 h-3.5" /> Siri Automation
+          <Sparkles className="w-3.5 h-3.5" /> TrueArt Assist Automation
         </div>
         <p className="text-[11px] text-slate-300">
-          Shortcuts run directly on A18 Pro neural hardware with zero latency.
+          Shortcuts run directly on T18 Pro neural hardware with zero latency.
         </p>
       </div>
     </div>

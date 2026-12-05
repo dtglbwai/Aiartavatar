@@ -52,26 +52,26 @@ export const AIFreeForeverSocialAndEcom: React.FC = () => {
 
   const handleGenerateYouTube = () => {
     setYtScript(`
-# YouTube Production Script: "${ytTopic}"
+# TrueArtAvatar Video Production Script: "${ytTopic}"
 *Style: ${ytStyle} • Target Duration: 8-10 Minutes*
 
 ---
 
-### [00:00 - 00:30] ⚡ 3-SECOND VIRAL HOOK & PROMISE
+### [00:00 - 00:30] ⚡ 3-SECOND HOOK & PROMISE
 **(VISUAL: Quick cut B-roll of rapid generation dashboard, intense sound effect)**
-"If you are still paying $20 to $50 every single month for bloated AI subscriptions, you are literally throwing your money into a furnace. In this video, I'm showing you the exact free-forever stack that delivers identical results—with zero sign-ups, zero watermarks, and unlimited generations."
+"If you are still paying $20 to $50 every single month for bloated AI subscriptions, you are literally throwing your money into a furnace. In this video, I'm showing you the exact TrueArtAvatar FreeHub stack that delivers identical results—with zero sign-ups, zero watermarks, and unlimited generations."
 
 ---
 
 ### [00:30 - 02:30] 🛠️ PART 1: THE FOUNDATION
-**(VISUAL: Screen recording showing AIFreeForever image generator switching models)**
-"First up, image generation. Most people think Flux or Midjourney requires a paid token budget. Watch this: we select Flux 2 Pro, paste our prompt with cinematic lighting, and in under 1.5 seconds, we have an 8K render with full commercial usage rights."
+**(VISUAL: Screen recording showing TrueArtAvatar ImgGen switching engines)**
+"First up, image generation. Most people think pro image synthesis requires a paid token budget. Watch this: we select TrueArtAvatar Flux Pro, paste our prompt with cinematic lighting, and in under 1.5 seconds, we have an 8K render with full commercial usage rights."
 
 ---
 
 ### [02:30 - 05:00] 💡 PART 2: THE MULTI-MODEL BRAIN
-**(VISUAL: Comparing DeepSeek R1 reasoning alongside Claude 3.7 Sonnet code output)**
-"Here is where the magic happens. Instead of being locked into a single provider, you can cross-examine responses across GPT-5.2, Claude, and DeepSeek R1 to find the optimal code pattern or copy angle."
+**(VISUAL: Comparing TrueArtAvatar LogicR1 reasoning alongside CodePro code output)**
+"Here is where the magic happens. Instead of being locked into a single provider, you can cross-examine responses across TrueArtAvatar OmniCore, CodePro, and LogicR1 to find the optimal code pattern or copy angle."
 
 ---
 
@@ -81,20 +81,20 @@ export const AIFreeForeverSocialAndEcom: React.FC = () => {
 ---
 
 ### [07:30 - 08:30] 🎯 CALL TO ACTION & THUMBNAIL
-- **CTA**: "Smash the subscribe button and bookmark the tools link below to stop overpaying today."
+- **CTA**: "Subscribe and bookmark the TrueArtAvatar FreeHub tools link below to stop overpaying today."
 - **Thumbnail Concept**: Split-screen showing "$120/mo Paid Bills (Red Cross)" vs "100% Free Forever Stack (Green Checkmark)". Bold font: "STOP PAYING!"
     `.trim());
   };
 
   const handleGenerateReels = () => {
     setReelsOutput(`
-🎬 30-Second Reel / Short Script: "${reelsTopic}"
+🎬 30-Second Vertical Short Script: "${reelsTopic}"
 
 [00:00 - 00:03] HOOK (Visual: Pointing to screen with glitch text):
-"Developers are keeping this website secret, but I'm showing you anyway..."
+"Developers are keeping this suite secret, but I'm showing you anyway..."
 
 [00:03 - 00:15] VALUE DROP (Visual: Fast screen zoom on 50+ tool grid):
-"It’s called AIFreeForever. You get unlimited GPT-5.2, DeepSeek R1, AI humanizer, and Flux image generation without creating an account or entering an email."
+"It’s called TrueArtAvatar FreeHub. You get unlimited OmniCore, LogicR1, AI humanizer, and Flux image generation without creating an account or entering an email."
 
 [00:15 - 00:25] DEMO (Visual: Clicking generate and showing zero watermark download):
 "Zero watermarks. Full commercial rights. Clean UI."
@@ -187,7 +187,7 @@ We respect your personal privacy. We never monetize, sell, or license customer b
             <span>Social & E-Commerce Suite • 100% Free Forever</span>
           </div>
           <h2 className="text-xl font-bold text-white mt-1">
-            Viral YouTube Scripts, TikTok Hooks & Shopify/Etsy SEO
+            High-Retention Video Scripts, Short Hooks & Storefront SEO
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
             Everything creators and store owners need to produce high-retention content and high-converting product pages.
@@ -204,10 +204,10 @@ We respect your personal privacy. We never monetize, sell, or license customer b
       {/* Tabs */}
       <div className="flex items-center gap-2 border-b border-gray-800 pb-3 overflow-x-auto no-scrollbar">
         {[
-          { id: 'youtube', label: 'YouTube Script & Hook', icon: <Video className="w-4 h-4 text-red-400" /> },
-          { id: 'reels', label: 'TikTok / Reels Short', icon: <Film className="w-4 h-4 text-pink-400" /> },
-          { id: 'product', label: 'Shopify / Amazon Product Copy', icon: <ShoppingBag className="w-4 h-4 text-emerald-400" /> },
-          { id: 'etsy', label: 'Etsy SEO Title & 13 Tags', icon: <Tag className="w-4 h-4 text-orange-400" /> },
+          { id: 'youtube', label: 'Long-Form Script & Hook', icon: <Video className="w-4 h-4 text-red-400" /> },
+          { id: 'reels', label: 'Vertical Reel / Short', icon: <Film className="w-4 h-4 text-pink-400" /> },
+          { id: 'product', label: 'E-Commerce Product Copy', icon: <ShoppingBag className="w-4 h-4 text-emerald-400" /> },
+          { id: 'etsy', label: 'Store SEO Title & 13 Tags', icon: <Tag className="w-4 h-4 text-orange-400" /> },
           { id: 'policy', label: 'Store Legal Policies', icon: <FileCheck className="w-4 h-4 text-blue-400" /> },
         ].map((tab) => (
           <button
@@ -260,7 +260,7 @@ We respect your personal privacy. We never monetize, sell, or license customer b
               className="w-full py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-purple-600/20 flex items-center justify-center gap-2"
             >
               <Sparkles className="w-4 h-4" />
-              <span>Generate Full YouTube Script & Hook</span>
+              <span>Generate Full Video Script & Hook</span>
             </button>
           </div>
 
@@ -278,7 +278,7 @@ We respect your personal privacy. We never monetize, sell, or license customer b
               )}
             </div>
             <div className="p-4 bg-black/60 border border-gray-800 rounded-xl max-h-[460px] overflow-y-auto text-xs sm:text-sm text-gray-200 leading-relaxed font-mono whitespace-pre-wrap">
-              {ytScript || 'Click "Generate Full YouTube Script & Hook" on the left to create a retention-engineered script with timestamped sections, visual directions, and thumbnail concepts.'}
+              {ytScript || 'Click "Generate Full Video Script & Hook" on the left to create a retention-engineered script with timestamped sections, visual directions, and thumbnail concepts.'}
             </div>
           </div>
         </div>
@@ -290,7 +290,7 @@ We respect your personal privacy. We never monetize, sell, or license customer b
           <div className="bg-gray-900/90 border border-gray-800 rounded-2xl p-5 space-y-4 shadow-xl">
             <div>
               <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block mb-1">
-                Reel / TikTok Subject
+                Vertical Reel / Short Subject
               </label>
               <input
                 type="text"
@@ -409,7 +409,7 @@ We respect your personal privacy. We never monetize, sell, or license customer b
               <div className="p-4 bg-black/60 border border-gray-800 rounded-xl space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-                    Etsy 140-Character Optimized Title ({etsyTitle.length}/140 chars)
+                    Storefront 140-Character Optimized Title ({etsyTitle.length}/140 chars)
                   </span>
                   <button
                     onClick={() => handleCopy('etsy_t', etsyTitle)}

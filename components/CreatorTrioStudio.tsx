@@ -107,9 +107,9 @@ const SAMPLE_IDEOGRAM_PRESETS: IdeogramPreset[] = [
 
 const DEFAULT_DIAGRAM_TEXT = `3 AI Tools Every Content Creator Should Know in 2026:
 
-1. Ideogram AI: Creates pixel-perfect typography, 3D text art, logos, and YouTube thumbnails without garbled letters.
-2. Krea AI: Real-time generative sketch-to-image canvas and 4K ultra-sharp texture upscaler.
-3. Napkin AI: Instantly turns articles, notes, and raw text into shareable vector infographics and mindmaps.`;
+1. TrueArtAvatar TypeGen: Creates pixel-perfect typography, 3D text art, logos, and VidChannel thumbnails without garbled letters.
+2. TrueArtAvatar SketchLatent: Real-time generative sketch-to-image canvas and 4K ultra-sharp texture upscaler.
+3. TrueArtAvatar DiaGen: Instantly turns articles, notes, and raw text into shareable vector infographics and mindmaps.`;
 
 export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
   onBack,
@@ -223,7 +223,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     // Watermark tag
     lCtx.fillStyle = 'rgba(255, 255, 255, 0.4)';
     lCtx.font = '10px monospace';
-    lCtx.fillText(`KREA LATENT REALTIME • SEED #${renderSeed} • ${aiStrength}% INFLUENCE`, 12, lCanvas.height - 12);
+    lCtx.fillText(`TRUEARTAVATAR SKETCHLATENT • SEED #${renderSeed} • ${aiStrength}% INFLUENCE`, 12, lCanvas.height - 12);
 
     setTimeout(() => setIsLiveRendering(false), 50);
   };
@@ -345,12 +345,12 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     const url = lCanvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `krea-realtime-render-${Date.now()}.png`;
+    a.download = `trueartavatar-sketchlatent-${Date.now()}.png`;
     a.click();
   };
 
   // ==========================================
-  // 3. NAPKIN AI DIAGRAM GENERATOR STATE & PARSER
+  // 3. DIAGEN TEXT-TO-DIAGRAM GENERATOR STATE & PARSER
   // ==========================================
   const [napkinInputText, setNapkinInputText] = useState(DEFAULT_DIAGRAM_TEXT);
   const [diagramType, setDiagramType] = useState<'3_pillars' | 'process_flow' | 'flywheel' | 'comparison' | 'mindmap'>('3_pillars');
@@ -360,8 +360,8 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     {
       id: 'node-1',
       number: 1,
-      title: 'Ideogram AI',
-      desc: 'Creates pixel-perfect typography, 3D text art, logos, and YouTube thumbnails without garbled letters.',
+      title: 'TrueArtAvatar TypeGen',
+      desc: 'Creates pixel-perfect typography, 3D text art, logos, and VidChannel thumbnails without garbled letters.',
       icon: '🔤',
       badge: 'FLAWLESS TEXT',
       tagColor: 'amber',
@@ -369,7 +369,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     {
       id: 'node-2',
       number: 2,
-      title: 'Krea AI',
+      title: 'TrueArtAvatar SketchLatent',
       desc: 'Real-time generative sketch-to-image canvas and 4K ultra-sharp texture upscaler.',
       icon: '⚡',
       badge: '0ms LATENT CANVAS',
@@ -378,7 +378,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     {
       id: 'node-3',
       number: 3,
-      title: 'Napkin AI',
+      title: 'TrueArtAvatar DiaGen',
       desc: 'Instantly turns articles, notes, and raw text into shareable vector infographics and mindmaps.',
       icon: '📊',
       badge: 'TEXT ➔ VISUALS',
@@ -457,7 +457,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     </linearGradient>
   </defs>
   <rect width="1000" height="600" rx="24" fill="url(#bgGrad)" stroke="#38bdf8" stroke-width="2"/>
-  <text x="500" y="70" text-anchor="middle" fill="#38bdf8" font-size="14" font-family="monospace" font-weight="bold" letter-spacing="4">NAPKIN AI VECTOR INFOGRAPHIC</text>
+  <text x="500" y="70" text-anchor="middle" fill="#38bdf8" font-size="14" font-family="monospace" font-weight="bold" letter-spacing="4">TRUEARTAVATAR DIAGEN VECTOR INFOGRAPHIC</text>
   <text x="500" y="110" text-anchor="middle" fill="#ffffff" font-size="26" font-family="sans-serif" font-weight="900">${diagramTitle}</text>
   ${parsedNodes
     .slice(0, 4)
@@ -477,7 +477,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     </g>`;
     })
     .join('')}
-  <text x="500" y="550" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="monospace">Generated via Napkin AI Visualizer • Creator Power Trio Suite</text>
+  <text x="500" y="550" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="monospace">Generated via TrueArtAvatar DiaGen Visualizer • TrioKit Suite</text>
 </svg>`;
   };
 
@@ -487,7 +487,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `napkin-diagram-${Date.now()}.svg`;
+    a.download = `trueartavatar-diagen-${Date.now()}.svg`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -517,9 +517,9 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
       id: 's2',
       startSec: 5,
       endSec: 13,
-      hook: '1. IDEOGRAM AI 🔤 (PERFECT TEXT)',
-      spokenText: 'Number one is Ideogram. Unlike older AI image tools that mess up letters, this creates pixel-perfect typography, 3D text logos, and YouTube thumbnails instantly.',
-      toolName: 'IDEOGRAM ENGINE',
+      hook: '1. TRUEARTAVATAR TYPEGEN 🔤 (PERFECT TEXT)',
+      spokenText: 'Number one is TrueArtAvatar TypeGen. Unlike older image tools that mess up letters, this creates pixel-perfect typography, 3D text logos, and VidChannel thumbnails instantly.',
+      toolName: 'TYPEGEN ENGINE',
       toolIcon: '🔤',
       bgGradient: 'from-amber-950 via-purple-950 to-black',
       badge: 'TEXT IN IMAGE',
@@ -528,9 +528,9 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
       id: 's3',
       startSec: 13,
       endSec: 21,
-      hook: '2. KREA AI ⚡ (REAL-TIME SKETCH)',
-      spokenText: 'Number two is Krea AI. It turns rough doodles into 4K photorealistic art in real-time, plus enhances blurry footage into ultra-HD.',
-      toolName: 'KREA REALTIME',
+      hook: '2. SKETCHLATENT ⚡ (REAL-TIME SKETCH)',
+      spokenText: 'Number two is TrueArtAvatar SketchLatent. It turns rough doodles into 4K photorealistic art in real-time, plus enhances blurry footage into ultra-HD.',
+      toolName: 'SKETCHLATENT REALTIME',
       toolIcon: '🎨',
       bgGradient: 'from-cyan-950 via-indigo-950 to-black',
       badge: 'REALTIME 4K CANVAS',
@@ -539,9 +539,9 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
       id: 's4',
       startSec: 21,
       endSec: 27,
-      hook: '3. NAPKIN AI 📈 (TEXT ➔ DIAGRAMS)',
-      spokenText: 'And number three is Napkin AI. Just paste any paragraph or article, and it turns it into high-converting visual diagrams, flowcharts, and carousels.',
-      toolName: 'NAPKIN INFOGRAPHICS',
+      hook: '3. DIAGEN AI 📈 (TEXT ➔ DIAGRAMS)',
+      spokenText: 'And number three is TrueArtAvatar DiaGen. Just paste any paragraph or article, and it turns it into high-converting visual diagrams, flowcharts, and carousels.',
+      toolName: 'DIAGEN INFOGRAPHICS',
       toolIcon: '📊',
       bgGradient: 'from-emerald-950 via-slate-900 to-black',
       badge: 'TEXT TO VISUALS',
@@ -552,7 +552,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
       endSec: 30,
       hook: '🔖 SAVE & SHARE THIS REEL! 🚀',
       spokenText: 'Bookmark this video for your next project, and share this with a creator friend who needs to level up!',
-      toolName: 'TECHVORA HACKS',
+      toolName: 'TRUEARTAVATAR LABS',
       toolIcon: '🚀',
       bgGradient: 'from-pink-950 via-purple-950 to-black',
       badge: 'VIRAL ENGAGEMENT',
@@ -654,10 +654,10 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-purple-400">
-                  CREATOR AI POWER-TRIO SUITE
+                  TRUEARTAVATAR TRIOKIT SUITE
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold">
-                  IDEOGRAM • KREA • NAPKIN
+                  TYPEGEN • SKETCHLATENT • DIAGEN
                 </span>
               </div>
               <div className="text-sm font-bold text-white flex items-center gap-2">
@@ -674,7 +674,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
               onClick={onNavigateToCommandLine}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-cyan-500/60 text-xs font-semibold text-gray-300 hover:text-cyan-300 transition flex items-center gap-1.5"
             >
-              <span>💻</span> Command Line (CLI)
+              <span>💻</span> TrueArtAvatar TermCLI
             </button>
           )}
           {onNavigateToAestheticFonts && (
@@ -682,7 +682,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
               onClick={onNavigateToAestheticFonts}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-purple-500/60 text-xs font-semibold text-gray-300 hover:text-purple-300 transition flex items-center gap-1.5"
             >
-              <span>🔤</span> Aesthetic Fonts
+              <span>🔤</span> TrueArtAvatar TypeStyle
             </button>
           )}
           {onNavigateToRemotion && (
@@ -690,7 +690,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
               onClick={onNavigateToRemotion}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Remotion Timeline
+              <span>🎬</span> TrueArtAvatar CodeVid
             </button>
           )}
           {onNavigateToCampaignAuto && (
@@ -698,7 +698,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
               onClick={onNavigateToCampaignAuto}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-rose-500/60 text-xs font-semibold text-gray-300 hover:text-rose-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> Campaign Auto
+              <span>⚡</span> TrueArtAvatar AutoCampaign
             </button>
           )}
         </div>
@@ -710,11 +710,11 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
       <nav className="bg-[#080a13] border-b border-gray-800 px-6 py-1.5 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1.5">
           {[
-            { id: 'overview', label: '🚀 Creator Trio Overview & Hub', badge: 'Stack' },
-            { id: 'ideogram_engine', label: '🔤 Ideogram AI (Text-in-Image & 3D Typography)', badge: 'Flawless Text' },
-            { id: 'krea_canvas', label: '🎨 Krea AI (Real-Time Canvas & 4K Enhancer)', badge: '0ms Latency' },
-            { id: 'napkin_diagrams', label: '📊 Napkin AI (Text ➔ Diagrams & Infographics)', badge: 'Vector SVG' },
-            { id: 'viral_reel_builder', label: '🎬 9:16 Viral Reel Storyboard (TechVora Hack)', badge: 'Ready to Render' },
+            { id: 'overview', label: '🚀 TrioKit Overview & Hub', badge: 'Stack' },
+            { id: 'ideogram_engine', label: '🔤 TrueArtAvatar TypeGen (Text & 3D Typography)', badge: 'Flawless Text' },
+            { id: 'krea_canvas', label: '🎨 TrueArtAvatar SketchLatent (Real-Time Canvas)', badge: '0ms Latency' },
+            { id: 'napkin_diagrams', label: '📊 TrueArtAvatar DiaGen (Text ➔ Infographics)', badge: 'Vector SVG' },
+            { id: 'viral_reel_builder', label: '🎬 9:16 Viral Reel Storyboard (Studio Kit)', badge: 'Ready to Render' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -736,7 +736,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
         </div>
 
         <div className="text-[11px] font-mono text-gray-400 hidden lg:block">
-          All-in-One: <span className="text-emerald-400">Ideogram v2 + Krea Realtime + Napkin Engine</span>
+          All-in-One: <span className="text-emerald-400">TypeGen v2 + SketchLatent + DiaGen Engine</span>
         </div>
       </nav>
 
@@ -754,13 +754,13 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
               <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
               <div className="relative z-10 max-w-3xl space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 font-mono text-xs font-bold border border-purple-500/30">
-                  <span>🚨 3 AI TOOLS EVERY CONTENT CREATOR SHOULD KNOW</span>
+                  <span>🚨 3 STUDIO ENGINES EVERY CONTENT CREATOR SHOULD KNOW</span>
                 </div>
                 <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight">
-                  The Essential Creator Trio: <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-pink-400 to-cyan-400">Ideogram, Krea & Napkin AI</span>
+                  The Essential Creator Trio: <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-pink-400 to-cyan-400">TrueArtAvatar TypeGen, SketchLatent & DiaGen</span>
                 </h1>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Supercharge your entire production pipeline. Generate pixel-perfect 3D typographic logos, draw in real-time with zero-latency generative AI, and transform raw text notes into high-converting visual infographics.
+                  Supercharge your entire production pipeline. Generate pixel-perfect 3D typographic logos, draw in real-time with zero-latency generative synthesis, and transform raw text notes into high-converting visual infographics.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
@@ -773,13 +773,13 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                     onClick={() => setActiveTab('ideogram_engine')}
                     className="px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-700 text-gray-200 hover:text-white font-bold text-xs transition"
                   >
-                    🔤 Open Ideogram Engine
+                    🔤 Open TypeGen Engine
                   </button>
                   <button
                     onClick={() => setActiveTab('krea_canvas')}
                     className="px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-700 text-gray-200 hover:text-white font-bold text-xs transition"
                   >
-                    🎨 Open Krea Real-Time Canvas
+                    🎨 Open SketchLatent Canvas
                   </button>
                 </div>
               </div>
@@ -787,7 +787,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
 
             {/* 3 Pillar Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Card 1: Ideogram */}
+              {/* Card 1: TypeGen */}
               <div
                 onClick={() => setActiveTab('ideogram_engine')}
                 className="p-6 rounded-3xl bg-[#0b0e1a] border border-amber-500/30 hover:border-amber-500/60 transition cursor-pointer flex flex-col justify-between group shadow-xl"
@@ -802,10 +802,10 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-amber-300 transition">
-                    1. Ideogram AI Engine
+                    1. TrueArtAvatar TypeGen Engine
                   </h3>
                   <p className="text-xs text-gray-400 leading-relaxed">
-                    Solves the #1 problem with AI images: garbled text. Generates flawless 3D typography, apparel graphic prints, YouTube thumbnails, and neon signs with exact spelling.
+                    Solves the #1 problem with generative images: garbled text. Generates flawless 3D typography, apparel graphic prints, VidChannel thumbnails, and neon signs with exact spelling.
                   </p>
                 </div>
                 <div className="pt-4 mt-4 border-t border-gray-800 flex items-center justify-between text-xs text-amber-400 font-bold">
@@ -814,7 +814,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                 </div>
               </div>
 
-              {/* Card 2: Krea */}
+              {/* Card 2: SketchLatent */}
               <div
                 onClick={() => setActiveTab('krea_canvas')}
                 className="p-6 rounded-3xl bg-[#0b0e1a] border border-cyan-500/30 hover:border-cyan-500/60 transition cursor-pointer flex flex-col justify-between group shadow-xl"
@@ -829,7 +829,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition">
-                    2. Krea AI Real-Time Studio
+                    2. TrueArtAvatar SketchLatent Studio
                   </h3>
                   <p className="text-xs text-gray-400 leading-relaxed">
                     Interactive brush & shape canvas that translates your rough sketches into photorealistic 4K concept art with zero latency, plus a neural image enhancer and 4K upscaler.
@@ -841,7 +841,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                 </div>
               </div>
 
-              {/* Card 3: Napkin */}
+              {/* Card 3: DiaGen */}
               <div
                 onClick={() => setActiveTab('napkin_diagrams')}
                 className="p-6 rounded-3xl bg-[#0b0e1a] border border-emerald-500/30 hover:border-emerald-500/60 transition cursor-pointer flex flex-col justify-between group shadow-xl"
@@ -856,7 +856,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-emerald-300 transition">
-                    3. Napkin AI Visualizer
+                    3. TrueArtAvatar DiaGen Visualizer
                   </h3>
                   <p className="text-xs text-gray-400 leading-relaxed">
                     Paste raw bullet points, blog posts, or workflow steps and watch them instantly transform into shareable vector flowcharts, 3-pillar diagrams, and high-retention social carousels.
@@ -872,7 +872,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
         )}
 
         {/* ============================================================ */}
-        {/* TAB 1: IDEOGRAM ENGINE (AI TEXT-IN-IMAGE TYPOGRAPHY) */}
+        {/* TAB 1: TYPEGEN ENGINE (TEXT-IN-IMAGE TYPOGRAPHY) */}
         {/* ============================================================ */}
         {activeTab === 'ideogram_engine' && (
           <div className="max-w-7xl mx-auto space-y-6">
@@ -881,7 +881,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
               <div className="lg:col-span-5 bg-[#0b0e1a] rounded-3xl border border-gray-800 p-6 space-y-4 shadow-xl">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-wider">
-                    🔤 Ideogram v2 Typography Engine
+                    🔤 TrueArtAvatar TypeGen v2 Typography Engine
                   </span>
                   <h2 className="text-lg font-black text-white mt-0.5">
                     Text-in-Image & 3D Typographic Generator
@@ -897,7 +897,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                     type="text"
                     value={ideoText}
                     onChange={(e) => setIdeoText(e.target.value)}
-                    placeholder="e.g. CREATOR HACKS, TECHVORA, FUTURE"
+                    placeholder="e.g. CREATOR HACKS, TRUEARTAVATAR, FUTURE"
                     className="w-full bg-gray-950 border border-gray-800 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white placeholder-gray-600 focus:outline-none focus:border-amber-500"
                   />
                 </div>
@@ -1099,7 +1099,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
         )}
 
         {/* ============================================================ */}
-        {/* TAB 2: KREA AI REAL-TIME CANVAS & 4K ENHANCER */}
+        {/* TAB 2: SKETCHLATENT REAL-TIME CANVAS & 4K ENHANCER */}
         {/* ============================================================ */}
         {activeTab === 'krea_canvas' && (
           <div className="max-w-7xl mx-auto space-y-6">
@@ -1107,7 +1107,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider">
-                  ⚡ Krea AI Latent Canvas
+                  ⚡ TrueArtAvatar SketchLatent Canvas
                 </span>
                 <h2 className="text-lg font-black text-white">Real-Time Sketch-to-Image & Neural Enhancer</h2>
               </div>
@@ -1371,7 +1371,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
         )}
 
         {/* ============================================================ */}
-        {/* TAB 3: NAPKIN AI (TEXT ➔ DIAGRAMS & INFOGRAPHICS) */}
+        {/* TAB 3: DIAGEN (TEXT ➔ DIAGRAMS & INFOGRAPHICS) */}
         {/* ============================================================ */}
         {activeTab === 'napkin_diagrams' && (
           <div className="max-w-7xl mx-auto space-y-6">
@@ -1380,7 +1380,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
               <div className="lg:col-span-5 bg-[#0b0e1a] rounded-3xl border border-gray-800 p-6 space-y-4 shadow-xl">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">
-                    📊 Napkin AI Text-to-Diagram Engine
+                    📊 TrueArtAvatar DiaGen Text-to-Diagram Engine
                   </span>
                   <h2 className="text-lg font-black text-white mt-0.5">
                     Transform Raw Text Into Vector Infographics
@@ -1488,7 +1488,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                 >
                   <div className="relative z-10 text-center space-y-1 mb-4">
                     <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">
-                      NAPKIN GENERATIVE BLUEPRINT
+                      TRUEARTAVATAR DIAGEN BLUEPRINT
                     </span>
                     <h3 className="text-xl font-black text-white">{diagramTitle}</h3>
                   </div>
@@ -1514,7 +1514,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
 
                   {/* Bottom Footer Tagline */}
                   <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/10 text-[10px] font-mono text-gray-400">
-                    <span>Generated with Napkin AI Vector Engine</span>
+                    <span>Generated with TrueArtAvatar DiaGen Vector Engine</span>
                     <span>#Visuals #Diagrams #Viral</span>
                   </div>
                 </div>
@@ -1616,7 +1616,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                         onChange={(e) => setCaptionStyle(e.target.value as any)}
                         className="bg-gray-950 border border-gray-800 rounded-lg px-2.5 py-1 text-xs text-white"
                       >
-                        <option value="hormozi">⚡ Hormozi Kinetic Yellow</option>
+                        <option value="hormozi">⚡ Kinetic Yellow Glow</option>
                         <option value="cyber_neon">💎 Cyber Neon Cyan</option>
                         <option value="high_contrast">⚪ Minimalist High-Contrast</option>
                       </select>
@@ -1656,7 +1656,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                 {/* Export Actions */}
                 <div className="pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
                   <div className="text-xs text-gray-400 font-mono">
-                    Target Formats: <span className="text-white">YouTube Shorts, IG Reels, TikTok, FB Reels</span>
+                    Target Formats: <span className="text-white">VidChannel Shorts, SocialFeed Reels, Vertical Clip</span>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -1665,7 +1665,7 @@ export const CreatorTrioStudio: React.FC<CreatorTrioStudioProps> = ({
                         onClick={onNavigateToRemotion}
                         className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-600/30 transition flex items-center gap-1.5"
                       >
-                        <span>🎬</span> Render in Remotion CLI
+                        <span>🎬</span> Render in TrueArtAvatar CodeVid CLI
                       </button>
                     )}
                   </div>

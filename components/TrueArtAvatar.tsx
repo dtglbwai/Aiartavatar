@@ -258,7 +258,7 @@ const TrueArtAvatar: React.FC<TrueArtAvatarProps> = ({ onGenerate, isSending, ad
                             : 'text-gray-400 hover:text-white hover:bg-gray-800'
                         }`}
                     >
-                        {tab.replace('_', ' ').toUpperCase()}
+                        {tab === TrueArtAvatarTab.PENUP ? 'PENLAB' : tab === TrueArtAvatarTab.ELEVENLABS ? 'VOXCLONE' : tab.replace('_', ' ').toUpperCase()}
                     </button>
                 ))}
             </nav>
@@ -699,7 +699,7 @@ const TrueArtAvatar: React.FC<TrueArtAvatarProps> = ({ onGenerate, isSending, ad
                 {activeTab === TrueArtAvatarTab.PENUP && (
                     <div className="mb-12">
                         <div className="flex items-center justify-between mb-6">
-                            <h3 className="text-xl font-black italic tracking-tighter">PENUP STUDIO</h3>
+                            <h3 className="text-xl font-black italic tracking-tighter">TRUEARTAVATAR PENLAB STUDIO</h3>
                             <div className="h-px flex-1 bg-gray-800 mx-6 opacity-30" />
                         </div>
                         <div className="bg-gray-900 rounded-3xl border border-gray-800 p-8">
@@ -743,7 +743,7 @@ const TrueArtAvatar: React.FC<TrueArtAvatarProps> = ({ onGenerate, isSending, ad
                 {activeTab === TrueArtAvatarTab.ELEVENLABS && (
                     <div className="mb-12">
                         <div className="flex items-center justify-between mb-6">
-                            <h3 className="text-xl font-black italic tracking-tighter">ELEVENLABS STUDIO</h3>
+                            <h3 className="text-xl font-black italic tracking-tighter">TRUEARTAVATAR VOXCLONE STUDIO</h3>
                             <div className="h-px flex-1 bg-gray-800 mx-6 opacity-30" />
                         </div>
                         <div className="bg-gray-900 rounded-3xl border border-gray-800 p-8">

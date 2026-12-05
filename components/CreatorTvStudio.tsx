@@ -91,7 +91,7 @@ const DEFAULT_EPISODES: VodEpisode[] = [
     views: '320K',
     likes: '39.8K',
     thumbnailGradient: 'from-pink-600 via-purple-800 to-slate-950',
-    description: 'Raw acoustic guitar performance blending English folk harmonies with traditional African percussion and Bollywood melody riffs.',
+    description: 'Raw acoustic guitar performance blending English folk harmonies with traditional African percussion and Hindi Cinema melody riffs.',
     chapters: [
       { time: '00:00', title: 'Sunset Intro & Tuning' },
       { time: '03:15', title: 'Track 1: Ocean Whispers (Original)' },
@@ -182,6 +182,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
 }) => {
   // Navigation
   const [activeTab, setActiveTab] = useState<ActiveTab>('live_broadcast');
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   // Live Broadcast State
   const [isLiveStreaming, setIsLiveStreaming] = useState(true);
@@ -360,7 +361,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-rose-400">
-                  CREATOR TV & GLOBAL VLOGGING STUDIO
+                  TRUEARTAVATAR CREATORTV & VLOGGING STUDIO
                 </span>
                 <span className="flex items-center gap-1 px-2 py-0.2 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold animate-pulse">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
@@ -399,7 +400,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
                 onClick={onNavigateToRemotion}
                 className="px-2.5 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1.5"
               >
-                <span>🎬</span> Remotion Studio
+                <span>🎬</span> TrueArtAvatar CodeVid
               </button>
             )}
             {onNavigateToCampaignAuto && (
@@ -456,6 +457,12 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
       {/* MAIN STUDIO WORKSPACE BODY */}
       {/* ============================================================ */}
       <main className="flex-1 overflow-y-auto p-6">
+        {statusMessage && (
+          <div className="max-w-7xl mx-auto mb-4 flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-xs font-mono">
+            <span>{statusMessage}</span>
+            <button onClick={() => setStatusMessage(null)} className="text-emerald-300 hover:text-white font-bold">Dismiss</button>
+          </div>
+        )}
         {/* ============================================================ */}
         {/* TAB 1: LIVE BROADCAST & CONTROL ROOM */}
         {/* ============================================================ */}
@@ -905,7 +912,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
                   >
                     <option value="English">🇬🇧 English (Original Master Track)</option>
                     <option value="German">🇩🇪 German (Native Dialect)</option>
-                    <option value="Hindi">🇮🇳 Hindi (Bollywood / Modern Standard)</option>
+                    <option value="Hindi">🇮🇳 Hindi (Modern Standard)</option>
                     <option value="Spanish">🇪🇸 Spanish (Latin / Castilian)</option>
                   </select>
                 </div>
@@ -949,7 +956,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
                     { id: 'karaoke', label: '🎤 Karaoke Word Glow', desc: 'Real-time highlight as lyrics are sung' },
-                    { id: 'hormozi', label: '⚡ Hormozi Kinetic Yellow', desc: 'High-retention pop-in words' },
+                    { id: 'hormozi', label: '⚡ Kinetic Yellow Bold', desc: 'High-retention pop-in words' },
                     { id: 'cinematic', label: '🎬 Cinematic Serif', desc: 'Elegant movie-style subtitle bar' },
                     { id: 'minimal', label: '⚪ Minimalist Pill', desc: 'Clean translucent background badges' },
                   ].map((preset) => (
@@ -1179,7 +1186,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
                     </div>
 
                     <div className="relative z-10 text-center">
-                      <span className="text-[10px] text-gray-400 font-mono">Remotion 60fps Rendered</span>
+                      <span className="text-[10px] text-gray-400 font-mono">TrueArtAvatar CodeVid 60fps Rendered</span>
                     </div>
                   </div>
 
@@ -1189,7 +1196,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
                   </div>
 
                   <button
-                    onClick={() => alert(`Exporting ${clip.title} to YouTube Shorts & Instagram Reels!`)}
+                    onClick={() => setStatusMessage(`Exporting ${clip.title} to TrueArtAvatar Vertical Shorts & Reels.`)}
                     className="w-full py-2 rounded-xl bg-gray-900 hover:bg-rose-900/60 border border-gray-800 text-xs font-bold text-white transition flex items-center justify-center gap-1.5"
                   >
                     <span>📤</span> 1-Click Publish
@@ -1207,7 +1214,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
           <div className="max-w-5xl mx-auto space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { tier: 'Backstage Crew', price: '$4.99/mo', perks: ['Member badge in live chat', 'Exclusive behind-the-scenes travel clips', 'Discord VIP role'] },
+                { tier: 'Backstage Crew', price: '$4.99/mo', perks: ['Member badge in live chat', 'Exclusive behind-the-scenes travel clips', 'VIP Community role'] },
                 { tier: 'VIP Producer', price: '$14.99/mo', perks: ['Vote on next travel destinations', 'Unreleased acoustic audio stems', 'Priority live stream Q&A', 'Merch discounts 20%'], isPopular: true },
                 { tier: 'Superfan Inner Circle', price: '$49.99/mo', perks: ['Monthly 1-on-1 video call', 'Personal video greeting', 'Executive producer credit in vlog intros', 'Free merchandise package'] },
               ].map((tier, idx) => (
@@ -1239,7 +1246,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
                   </div>
 
                   <button
-                    onClick={() => alert(`Subscribed to ${tier.tier} membership!`)}
+                    onClick={() => setStatusMessage(`Subscribed to ${tier.tier} membership.`)}
                     className={`w-full py-2.5 rounded-xl font-bold text-xs transition ${
                       tier.isPopular
                         ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/30'
@@ -1319,7 +1326,7 @@ export const CreatorTvStudio: React.FC<CreatorTvStudioProps> = ({
                   </p>
                 </div>
                 <button
-                  onClick={() => alert('Media Kit PDF and rate sheet downloaded!')}
+                  onClick={() => setStatusMessage('Media Kit PDF and rate sheet queued for download.')}
                   className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-lg transition whitespace-nowrap"
                 >
                   📄 Download Media Kit PDF

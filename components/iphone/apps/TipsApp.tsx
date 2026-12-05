@@ -21,7 +21,7 @@ export const TipsApp: React.FC = () => {
       color: 'from-amber-500 to-orange-600'
     },
     {
-      title: 'Apple Intelligence Writing Tools',
+      title: 'TrueArtAvatar Intelligence Writing Tools',
       summary: 'Highlight any text to proofread, rewrite in different tones (Friendly, Professional, Concise), or summarize tables instantly.',
       category: 'Intelligence',
       icon: Sparkles,
@@ -36,7 +36,7 @@ export const TipsApp: React.FC = () => {
     },
     {
       title: 'Private Cloud Compute',
-      summary: 'Complex requests scale dynamically to Apple silicon cloud servers with custom Apple privacy guarantees and cryptographically verifiable security.',
+      summary: 'Complex requests scale dynamically to TrueArt silicon cloud servers with custom TrueArt privacy guarantees and cryptographically verifiable security.',
       category: 'Privacy',
       icon: ShieldCheck,
       color: 'from-emerald-600 to-teal-600'
@@ -48,7 +48,7 @@ export const TipsApp: React.FC = () => {
       {/* Top Header */}
       <div className="flex items-center justify-between pb-2 border-b border-white/10">
         <h2 className="text-xl font-black text-amber-400">Tips & Guides</h2>
-        <span className="text-[10px] text-slate-400 font-bold">iOS 18 User Guide</span>
+        <span className="text-[10px] text-slate-400 font-bold">TrueArtOS 18 User Guide</span>
       </div>
 
       {/* Featured Guide Card */}

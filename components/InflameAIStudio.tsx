@@ -48,7 +48,7 @@ const SAMPLE_CAMPAIGNS: CampaignDeal[] = [
     niche: 'Beauty & Skincare',
     payoutPerVideo: 450,
     totalBudget: 9000,
-    platform: 'TikTok & IG Reels (9:16)',
+    platform: 'Short-Form 9:16 & Visual Stories',
     deliverables: '1x 25-30s Raw UGC Video + 3 Alternate 3-sec Hooks',
     spotsLeft: 4,
     deadline: 'In 3 Days',
@@ -64,7 +64,7 @@ const SAMPLE_CAMPAIGNS: CampaignDeal[] = [
     niche: 'Fitness & Wellness',
     payoutPerVideo: 600,
     totalBudget: 12000,
-    platform: 'TikTok / YouTube Shorts',
+    platform: 'Vertical Action Shorts',
     deliverables: '2x High-Energy Workout Shorts + Voiceover',
     spotsLeft: 2,
     deadline: 'In 5 Days',
@@ -80,7 +80,7 @@ const SAMPLE_CAMPAIGNS: CampaignDeal[] = [
     niche: 'Tech & SaaS',
     payoutPerVideo: 850,
     totalBudget: 17000,
-    platform: 'TikTok / IG Reels / LinkedIn',
+    platform: 'Short Video & Executive Network',
     deliverables: '1x Problem-Agitate Screen Record + Talking Head',
     spotsLeft: 6,
     deadline: 'In 2 Days',
@@ -96,7 +96,7 @@ const SAMPLE_CAMPAIGNS: CampaignDeal[] = [
     niche: 'Fashion & Apparel',
     payoutPerVideo: 350,
     totalBudget: 7000,
-    platform: 'Instagram Reels & Stories',
+    platform: 'Visual Stories & Carousels',
     deliverables: '1x Outfit Transition Reel + 3 Story Swipes',
     spotsLeft: 8,
     deadline: 'In 6 Days',
@@ -158,16 +158,17 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
   const [productName, setProductName] = useState('GlowRevive AI Face Serum');
   const [targetAudience, setTargetAudience] = useState('Gen-Z & Millennials seeking glass skin routines');
   const [selectedHookArchetype, setSelectedHookArchetype] = useState(VIRAL_HOOK_TEMPLATES[0].archetype);
-  const [toneOfVoice, setToneOfVoice] = useState('Casual & Authentic (TikTok Native)');
+  const [toneOfVoice, setToneOfVoice] = useState('Casual & Authentic (Creator Native)');
   const [aspectRatio, setAspectRatio] = useState<'9:16' | '1:1' | '16:9' | '4:5'>('9:16');
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [generatedScenes, setGeneratedScenes] = useState<UGCScriptScene[]>([
     {
       id: 1,
       timeRange: '0:00 - 0:03',
       phase: 'Hook (0-3s)',
       visualAction: 'Extreme close-up of dull skin, suddenly smiling as serum dropper glints in golden sunlight.',
-      spokenAudio: 'I used to think glowing glass skin was a TikTok filter lie until I tested this exact serum for 7 days...',
+      spokenAudio: 'I used to think glowing glass skin was a camera filter lie until I tested this exact serum for 7 days...',
       textOverlay: 'WAIT TILL THE END 😱 (No Filter)',
       bRollCue: 'Sound effect: Record scratch + whoosh transition',
     },
@@ -259,7 +260,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
           visualAction: `Step-by-step live demo using ${productName}. Satisfying tactile sound and visual proof.`,
           spokenAudio: `With this, you get instant seamless results in seconds. The difference is night and day from day one.`,
           textOverlay: `✨ Real-time Results • 100% Verified`,
-          bRollCue: 'Upbeat trending TikTok audio backing',
+          bRollCue: 'Upbeat trending studio audio backing',
         },
         {
           id: 4,
@@ -307,7 +308,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[11px] font-black tracking-wider uppercase bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 bg-clip-text text-transparent">
-                  INFLAME AI • CREATOR MARKETING & VIRAL UGC SUITE
+                  TRUEARTAVATAR CREATORUGC • VIRAL CREATOR MARKETING SUITE
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-300 text-[10px] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
@@ -328,7 +329,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
               onClick={onNavigateToAIVideo}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-cyan-500/60 text-xs font-semibold text-gray-300 hover:text-cyan-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Wan2.1 / Hunyuan
+              <span>🎬</span> TrueArtAvatar GenVid
             </button>
           )}
           {onNavigateToSketch && (
@@ -336,7 +337,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
               onClick={onNavigateToSketch}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-purple-500/60 text-xs font-semibold text-gray-300 hover:text-purple-300 transition flex items-center gap-1.5"
             >
-              <span>🎨</span> Sketch to Animation
+              <span>🎨</span> TrueArtAvatar SketchAnim
             </button>
           )}
           {onNavigateToMoneyPrinter && (
@@ -344,7 +345,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
               onClick={onNavigateToMoneyPrinter}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-emerald-500/60 text-xs font-semibold text-gray-300 hover:text-emerald-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> AutoShorts Factory
+              <span>⚡</span> TrueArtAvatar AutoShorts
             </button>
           )}
           {onNavigateToRankChief && (
@@ -352,13 +353,20 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
               onClick={onNavigateToRankChief}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-blue-500/60 text-xs font-semibold text-gray-300 hover:text-blue-300 transition flex items-center gap-1.5"
             >
-              <span>👑</span> RankChief SEO
+              <span>👑</span> TrueArtAvatar RankSEO
             </button>
           )}
         </div>
       </header>
 
-      {/* Main Inflame Suite Tab Navigation */}
+      {statusMessage && (
+        <div className="mx-6 mt-3 px-4 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-xs text-emerald-300 flex items-center justify-between">
+          <span>{statusMessage}</span>
+          <button onClick={() => setStatusMessage(null)} className="text-emerald-200 hover:text-white font-bold ml-4">Dismiss</button>
+        </div>
+      )}
+
+      {/* Main CreatorUGC Suite Tab Navigation */}
       <nav className="bg-[#050717] border-b border-gray-800 px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-2">
           {[
@@ -387,7 +395,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
 
         <div className="text-[11px] font-mono text-orange-400 hidden lg:flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-orange-400 animate-ping" />
-          <span>Inflame Creator Protocol v4.8</span>
+          <span>TrueArtAvatar CreatorUGC Protocol v4.8</span>
         </div>
       </nav>
 
@@ -403,7 +411,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[10px] font-mono font-bold">
-                    INFLAME AI SCRIPT & HOOK ENGINE
+                    TRUEARTAVATAR CREATORUGC SCRIPT & HOOK ENGINE
                   </span>
                   <span className="text-xs text-gray-400">High-converting 30-second native video frameworks</span>
                 </div>
@@ -411,7 +419,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
                   AI Viral UGC Scriptwriter & Multi-Hook Generator 🎬
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
-                  Generate high-retention TikTok, Reels, and YouTube Shorts scripts with timecoded visual cues, spoken dialogue, on-screen text overlays, and high-impact thumb-stopping hooks.
+                  Generate high-retention vertical shorts, visual stories, and widescreen creator scripts with timecoded visual cues, spoken dialogue, on-screen text overlays, and high-impact thumb-stopping hooks.
                 </p>
               </div>
 
@@ -513,7 +521,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
                         onChange={(e) => setToneOfVoice(e.target.value)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl p-2 text-xs text-white"
                       >
-                        <option value="Casual & Authentic (TikTok Native)">Casual & Authentic (TikTok)</option>
+                        <option value="Casual & Authentic (Creator Native)">Casual & Authentic (Creator Native)</option>
                         <option value="Problem-Agitate-Solve (Direct Response)">Direct Response Sales</option>
                         <option value="Hyped & Excited (Unboxing)">Hyped & Excited (Unboxing)</option>
                         <option value="Skeptical turned Believer">Skeptical turned Believer</option>
@@ -530,10 +538,10 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
                         onChange={(e) => setAspectRatio(e.target.value as any)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl p-2 text-xs text-white"
                       >
-                        <option value="9:16">9:16 (TikTok, Reels, Shorts)</option>
-                        <option value="1:1">1:1 (Instagram Feed)</option>
-                        <option value="16:9">16:9 (YouTube Landscape)</option>
-                        <option value="4:5">4:5 (FB/IG Feed Ads)</option>
+                        <option value="9:16">9:16 (Vertical Shorts / Stories)</option>
+                        <option value="1:1">1:1 (Square Social Feed)</option>
+                        <option value="16:9">16:9 (Widescreen Stream)</option>
+                        <option value="4:5">4:5 (Portrait Feed Ads)</option>
                       </select>
                     </div>
                   </div>
@@ -555,7 +563,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
                     </span>
                   </div>
                   <div className="text-[11px] text-gray-400 leading-relaxed">
-                    Inflame AI automatically verifies that all text overlays and product framing sit cleanly inside TikTok/Reels safe zones, avoiding account usernames, caption bars, and right-side interactive buttons.
+                    TrueArtAvatar CreatorUGC automatically verifies that all text overlays and product framing sit cleanly inside vertical safe zones, avoiding account usernames, caption bars, and right-side interactive buttons.
                   </div>
                 </div>
               </div>
@@ -575,7 +583,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
                         navigator.clipboard?.writeText(
                           generatedScenes.map((s) => `[${s.timeRange}] ${s.phase}\nVisual: ${s.visualAction}\nSpoken: "${s.spokenAudio}"\nOverlay: ${s.textOverlay}\nCue: ${s.bRollCue}\n`).join('\n')
                         );
-                        alert('Script copied to clipboard!');
+                        setStatusMessage('Script copied to clipboard!');
                       }}
                       className="px-3 py-1 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-mono text-gray-300 hover:text-white transition flex items-center gap-1.5"
                     >
@@ -645,7 +653,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-orange-950/60 via-indigo-950/40 to-amber-950/50 border border-orange-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[10px] font-mono font-bold">
-                  INFLAME BRAND DEALS MARKETPLACE
+                  CREATORUGC BRAND DEALS MARKETPLACE
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Active Brand Opportunities & Creator Collaboration
@@ -742,7 +750,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-950/50 via-gray-900 to-orange-950/50 border border-emerald-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold">
-                  INFLAME VERIFICATION & PAYOUT ENGINE
+                  CREATORUGC VERIFICATION & PAYOUT ENGINE
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Frame-by-Frame Video Review & Instant Settlement ⚡
@@ -919,13 +927,13 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-indigo-950/60 via-purple-950/40 to-pink-950/50 border border-indigo-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-mono font-bold">
-                  INFLAME DYNAMIC RATE PROTOCOL
+                  CREATORUGC DYNAMIC RATE PROTOCOL
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Creator Rate Card & Brand ROAS Calculator 📊
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Standardized pricing algorithm backed by verified TikTok, Reels, and YouTube performance metrics. Balance fair creator pay with high brand return on ad spend.
+                  Standardized pricing algorithm backed by verified short-form, vertical stories, and long-form performance metrics. Balance fair creator pay with high brand return on ad spend.
                 </p>
               </div>
 
@@ -1038,7 +1046,7 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
                 <div className="p-6 rounded-3xl bg-gray-900/80 border border-gray-800 space-y-4 shadow-xl">
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    Inflame Dynamic Rate Breakdown
+                    TrueArtAvatar CreatorUGC Rate Breakdown
                   </h3>
 
                   <div className="space-y-3 font-mono text-xs">
@@ -1071,9 +1079,9 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
                   <button
                     onClick={() => {
                       navigator.clipboard?.writeText(
-                        `Inflame Creator Rate Card Quote:\n- Channel: ${creatorFollowers.toLocaleString()} Followers (${creatorAvgViews.toLocaleString()} Avg Views)\n- Deliverable: ${contentType} (${rightsDuration})\n- Quoted Rate: $${estimatedRate} USD\n- Estimated ROAS: ${estimatedROAS}x`
+                        `TrueArtAvatar CreatorUGC Rate Card Quote:\n- Channel: ${creatorFollowers.toLocaleString()} Followers (${creatorAvgViews.toLocaleString()} Avg Views)\n- Deliverable: ${contentType} (${rightsDuration})\n- Quoted Rate: $${estimatedRate} USD\n- Estimated ROAS: ${estimatedROAS}x`
                       );
-                      alert('Rate quote copied to clipboard!');
+                      setStatusMessage('Rate quote copied to clipboard!');
                     }}
                     className="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-mono font-bold text-white transition flex items-center justify-center gap-2"
                   >
@@ -1093,13 +1101,13 @@ export const InflameAIStudio: React.FC<InflameAIStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-purple-950/60 via-indigo-950/40 to-cyan-950/50 border border-purple-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[10px] font-mono font-bold">
-                  INFLAME RETENTION & THUMB-STOP AI
+                  CREATORUGC RETENTION & THUMB-STOP AI
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Second-by-Second Retention Curve & A/B Hook Matrix 📈
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Simulate audience drop-off and compare 3 alternate hooks side-by-side to ensure maximum algorithmic push on TikTok and Reels.
+                  Simulate audience drop-off and compare 3 alternate hooks side-by-side to ensure maximum algorithmic push across short-form vertical feeds.
                 </p>
               </div>
 

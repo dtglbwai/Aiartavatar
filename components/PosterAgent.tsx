@@ -12,9 +12,9 @@ const PosterAgent: React.FC = () => {
       <div className="space-y-4 mb-6">
         <input value={product} onChange={e => setProduct(e.target.value)} placeholder="Product Name" className="w-full p-2 border rounded" />
         <select value={platform} onChange={e => setPlatform(e.target.value)} className="w-full p-2 border rounded">
-            <option value="instagram">Instagram</option>
-            <option value="facebook">Facebook</option>
-            <option value="pinterest">Pinterest</option>
+            <option value="instagram">TrueArtAvatar Feed Poster (4:5)</option>
+            <option value="facebook">TrueArtAvatar Banner Card (16:9)</option>
+            <option value="pinterest">TrueArtAvatar Pin Grid (2:3)</option>
         </select>
       </div>
 

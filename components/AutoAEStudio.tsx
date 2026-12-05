@@ -19,7 +19,7 @@ interface AnimationPreset {
 const AUTOAE_PRESETS: AnimationPreset[] = [
   {
     id: 'hormozi_captions',
-    name: '🔥 Hormozi Viral Kinetic Captions',
+    name: '🔥 TrueArtAvatar Viral Kinetic Captions',
     category: 'captions',
     description: 'High-energy bold pop-up subtitles with yellow/green word highlights for maximum retention.',
     defaultText: 'HOW TO MAKE $10,000/MO',
@@ -46,7 +46,7 @@ const AUTOAE_PRESETS: AnimationPreset[] = [
   },
   {
     id: 'social_subscribe_pop',
-    name: '🔔 YouTube / Insta Subscribe & Like Pop',
+    name: '🔔 Creator Subscribe & Like Pop',
     category: 'social',
     description: 'Smooth 3D bounce subscribe button with ringing notification bell and heart particles.',
     defaultText: 'SUBSCRIBE FOR DAILY AI TIPS',
@@ -267,38 +267,38 @@ const AutoAEStudio: React.FC = () => {
       const blob = new Blob([JSON.stringify(aeData, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `AutoAE_${selectedPreset.id}_preset.json`;
+      a.download = `TrueArtAvatar_MotionAE_${selectedPreset.id}_preset.json`;
       a.click();
     } else {
       // Download Canvas Snapshot / MP4 WebM proxy
       const imageUri = canvas.toDataURL('image/png');
       const a = document.createElement('a');
       a.href = imageUri;
-      a.download = `AutoAE_${selectedPreset.id}_motion_asset.png`;
+      a.download = `TrueArtAvatar_MotionAE_${selectedPreset.id}_motion_asset.png`;
       a.click();
     }
   };
 
   return (
-    <StudioBase mode={ChatMode.AUTOAE_STUDIO} title="AutoAE – Trending Animations & Editing Effects">
+    <StudioBase mode={ChatMode.AUTOAE_STUDIO} title="TrueArtAvatar MotionAE Studio">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header Banner */}
           <div className="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 border border-purple-500/30 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-purple-400 font-bold uppercase tracking-widest text-xs mb-1">
-                <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/40 rounded-full">🥉 Website #3</span>
+                <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/40 rounded-full">MotionFX Suite</span>
                 <span>Viral Motion Graphics & Presets</span>
               </div>
               <h1 className="text-2xl md:text-3xl font-extrabold text-white flex items-center gap-2">
-                <Zap className="text-purple-400 w-7 h-7" /> AutoAE Animation Studio
+                <Zap className="text-purple-400 w-7 h-7" /> TrueArtAvatar MotionAE Studio
               </h1>
               <p className="text-gray-300 text-sm mt-1 max-w-2xl">
-                Create trending viral kinetic captions (Hormozi style), glowing highlights, sound waveforms, and retention animations in seconds for Reels & Shorts!
+                Create trending viral kinetic captions, glowing highlights, sound waveforms, and retention animations in seconds for Reels & Shorts!
               </p>
             </div>
             <div className="flex items-center gap-2 bg-black/50 border border-purple-500/40 px-4 py-2 rounded-xl text-xs text-purple-300">
-              <CheckCircle className="w-4 h-4 text-emerald-400" /> Export MP4, WebM Alpha & After Effects
+              <CheckCircle className="w-4 h-4 text-emerald-400" /> Export MP4, WebM Alpha & Motion JSON
             </div>
           </div>
 
@@ -396,7 +396,7 @@ const AutoAEStudio: React.FC = () => {
                       <option value="mp4">🎬 MP4 Video Animation</option>
                       <option value="webm">✨ WebM (Transparent Alpha)</option>
                       <option value="gif">🎞️ Animated GIF</option>
-                      <option value="lottie">⚙️ After Effects / Lottie JSON</option>
+                      <option value="lottie">⚙️ Motion Expression / Lottie JSON</option>
                     </select>
                   </div>
                 </div>
@@ -453,7 +453,7 @@ const AutoAEStudio: React.FC = () => {
                   Enter your video topic to generate punchy 3-second kinetic typography hooks and keyframe timing.
                 </p>
                 <button
-                  onClick={() => handleGenerate(`Generate AutoAE Viral Motion Graphic Script for: "${customText}". Provide 5 punchy on-screen caption hooks, keyframe duration, color timing, and sound effect cues (whoosh/pop) for Instagram Reels & Shorts.`)}
+                  onClick={() => handleGenerate(`Generate TrueArtAvatar MotionAE Viral Motion Graphic Script for: "${customText}". Provide 5 punchy on-screen caption hooks, keyframe duration, color timing, and sound effect cues (whoosh/pop) for Vertical Reels & Shorts.`)}
                   disabled={loading}
                   className="w-full py-2.5 bg-gray-800 hover:bg-gray-700 border border-purple-500/40 text-purple-300 font-semibold text-xs rounded-xl flex items-center justify-center gap-2 transition"
                 >

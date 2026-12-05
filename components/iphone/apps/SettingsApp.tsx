@@ -69,32 +69,32 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
         {/* Title */}
         <h2 className="text-xl font-black text-white">Settings</h2>
 
-        {/* Apple ID Profile Card */}
+        {/* TrueArt ID Profile Card */}
         <div className="p-3 bg-[#1c1c1e] rounded-2xl flex items-center justify-between border border-white/5">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-sm">
-              TC
+              AM
             </div>
             <div>
-              <div className="font-black text-xs text-white">Timothy D. Cook</div>
-              <div className="text-[10px] text-slate-400">Apple Account, iCloud+, Media & Purchases</div>
+              <div className="font-black text-xs text-white">Aarav Mehta</div>
+              <div className="text-[10px] text-slate-400">TrueArt Account, CloudSync+, Media & Purchases</div>
             </div>
           </div>
           <ChevronRight className="w-4 h-4 text-slate-500" />
         </div>
 
-        {/* Apple Intelligence & Siri Banner */}
+        {/* TrueArtAvatar Intelligence & Assist Banner */}
         <div className="p-3.5 bg-gradient-to-r from-purple-950/60 to-indigo-950/60 rounded-2xl border border-purple-500/40 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-purple-600 text-white">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white">Apple Intelligence & Siri</div>
+              <div className="text-xs font-bold text-white">TrueArtAvatar Intelligence & Assist</div>
               <div className="text-[10px] text-purple-300">Active • On-Device & Private Cloud</div>
             </div>
           </div>
-          <span className="text-[10px] bg-purple-500/30 text-purple-200 px-2 py-0.5 rounded-full font-bold">iOS 18</span>
+          <span className="text-[10px] bg-purple-500/30 text-purple-200 px-2 py-0.5 rounded-full font-bold">TrueArtOS 18</span>
         </div>
 
         {/* Connectivity Group */}
@@ -172,7 +172,7 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
               onChange={e => setActionButtonAssignment(e.target.value)}
               className="bg-slate-900 border border-white/20 rounded-xl px-2 py-1 text-xs text-amber-300 font-bold focus:outline-none"
             >
-              <option value="siri">Apple Intelligence (Siri)</option>
+              <option value="siri">TrueArtAvatar Intelligence (Assist)</option>
               <option value="camera">Camera</option>
               <option value="flashlight">Flashlight</option>
               <option value="voicememos">Voice Memos</option>

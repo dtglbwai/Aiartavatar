@@ -7,7 +7,7 @@ const ToolFKStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.TOOLFK_STUDIO} title="ToolFK Utilities">
+    <StudioBase mode={ChatMode.TOOLFK_STUDIO} title="TrueArtAvatar ToolBox Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input 

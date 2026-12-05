@@ -7,7 +7,7 @@ const RemoteJobsStudio: React.FC = () => {
   const [query, setQuery] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.REMOTE_JOBS_STUDIO} title="Remote Job Finder">
+    <StudioBase mode={ChatMode.REMOTE_JOBS_STUDIO} title="TrueArtAvatar WorkHub Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

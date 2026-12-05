@@ -46,14 +46,14 @@ interface RetroConsole {
 }
 
 const CONSOLES: RetroConsole[] = [
-  { id: 'gba', name: 'Game Boy Advance', shortCode: 'GBA', year: '2001', icon: '🎮', color: 'from-purple-600 to-indigo-600', gamesCount: 1480, core: 'mGBA Core v0.10.3', description: '32-bit ARM7TDMI handheld powerhouse with 240x160 resolution and stereo sound.' },
-  { id: 'snes', name: 'Super Nintendo', shortCode: 'SNES', year: '1990', icon: '🕹️', color: 'from-red-600 to-amber-600', gamesCount: 1750, core: 'Snes9x v1.62.3', description: '16-bit legend with Mode 7 pseudo-3D scaling, Sony SPC700 audio, and iconic d-pad controls.' },
-  { id: 'n64', name: 'Nintendo 64', shortCode: 'N64', year: '1996', icon: '🎲', color: 'from-emerald-600 to-teal-600', gamesCount: 388, core: 'Mupen64Plus-Next 2.5', description: '64-bit revolutionary 3D console with analog joystick precision and Z-buffering.' },
-  { id: 'genesis', name: 'Sega Genesis / Mega Drive', shortCode: 'GEN', year: '1988', icon: '⚡', color: 'from-blue-600 to-cyan-600', gamesCount: 900, core: 'Genesis Plus GX v1.7.4', description: 'Motorola 68000 16-bit Blast Processing with YM2612 FM synthesis.' },
-  { id: 'ps1', name: 'PlayStation 1', shortCode: 'PS1', year: '1994', icon: '📀', color: 'from-rose-600 to-pink-600', gamesCount: 1200, core: 'Beetle PSX HW / DuckStation', description: '32-bit CD-ROM pioneer featuring 3D geometry engine and full-motion CD audio.' },
-  { id: 'nes', name: 'Nintendo NES', shortCode: 'NES', year: '1983', icon: '📺', color: 'from-yellow-600 to-orange-600', gamesCount: 710, core: 'FCEUmm / Nestopia UE', description: '8-bit Ricoh 2A03 icon that revitalized the home video game industry.' },
-  { id: 'gbc', name: 'Game Boy Color', shortCode: 'GBC', year: '1998', icon: '📱', color: 'from-teal-600 to-emerald-600', gamesCount: 580, core: 'Gambatte v0.5.0', description: '8-bit color handheld with 56 simultaneous colors from a palette of 32,768.' },
-  { id: 'nds', name: 'Nintendo DS', shortCode: 'NDS', year: '2004', icon: '📖', color: 'from-indigo-600 to-blue-600', gamesCount: 1950, core: 'melonDS v0.9.5', description: 'Dual-screen touch gaming with ARM946E-S processor and microphone input.' }
+  { id: 'gba', name: 'TrueArtAvatar Pocket32', shortCode: 'TAP32', year: '2001', icon: '🎮', color: 'from-purple-600 to-indigo-600', gamesCount: 1480, core: 'TrueArtAvatar RetroCore32 v0.10.3', description: '32-bit ARM7TDMI handheld powerhouse with 240x160 resolution and stereo sound.' },
+  { id: 'snes', name: 'TrueArtAvatar Super16', shortCode: 'TAS16', year: '1990', icon: '🕹️', color: 'from-red-600 to-amber-600', gamesCount: 1750, core: 'TrueArtAvatar SuperCore16 v1.62.3', description: '16-bit legend with Mode 7 pseudo-3D scaling, SPC700 audio, and iconic d-pad controls.' },
+  { id: 'n64', name: 'TrueArtAvatar Ultra64', shortCode: 'TAU64', year: '1996', icon: '🎲', color: 'from-emerald-600 to-teal-600', gamesCount: 388, core: 'TrueArtAvatar UltraCore64 2.5', description: '64-bit revolutionary 3D console with analog joystick precision and Z-buffering.' },
+  { id: 'genesis', name: 'TrueArtAvatar Mega16', shortCode: 'TAM16', year: '1988', icon: '⚡', color: 'from-blue-600 to-cyan-600', gamesCount: 900, core: 'TrueArtAvatar MegaCore16 v1.7.4', description: '68000 16-bit Blast Processing with YM2612 FM synthesis.' },
+  { id: 'ps1', name: 'TrueArtAvatar Disc32', shortCode: 'TAD32', year: '1994', icon: '📀', color: 'from-rose-600 to-pink-600', gamesCount: 1200, core: 'TrueArtAvatar Disc32 HW Core', description: '32-bit CD-ROM pioneer featuring 3D geometry engine and full-motion CD audio.' },
+  { id: 'nes', name: 'TrueArtAvatar Retro8', shortCode: 'TAR8', year: '1983', icon: '📺', color: 'from-yellow-600 to-orange-600', gamesCount: 710, core: 'TrueArtAvatar RetroCore8 UE', description: '8-bit 2A03 icon that defined classic home arcade platforming.' },
+  { id: 'gbc', name: 'TrueArtAvatar Pocket8C', shortCode: 'TAP8C', year: '1998', icon: '📱', color: 'from-teal-600 to-emerald-600', gamesCount: 580, core: 'TrueArtAvatar PocketCore8 v0.5.0', description: '8-bit color handheld with 56 simultaneous colors from a palette of 32,768.' },
+  { id: 'nds', name: 'TrueArtAvatar DualScreen', shortCode: 'TADS', year: '2004', icon: '📖', color: 'from-indigo-600 to-blue-600', gamesCount: 1950, core: 'TrueArtAvatar DualCore v0.9.5', description: 'Dual-screen touch gaming with ARM946E-S processor and microphone input.' }
 ];
 
 interface RetroGame {
@@ -71,91 +71,91 @@ interface RetroGame {
 const RETRO_GAMES: RetroGame[] = [
   {
     id: 'pokemon-emerald',
-    title: 'Pokémon Emerald Version',
+    title: 'Emerald Quest DX',
     consoleId: 'gba',
     coverImage: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?w=800&auto=format&fit=crop&q=80',
     releaseYear: '2004',
     genre: 'RPG / Adventure',
     rating: '9.8 / 10',
-    summary: 'Embark on a Hoenn region journey with Rayquaza, double battles, and the Battle Frontier in full GBA color.',
-    defaultCheats: ['01FF16D2 - Infinite Master Balls', '82005274 0001 - Infinite Rare Candies', '01033CD1 - Max Money 999,999']
+    summary: 'Embark on an emerald frontier journey with double battles and arena challenges in vivid 32-bit color.',
+    defaultCheats: ['01FF16D2 - Infinite Master Orbs', '82005274 0001 - Infinite Level Boosts', '01033CD1 - Max Credits 999,999']
   },
   {
     id: 'super-mario-world',
-    title: 'Super Mario World',
+    title: 'Super Jumper World',
     consoleId: 'snes',
     coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80',
     releaseYear: '1990',
     genre: 'Platformer',
     rating: '9.9 / 10',
-    summary: 'Join Mario and Yoshi across Dinosaur Land, secrets, cape feather flight, and Star Road levels.',
-    defaultCheats: ['7E0DBE 99 - 99 Lives', '7E0019 02 - Always Cape Mario', '7E0F31 09 - Infinite Star Power']
+    summary: 'Explore Dinosaur Ridge, hidden exits, cape flight stages, and Star Road secret levels.',
+    defaultCheats: ['7E0DBE 99 - 99 Lives', '7E0019 02 - Always Cape Mode', '7E0F31 09 - Infinite Star Power']
   },
   {
     id: 'zelda-ocarina',
-    title: 'The Legend of Zelda: Ocarina of Time',
+    title: 'Chronicle of Time 64',
     consoleId: 'n64',
     coverImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&auto=format&fit=crop&q=80',
     releaseYear: '1998',
     genre: 'Action-Adventure 3D',
     rating: '10 / 10',
-    summary: 'Travel through time in Hyrule, master the Ocarina songs, and conquer 3D dungeons with Master Sword precision.',
-    defaultCheats: ['8011A604 0140 - Infinite Health', '8011A606 01F4 - Max Magic Meter', '8011A608 0063 - Infinite Rupee Wallet']
+    summary: 'Travel through time, master ancient melodies, and conquer 3D temples with precision swordplay.',
+    defaultCheats: ['8011A604 0140 - Infinite Health', '8011A606 01F4 - Max Magic Meter', '8011A608 0063 - Infinite Gems Wallet']
   },
   {
     id: 'sonic-2',
-    title: 'Sonic the Hedgehog 2',
+    title: 'Turbo Dash 2',
     consoleId: 'genesis',
     coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80',
     releaseYear: '1992',
     genre: 'Speed Platformer',
     rating: '9.6 / 10',
-    summary: 'Blast through Chemical Plant Zone with Tails, spin dashes, and Super Sonic chaos emerald transformations.',
-    defaultCheats: ['FFFF08:0009 - Infinite Lives', 'FFFF20:03E7 - 999 Rings', 'FFFE2F:0001 - Super Sonic Enabled']
+    summary: 'Blast through Chemical Plant loops with spin dashes and super emerald transformations.',
+    defaultCheats: ['FFFF08:0009 - Infinite Lives', 'FFFF20:03E7 - 999 Rings', 'FFFE2F:0001 - Super Hyper Mode']
   },
   {
     id: 'castlevania-sotn',
-    title: 'Castlevania: Symphony of the Night',
+    title: 'Midnight Keep: Symphony',
     consoleId: 'ps1',
     coverImage: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&auto=format&fit=crop&q=80',
     releaseYear: '1997',
     genre: 'Metroidvania / Gothic Action',
     rating: '9.9 / 10',
-    summary: 'Explore Dracula’s inverted castle as Alucard with shape-shifting, relic hunting, and legendary voice acting.',
-    defaultCheats: ['80097BA0 03E7 - Max HP 999', '80097BA4 03E7 - Max MP 999', '80097C20 0001 - Crissaegrim Sword']
+    summary: 'Explore the inverted citadel with shape-shifting, relic hunting, and orchestral soundtrack.',
+    defaultCheats: ['80097BA0 03E7 - Max HP 999', '80097BA4 03E7 - Max MP 999', '80097C20 0001 - Radiant Blade Unlocked']
   },
   {
     id: 'super-mario-bros-3',
-    title: 'Super Mario Bros. 3',
+    title: 'Super Hopper Bros. 3',
     consoleId: 'nes',
     coverImage: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?w=800&auto=format&fit=crop&q=80',
     releaseYear: '1988',
     genre: 'Platformer',
     rating: '9.8 / 10',
-    summary: 'The pinnacle of 8-bit platforming with Tanooki suit, Frog suit, world map navigation, and airship boss battles.',
-    defaultCheats: ['0736:63 - 99 Lives', '00ED:05 - Always Tanooki Suit', '05F3:01 - Permanent Star Invincibility']
+    summary: 'Classic 8-bit platforming with flying suits, world map navigation, and airship boss battles.',
+    defaultCheats: ['0736:63 - 99 Lives', '00ED:05 - Always Glide Suit', '05F3:01 - Permanent Star Invincibility']
   },
   {
     id: 'metroid-fusion',
-    title: 'Metroid Fusion',
+    title: 'Orbital Suit Fusion',
     consoleId: 'gba',
     coverImage: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=800&auto=format&fit=crop&q=80',
     releaseYear: '2002',
     genre: 'Sci-Fi Action / Metroidvania',
     rating: '9.7 / 10',
-    summary: 'Survive the SA-X parasite on the B.S.L. research station in Samus Aran’s agile Fusion Suit.',
+    summary: 'Survive the anomaly outbreak aboard the orbital research station in an agile cybernetic suit.',
     defaultCheats: ['02000000 05DC - Infinite Energy', '02000002 03E7 - 999 Missiles']
   },
   {
     id: 'chrono-trigger',
-    title: 'Chrono Trigger',
+    title: 'Aether Trigger',
     consoleId: 'snes',
     coverImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80',
     releaseYear: '1995',
     genre: 'JRPG Masterpiece',
     rating: '10 / 10',
-    summary: 'Time travel across prehistory, the Middle Ages, and the apocalyptic future to prevent Lavos from destroying Earth.',
-    defaultCheats: ['7E28E2 7F - 9999 HP Crono', '7E28E4 63 - 99 MP Crono', '7E2C50 FF - Max Gold 9,999,999']
+    summary: 'Time travel across prehistory, the Middle Ages, and the distant future to save the timeline.',
+    defaultCheats: ['7E28E2 7F - 9999 HP Party Lead', '7E28E4 63 - 99 MP Party Lead', '7E2C50 FF - Max Gold 9,999,999']
   }
 ];
 
@@ -183,8 +183,9 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
   const [selectedGenre, setSelectedGenre] = useState<string>('All');
   const [controllerConnected, setControllerConnected] = useState(false);
   const [uploadedRomName, setUploadedRomName] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  // In-Game Playable State (Mario/Retro Platformer Physics Engine)
+  // In-Game Playable State (Retro Platformer Physics Engine)
   const [playerScore, setPlayerScore] = useState(12400);
   const [playerCoins, setPlayerCoins] = useState(42);
   const [playerLives, setPlayerLives] = useState(3);
@@ -449,7 +450,7 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
         if (shaderFilter === 'gameboy') {
           ctx.fillStyle = '#8bac0f';
         } else {
-          ctx.fillStyle = '#5c94fc'; // Classic NES / SNES Mario Sky Blue
+          ctx.fillStyle = '#5c94fc'; // Classic 8-bit / 16-bit Sky Blue
         }
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -575,10 +576,10 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
           ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
-        // Top Retro HUD Overlay (Mario-style)
+        // Top Retro HUD Overlay
         ctx.font = 'bold 14px "Courier New", monospace';
         ctx.fillStyle = shaderFilter === 'gameboy' ? '#0f380f' : '#ffffff';
-        ctx.fillText(`MARIO`, 40, 25);
+        ctx.fillText(`HERO`, 40, 25);
         ctx.fillText(`${playerScore.toString().padStart(6, '0')}`, 40, 42);
 
         ctx.fillText(`COINS`, 220, 25);
@@ -612,6 +613,7 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
       }
     }));
     playRetroSound('fanfare');
+    setStatusMessage(`Saved Slot ${activeSaveSlot}: ${selectedGame.title} at ${timeStr}.`);
   };
 
   // Load State Handler
@@ -619,9 +621,9 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
     const slot = saveStates[activeSaveSlot];
     if (slot) {
       playRetroSound('fanfare');
-      alert(`Loaded Save State [${slot.title}] saved at ${slot.time}`);
+      setStatusMessage(`Loaded Save State [${slot.title}] saved at ${slot.time}.`);
     } else {
-      alert(`Slot ${activeSaveSlot} is empty! Please save state first.`);
+      setStatusMessage(`Slot ${activeSaveSlot} is empty. Save a state first.`);
     }
   };
 
@@ -681,14 +683,14 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black text-white tracking-tight">emulatorgameszone.com</h1>
+              <h1 className="text-xl font-black text-white tracking-tight">TrueArtAvatar RetroEmu</h1>
               <span className="text-xs text-slate-500 font-mono">/consoles</span>
               <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-full">
                 Universal Retro WebStation
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              In-Browser Console Emulation (GBA, SNES, N64, Genesis, PS1, NES) • WebAssembly Cores • Zero Download Required
+              In-Browser Console Emulation (TAP32, TAS16, TAU64, TAM16, TAD32, TAR8) • WebAssembly Cores • Zero Download Required
             </p>
           </div>
         </div>
@@ -744,6 +746,12 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
 
       {/* Main Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        {statusMessage && (
+          <div className="px-4 py-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-200 text-xs font-bold flex items-center justify-between">
+            <span>{statusMessage}</span>
+            <button onClick={() => setStatusMessage(null)} className="text-purple-100 hover:text-white ml-4">Dismiss</button>
+          </div>
+        )}
         {/* Game Viewport & Emulator HUD */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Main Viewport Window (8 cols) */}
@@ -965,8 +973,8 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { id: 'crt', label: 'CRT Scanlines' },
-                  { id: 'trinitron', label: 'Arcade Trinitron' },
-                  { id: 'gameboy', label: 'Game Boy LCD' },
+                  { id: 'trinitron', label: 'Arcade Curved CRT' },
+                  { id: 'gameboy', label: 'Handheld LCD' },
                   { id: 'pixel', label: 'Raw Pixels' }
                 ].map(sh => (
                   <button
@@ -984,10 +992,10 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
               </div>
             </div>
 
-            {/* Cheat Code & Action Replay Injector */}
+            {/* Cheat Code Injector */}
             <div className="bg-[#0d0e1f] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
               <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                <Zap className="w-4 h-4 text-amber-400" /> Game Genie / Cheat Code Engine
+                <Zap className="w-4 h-4 text-amber-400" /> TrueArtAvatar RetroEmu Cheat Engine
               </h3>
 
               <div className="flex gap-2">
@@ -995,7 +1003,7 @@ export const EmulatorGamesZoneStudio: React.FC = () => {
                   type="text"
                   value={cheatCode}
                   onChange={e => setCheatCode(e.target.value)}
-                  placeholder="Enter GameShark / RAW code..."
+                  placeholder="Enter Hex / RAW cheat code..."
                   className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-amber-500 outline-none font-mono"
                 />
                 <button

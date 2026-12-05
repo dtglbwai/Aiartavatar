@@ -33,7 +33,7 @@ const PRESET_SKETCHES: PresetSketch[] = [
     sketchSvg: 'M 10 90 L 90 50 L 10 10 L 35 50 Z M 35 50 L 90 50',
     animatedTitle: 'Holographic Origami Jet in Cloudscape',
     prompt: 'A sleek folded paper airplane transformed into a glowing aerodynamic holographic 3D jet soaring through fluffy volumetric sunset clouds, golden sunlight beams, blue electric aura contrails, 60fps fluid flight dynamics.',
-    style: '3D Pixar & Holographic Sci-Fi',
+    style: '3D TrueArtAvatar Sculpt & Holographic Sci-Fi',
     description: 'Transform a minimalist 4-line paper plane doodle into an animated soaring cinematic jet with atmospheric clouds and particle contrails.',
     colorGrad: 'from-blue-500 via-indigo-500 to-cyan-400',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-flying-through-a-starry-galaxy-and-nebula-41564-large.mp4',
@@ -71,7 +71,7 @@ const PRESET_SKETCHES: PresetSketch[] = [
     emoji: '🐠',
     sketchSvg: 'M 15 50 C 30 30 70 30 85 50 C 70 70 30 70 15 50 Z M 85 50 L 98 35 L 90 50 L 98 65 Z M 40 38 C 45 42 45 48 40 52',
     animatedTitle: 'Golden Swimming Koi & Crystal Splash',
-    prompt: 'A minimalist fish sketch rendered into a vibrant 3D golden koi fish gracefully swimming in crystalline azure water, fluid ripple reflections, splashing water droplets, sun-dappled pond floor, Studio Ghibli inspired vivid colors.',
+    prompt: 'A minimalist fish sketch rendered into a vibrant 3D golden koi fish gracefully swimming in crystalline azure water, fluid ripple reflections, splashing water droplets, sun-dappled pond floor, Painterly Watercolor Studio inspired vivid colors.',
     style: 'Fluid 3D Animation & Liquid VFX',
     description: 'Breathe aquatic life into a fish outline with fluid fin physics, light caustics, and animated splashing water droplets.',
     colorGrad: 'from-orange-500 via-amber-500 to-cyan-400',
@@ -94,12 +94,12 @@ const PRESET_SKETCHES: PresetSketch[] = [
 ];
 
 const ANIMATION_STYLES = [
-  { id: 'pixar_3d', name: '3D Pixar Animation', badge: 'Popular', icon: '🎨' },
-  { id: 'anime_sakuga', name: 'Anime Sakuga (Ufotable)', badge: 'Epic Action', icon: '⚡' },
+  { id: 'pixar_3d', name: '3D Sculpt Animation', badge: 'Popular', icon: '🎨' },
+  { id: 'anime_sakuga', name: 'Anime Sakuga (Dynamic Action)', badge: 'Epic Action', icon: '⚡' },
   { id: 'bioluminescent_neon', name: 'Bioluminescent Neon Glow', badge: 'Sci-Fi', icon: '🔮' },
   { id: 'photorealistic_cinema', name: 'Photorealistic 4K Cinema', badge: 'Ultra Real', icon: '🎬' },
   { id: 'claymation_3d', name: 'Claymation & Stop Motion', badge: 'Stylized', icon: '🧸' },
-  { id: 'ghibli_watercolor', name: 'Studio Ghibli Watercolor', badge: 'Poetic', icon: '🍃' },
+  { id: 'ghibli_watercolor', name: 'Painterly Watercolor Studio', badge: 'Poetic', icon: '🍃' },
   { id: 'cyberpunk_hologram', name: 'Cyberpunk Hologram VFX', badge: 'Futuristic', icon: '🌆' },
 ];
 
@@ -132,6 +132,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
 
   // Mindmap Node state
   const [activeNode, setActiveNode] = useState<string>('ai_brain');
+  const [posterStatus, setPosterStatus] = useState<string | null>(null);
 
   // Drawing functions
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
@@ -259,12 +260,12 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
 
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-cyan-400 text-white shadow-lg shadow-indigo-500/30 ring-1 ring-white/20">
-              <span className="font-mono text-base font-black tracking-tighter">🎨 CPX</span>
+              <span className="font-mono text-base font-black tracking-tighter">🎨 TA-SX</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[11px] font-black tracking-wider uppercase bg-gradient-to-r from-cyan-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">
-                  CREATOR PLANETX • ARTISTIC DRAWING & SKETCH-TO-ANIMATION
+                  TRUEARTAVATAR SKETCHANIM • ARTISTIC DRAWING & SKETCH-TO-ANIMATION
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[10px] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
@@ -285,7 +286,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
               onClick={onNavigateToAIVideo}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-cyan-500/60 text-xs font-semibold text-gray-300 hover:text-cyan-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Wan2.1 / Hunyuan Video
+              <span>🎬</span> TrueArtAvatar VidGen
             </button>
           )}
           {onNavigateToMoneyPrinter && (
@@ -293,7 +294,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
               onClick={onNavigateToMoneyPrinter}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-emerald-500/60 text-xs font-semibold text-gray-300 hover:text-emerald-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> AutoShorts Factory
+              <span>⚡</span> TrueArtAvatar AutoShorts
             </button>
           )}
           {onNavigateToYouTube && (
@@ -301,7 +302,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
               onClick={onNavigateToYouTube}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-red-500/60 text-xs font-semibold text-gray-300 hover:text-red-300 transition flex items-center gap-1.5"
             >
-              <span>🔴</span> YouTube Studio
+              <span>🔴</span> TrueArtAvatar VidChannel
             </button>
           )}
           {onNavigateToRankChief && (
@@ -309,7 +310,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
               onClick={onNavigateToRankChief}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-blue-500/60 text-xs font-semibold text-gray-300 hover:text-blue-300 transition flex items-center gap-1.5"
             >
-              <span>👑</span> RankChief SEO
+              <span>👑</span> TrueArtAvatar SEORank
             </button>
           )}
         </div>
@@ -323,7 +324,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
             { id: 'four_pillars', label: '2️⃣ Why It Matters (4 Pillars)', badge: 'Speed & Story' },
             { id: 'pipeline_simulator', label: '3️⃣ Animation Is Accessible', badge: 'End-to-End' },
             { id: 'neural_node_graph', label: '4️⃣ AI Expands Possibilities', badge: 'Mindmap Node' },
-            { id: 'infographic_poster', label: '🖼️ Poster & Social Card View', badge: 'Creator PlanetX' },
+            { id: 'infographic_poster', label: '🖼️ Poster & Social Card View', badge: 'TrueArtAvatar SketchAnim' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -396,7 +397,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-300 uppercase tracking-wider font-mono">
-                  Iconic Drawing Transformations (From Creator PlanetX Chart):
+                  Iconic Drawing Transformations (TrueArtAvatar SketchAnim Chart):
                 </span>
                 <span className="text-[10px] text-cyan-400 font-mono">Click to Load Vector</span>
               </div>
@@ -807,7 +808,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
             {/* Comparison Benchmark Table */}
             <div className="p-6 rounded-3xl bg-gray-900/70 border border-gray-800 space-y-4">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
-                Traditional Manual 2D/3D Animation vs. Creator PlanetX AI Workflow
+                Traditional Manual 2D/3D Animation vs. TrueArtAvatar SketchAnim AI Workflow
               </h3>
 
               <div className="overflow-x-auto">
@@ -816,7 +817,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
                     <tr className="border-b border-gray-800 text-gray-400 font-mono">
                       <th className="pb-3">Production Metric</th>
                       <th className="pb-3 text-red-400">Traditional Studio Pipeline</th>
-                      <th className="pb-3 text-cyan-400">Creator PlanetX AI Method</th>
+                      <th className="pb-3 text-cyan-400">TrueArtAvatar SketchAnim Method</th>
                       <th className="pb-3 text-right">Advantage Factor</th>
                     </tr>
                   </thead>
@@ -835,7 +836,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
                     </tr>
                     <tr>
                       <td className="py-3 font-semibold text-white">Volumetric Lighting & VFX</td>
-                      <td className="py-3 text-gray-400">Heavy Houdini / Maya Shading</td>
+                      <td className="py-3 text-gray-400">Heavy 3D Node / Viewport Shading</td>
                       <td className="py-3 text-cyan-300 font-bold">Prompt-driven Raytracing</td>
                       <td className="py-3 text-right text-emerald-400 font-bold">✨ Instant Preview</td>
                     </tr>
@@ -1159,22 +1160,29 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-base font-black text-white">
-                  Creator PlanetX • Infographic Whiteboard Poster
+                  TrueArtAvatar SketchAnim • Infographic Whiteboard Poster
                 </h3>
                 <p className="text-xs text-gray-400">
-                  High-fidelity representation of the metallic whiteboard infographic from the prompt.
+                  High-fidelity representation of the metallic whiteboard infographic summary.
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => alert('Infographic exported as high-resolution PNG master ready for social media!')}
+                  onClick={() => setPosterStatus('Infographic prepared as high-resolution PNG master ready for social media.')}
                   className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/25 transition flex items-center gap-1.5"
                 >
                   <span>⬇️</span> Download High-Res Poster
                 </button>
               </div>
             </div>
+
+            {posterStatus && (
+              <div className="px-4 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-between">
+                <span>{posterStatus}</span>
+                <button onClick={() => setPosterStatus(null)} className="text-cyan-200 hover:text-white ml-4">Dismiss</button>
+              </div>
+            )}
 
             {/* Poster Frame Container (Simulating the Metallic Whiteboard Border) */}
             <div className="p-4 sm:p-8 rounded-[36px] bg-gradient-to-b from-gray-200 via-gray-100 to-gray-300 border-[10px] border-[#c0c6d4] shadow-[0_25px_60px_rgba(0,0,0,0.8)] text-gray-900 space-y-6 relative overflow-hidden">
@@ -1186,7 +1194,7 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
                       ✍️
                     </span>
                     <span className="font-black font-mono text-sm tracking-wider text-purple-900 uppercase">
-                      CREATOR PLANETX
+                      TRUEARTAVATAR SKETCHANIM
                     </span>
                   </div>
                   <h1 className="text-2xl sm:text-3xl font-black text-gray-950 tracking-tight leading-tight">
@@ -1322,11 +1330,11 @@ export const SketchToAnimationStudio: React.FC<SketchToAnimationStudioProps> = (
               <div className="p-3.5 rounded-2xl bg-[#090b1c] text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">✍️</span>
-                  <span className="font-bold text-xs">CREATOR PLANETX</span>
+                  <span className="font-bold text-xs">TRUEARTAVATAR SKETCHANIM</span>
                 </div>
                 <div className="text-xs text-gray-300">
-                  Want to Grow on Social Media for FREE? Visit:{' '}
-                  <span className="font-bold text-cyan-400">CreatorPlanetX.com</span>
+                  Built Inside Unified Production Suite:{' '}
+                  <span className="font-bold text-cyan-400">TrueArtAvatar.studio</span>
                 </div>
                 <div className="text-xl">🌐</div>
               </div>

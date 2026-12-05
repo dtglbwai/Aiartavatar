@@ -5,9 +5,10 @@ import { Scissors } from 'lucide-react';
 
 const ClipshlipStudio: React.FC = () => {
   const [url, setUrl] = useState('');
+  const [sceneResult, setSceneResult] = useState<string | null>(null);
   
   return (
-    <StudioBase mode={ChatMode.CLIPSHLIP_STUDIO} title="Clipshlip Content Clipper">
+    <StudioBase mode={ChatMode.CLIPSHLIP_STUDIO} title="TrueArtAvatar ClipCut Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input 
@@ -32,12 +33,13 @@ const ClipshlipStudio: React.FC = () => {
                 body: JSON.stringify({ action: 'detectScenes', data: { url } })
               });
               const data = await response.json();
-              alert(JSON.stringify(data.result));
+              setSceneResult(JSON.stringify(data.result));
             }}
             className="w-full flex items-center justify-center gap-2 bg-blue-600 p-3 rounded-lg hover:bg-blue-700"
           >
             Detect Scenes
           </button>
+          {sceneResult && <pre className="p-3 bg-gray-900 rounded-lg text-xs text-gray-300 overflow-x-auto">{sceneResult}</pre>}
         </div>
       )}
     </StudioBase>

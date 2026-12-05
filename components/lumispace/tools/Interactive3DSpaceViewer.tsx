@@ -302,7 +302,7 @@ export const Interactive3DSpaceViewer: React.FC<Interactive3DSpaceViewerProps> =
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
             <Eye className="w-3.5 h-3.5" />
-            LumiSpace 3D Interactive Spatial Engine
+            TrueArtAvatar SpatialStudio 3D Engine
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
             Real-Time 3D Space & Product Visualizer

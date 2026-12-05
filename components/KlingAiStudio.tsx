@@ -7,8 +7,8 @@ import {
 } from 'lucide-react';
 
 const KLING_ENGINES = [
-  { id: 'kling_1_5_pro', name: 'Kling 1.5 Pro', badge: 'High Quality', desc: 'Superior complex motion dynamics, fine physical accuracy, and cinema lighting' },
-  { id: 'kling_1_5_std', name: 'Kling 1.5 Standard', badge: 'Fast Generation', desc: 'Rapid generation for rapid ideation and preview animations' }
+  { id: 'kling_1_5_pro', name: 'TrueArtAvatar PhysVid Pro', badge: 'High Quality', desc: 'Superior complex motion dynamics, fine physical accuracy, and cinema lighting' },
+  { id: 'kling_1_5_std', name: 'TrueArtAvatar PhysVid Standard', badge: 'Fast Generation', desc: 'Rapid generation for rapid ideation and preview animations' }
 ];
 
 const KlingAiStudio: React.FC = () => {
@@ -30,18 +30,18 @@ const KlingAiStudio: React.FC = () => {
   const [creativity, setCreativity] = useState<number>(0.8);
 
   return (
-    <StudioBase mode={ChatMode.KLING_STUDIO} title="Kling AI Video Studio – 1.5 Pro Motion Physics & Image-to-Video">
+    <StudioBase mode={ChatMode.KLING_STUDIO} title="TrueArtAvatar PhysVid – Motion Physics & Image-to-Video">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header */}
           <div className="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 border border-purple-500/30 p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
             <div>
               <div className="flex items-center gap-2 text-purple-400 font-bold uppercase tracking-widest text-xs mb-1">
-                <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/40 rounded-full">Kling 1.5 Pro Diffusion</span>
+                <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/40 rounded-full">PhysVid Diffusion</span>
                 <span>Complex Physical Simulation</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Film className="text-purple-400 w-6 h-6" /> Kling AI Motion Studio
+                <Film className="text-purple-400 w-6 h-6" /> TrueArtAvatar PhysVid Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Generate high-definition 1080p video clips with complex physics, fluid cloth/liquid dynamics, and multi-brush motion anchors.
@@ -192,7 +192,7 @@ const KlingAiStudio: React.FC = () => {
             <div className="lg:col-span-5 space-y-4">
               <div className="bg-gray-900 rounded-2xl border border-gray-800 p-4 shadow-lg space-y-3">
                 <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Move size={14} className="text-purple-400" /> Kling 3D Camera Controls
+                  <Move size={14} className="text-purple-400" /> PhysVid 3D Camera Controls
                 </h3>
 
                 <div className="space-y-2">
@@ -231,7 +231,7 @@ const KlingAiStudio: React.FC = () => {
                   disabled={loading || !prompt.trim()}
                   className="w-full py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 transition disabled:opacity-50"
                 >
-                  <Film size={16} /> {loading ? 'Synthesizing Kling 1.5 Shot...' : 'Generate Kling AI Video'}
+                  <Film size={16} /> {loading ? 'Synthesizing PhysVid Shot...' : 'Generate TrueArtAvatar PhysVid Video'}
                 </button>
               </div>
             </div>

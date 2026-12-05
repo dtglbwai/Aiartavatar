@@ -35,7 +35,7 @@ const ALL_DEVPIK_TOOLS: DevPikToolMeta[] = [
   // AI Lab
   { id: 'ai-detector', name: 'AI Code Detector', category: 'ai', description: 'Analyzes burstiness, syntactic symmetry, and instruction model markers.', iconName: 'Code2', badge: 'Signature', tags: ['ai', 'code', 'detector', 'audit'] },
   { id: 'ai-optimizer', name: 'AI Prompt Optimizer', category: 'ai', description: 'Converts rough developer ideas into strict production system prompts.', iconName: 'Sparkles', tags: ['ai', 'prompt', 'llm', 'system'] },
-  { id: 'ai-copilot', name: 'AI Code Copilot & Explainer', category: 'ai', description: 'Real-time code explanation, security review, and complexity analysis.', iconName: 'Terminal', tags: ['ai', 'copilot', 'explain', 'optimize'] },
+  { id: 'ai-copilot', name: 'AI Code Assistant & Explainer', category: 'ai', description: 'Real-time code explanation, security review, and complexity analysis.', iconName: 'Terminal', tags: ['ai', 'assistant', 'explain', 'optimize'] },
 
   // Core Dev Tools
   { id: 'core-json', name: 'JSON Formatter & Validator', category: 'core', description: 'Format, validate, beautify, and minify JSON with RFC 8259 compliance.', iconName: 'Code2', badge: 'Popular', tags: ['json', 'formatter', 'validator', 'minify'] },
@@ -131,7 +131,7 @@ export const DevPikStudio: React.FC<DevPikStudioProps> = ({ onBack }) => {
           <div className="flex items-center gap-2 text-xs font-mono text-gray-400">
             <span>Platform Stack:</span>
             <span className="px-2 py-1 rounded bg-[#0d1117] border border-[#30363d] text-emerald-300">
-              Next.js 16 • Tailwind v4
+              React 19 • Tailwind v4
             </span>
           </div>
         </div>
@@ -309,7 +309,7 @@ export const DevPikStudio: React.FC<DevPikStudioProps> = ({ onBack }) => {
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-4 h-4 text-gray-300" />
                       <h3 className="text-sm font-bold text-white font-mono">
-                        DevPik Engineering & Architecture
+                        TrueArtAvatar DevKit Engineering & Architecture
                       </h3>
                     </div>
                   </div>
@@ -333,12 +333,12 @@ export const DevPikStudio: React.FC<DevPikStudioProps> = ({ onBack }) => {
       <footer className="w-full bg-[#0d1117] border-t border-[#21262d] py-6 text-xs text-gray-500 font-mono">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-white font-bold">DevPik.com</span>
+            <span className="text-white font-bold">TrueArtAvatar DevKit</span>
             <span>•</span>
-            <span>A Mergemain Product by Muhammad Tayyab</span>
+            <span>TrueArtAvatar Engineering Workstation</span>
           </div>
           <div className="flex items-center gap-4 text-gray-400">
-            <span>Next.js 16 App Router</span>
+            <span>TrueArtAvatar Studio Core</span>
             <span>•</span>
             <span>Tailwind CSS v4</span>
             <span>•</span>

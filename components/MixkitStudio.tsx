@@ -115,7 +115,7 @@ const MixkitStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.MIXKIT_STUDIO} title="Mixkit Assets – Free Video Clips, Stock Music & Sound Effects">
+    <StudioBase mode={ChatMode.MIXKIT_STUDIO} title="TrueArtAvatar AssetMix – Stock Clips, Music & SFX">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header */}
@@ -126,10 +126,10 @@ const MixkitStudio: React.FC = () => {
                 <span>Commercial Video Assets</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Video className="text-teal-400 w-6 h-6" /> Mixkit Creative Asset Studio
+                <Video className="text-teal-400 w-6 h-6" /> TrueArtAvatar AssetMix Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
-                High-quality 4K stock video footage, royalty-free audio tracks, SFX packs, and Premiere Pro video templates.
+                High-quality 4K stock video footage, royalty-free audio tracks, SFX packs, and NLE video templates.
               </p>
             </div>
             <div className="flex items-center gap-2 bg-black/40 border border-teal-500/30 px-3 py-1.5 rounded-xl text-xs text-teal-300">

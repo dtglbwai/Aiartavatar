@@ -20,7 +20,7 @@ interface CommandHistoryItem {
 interface QuickScript {
   id: string;
   name: string;
-  category: 'Video Pipeline' | 'Typography & Ideogram' | 'Krea AI Latents' | 'Napkin Infographics' | 'Git & Deploy' | 'System Diagnostics';
+  category: 'Video Pipeline' | 'Typography & TypeGen' | 'SketchLatent' | 'DiaGen Infographics' | 'Git & Deploy' | 'System Diagnostics';
   cmd: string;
   desc: string;
   tag: string;
@@ -29,50 +29,50 @@ interface QuickScript {
 const QUICK_SCRIPTS: QuickScript[] = [
   {
     id: 'render-viral-reel',
-    name: 'Render 9:16 Viral Reel (Remotion CLI)',
+    name: 'Render 9:16 Viral Reel (TrueArtAvatar CodeVid CLI)',
     category: 'Video Pipeline',
-    cmd: 'remotion render src/viral-reel/3-ai-tools.tsx out/reel_techvora_4k.mp4 --props=\'{"hook":"🚨 3 AI Tools Every Creator Should Know","fps":60,"codec":"h264"}\'',
-    desc: 'Compiles high-retention 9:16 vertical video with kinetic Hormozi captions & 4k assets.',
-    tag: 'Remotion 4.0',
+    cmd: 'codevid render src/viral-reel/3-ai-tools.tsx out/reel_trueart_4k.mp4 --props=\'{"hook":"🚨 3 AI Tools Every Creator Should Know","fps":60,"codec":"h264"}\'',
+    desc: 'Compiles high-retention 9:16 vertical video with kinetic bold glow captions & 4k assets.',
+    tag: 'CodeVid 4.0',
   },
   {
     id: 'ideogram-batch-gen',
-    name: 'Ideogram v2 Typography Batch',
-    category: 'Typography & Ideogram',
-    cmd: 'ideogram-cli synthesize --text="FUTURE TECH" --style="3D_CHROME" --lighting="volumetric_lavender" --res=3840x2160 --output=assets/typography/',
-    desc: 'Runs Ideogram typography engine to generate 3D chrome letterforms with zero misspelled characters.',
-    tag: 'Ideogram v2',
+    name: 'TrueArtAvatar TypeGen v2 Typography Batch',
+    category: 'Typography & TypeGen',
+    cmd: 'typegen-cli synthesize --text="FUTURE TECH" --style="3D_CHROME" --lighting="volumetric_lavender" --res=3840x2160 --output=assets/typography/',
+    desc: 'Runs TrueArtAvatar TypeGen engine to generate 3D chrome letterforms with zero misspelled characters.',
+    tag: 'TypeGen v2',
   },
   {
     id: 'krea-4k-upscale',
-    name: 'Krea AI 4K Ultra Denoise & Upscale',
-    category: 'Krea AI Latents',
-    cmd: 'krea-ai upscale --input=raw_footage/clip_01.mp4 --factor=4x --denoise=0.85 --model=latent-clarity-v3 --out=enhanced/',
+    name: 'TrueArtAvatar SketchLatent 4K Ultra Denoise & Upscale',
+    category: 'SketchLatent',
+    cmd: 'sketch-latent upscale --input=raw_footage/clip_01.mp4 --factor=4x --denoise=0.85 --model=latent-clarity-v3 --out=enhanced/',
     desc: 'Applies neural texture reconstruction to turn 720p footage into ultra-crisp 4K 60fps video.',
-    tag: 'Krea Realtime',
+    tag: 'SketchLatent Realtime',
   },
   {
     id: 'napkin-vector-export',
-    name: 'Napkin AI Text-to-Vector Infographic',
-    category: 'Napkin Infographics',
-    cmd: 'napkin-ai generate --input="docs/creator_stack.md" --layout="3_pillars" --theme="obsidian_cyber" --format="svg,png" --out=assets/diagrams/',
+    name: 'TrueArtAvatar DiaGen Text-to-Vector Infographic',
+    category: 'DiaGen Infographics',
+    cmd: 'diagen-ai generate --input="docs/creator_stack.md" --layout="3_pillars" --theme="obsidian_cyber" --format="svg,png" --out=assets/diagrams/',
     desc: 'Parses Markdown bullet points into responsive vector SVG diagrams and carousels.',
-    tag: 'Napkin Engine',
+    tag: 'DiaGen Engine',
   },
   {
     id: 'ffmpeg-kinetic-captions',
     name: 'FFmpeg Burn-In Kinetic Subtitles',
     category: 'Video Pipeline',
-    cmd: 'ffmpeg -i out/reel_techvora_4k.mp4 -vf "subtitles=captions/hormozi_subtitles.ass:force_style=\'FontName=Syne,FontSize=28,PrimaryColour=&H0000FFFF\'" -c:a copy out/reel_final_viral.mp4',
-    desc: 'Embeds yellow and cyan glow kinetic animated captions for maximum TikTok/Reels watch-time.',
+    cmd: 'ffmpeg -i out/reel_trueart_4k.mp4 -vf "subtitles=captions/kinetic_subtitles.ass:force_style=\'FontName=Syne,FontSize=28,PrimaryColour=&H0000FFFF\'" -c:a copy out/reel_final_viral.mp4',
+    desc: 'Embeds yellow and cyan glow kinetic animated captions for maximum Short-Form Reels watch-time.',
     tag: 'FFmpeg 7.0',
   },
   {
     id: 'system-status',
-    name: 'Full AI Studio Diagnostics',
+    name: 'Full TrueArtAvatar Studio Diagnostics',
     category: 'System Diagnostics',
     cmd: 'status --verbose --gpu --cluster',
-    desc: 'Checks active GPU nodes, model endpoints, Remotion workers, and active cache layers.',
+    desc: 'Checks active GPU nodes, model endpoints, CodeVid workers, and active cache layers.',
     tag: 'Core System',
   },
   {
@@ -105,12 +105,12 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
 
   // Environment Variables state
   const [envVars, setEnvVars] = useState([
-    { key: 'IDEOGRAM_API_VERSION', val: 'v2.4-enterprise', desc: 'Flawless text-in-image typography engine endpoint' },
-    { key: 'KREA_LATENT_STREAM_WS', val: 'wss://realtime.krea.ai/v1/stream', desc: 'Zero-latency interactive canvas WebSocket' },
-    { key: 'NAPKIN_VECTOR_ENGINE', val: 'v3.1-svg-renderer', desc: 'High-retention diagram & flowchart vectorizer' },
-    { key: 'REMOTION_CONCURRENCY', val: '16_CORES_RTX4090', desc: 'Hardware-accelerated 60fps video rendering threads' },
-    { key: 'AESTHETIC_FONTS_CDN', val: 'fonts.googleapis.com/css2', desc: 'Curated open-source Google Font typography bank' },
-    { key: 'VIRAL_REEL_ASPECT_RATIO', val: '9:16 (1080x1920)', desc: 'TikTok, Instagram Reels & YouTube Shorts format' },
+    { key: 'TYPEGEN_API_VERSION', val: 'v2.4-enterprise', desc: 'Flawless text-in-image typography engine endpoint' },
+    { key: 'SKETCHLATENT_STREAM_WS', val: 'wss://realtime.trueartavatar.studio/v1/stream', desc: 'Zero-latency interactive canvas WebSocket' },
+    { key: 'DIAGEN_VECTOR_ENGINE', val: 'v3.1-svg-renderer', desc: 'High-retention diagram & flowchart vectorizer' },
+    { key: 'CODEVID_CONCURRENCY', val: '16_CORES_TENSOR_GPU', desc: 'Hardware-accelerated 60fps video rendering threads' },
+    { key: 'AESTHETIC_FONTS_CDN', val: 'cdn.trueartavatar.studio/fonts', desc: 'Curated studio typography font bank' },
+    { key: 'VIRAL_REEL_ASPECT_RATIO', val: '9:16 (1080x1920)', desc: 'ShortClip, SocialFeed Reels & VidChannel Shorts format' },
   ]);
 
   // Initial Terminal Banner
@@ -125,9 +125,9 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
           <div className="text-purple-400 font-bold">
             ╔══════════════════════════════════════════════════════════════════════════════╗
             <br />
-            ║&nbsp;&nbsp;⚡ CREATOR AI STUDIO COMMAND LINE INTERFACE (CLI v2026.4)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;║
+            ║&nbsp;&nbsp;⚡ TRUEARTAVATAR TERMCLI COMMAND LINE INTERFACE (CLI v2026.4)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;║
             <br />
-            ║&nbsp;&nbsp;Unified CLI for Ideogram v2, Krea Realtime, Napkin AI & Remotion Video&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;║
+            ║&nbsp;&nbsp;Unified CLI for TypeGen v2, SketchLatent, DiaGen & CodeVid Video&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;║
             <br />
             ╚══════════════════════════════════════════════════════════════════════════════╝
           </div>
@@ -135,7 +135,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
             Type <span className="text-amber-300 font-bold">help</span> to view all available commands, or click any quick script on the right.
           </div>
           <div className="flex flex-wrap gap-2 pt-1 text-[11px]">
-            <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">GPU: RTX 4090 (ONLINE)</span>
+            <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">GPU: TensorNode 4090 (ONLINE)</span>
             <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">LATENCY: 4ms</span>
             <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">NODES: 3 ACTIVE</span>
           </div>
@@ -190,10 +190,10 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
             <div className="space-y-2 text-xs font-mono">
               <div className="text-amber-300 font-bold uppercase tracking-wider">Available CLI Commands & Utilities:</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-gray-300">
-                <div><span className="text-purple-400 font-bold">ideogram</span> [args] - Generate 3D & text-in-image typography</div>
-                <div><span className="text-cyan-400 font-bold">krea</span> [args] - Real-time canvas render & 4k upscaling</div>
-                <div><span className="text-emerald-400 font-bold">napkin</span> [args] - Text-to-diagram vector infographics</div>
-                <div><span className="text-pink-400 font-bold">remotion</span> [args] - Render 9:16 viral reels & video timelines</div>
+                <div><span className="text-purple-400 font-bold">typegen</span> [args] - Generate 3D & text-in-image typography</div>
+                <div><span className="text-cyan-400 font-bold">sketch</span> [args] - Real-time canvas render & 4k upscaling</div>
+                <div><span className="text-emerald-400 font-bold">diagen</span> [args] - Text-to-diagram vector infographics</div>
+                <div><span className="text-pink-400 font-bold">codevid</span> [args] - Render 9:16 viral reels & video timelines</div>
                 <div><span className="text-yellow-400 font-bold">ffmpeg</span> [args] - Video transcoding, filters & subtitle burning</div>
                 <div><span className="text-blue-400 font-bold">fonts</span> - Open Aesthetic Typography Catalog</div>
                 <div><span className="text-rose-400 font-bold">status</span> - Inspect system clusters, GPUs & latency</div>
@@ -220,12 +220,12 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
           output: (
             <div className="space-y-1 text-xs font-mono text-gray-200">
               <div className="text-emerald-400 font-bold">✔ SYSTEM HEALTH: 100% OPERATIONAL</div>
-              <div>• Cluster: <span className="text-cyan-300">Google Cloud Asia-East1 (Active)</span></div>
-              <div>• GPU Hardware: <span className="text-purple-300">NVIDIA RTX 4090 / L4 (CUDA 12.4)</span></div>
+              <div>• Cluster: <span className="text-cyan-300">TrueArtAvatar Cloud Asia-East1 (Active)</span></div>
+              <div>• GPU Hardware: <span className="text-purple-300">TrueArtAvatar TensorGPU 4090 / L4 (Compute 12.4)</span></div>
               <div>• Memory Pool: <span className="text-amber-300">64 GB High-Bandwidth VRAM / 24 GB Allocated</span></div>
-              <div>• Ideogram Engine: <span className="text-emerald-400">READY (Zero-Loss Typography Pipeline)</span></div>
-              <div>• Krea Latent Stream: <span className="text-emerald-400">ONLINE (&lt;10ms roundtrip)</span></div>
-              <div>• Napkin Vectorizer: <span className="text-emerald-400">ONLINE (SVG 1.1 Compliant)</span></div>
+              <div>• TrueArtAvatar TypeGen Engine: <span className="text-emerald-400">READY (Zero-Loss Typography Pipeline)</span></div>
+              <div>• SketchLatent Stream: <span className="text-emerald-400">ONLINE (&lt;10ms roundtrip)</span></div>
+              <div>• DiaGen Vectorizer: <span className="text-emerald-400">ONLINE (SVG 1.1 Compliant)</span></div>
             </div>
           ),
         },
@@ -259,7 +259,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
       return;
     }
 
-    if (lower.startsWith('ideogram') || lower.startsWith('ideogram-cli')) {
+    if (lower.startsWith('typegen') || lower.startsWith('ideogram')) {
       await new Promise((r) => setTimeout(r, 600));
       setHistory((prev) => [
         ...prev,
@@ -270,7 +270,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
           type: 'success',
           output: (
             <div className="space-y-2 text-xs font-mono">
-              <div className="text-amber-400 font-bold">✔ IDEOGRAM v2 ENGINE EXECUTION COMPLETE</div>
+              <div className="text-amber-400 font-bold">✔ TRUEARTAVATAR TYPEGEN v2 ENGINE EXECUTION COMPLETE</div>
               <div className="text-gray-300">Synthesized 3D typographic canvas: <span className="text-white font-bold">"FUTURE TECH"</span></div>
               <div className="p-2.5 rounded-lg bg-gradient-to-r from-purple-950 via-indigo-950 to-black border border-purple-500/40 text-purple-200">
                 [OUTPUT]: assets/typography/future_tech_3d_chrome.png (3840x2160 • 4K Lossless PNG)
@@ -284,7 +284,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
       return;
     }
 
-    if (lower.startsWith('krea') || lower.startsWith('krea-ai')) {
+    if (lower.startsWith('sketch') || lower.startsWith('krea')) {
       await new Promise((r) => setTimeout(r, 700));
       setHistory((prev) => [
         ...prev,
@@ -295,7 +295,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
           type: 'success',
           output: (
             <div className="space-y-2 text-xs font-mono">
-              <div className="text-cyan-400 font-bold">✔ KREA AI LATENT UPSCALE & ENHANCEMENT COMPLETE</div>
+              <div className="text-cyan-400 font-bold">✔ TRUEARTAVATAR SKETCHLATENT UPSCALE & ENHANCEMENT COMPLETE</div>
               <div className="text-gray-300">Processed 4K neural texture reconstruction: <span className="text-white">clip_01.mp4 ➔ 4x Enhanced</span></div>
               <div className="p-2.5 rounded-lg bg-gradient-to-r from-cyan-950 via-slate-900 to-black border border-cyan-500/40 text-cyan-200">
                 [OUTPUT]: enhanced/clip_01_4k_upscaled_60fps.mp4 (Denoised • Micro-Textures Injected)
@@ -308,7 +308,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
       return;
     }
 
-    if (lower.startsWith('napkin') || lower.startsWith('napkin-ai')) {
+    if (lower.startsWith('diagen') || lower.startsWith('napkin')) {
       await new Promise((r) => setTimeout(r, 500));
       setHistory((prev) => [
         ...prev,
@@ -319,7 +319,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
           type: 'success',
           output: (
             <div className="space-y-2 text-xs font-mono">
-              <div className="text-emerald-400 font-bold">✔ NAPKIN AI VECTOR VISUALIZER COMPLETE</div>
+              <div className="text-emerald-400 font-bold">✔ TRUEARTAVATAR DIAGEN VECTOR VISUALIZER COMPLETE</div>
               <div className="text-gray-300">Parsed markdown document into 3-Pillar interactive vector infographic.</div>
               <div className="p-2.5 rounded-lg bg-gradient-to-r from-emerald-950 via-slate-900 to-black border border-emerald-500/40 text-emerald-200">
                 [OUTPUT]: assets/diagrams/3_ai_tools_creator_stack.svg (Responsive Vector + 300 DPI Export)
@@ -332,7 +332,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
       return;
     }
 
-    if (lower.startsWith('remotion') || lower.startsWith('npx remotion')) {
+    if (lower.startsWith('codevid') || lower.startsWith('remotion') || lower.startsWith('npx remotion')) {
       await new Promise((r) => setTimeout(r, 900));
       setHistory((prev) => [
         ...prev,
@@ -343,12 +343,12 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
           type: 'success',
           output: (
             <div className="space-y-2 text-xs font-mono">
-              <div className="text-pink-400 font-bold">🎬 REMOTION VIDEO RENDER FINISHED (1800 FRAMES @ 60FPS)</div>
+              <div className="text-pink-400 font-bold">🎬 TRUEARTAVATAR CODEVID RENDER FINISHED (1800 FRAMES @ 60FPS)</div>
               <div className="text-gray-300">Composition: <span className="text-white">ViralShortsSeries (30.0s • 9:16 Vertical Reel)</span></div>
               <div className="p-2.5 rounded-lg bg-gradient-to-r from-rose-950 via-purple-950 to-black border border-rose-500/40 text-rose-200">
-                [OUTPUT]: out/reel_techvora_4k.mp4 (4K 60FPS • H.264 High Profile • 32.4 MB)
+                [OUTPUT]: out/reel_trueart_4k.mp4 (4K 60FPS • H.264 High Profile • 32.4 MB)
               </div>
-              <div className="text-[11px] text-gray-400">Captions Burned: Alex Hormozi Pop-In • Audio Sync: 0.00ms Drift</div>
+              <div className="text-[11px] text-gray-400">Captions Burned: Kinetic Yellow Pop-In • Audio Sync: 0.00ms Drift</div>
             </div>
           ),
         },
@@ -432,7 +432,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-purple-400">
-                  CREATOR STUDIO COMMAND LINE (CLI)
+                  TRUEARTAVATAR TERMCLI COMMAND LINE
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold">
                   TERMINAL v2026.4
@@ -452,7 +452,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
               onClick={onNavigateToCreatorTrio}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-amber-500/60 text-xs font-semibold text-gray-300 hover:text-amber-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> Creator Trio (Ideogram/Krea/Napkin)
+              <span>⚡</span> TrueArtAvatar TrioKit
             </button>
           )}
           {onNavigateToAestheticFonts && (
@@ -460,7 +460,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
               onClick={onNavigateToAestheticFonts}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-purple-500/60 text-xs font-semibold text-gray-300 hover:text-purple-300 transition flex items-center gap-1.5"
             >
-              <span>🔤</span> Aesthetic Fonts
+              <span>🔤</span> TrueArtAvatar TypeStyle
             </button>
           )}
           {onNavigateToRemotion && (
@@ -468,7 +468,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
               onClick={onNavigateToRemotion}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Remotion Video Timeline
+              <span>🎬</span> TrueArtAvatar CodeVid Timeline
             </button>
           )}
         </div>
@@ -505,7 +505,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
         </div>
 
         <div className="text-[11px] font-mono text-gray-400 hidden md:block">
-          Bash Mode: <span className="text-emerald-400">node v20.14.0 • remotion 4.0.260</span>
+          Bash Mode: <span className="text-emerald-400">node v20.14.0 • codevid 4.0.260</span>
         </div>
       </nav>
 
@@ -530,7 +530,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
                   <div className="w-3 h-3 rounded-full bg-amber-500/80" />
                   <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
                   <span className="ml-2 font-mono text-xs text-gray-400">
-                    user@creator-ai-studio: ~ (bash)
+                    user@trueartavatar-studio: ~ (bash)
                   </span>
                 </div>
 
@@ -581,7 +581,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
                   value={currentInput}
                   onChange={(e) => setCurrentInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Type command (e.g. 'help', 'status', 'ideogram --text=HELLO', 'remotion render')..."
+                  placeholder="Type command (e.g. 'help', 'status', 'typegen --text=HELLO', 'codevid render')..."
                   className="flex-1 bg-transparent font-mono text-xs text-white placeholder-gray-600 focus:outline-none"
                   autoFocus
                 />
@@ -608,7 +608,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
 
               {/* Category Filter Chips */}
               <div className="flex flex-wrap gap-1.5">
-                {['All', 'Video Pipeline', 'Typography', 'Krea', 'Napkin'].map((cat) => (
+                {['All', 'Video Pipeline', 'Typography', 'SketchLatent', 'DiaGen'].map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setActiveFilter(cat)}
@@ -768,7 +768,7 @@ export const CommandLineStudio: React.FC<CommandLineStudioProps> = ({
               </div>
 
               <div className="bg-[#070913] rounded-2xl border border-gray-800 p-5 space-y-2">
-                <div className="text-xs font-mono text-gray-400">Remotion Render Threads</div>
+                <div className="text-xs font-mono text-gray-400">TrueArtAvatar CodeVid Threads</div>
                 <div className="text-2xl font-black text-emerald-400">16 Cores Active</div>
                 <div className="w-full bg-gray-900 rounded-full h-2 overflow-hidden">
                   <div className="bg-emerald-500 h-full w-[100%]" />

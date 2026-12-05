@@ -79,7 +79,7 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
   {
     id: 'lowest-latency',
     name: 'Ultra-Low Latency (Fastest Time-to-First-Token)',
-    description: 'Prioritizes hyper-fast LPUs & hardware accelerators like Groq, Cerebras, and SambaNova for real-time coding.',
+    description: 'Prioritizes hyper-fast LPU & dedicated TrueArtAvatar FastNode accelerators for real-time coding.',
     icon: '⚡',
     tag: '<100ms TTFT',
     color: 'from-amber-500 to-orange-600',
@@ -87,7 +87,7 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
   {
     id: 'quota-balanced',
     name: 'Least-Used / Free-Tier Quota Balancer',
-    description: 'Evenly distributes requests across free-tier API keys to prevent hitting daily or minute rate limits.',
+    description: 'Evenly distributes requests across pooled API keys to prevent hitting daily or minute rate limits.',
     icon: '⚖️',
     tag: 'Zero-Cost Stacking',
     color: 'from-cyan-500 to-blue-600',
@@ -95,7 +95,7 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
   {
     id: 'provider-fallback-chain',
     name: 'Failover Circuit Breaker & Fallback Chain',
-    description: 'Instantly reroutes to secondary/tertiary backup providers upon receiving HTTP 429, 503, or connection timeouts.',
+    description: 'Instantly reroutes to secondary/tertiary backup nodes upon receiving HTTP 429, 503, or connection timeouts.',
     icon: '🛡️',
     tag: '99.99% Reliability',
     color: 'from-rose-500 to-red-600',
@@ -103,7 +103,7 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
   {
     id: 'context-optimized',
     name: 'Context-Aware Dynamic Routing',
-    description: 'Routes long-context prompts (>32k tokens) to 1M-2M context models (Kimi, Gemini 2.5) and short prompts to Flash models.',
+    description: 'Routes long-context prompts (>32k tokens) to 1M-2M context nodes (TrueArtAvatar LongCtx & UltraPro) and short prompts to FlashMM.',
     icon: '🧠',
     tag: 'Context Adaptive',
     color: 'from-purple-500 to-indigo-600',
@@ -111,7 +111,7 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
   {
     id: 'weighted-distribution',
     name: 'Custom Weighted Distribution',
-    description: 'Allocates traffic based on custom percentage splits (e.g. 50% Claude 3.7 Sonnet, 30% GPT-4o, 20% DeepSeek-V3).',
+    description: 'Allocates traffic based on custom percentage splits (e.g. 50% TrueArtAvatar Frontier, 30% TrueArtAvatar Core, 20% TrueArtAvatar Reasoner).',
     icon: '📊',
     tag: 'Traffic Splitting',
     color: 'from-pink-500 to-rose-600',
@@ -119,7 +119,7 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
   {
     id: 'round-robin',
     name: 'Fair Round-Robin Rotation',
-    description: 'Cycles sequentially through active provider keys to ensure uniform load distribution across your key pool.',
+    description: 'Cycles sequentially through active node keys to ensure uniform load distribution across your key pool.',
     icon: '🔄',
     tag: 'Circular Load',
     color: 'from-blue-500 to-cyan-600',
@@ -127,7 +127,7 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
   {
     id: 'smart-tiering',
     name: 'Tiered Reasoning Escalation',
-    description: 'Routes standard coding queries to fast flash models and automatically escalates complex multi-step reasoning to o3/R1.',
+    description: 'Routes standard coding queries to fast FlashMM nodes and automatically escalates complex multi-step reasoning to DeepReason.',
     icon: '🚀',
     tag: 'Smart Escalation',
     color: 'from-violet-500 to-fuchsia-600',
@@ -137,10 +137,10 @@ const ROUTING_STRATEGIES: RoutingStrategyConfig[] = [
 const DEFAULT_PROVIDERS: AIProvider[] = [
   {
     id: 'anthropic',
-    name: 'Anthropic Claude',
+    name: 'TrueArtAvatar Frontier',
     category: 'Major Frontier',
-    models: ['claude-3-7-sonnet', 'claude-3-5-sonnet-20241022', 'claude-3-5-haiku', 'claude-3-opus'],
-    endpoint: 'https://api.anthropic.com/v1',
+    models: ['taa-frontier-sonnet', 'taa-frontier-plus', 'taa-frontier-haiku', 'taa-frontier-opus'],
+    endpoint: 'https://api.trueartavatar.internal/frontier/v1',
     status: 'online',
     latencyMs: 310,
     costPer1kPrompt: 0.003,
@@ -157,10 +157,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'openai',
-    name: 'OpenAI',
+    name: 'TrueArtAvatar Core',
     category: 'Major Frontier',
-    models: ['gpt-4o', 'gpt-4o-mini', 'o1', 'o3-mini', 'gpt-4-turbo'],
-    endpoint: 'https://api.openai.com/v1',
+    models: ['taa-core-4o', 'taa-core-mini', 'taa-reason-o1', 'taa-reason-o3m', 'taa-core-turbo'],
+    endpoint: 'https://api.trueartavatar.internal/core/v1',
     status: 'online',
     latencyMs: 285,
     costPer1kPrompt: 0.0025,
@@ -177,10 +177,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'google-gemini',
-    name: 'Google Gemini',
+    name: 'TrueArtAvatar GenPro',
     category: 'Major Frontier',
-    models: ['gemini-3.8-flash', 'gemini-2.0-flash', 'gemini-2.0-pro-exp', 'gemini-1.5-pro'],
-    endpoint: 'https://generativelanguage.googleapis.com/v1beta',
+    models: ['taa-flashmm-38', 'taa-flashmm-20', 'taa-genpro-exp', 'taa-genpro-15'],
+    endpoint: 'https://api.trueartavatar.internal/genpro/v1',
     status: 'online',
     latencyMs: 195,
     costPer1kPrompt: 0.0001,
@@ -197,10 +197,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'deepseek',
-    name: 'DeepSeek AI',
+    name: 'TrueArtAvatar Reasoner',
     category: 'East Asia / Multilingual',
-    models: ['deepseek-chat', 'deepseek-reasoner (R1)', 'deepseek-coder-v2'],
-    endpoint: 'https://api.deepseek.com/v1',
+    models: ['taa-reasoner-chat', 'taa-deepreason-r1', 'taa-coder-v2'],
+    endpoint: 'https://api.trueartavatar.internal/reasoner/v1',
     status: 'online',
     latencyMs: 420,
     costPer1kPrompt: 0.00014,
@@ -217,10 +217,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'groq',
-    name: 'Groq LPU Acceleration',
+    name: 'TrueArtAvatar FastLPU',
     category: 'High-Speed Inference',
-    models: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768', 'qwen-2.5-coder-32b'],
-    endpoint: 'https://api.groq.com/openai/v1',
+    models: ['taa-lpu-70b', 'taa-lpu-8b-instant', 'taa-mix-8x7b', 'taa-coder-32b'],
+    endpoint: 'https://api.trueartavatar.internal/lpu/v1',
     status: 'online',
     latencyMs: 74,
     costPer1kPrompt: 0.00059,
@@ -237,10 +237,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'moonshot-kimi',
-    name: 'Moonshot Kimi',
+    name: 'TrueArtAvatar LongCtx',
     category: 'East Asia / Multilingual',
-    models: ['kimi-k1.5', 'moonshot-v1-128k', 'moonshot-v1-32k'],
-    endpoint: 'https://api.moonshot.cn/v1',
+    models: ['taa-longctx-15', 'taa-ctx-128k', 'taa-ctx-32k'],
+    endpoint: 'https://api.trueartavatar.internal/longctx/v1',
     status: 'online',
     latencyMs: 340,
     costPer1kPrompt: 0.0012,
@@ -257,10 +257,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'zhipu-glm',
-    name: 'Zhipu GLM',
+    name: 'TrueArtAvatar Polyglot',
     category: 'East Asia / Multilingual',
-    models: ['glm-4-plus', 'glm-4-flash', 'glm-4-air', 'glm-4-zero-preview'],
-    endpoint: 'https://open.bigmodel.cn/api/paas/v4',
+    models: ['taa-poly-plus', 'taa-poly-flash', 'taa-poly-air', 'taa-poly-zero'],
+    endpoint: 'https://api.trueartavatar.internal/polyglot/v4',
     status: 'online',
     latencyMs: 290,
     costPer1kPrompt: 0.0001,
@@ -277,10 +277,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'minimax',
-    name: 'MiniMax AI',
+    name: 'TrueArtAvatar MiniCore',
     category: 'East Asia / Multilingual',
-    models: ['MiniMax-Text-01', 'abab6.5s-chat'],
-    endpoint: 'https://api.minimax.chat/v1',
+    models: ['taa-minicore-01', 'taa-minicore-chat'],
+    endpoint: 'https://api.trueartavatar.internal/minicore/v1',
     status: 'online',
     latencyMs: 360,
     costPer1kPrompt: 0.0002,
@@ -297,9 +297,9 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'ollama-local',
-    name: 'Ollama (Local / Self-Hosted)',
+    name: 'TrueArtAvatar LocalNode (Self-Hosted)',
     category: 'Open Weights / Self-Hosted',
-    models: ['llama3.3:latest', 'qwen2.5-coder:32b', 'deepseek-r1:14b', 'mistral:latest'],
+    models: ['taa-local-70b', 'taa-local-coder-32b', 'taa-local-reason-14b', 'taa-local-base'],
     endpoint: 'http://localhost:11434/v1',
     status: 'online',
     latencyMs: 110,
@@ -317,10 +317,10 @@ const DEFAULT_PROVIDERS: AIProvider[] = [
   },
   {
     id: 'openrouter',
-    name: 'OpenRouter Multi-Mesh',
+    name: 'TrueArtAvatar MeshRouter',
     category: 'Aggregator',
-    models: ['auto', 'anthropic/claude-3.7-sonnet', 'deepseek/deepseek-r1', 'meta-llama/llama-3.3-70b'],
-    endpoint: 'https://openrouter.ai/api/v1',
+    models: ['auto', 'taa-mesh/frontier', 'taa-mesh/deepreason', 'taa-mesh/open-70b'],
+    endpoint: 'https://api.trueartavatar.internal/mesh/v1',
     status: 'online',
     latencyMs: 380,
     costPer1kPrompt: 0.002,
@@ -341,10 +341,10 @@ const SAMPLE_TRACES: RequestTrace[] = [
   {
     id: 'req-9841',
     timestamp: 'Just now',
-    client: 'Cursor AI Editor',
-    requestedModel: 'gpt-4o',
-    routedProvider: 'Google Gemini',
-    actualModel: 'gemini-3.8-flash',
+    client: 'TrueArtAvatar IDE',
+    requestedModel: 'taa-core-4o',
+    routedProvider: 'TrueArtAvatar GenPro',
+    actualModel: 'taa-flashmm-38',
     routingStrategy: 'Cost-Optimized',
     status: 200,
     originalTokens: 4200,
@@ -357,11 +357,11 @@ const SAMPLE_TRACES: RequestTrace[] = [
   {
     id: 'req-9840',
     timestamp: '4s ago',
-    client: 'Claude Code CLI',
-    requestedModel: 'claude-3-7-sonnet',
-    routedProvider: 'DeepSeek AI',
-    actualModel: 'deepseek-reasoner (R1)',
-    routingStrategy: 'Circuit Breaker Fallback (Anthropic 429)',
+    client: 'TrueArtAvatar CLI Agent',
+    requestedModel: 'taa-frontier-sonnet',
+    routedProvider: 'TrueArtAvatar Reasoner',
+    actualModel: 'taa-deepreason-r1',
+    routingStrategy: 'Circuit Breaker Fallback (Primary 429)',
     status: 200,
     originalTokens: 8900,
     compressedTokens: 2400,
@@ -373,10 +373,10 @@ const SAMPLE_TRACES: RequestTrace[] = [
   {
     id: 'req-9839',
     timestamp: '12s ago',
-    client: 'Cline VS Code',
-    requestedModel: 'qwen-2.5-coder',
-    routedProvider: 'Groq LPU Acceleration',
-    actualModel: 'qwen-2.5-coder-32b',
+    client: 'TrueArtAvatar IDE Ext',
+    requestedModel: 'taa-coder-32b',
+    routedProvider: 'TrueArtAvatar FastLPU',
+    actualModel: 'taa-coder-32b',
     routingStrategy: 'Ultra-Low Latency',
     status: 200,
     originalTokens: 3100,
@@ -389,10 +389,10 @@ const SAMPLE_TRACES: RequestTrace[] = [
   {
     id: 'req-9838',
     timestamp: '25s ago',
-    client: 'OpenCode Assistant',
-    requestedModel: 'kimi-k1.5',
-    routedProvider: 'Moonshot Kimi',
-    actualModel: 'kimi-k1.5',
+    client: 'TrueArtAvatar CodeAssist',
+    requestedModel: 'taa-longctx-15',
+    routedProvider: 'TrueArtAvatar LongCtx',
+    actualModel: 'taa-longctx-15',
     routingStrategy: 'Context-Aware Dynamic (64k context)',
     status: 200,
     originalTokens: 52000,
@@ -405,10 +405,10 @@ const SAMPLE_TRACES: RequestTrace[] = [
   {
     id: 'req-9837',
     timestamp: '48s ago',
-    client: 'Continue.dev',
-    requestedModel: 'gpt-4o-mini',
-    routedProvider: 'Zhipu GLM',
-    actualModel: 'glm-4-flash',
+    client: 'TrueArtAvatar DevBridge',
+    requestedModel: 'taa-core-mini',
+    routedProvider: 'TrueArtAvatar Polyglot',
+    actualModel: 'taa-poly-flash',
     routingStrategy: 'Least-Used Free-Tier Balancer',
     status: 200,
     originalTokens: 2800,
@@ -432,7 +432,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
 
   // Gateway Config State
   const [gatewayPort, setGatewayPort] = useState(8080);
-  const [gatewayApiKey, setGatewayApiKey] = useState('sk-omni-gateway-prod-live-9482');
+  const [gatewayApiKey, setGatewayApiKey] = useState('sk-trueart-gateway-prod-live-9482');
   const [activeRoutingStrategy, setActiveRoutingStrategy] = useState('cost-optimized');
   const [isCompressionEnabled, setIsCompressionEnabled] = useState(true);
   const [activeCompressionEngine, setActiveCompressionEngine] = useState<'RTK_V4' | 'CAVEMAN_HYPER' | 'AST_TRIMMER' | 'SEMANTIC_DEDUP'>('RTK_V4');
@@ -473,7 +473,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
   useEffect(() => {
     if (!isLiveStreaming) return;
     const interval = setInterval(() => {
-      const randomClient = ['Cursor AI', 'Claude Code CLI', 'Cline VS Code', 'OpenCode', 'Copilot', 'Continue.dev'][Math.floor(Math.random() * 6)];
+      const randomClient = ['TrueArtAvatar IDE', 'TrueArtAvatar CLI', 'TrueArtAvatar Ext', 'TrueArtAvatar Code', 'TrueArtAvatar Assist', 'TrueArtAvatar DevBridge'][Math.floor(Math.random() * 6)];
       const randomProvider = providers[Math.floor(Math.random() * providers.length)];
       const origTok = Math.floor(Math.random() * 6000) + 1200;
       const compRatio = isCompressionEnabled ? 65 + Math.random() * 20 : 0;
@@ -483,7 +483,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
         id: `req-${Math.floor(Math.random() * 9000) + 1000}`,
         timestamp: 'Just now',
         client: randomClient,
-        requestedModel: 'gpt-4o',
+        requestedModel: 'taa-core-4o',
         routedProvider: randomProvider.name,
         actualModel: randomProvider.models[0],
         routingStrategy: ROUTING_STRATEGIES.find((s) => s.id === activeRoutingStrategy)?.name || 'Cost-Optimized',
@@ -511,7 +511,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
       setIsExecutingPlayground(false);
       const originalTok = Math.round(playgroundPrompt.length / 3.8);
       const compressedTok = isCompressionEnabled ? Math.round(originalTok * (1 - compressionAggression / 100)) : originalTok;
-      const chosenProvider = playgroundSimulateFailover ? providers[3] : providers[4]; // fallback to DeepSeek or Groq
+      const chosenProvider = playgroundSimulateFailover ? providers[3] : providers[4];
 
       setPlaygroundResponse({
         status: 200,
@@ -519,7 +519,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
         providerRouted: chosenProvider.name,
         actualModelUsed: chosenProvider.models[0],
         failoverTriggered: playgroundSimulateFailover,
-        failoverReason: playgroundSimulateFailover ? 'Primary target OpenAI gpt-4o returned HTTP 429 (Rate Limit Exceeded). Circuit breaker engaged & rerouted to DeepSeek R1.' : 'Direct Optimal Match (Zero Fallback Needed)',
+        failoverReason: playgroundSimulateFailover ? 'Primary target TrueArtAvatar Core returned HTTP 429 (Rate Limit Exceeded). Circuit breaker engaged & rerouted to TrueArtAvatar DeepReason.' : 'Direct Optimal Match (Zero Fallback Needed)',
         tokenMetrics: {
           originalTokens: originalTok,
           compressedTokens: compressedTok,
@@ -527,7 +527,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
           compressionRatio: `${compressionAggression}% reduction (via ${activeCompressionEngine})`,
           estimatedCostUsd: `$${((compressedTok / 1000) * chosenProvider.costPer1kPrompt).toFixed(6)} USD`,
         },
-        sampleGeneratedOutput: `// [OmniRoute Proxy: Routed via ${chosenProvider.name} (${chosenProvider.models[0]})]\n// Token Compression Saved: ${originalTok - compressedTok} tokens\n\nimport { useMemo, useCallback, useTransition } from 'react';\n\nexport const useOptimizedHighConcurrencyStore = <T,>(initialState: T) => {\n  const [isPending, startTransition] = useTransition();\n  // Atomic selector dispatch ensures zero unnecessary component tree re-renders\n  const memoizedSnapshot = useMemo(() => initialState, [initialState]);\n  \n  return { snapshot: memoizedSnapshot, isPending };\n};`,
+        sampleGeneratedOutput: `// [TrueArtAvatar RouteMX Proxy: Routed via ${chosenProvider.name} (${chosenProvider.models[0]})]\n// Token Compression Saved: ${originalTok - compressedTok} tokens\n\nimport { useMemo, useCallback, useTransition } from 'react';\n\nexport const useOptimizedHighConcurrencyStore = <T,>(initialState: T) => {\n  const [isPending, startTransition] = useTransition();\n  // Atomic selector dispatch ensures zero unnecessary component tree re-renders\n  const memoizedSnapshot = useMemo(() => initialState, [initialState]);\n  \n  return { snapshot: memoizedSnapshot, isPending };\n};`,
       });
     }, 900);
   };
@@ -583,11 +583,11 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[11px] font-black tracking-wider uppercase bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-                  OMNIROUTE • UNIFIED AI GATEWAY & INTELLIGENT ROUTER
+                  TRUEARTAVATAR ROUTEMX • UNIFIED AI GATEWAY & INTELLIGENT ROUTER
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                  350+ PROVIDERS • 1200+ MODELS • OPENAI COMPATIBLE
+                  350+ NODES • 1200+ MODELS • STANDARD API COMPATIBLE
                 </span>
               </div>
               <h1 className="text-sm font-black text-white flex items-center gap-2">
@@ -604,7 +604,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
               onClick={onNavigateToInflame}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-orange-500/60 text-xs font-semibold text-gray-300 hover:text-orange-300 transition flex items-center gap-1.5"
             >
-              <span>🔥</span> Inflame AI
+              <span>🔥</span> TrueArtAvatar CreatorUGC
             </button>
           )}
           {onNavigateToAIVideo && (
@@ -612,7 +612,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
               onClick={onNavigateToAIVideo}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-cyan-500/60 text-xs font-semibold text-gray-300 hover:text-cyan-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Wan2.1 / Hunyuan
+              <span>🎬</span> TrueArtAvatar VidGen
             </button>
           )}
           {onNavigateToRankChief && (
@@ -620,7 +620,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
               onClick={onNavigateToRankChief}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-blue-500/60 text-xs font-semibold text-gray-300 hover:text-blue-300 transition flex items-center gap-1.5"
             >
-              <span>👑</span> RankChief SEO
+              <span>👑</span> TrueArtAvatar RankSEO
             </button>
           )}
         </div>
@@ -631,11 +631,11 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
         <div className="flex items-center gap-1.5">
           {[
             { id: 'gateway_hub', label: '1️⃣ Gateway Hub & Proxy Endpoints', badge: 'Live /v1' },
-            { id: 'provider_matrix', label: '2️⃣ Provider Key Pool & Matrix', badge: '350+ Providers' },
+            { id: 'provider_matrix', label: '2️⃣ Node Key Pool & Matrix', badge: '350+ Nodes' },
             { id: 'smart_routing', label: '3️⃣ 18+ Smart Routing Strategies', badge: 'Auto-Failover' },
             { id: 'compression_engine', label: '4️⃣ 12-Engine Token Compressor', badge: '15-95% Saved' },
             { id: 'live_inspector', label: '5️⃣ Real-time Observability & Traces', badge: 'Request Logs' },
-            { id: 'client_integrations', label: '6️⃣ 1-Click Client Setups (Cursor/Claude)', badge: 'SDK Ready' },
+            { id: 'client_integrations', label: '6️⃣ 1-Click Client Setups (IDE/CLI)', badge: 'SDK Ready' },
             { id: 'mcp_a2a_mesh', label: '7️⃣ MCP & Agent-to-Agent Mesh', badge: 'Agent Router' },
             { id: 'interactive_playground', label: '8️⃣ Sandbox & Failover Tester', badge: 'Simulator' },
           ].map((tab) => (
@@ -658,7 +658,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
 
         <div className="text-[11px] font-mono text-cyan-400 hidden xl:flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span>OmniRoute Gateway Daemon: http://localhost:{gatewayPort}/v1</span>
+          <span>TrueArtAvatar RouteMX Daemon: http://localhost:{gatewayPort}/v1</span>
         </div>
       </nav>
 
@@ -714,9 +714,9 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono font-bold">
-                      OPENAI-COMPATIBLE UNIVERSAL ENDPOINT
+                      REST-COMPATIBLE UNIVERSAL ENDPOINT
                     </span>
-                    <span className="text-xs text-gray-400">Drop-in replacement for any OpenAI SDK or IDE</span>
+                    <span className="text-xs text-gray-400">Drop-in replacement for any AI SDK or IDE</span>
                   </div>
                   <h2 className="text-xl font-black text-white mt-1">
                     Unified Proxy Base URL & Master Authentication Key
@@ -735,7 +735,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-gray-950 border border-gray-800 space-y-2">
                   <span className="text-[10px] font-mono font-bold text-gray-400 uppercase">
-                    Base URL (Point Cursor / Claude / CLI here)
+                    Base URL (Point IDE / Agent / CLI here)
                   </span>
                   <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0a0d20] border border-gray-800 font-mono text-xs text-cyan-300">
                     <span className="truncate">http://localhost:{gatewayPort}/v1</span>
@@ -750,7 +750,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
 
                 <div className="p-4 rounded-2xl bg-gray-950 border border-gray-800 space-y-2">
                   <span className="text-[10px] font-mono font-bold text-gray-400 uppercase">
-                    OmniRoute Master Proxy Key
+                    TrueArtAvatar RouteMX Master Proxy Key
                   </span>
                   <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0a0d20] border border-gray-800 font-mono text-xs text-purple-300">
                     <span className="truncate">{gatewayApiKey}</span>
@@ -768,7 +768,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
               <div className="space-y-3">
                 <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                  OpenAI Specification Endpoint Routes
+                  Universal Chat & Multimodal Endpoint Routes
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
                   <div className="p-3 rounded-xl bg-gray-950/70 border border-gray-800 flex items-center justify-between">
@@ -798,7 +798,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
                   <div className="p-3 rounded-xl bg-gray-950/70 border border-gray-800 flex items-center justify-between">
                     <div>
                       <span className="text-amber-400 font-bold block">POST /v1/audio/transcriptions</span>
-                      <span className="text-[10px] text-gray-400">Whisper & Audio models</span>
+                      <span className="text-[10px] text-gray-400">Speech & Audio models</span>
                     </div>
                     <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">200 OK</span>
                   </div>
@@ -816,13 +816,13 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-cyan-950/60 via-indigo-950/40 to-blue-950/50 border border-cyan-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono font-bold">
-                  OMNIROUTE PROVIDER ADAPTER MATRIX
+                  TRUEARTAVATAR ROUTEMX ADAPTER MATRIX
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
-                  350+ AI Providers & 1200+ Model Key Pool Manager 🌐
+                  350+ AI Nodes & 1200+ Model Key Pool Manager 🌐
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Add multiple API keys per provider to unlock automatic free-tier rotation, quota balancing, and zero-downtime failover without ever hitting a single 429 block.
+                  Add multiple API keys per node to unlock automatic free-tier rotation, quota balancing, and zero-downtime failover without ever hitting a single 429 block.
                 </p>
               </div>
 
@@ -855,7 +855,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
                 type="text"
                 value={searchProvider}
                 onChange={(e) => setSearchProvider(e.target.value)}
-                placeholder="Search provider (e.g. Claude, Kimi, Groq)..."
+                placeholder="Search node (e.g. Frontier, Reasoner, FastLPU)..."
                 className="bg-gray-900 border border-gray-800 rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
               />
             </div>
@@ -975,13 +975,13 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-indigo-950/60 via-purple-950/40 to-pink-950/50 border border-indigo-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-mono font-bold">
-                  OMNIROUTE INTELLIGENT DISPATCHER
+                  TRUEARTAVATAR ROUTEMX INTELLIGENT DISPATCHER
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   18+ Dynamic Routing Strategies & Resilient Circuit Breakers 🔀
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Choose how OmniRoute evaluates, prioritizes, and reroutes incoming requests across providers based on cost, latency, context depth, and rate limits.
+                  Choose how TrueArtAvatar RouteMX evaluates, prioritizes, and reroutes incoming requests across nodes based on cost, latency, context depth, and rate limits.
                 </p>
               </div>
 
@@ -1039,25 +1039,25 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
                 <div className="p-4 rounded-2xl bg-gray-950 border border-cyan-500/40 space-y-1">
                   <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase">1. Primary Target</span>
-                  <div className="font-black text-white">Claude 3.7 / GPT-4o</div>
+                  <div className="font-black text-white">TrueArtAvatar Frontier / Core</div>
                   <p className="text-[11px] text-gray-400">Direct frontier API endpoint</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-gray-950 border border-amber-500/40 space-y-1">
                   <span className="text-[10px] font-mono text-amber-400 font-bold uppercase">2. Secondary (On 429 Limit)</span>
-                  <div className="font-black text-white">DeepSeek R1 / V3</div>
+                  <div className="font-black text-white">TrueArtAvatar DeepReason</div>
                   <p className="text-[11px] text-gray-400">Instant failover on rate limit block</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-gray-950 border border-purple-500/40 space-y-1">
                   <span className="text-[10px] font-mono text-purple-400 font-bold uppercase">3. Tertiary (On Timeout)</span>
-                  <div className="font-black text-white">Google Gemini 2.5 Flash</div>
+                  <div className="font-black text-white">TrueArtAvatar FlashMM</div>
                   <p className="text-[11px] text-gray-400">Massive 1M context fallback</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-gray-950 border border-emerald-500/40 space-y-1">
                   <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase">4. Safe Edge (On Global Outage)</span>
-                  <div className="font-black text-white">Groq LPU / Ollama Local</div>
+                  <div className="font-black text-white">TrueArtAvatar FastLPU / Local</div>
                   <p className="text-[11px] text-gray-400">Local or dedicated hardware backup</p>
                 </div>
               </div>
@@ -1073,7 +1073,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-950/60 via-teal-950/40 to-cyan-950/50 border border-emerald-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold">
-                  OMNIROUTE TOKEN COMPRESSOR (RTK & CAVEMAN)
+                  TRUEARTAVATAR ROUTEMX TOKEN COMPRESSOR (RTK & HYPER)
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   12-Engine Token Compression & Context Trimmer ⚡
@@ -1179,7 +1179,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-cyan-950/60 via-gray-900 to-indigo-950/50 border border-cyan-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono font-bold">
-                  OMNIROUTE OBSERVABILITY & TELEMETRY
+                  TRUEARTAVATAR ROUTEMX OBSERVABILITY & TRACES
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Live Gateway Request Inspector & Latency Stream 📡
@@ -1256,13 +1256,13 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-purple-950/60 via-indigo-950/40 to-cyan-950/50 border border-purple-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[10px] font-mono font-bold">
-                  OMNIROUTE 1-CLICK CLIENT CONFIGURATOR
+                  TRUEARTAVATAR ROUTEMX 1-CLICK CLIENT CONFIGURATOR
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Plug-and-Play IDE & Framework Integrations 🔌
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Connect your favorite AI coding editors, command line agents, and AI frameworks directly to the OmniRoute proxy by simply pointing the Base URL.
+                  Connect your AI coding editors, command line agents, and orchestration frameworks directly to the TrueArtAvatar RouteMX proxy by pointing the Base URL.
                 </p>
               </div>
 
@@ -1276,13 +1276,13 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             {/* Client Tabs */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
               {[
-                { id: 'cursor', label: 'Cursor AI Editor', icon: '💻' },
-                { id: 'claude_code', label: 'Claude Code CLI', icon: '🤖' },
-                { id: 'cline', label: 'Cline (VS Code)', icon: '⚡' },
-                { id: 'copilot', label: 'GitHub Copilot', icon: '🐙' },
-                { id: 'opencode', label: 'OpenCode & Codex', icon: '📝' },
-                { id: 'python', label: 'Python (openai SDK)', icon: '🐍' },
-                { id: 'langchain', label: 'LangChain & LlamaIndex', icon: '🦜' },
+                { id: 'cursor', label: 'TrueArtAvatar IDE', icon: '💻' },
+                { id: 'claude_code', label: 'TrueArtAvatar CLI Agent', icon: '🤖' },
+                { id: 'cline', label: 'TrueArtAvatar IDE Ext', icon: '⚡' },
+                { id: 'copilot', label: 'TrueArtAvatar CodeAssist', icon: '🐙' },
+                { id: 'opencode', label: 'TrueArtAvatar Terminal', icon: '📝' },
+                { id: 'python', label: 'Python SDK', icon: '🐍' },
+                { id: 'langchain', label: 'TrueArtAvatar Orchestrator', icon: '🦜' },
                 { id: 'curl', label: 'cURL / Shell', icon: '🐚' },
               ].map((client) => (
                 <button
@@ -1304,19 +1304,28 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
             <div className="p-6 rounded-3xl bg-gray-900/80 border border-gray-800 shadow-2xl space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono text-cyan-400 font-bold uppercase">
-                  Configuration for {selectedClient.toUpperCase()}
+                  Configuration for {({
+                    cursor: 'TrueArtAvatar IDE',
+                    claude_code: 'TrueArtAvatar CLI Agent',
+                    cline: 'TrueArtAvatar IDE Ext',
+                    copilot: 'TrueArtAvatar CodeAssist',
+                    opencode: 'TrueArtAvatar Terminal',
+                    python: 'Python SDK',
+                    langchain: 'TrueArtAvatar Orchestrator',
+                    curl: 'cURL / Shell',
+                  } as Record<string, string>)[selectedClient] || 'TrueArtAvatar Client'}
                 </span>
                 <button
                   onClick={() => {
                     const snippets: Record<string, string> = {
-                      cursor: `// Cursor Settings -> Models -> OpenAI API Key:\nOverride Base URL: http://localhost:${gatewayPort}/v1\nAPI Key: ${gatewayApiKey}\nModels: gpt-4o, claude-3-7-sonnet, deepseek-r1, gemini-3.8-flash`,
-                      claude_code: `export ANTHROPIC_BASE_URL="http://localhost:${gatewayPort}/v1"\nexport ANTHROPIC_API_KEY="${gatewayApiKey}"\nclaude`,
-                      cline: `// In Cline Settings -> API Provider:\nProvider: OpenAI Compatible\nBase URL: http://localhost:${gatewayPort}/v1\nAPI Key: ${gatewayApiKey}\nModel ID: auto-best-fit`,
-                      copilot: `// ~/.config/github-copilot/hosts.json\n{\n  "api.github.com": {\n    "base_url": "http://localhost:${gatewayPort}/v1",\n    "oauth_token": "${gatewayApiKey}"\n  }\n}`,
-                      opencode: `export OPENAI_BASE_URL="http://localhost:${gatewayPort}/v1"\nexport OPENAI_API_KEY="${gatewayApiKey}"\nopencode --model deepseek-r1`,
-                      python: `from openai import OpenAI\n\nclient = OpenAI(\n    base_url="http://localhost:${gatewayPort}/v1",\n    api_key="${gatewayApiKey}"\n)\n\nresponse = client.chat.completions.create(\n    model="auto-best-fit",\n    messages=[{"role": "user", "content": "Hello via OmniRoute!"}]\n)\nprint(response.choices[0].message.content)`,
-                      langchain: `from langchain_openai import ChatOpenAI\n\nllm = ChatOpenAI(\n    openai_api_base="http://localhost:${gatewayPort}/v1",\n    openai_api_key="${gatewayApiKey}",\n    model_name="auto-best-fit"\n)`,
-                      curl: `curl http://localhost:${gatewayPort}/v1/chat/completions \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer ${gatewayApiKey}" \\\n  -d '{\n    "model": "gpt-4o",\n    "messages": [{"role": "user", "content": "Write a high-performance Rust sorting function"}]\n  }'`,
+                      cursor: `// TrueArtAvatar IDE Settings -> Models -> Endpoint Key:\nOverride Base URL: http://localhost:${gatewayPort}/v1\nAPI Key: ${gatewayApiKey}\nModels: taa-core-4o, taa-frontier-sonnet, taa-deepreason-r1, taa-flashmm-38`,
+                      claude_code: `export TRUEART_BASE_URL="http://localhost:${gatewayPort}/v1"\nexport TRUEART_API_KEY="${gatewayApiKey}"\ntaa-cli`,
+                      cline: `// In IDE Extension Settings -> API Provider:\nProvider: REST Compatible\nBase URL: http://localhost:${gatewayPort}/v1\nAPI Key: ${gatewayApiKey}\nModel ID: auto-best-fit`,
+                      copilot: `// ~/.config/trueartavatar/hosts.json\n{\n  "gateway.local": {\n    "base_url": "http://localhost:${gatewayPort}/v1",\n    "token": "${gatewayApiKey}"\n  }\n}`,
+                      opencode: `export TRUEART_BASE_URL="http://localhost:${gatewayPort}/v1"\nexport TRUEART_API_KEY="${gatewayApiKey}"\ntaa-code --model taa-deepreason-r1`,
+                      python: `from trueartavatar_sdk import RouteClient\n\nclient = RouteClient(\n    base_url="http://localhost:${gatewayPort}/v1",\n    api_key="${gatewayApiKey}"\n)\n\nresponse = client.chat.completions.create(\n    model="auto-best-fit",\n    messages=[{"role": "user", "content": "Hello via TrueArtAvatar RouteMX!"}]\n)\nprint(response.choices[0].message.content)`,
+                      langchain: `from trueartavatar_agents import ChatOrchestrator\n\nllm = ChatOrchestrator(\n    api_base="http://localhost:${gatewayPort}/v1",\n    api_key="${gatewayApiKey}",\n    model_name="auto-best-fit"\n)`,
+                      curl: `curl http://localhost:${gatewayPort}/v1/chat/completions \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer ${gatewayApiKey}" \\\n  -d '{\n    "model": "taa-core-4o",\n    "messages": [{"role": "user", "content": "Write a high-performance Rust sorting function"}]\n  }'`,
                     };
                     handleCopyCode(snippets[selectedClient] || '');
                   }}
@@ -1329,29 +1338,29 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
               {/* Code Pre Block */}
               <div className="p-4 rounded-2xl bg-black border border-gray-800 font-mono text-xs text-gray-200 overflow-x-auto leading-relaxed">
                 {selectedClient === 'cursor' && (
-                  <pre>{`// In Cursor IDE: Settings ➔ Models ➔ OpenAI API Key:
-1. Turn ON "Override OpenAI Base URL"
+                  <pre>{`// In TrueArtAvatar IDE: Settings ➔ Models ➔ Endpoint Key:
+1. Turn ON "Override Base URL"
 2. Set Base URL: http://localhost:${gatewayPort}/v1
 3. Set API Key: ${gatewayApiKey}
-4. Add Model Name: auto-best-fit (or gpt-4o / claude-3-7-sonnet)`}</pre>
+4. Add Model Name: auto-best-fit (or taa-core-4o / taa-frontier-sonnet)`}</pre>
                 )}
                 {selectedClient === 'claude_code' && (
-                  <pre>{`# Configure Claude Code CLI to route through OmniRoute:
-export ANTHROPIC_BASE_URL="http://localhost:${gatewayPort}/v1"
-export ANTHROPIC_API_KEY="${gatewayApiKey}"
+                  <pre>{`# Configure TrueArtAvatar CLI Agent to route through RouteMX:
+export TRUEART_BASE_URL="http://localhost:${gatewayPort}/v1"
+export TRUEART_API_KEY="${gatewayApiKey}"
 
-# Launch Claude Code:
-claude`}</pre>
+# Launch Agent:
+taa-cli`}</pre>
                 )}
                 {selectedClient === 'cline' && (
-                  <pre>{`// In Cline (VS Code Extension) Settings:
-API Provider: OpenAI Compatible
+                  <pre>{`// In IDE Extension Settings:
+API Provider: REST Compatible
 Base URL: http://localhost:${gatewayPort}/v1
 API Key: ${gatewayApiKey}
-Model ID: auto-best-fit (or deepseek-reasoner)`}</pre>
+Model ID: auto-best-fit (or taa-deepreason-r1)`}</pre>
                 )}
                 {selectedClient === 'copilot' && (
-                  <pre>{`// In GitHub Copilot / Codex host configuration:
+                  <pre>{`// In TrueArtAvatar CodeAssist host configuration:
 {
   "base_url": "http://localhost:${gatewayPort}/v1",
   "api_key": "${gatewayApiKey}",
@@ -1359,16 +1368,16 @@ Model ID: auto-best-fit (or deepseek-reasoner)`}</pre>
 }`}</pre>
                 )}
                 {selectedClient === 'python' && (
-                  <pre>{`from openai import OpenAI
+                  <pre>{`from trueartavatar_sdk import RouteClient
 
-client = OpenAI(
+client = RouteClient(
     base_url="http://localhost:${gatewayPort}/v1",
     api_key="${gatewayApiKey}"
 )
 
-# OmniRoute will automatically compress tokens and route to optimal provider:
+# TrueArtAvatar RouteMX compresses tokens and routes to the optimal node:
 completion = client.chat.completions.create(
-    model="gpt-4o",  # or "auto-best-fit"
+    model="taa-core-4o",  # or "auto-best-fit"
     messages=[
         {"role": "system", "content": "You are a senior systems engineer."},
         {"role": "user", "content": "Explain zero-copy memory buffers."}
@@ -1378,12 +1387,12 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)`}</pre>
                 )}
                 {selectedClient === 'langchain' && (
-                  <pre>{`from langchain_openai import ChatOpenAI
+                  <pre>{`from trueartavatar_agents import ChatOrchestrator
 
-# OmniRoute drop-in for LangChain & LlamaIndex
-llm = ChatOpenAI(
-    openai_api_base="http://localhost:${gatewayPort}/v1",
-    openai_api_key="${gatewayApiKey}",
+# TrueArtAvatar RouteMX drop-in for multi-step orchestration
+llm = ChatOrchestrator(
+    api_base="http://localhost:${gatewayPort}/v1",
+    api_key="${gatewayApiKey}",
     model_name="auto-best-fit",
     temperature=0.7
 )
@@ -1396,17 +1405,17 @@ print(response.content)`}</pre>
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer ${gatewayApiKey}" \\
   -d '{
-    "model": "gpt-4o",
+    "model": "taa-core-4o",
     "messages": [
       {"role": "user", "content": "Write an optimized TypeScript binary search"}
     ]
   }'`}</pre>
                 )}
                 {selectedClient === 'opencode' && (
-                  <pre>{`export OPENAI_BASE_URL="http://localhost:${gatewayPort}/v1"
-export OPENAI_API_KEY="${gatewayApiKey}"
+                  <pre>{`export TRUEART_BASE_URL="http://localhost:${gatewayPort}/v1"
+export TRUEART_API_KEY="${gatewayApiKey}"
 
-opencode --model deepseek-r1`}</pre>
+taa-code --model taa-deepreason-r1`}</pre>
                 )}
               </div>
             </div>
@@ -1421,13 +1430,13 @@ opencode --model deepseek-r1`}</pre>
             <div className="p-6 rounded-3xl bg-gradient-to-r from-indigo-950/60 via-purple-950/40 to-blue-950/50 border border-indigo-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-mono font-bold">
-                  OMNIROUTE MCP & AGENT-TO-AGENT GATEWAY
+                  TRUEARTAVATAR ROUTEMX MCP & AGENT-TO-AGENT GATEWAY
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Model Context Protocol (MCP) & Multi-Agent Mesh 🤖
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Seamlessly bridge Model Context Protocol (MCP) tool servers, SQLite/PostgreSQL tools, GitHub agents, and autonomous sub-agents with unified proxy routing and token caching.
+                  Seamlessly bridge Model Context Protocol (MCP) tool servers, SQLite/PostgreSQL tools, RepoHub agents, and autonomous sub-agents with unified proxy routing and token caching.
                 </p>
               </div>
 
@@ -1439,12 +1448,12 @@ opencode --model deepseek-r1`}</pre>
             {/* Active MCP Servers Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
-                { name: 'GitHub MCP Server', tools: 14, status: 'Online', desc: 'PR reviews, issue creation, repo file tree inspections.' },
-                { name: 'PostgreSQL / Cloud SQL MCP', tools: 8, status: 'Online', desc: 'Safe parameterized schema introspection & query routing.' },
-                { name: 'Puppeteer / Web Browser MCP', tools: 6, status: 'Online', desc: 'Live DOM rendering, screenshot capture, and web scraping.' },
+                { name: 'TrueArtAvatar RepoHub MCP Server', tools: 14, status: 'Online', desc: 'PR reviews, issue creation, repo file tree inspections.' },
+                { name: 'TrueArtAvatar SQL Engine MCP', tools: 8, status: 'Online', desc: 'Safe parameterized schema introspection & query routing.' },
+                { name: 'Headless Browser MCP', tools: 6, status: 'Online', desc: 'Live DOM rendering, screenshot capture, and web extraction.' },
                 { name: 'Filesystem & AST Trimmer MCP', tools: 11, status: 'Online', desc: 'Token-minified file read/write with AST syntax folding.' },
-                { name: 'Brave Search Grounding MCP', tools: 4, status: 'Online', desc: 'Real-time web search results with citation metadata.' },
-                { name: 'Docker / Sandbox Runner MCP', tools: 9, status: 'Online', desc: 'Isolated test suite execution and container lifecycle.' },
+                { name: 'Web Search Grounding MCP', tools: 4, status: 'Online', desc: 'Real-time web search results with citation metadata.' },
+                { name: 'Container Sandbox Runner MCP', tools: 9, status: 'Online', desc: 'Isolated test suite execution and container lifecycle.' },
               ].map((mcp, idx) => (
                 <div key={idx} className="p-5 rounded-3xl bg-gray-900/80 border border-gray-800 space-y-2 shadow-xl">
                   <div className="flex items-center justify-between">
@@ -1471,13 +1480,13 @@ opencode --model deepseek-r1`}</pre>
             <div className="p-6 rounded-3xl bg-gradient-to-r from-cyan-950/60 via-indigo-950/40 to-rose-950/50 border border-cyan-500/30 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono font-bold">
-                  OMNIROUTE LIVE GATEWAY SANDBOX
+                  TRUEARTAVATAR ROUTEMX LIVE GATEWAY SANDBOX
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
                   Interactive Request Sandbox & Rate Limit Failover Simulator 🧪
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Send live simulated queries through the OmniRoute pipeline. Toggle simulated HTTP 429 rate limit errors to watch the automatic circuit breaker instantaneously reroute traffic.
+                  Send live simulated queries through the TrueArtAvatar RouteMX pipeline. Toggle simulated HTTP 429 rate limit errors to watch the automatic circuit breaker instantaneously reroute traffic.
                 </p>
               </div>
 
@@ -1520,11 +1529,11 @@ opencode --model deepseek-r1`}</pre>
                       className="w-full bg-gray-950 border border-gray-800 rounded-xl p-2.5 text-xs text-white"
                     >
                       <option value="auto-best-fit">auto-best-fit (Smart Dynamic Match)</option>
-                      <option value="gpt-4o">gpt-4o (Frontier Model)</option>
-                      <option value="claude-3-7-sonnet">claude-3-7-sonnet (Reasoning)</option>
-                      <option value="deepseek-r1">deepseek-reasoner (R1)</option>
-                      <option value="gemini-3.8-flash">gemini-3.8-flash (Ultra Context)</option>
-                      <option value="llama-3.3-70b">llama-3.3-70b (Groq Speed)</option>
+                      <option value="taa-core-4o">taa-core-4o (Frontier Node)</option>
+                      <option value="taa-frontier-sonnet">taa-frontier-sonnet (Reasoning)</option>
+                      <option value="taa-deepreason-r1">taa-deepreason-r1 (DeepReason)</option>
+                      <option value="taa-flashmm-38">taa-flashmm-38 (Ultra Context)</option>
+                      <option value="taa-lpu-70b">taa-lpu-70b (FastLPU Speed)</option>
                     </select>
                   </div>
 

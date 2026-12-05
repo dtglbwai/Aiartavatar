@@ -15,10 +15,10 @@ export const FindMyApp: React.FC = () => {
   const [isPlayingSound, setIsPlayingSound] = useState(false);
 
   const devices = [
-    { id: 'iphone', name: "Timothy's iPhone 16 Pro", location: 'Apple Park • With You', battery: '92%', icon: Smartphone, color: 'text-emerald-400' },
-    { id: 'airpods', name: 'AirPods Pro (2nd gen)', location: 'Cupertino Main Campus', battery: '85%', icon: Headphones, color: 'text-sky-400' },
-    { id: 'macbook', name: 'MacBook Pro 16" M4 Max', location: 'Design Lab 4', battery: '100%', icon: Laptop, color: 'text-indigo-400' },
-    { id: 'airtag', name: 'Car Keys (AirTag)', location: 'Underground Garage Bay 12', battery: 'OK', icon: Radio, color: 'text-amber-400' }
+    { id: 'iphone', name: "Aarav's MobLab 16 Pro", location: 'TrueArt Campus • With You', battery: '92%', icon: Smartphone, color: 'text-emerald-400' },
+    { id: 'airpods', name: 'TrueArt Buds Pro (2nd gen)', location: 'TrueArt Hub Main Campus', battery: '85%', icon: Headphones, color: 'text-sky-400' },
+    { id: 'macbook', name: 'Workstation Pro 16" T4 Max', location: 'Design Lab 4', battery: '100%', icon: Laptop, color: 'text-indigo-400' },
+    { id: 'airtag', name: 'Studio Keys (TrueArtTag)', location: 'Underground Garage Bay 12', battery: 'OK', icon: Radio, color: 'text-amber-400' }
   ];
 
   const handlePlayPing = () => {

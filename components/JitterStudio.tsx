@@ -6,7 +6,7 @@ import { Zap } from 'lucide-react';
 const JitterStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
   return (
-    <StudioBase mode={ChatMode.JITTER_STUDIO} title="Jitter Motion Design">
+    <StudioBase mode={ChatMode.JITTER_STUDIO} title="TrueArtAvatar KineticUI Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea value={prompt} onChange={e => setPrompt(e.target.value)} className="w-full h-32 p-4 bg-gray-700 rounded-lg text-white" placeholder="Describe motion design..." />

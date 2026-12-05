@@ -53,7 +53,7 @@ export const ContactsApp: React.FC<ContactsAppProps> = ({
             </button>
           </div>
 
-          {/* Contact Poster Card with iOS 18 Full-Bleed Typography */}
+          {/* Contact Poster Card with TrueArtOS 18 Full-Bleed Typography */}
           <div className={`p-6 rounded-3xl bg-gradient-to-b ${selectedContact.posterBg} border border-white/20 text-center space-y-3 shadow-2xl relative overflow-hidden`}>
             {nameDropActive && (
               <div className="absolute inset-0 bg-blue-600/40 backdrop-blur-md flex items-center justify-center text-xs font-bold text-white animate-pulse">

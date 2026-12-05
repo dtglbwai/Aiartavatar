@@ -59,7 +59,7 @@ export const DevPikDataTools: React.FC<DevPikDataToolsProps> = ({ onCopy, copied
   };
 
   // --- 2. JSON to CSV ---
-  const sampleJsonList = `[\n  {"name": "DevPik", "founder": "Muhammad Tayyab", "tools": 55},\n  {"name": "Mergemain", "founder": "Muhammad Tayyab", "tools": 12}\n]`;
+  const sampleJsonList = `[\n  {"name": "TrueArtAvatar DevKit", "module": "Engineering", "tools": 55},\n  {"name": "TrueArtAvatar Studio", "module": "MediaOps", "tools": 12}\n]`;
   const [jsonForCsv, setJsonForCsv] = useState(sampleJsonList);
   const [csvOutput, setCsvOutput] = useState('');
 

@@ -14,7 +14,7 @@ const StorysetStudio: React.FC<StorysetStudioProps> = ({ onGenerate, isSending }
 
     return (
         <div className="p-6 bg-gray-800 rounded-lg text-white">
-            <h2 className="text-2xl font-bold mb-4">Storyset Illustration Studio</h2>
+            <h2 className="text-2xl font-bold mb-4">TrueArtAvatar VectorIllus Studio</h2>
             <div className="space-y-4">
                 <input 
                     value={prompt} 

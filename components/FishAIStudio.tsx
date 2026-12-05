@@ -7,7 +7,7 @@ const FishAIStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.FISH_AI_STUDIO} title="Fish Audio AI Studio">
+    <StudioBase mode={ChatMode.FISH_AI_STUDIO} title="TrueArtAvatar VoxAI Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

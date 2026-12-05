@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export const MapsApp: React.FC = () => {
-  const [searchDest, setSearchDest] = useState('Apple Park, Cupertino');
+  const [searchDest, setSearchDest] = useState('TrueArtAvatar Campus, Studio Hub');
   const [navMode, setNavMode] = useState<'drive' | 'walk' | 'transit'>('drive');
   const [isNavigating, setIsNavigating] = useState(false);
 
@@ -44,11 +44,11 @@ export const MapsApp: React.FC = () => {
         {/* Map Grid Roads Pattern */}
         <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px]" />
         
-        {/* Apple Park Circular Ring Blueprint */}
+        {/* Studio Campus Circular Ring Blueprint */}
         <div className="w-56 h-56 rounded-full border-4 border-slate-700/60 bg-emerald-950/20 relative flex items-center justify-center shadow-[0_0_50px_rgba(16,185,129,0.15)]">
           <div className="w-36 h-36 rounded-full border-2 border-emerald-500/40 bg-slate-900/60 flex flex-col items-center justify-center text-center p-2">
-            <span className="text-[10px] font-black text-emerald-400">Apple Park</span>
-            <span className="text-[8px] text-slate-400">1 Apple Park Way</span>
+            <span className="text-[10px] font-black text-emerald-400">TrueArt Campus</span>
+            <span className="text-[8px] text-slate-400">1 TrueArtAvatar Way</span>
           </div>
         </div>
 
@@ -57,7 +57,7 @@ export const MapsApp: React.FC = () => {
           <div className="w-6 h-6 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center shadow-lg">
             <Navigation className="w-3 h-3 text-white fill-white -rotate-45" />
           </div>
-          <span className="text-[9px] font-bold text-white bg-black/60 px-1.5 py-0.5 rounded-md mt-1">My iPhone</span>
+          <span className="text-[9px] font-bold text-white bg-black/60 px-1.5 py-0.5 rounded-md mt-1">My MobLab</span>
         </div>
 
         {/* Floating Layer Controls */}
@@ -94,7 +94,7 @@ export const MapsApp: React.FC = () => {
         ) : (
           <div>
             <div className="flex items-center justify-between pb-2">
-              <span className="text-xs font-black text-white">Route to Apple Park</span>
+              <span className="text-xs font-black text-white">Route to TrueArt Campus</span>
               <div className="flex bg-slate-900 border border-white/10 rounded-xl p-0.5 text-xs font-bold">
                 <button
                   onClick={() => setNavMode('drive')}

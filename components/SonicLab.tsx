@@ -41,8 +41,8 @@ const SonicLab: React.FC<SonicLabProps> = ({ onGenerate, isSending }) => {
         <div className="flex-1 flex flex-col items-center justify-start p-4 bg-gray-800 overflow-y-auto custom-scrollbar">
             <div className="w-full max-w-3xl bg-gray-900/50 p-6 rounded-2xl shadow-lg border border-gray-700/50">
                 <div className="text-center mb-6">
-                    <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-400">Sonic Lab</h1>
-                    <p className="text-md text-gray-400 mt-2">AI Songwriter & Vocal Demo Generator</p>
+                    <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-400">TrueArtAvatar SonicLab</h1>
+                    <p className="text-md text-gray-400 mt-2">TrueArtAvatar Songwriter & Vocal Demo Generator</p>
                 </div>
 
                 <div className="space-y-6">

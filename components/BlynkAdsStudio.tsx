@@ -5,9 +5,10 @@ import { Target, DollarSign, Megaphone } from 'lucide-react';
 
 const BlynkAdsStudio: React.FC = () => {
   const [campaign, setCampaign] = useState({ name: '', goal: 'clicks', budget: '' });
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   return (
-    <StudioBase mode={ChatMode.BLYNK_ADS_STUDIO} title="Blynk Ads - Campaign Manager">
+    <StudioBase mode={ChatMode.BLYNK_ADS_STUDIO} title="TrueArtAvatar AdsMgr Studio">
       <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
         <h2 className="text-xl font-semibold flex items-center gap-2">
             <Megaphone size={20} /> Create New Campaign
@@ -41,11 +42,12 @@ const BlynkAdsStudio: React.FC = () => {
         </div>
 
         <button 
-          onClick={() => alert(`Starting campaign: ${campaign.name} with goal: ${campaign.goal}`)} 
+          onClick={() => setStatusMessage(`Started TrueArtAvatar AdsMgr campaign: ${campaign.name || 'Untitled'} (${campaign.goal})`)} 
           className="w-full flex items-center justify-center gap-2 bg-red-600 p-3 rounded-lg hover:bg-red-700 font-semibold"
         >
           <Target size={20} /> Launch Campaign
         </button>
+        {statusMessage && <p className="text-sm text-emerald-400 font-medium">{statusMessage}</p>}
       </div>
     </StudioBase>
   );

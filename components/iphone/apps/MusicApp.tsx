@@ -42,7 +42,7 @@ export const MusicApp: React.FC<MusicAppProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between text-xs text-white/70">
         <span className="font-bold uppercase tracking-wider text-[10px] text-rose-300">
-          Apple Music • Spatial Audio
+          TrueArt Music • Spatial Audio
         </span>
         <button
           onClick={() => setShowLyrics(l => !l)}
@@ -90,7 +90,7 @@ export const MusicApp: React.FC<MusicAppProps> = ({
             <span className="text-[10px] font-bold text-rose-400 uppercase tracking-widest flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" /> Time-Synced Lyrics
             </span>
-            <span className="text-[10px] text-slate-400">Apple Music Sing</span>
+            <span className="text-[10px] text-slate-400">TrueArt Music Sing</span>
           </div>
           {track.lyrics.map((line, idx) => (
             <p

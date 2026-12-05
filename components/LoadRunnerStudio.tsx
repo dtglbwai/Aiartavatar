@@ -6,7 +6,7 @@ import { BarChart2 } from 'lucide-react';
 const LoadRunnerStudio: React.FC = () => {
   const [url, setUrl] = useState('');
   return (
-    <StudioBase mode={ChatMode.LOADRUNNER_STUDIO} title="LoadRunner Performance Test">
+    <StudioBase mode={ChatMode.LOADRUNNER_STUDIO} title="TrueArtAvatar LoadSim Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input type="text" value={url} onChange={e => setUrl(e.target.value)} className="w-full p-3 bg-gray-700 rounded-lg text-white" placeholder="Target URL for load test..." />

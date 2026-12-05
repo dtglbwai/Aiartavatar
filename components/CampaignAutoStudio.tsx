@@ -41,7 +41,7 @@ export interface AdCopyVariant {
   description: string;
   ctaButton: 'Shop Now' | 'Claim 50% Off' | 'Get Started Free' | 'Book Demo' | 'Install App';
   predictedCtr: number;
-  channels: ('Facebook' | 'Instagram' | 'Google Search' | 'YouTube' | 'TikTok')[];
+    channels: ('Social Feed' | 'Visual Stories' | 'Search Network' | 'Video Stream' | 'Short-Form Video')[];
 }
 
 export interface LandingPageData {
@@ -80,7 +80,7 @@ const DEFAULT_VIDEO_CREATIVES: VideoCreative[] = [
       hook: 'Stop wasting $10k/month on slow agencies that take weeks to deliver mediocre ad creatives.',
       agitation: 'While your competitors test 50 fresh video hooks every week, your ad fatigue is killing your ROAS.',
       solution: 'This single AI prompt builds high-converting video ads, matching landing pages, and launches campaigns in 60 seconds.',
-      proof: 'Over 4,200 brands increased their Meta & Google Ads ROAS by 340% within their first 14 days.',
+      proof: 'Over 4,200 brands increased their TrueArtAvatar Multi-Channel Ads ROAS by 340% within their first 14 days.',
       cta: 'Click below right now to claim your first 5 automated video ad creatives 100% free.',
     },
     captionsStyle: 'hormozi_yellow',
@@ -101,7 +101,7 @@ const DEFAULT_VIDEO_CREATIVES: VideoCreative[] = [
       hook: 'I went from $0.80 CPC down to $0.18 CPC in literally 48 hours.',
       agitation: 'Most ads look too polished and get instantly scrolled past like spam.',
       solution: 'These native UGC-style video ads look organic, grip retention in the first 2 seconds, and convert like crazy.',
-      proof: 'Zero camera equipment needed. 100% generated with dynamic Hormozi captions & voice sync.',
+      proof: 'Zero camera equipment needed. 100% generated with dynamic kinetic punch captions & voice sync.',
       cta: 'Tap the link to test this exact UGC template on your product today.',
     },
     captionsStyle: 'cyber_neon',
@@ -115,14 +115,14 @@ const DEFAULT_VIDEO_CREATIVES: VideoCreative[] = [
     id: 'vid-3',
     name: 'Variant C: Direct Transformation Hook',
     hookType: 'Transformation-Showcase',
-    hookText: 'Type 1 sentence -> Get 10 Meta Ads + High-Converting Landing Page instantly.',
+    hookText: 'Type 1 sentence -> Get 10 Campaign Ads + High-Converting Landing Page instantly.',
     durationSec: 20,
     aspectRatio: '1:1',
     script: {
       hook: 'What if you could launch an entire multi-channel ad campaign from just one single sentence?',
       agitation: 'No designers. No video editors. No landing page developers. No delay.',
       solution: 'Watch this: paste your product link, hit generate, and your full ad stack is live with closed-loop CRM tracking.',
-      proof: 'Engineered for Shopify, SaaS, Agencies, and E-commerce brands.',
+      proof: 'Engineered for E-commerce, SaaS, Agencies, and Storefront brands.',
       cta: 'Try it free today and launch your next winning campaign before lunch.',
     },
     captionsStyle: 'bold_pill',
@@ -138,12 +138,12 @@ const DEFAULT_AD_COPIES: AdCopyVariant[] = [
   {
     id: 'copy-1',
     framework: 'AIDA',
-    headline: 'Launch High-Converting Video Ads in 60 Seconds 🚀',
-    primaryText: 'Attention Founders & Marketers: Tired of burning ad spend on low CTR creatives? Our AI crafts high-retention video ads, dynamic Hormozi subtitles, and high-converting landing pages from a single prompt. Scale your Meta & Google campaigns with closed-loop CRM optimization.',
+    headline: 'Launch High-Converting Video Ads in 60 Seconds',
+    primaryText: 'Attention Founders & Marketers: Tired of burning ad spend on low CTR creatives? TrueArtAvatar CampMX crafts high-retention video ads, dynamic kinetic punch subtitles, and high-converting landing pages from a single prompt. Scale your social & search campaigns with closed-loop CRM optimization.',
     description: '4.6x Average ROAS | Zero Design Skills Required | Instant Export',
     ctaButton: 'Claim 50% Off',
     predictedCtr: 3.92,
-    channels: ['Facebook', 'Instagram', 'TikTok'],
+    channels: ['Social Feed', 'Visual Stories', 'Short-Form Video'],
   },
   {
     id: 'copy-2',
@@ -153,7 +153,7 @@ const DEFAULT_AD_COPIES: AdCopyVariant[] = [
     description: 'Cut Creative Production Costs by 85%. Start Today.',
     ctaButton: 'Get Started Free',
     predictedCtr: 4.15,
-    channels: ['Facebook', 'Instagram', 'Google Search'],
+    channels: ['Social Feed', 'Visual Stories', 'Search Network'],
   },
   {
     id: 'copy-3',
@@ -163,14 +163,14 @@ const DEFAULT_AD_COPIES: AdCopyVariant[] = [
     description: 'Trusted by 4,200+ fast-growing e-commerce & SaaS brands.',
     ctaButton: 'Shop Now',
     predictedCtr: 3.75,
-    channels: ['YouTube', 'Instagram', 'TikTok'],
+    channels: ['Video Stream', 'Visual Stories', 'Short-Form Video'],
   },
 ];
 
 const DEFAULT_LANDING_PAGE: LandingPageData = {
-  title: 'UltraBoost Pro - Automated Performance Creative Engine',
+  title: 'TrueArtAvatar CampMX - Automated Performance Creative Engine',
   headline: 'Create High-Converting Video Ads & Landing Pages in Under 1 Minute',
-  subheadline: 'Enter a single prompt to generate viral video ads, high-converting landing pages, and optimize Meta & Google campaigns using closed-loop CRM sales data.',
+  subheadline: 'Enter a single prompt to generate viral video ads, high-converting landing pages, and optimize social & search campaigns using closed-loop CRM sales data.',
   heroCta: 'Start Free 14-Day Trial',
   socialProofCount: 'Over 4,200+ brands and marketing teams scaling with 4.2x Average ROAS',
   features: [
@@ -182,7 +182,7 @@ const DEFAULT_LANDING_PAGE: LandingPageData = {
     {
       icon: '🎬',
       title: 'High-Retention Video Ads',
-      desc: 'Kinetic Alex Hormozi captions, dynamic B-roll, 60fps spring transitions, and multi-angle hooks (9:16, 1:1, 16:9).',
+      desc: 'Kinetic punch captions, dynamic B-roll, 60fps spring transitions, and multi-angle hooks (9:16, 1:1, 16:9).',
     },
     {
       icon: '🌐',
@@ -192,14 +192,14 @@ const DEFAULT_LANDING_PAGE: LandingPageData = {
     {
       icon: '📈',
       title: 'Closed-Loop CRM Feedback',
-      desc: 'Sync real closed revenue from Stripe, Shopify, or HubSpot to auto-scale winning ad sets and kill losers.',
+      desc: 'Sync real closed revenue from payment gateways, e-commerce carts, or CRM pipelines to auto-scale winning ad sets.',
     },
   ],
   testimonials: [
     {
       author: 'Sarah Lin',
-      role: 'Head of Growth at LuminSaaS',
-      quote: 'We replaced our entire 3-person creative contractor agency. Our Meta ad spend efficiency doubled in the first month!',
+      role: 'Head of Growth at CloudScale SaaS',
+      quote: 'We replaced our entire 3-person creative contractor agency. Our social ad spend efficiency doubled in the first month!',
       stars: 5,
     },
     {
@@ -220,13 +220,13 @@ const DEFAULT_LANDING_PAGE: LandingPageData = {
       tier: 'Starter Growth',
       price: '$49',
       period: '/month',
-      perks: ['25 AI Video Ad Creatives / mo', '3 High-Converting Landing Pages', 'Meta & Google Ads 1-Click Export', 'Standard Subtitle Engine'],
+      perks: ['25 AI Video Ad Creatives / mo', '3 High-Converting Landing Pages', 'Multi-Network 1-Click Export', 'Standard Subtitle Engine'],
     },
     {
       tier: 'Scale Pro',
       price: '$129',
       period: '/month',
-      perks: ['Unlimited Video Ad Variations', 'Unlimited Landing Pages & A/B Tests', 'Closed-Loop CRM Revenue Sync', 'Alex Hormozi Kinetic Captions', 'Multi-channel Auto-Optimization AI'],
+      perks: ['Unlimited Video Ad Variations', 'Unlimited Landing Pages & A/B Tests', 'Closed-Loop CRM Revenue Sync', 'Kinetic Punch Captions', 'Multi-channel Auto-Optimization AI'],
       isPopular: true,
     },
     {
@@ -242,19 +242,19 @@ const DEFAULT_LANDING_PAGE: LandingPageData = {
       a: 'Our AI analyzes your product URL or description, extracts key value propositions, user pain points, and generates tailored video scripts, visual storyboards, ad copy variants, and matching high-converting landing pages in parallel.',
     },
     {
-      q: 'Can I export the video ads directly to Meta and Google Ads?',
-      a: 'Yes! You can download rendered high-resolution MP4s, copy Remotion React code, or push directly to Meta Ads Manager and Google Ads via API.',
+      q: 'Can I export the video ads directly to ad networks?',
+      a: 'Yes! You can download rendered high-resolution MP4s, copy TrueArtAvatar CodeVid templates, or push directly to Social & Search Ads Managers via API.',
     },
     {
       q: 'What is Closed-Loop CRM Optimization?',
-      a: 'Instead of optimizing for superficial ad clicks or likes, our engine connects to your CRM/Stripe to track actual paying customers and automatically shifts budget to the highest real-revenue ad sets.',
+      a: 'Instead of optimizing for superficial ad clicks or likes, our engine connects to your CRM & payment webhooks to track actual paying customers and automatically shifts budget to the highest real-revenue ad sets.',
     },
   ],
 };
 
 const INITIAL_CRM_STATS: CrmClosedLoopStat[] = [
   {
-    channel: 'Meta Ads (Instagram Reels)',
+    channel: 'Social Vertical Reels',
     adSpendUsd: 1840.0,
     impressions: 245000,
     clicks: 6840,
@@ -265,7 +265,7 @@ const INITIAL_CRM_STATS: CrmClosedLoopStat[] = [
     status: 'scaling',
   },
   {
-    channel: 'Meta Ads (Facebook Feed)',
+    channel: 'Social Newsfeed Placement',
     adSpendUsd: 1220.0,
     impressions: 162000,
     clicks: 3910,
@@ -276,7 +276,7 @@ const INITIAL_CRM_STATS: CrmClosedLoopStat[] = [
     status: 'scaling',
   },
   {
-    channel: 'Google Performance Max',
+    channel: 'Search Performance Max',
     adSpendUsd: 950.0,
     impressions: 89000,
     clicks: 2400,
@@ -287,7 +287,7 @@ const INITIAL_CRM_STATS: CrmClosedLoopStat[] = [
     status: 'optimizing',
   },
   {
-    channel: 'TikTok Ads (9:16 UGC Hook)',
+    channel: 'Short-Form Video (9:16 UGC Hook)',
     adSpendUsd: 680.0,
     impressions: 198000,
     clicks: 5200,
@@ -298,7 +298,7 @@ const INITIAL_CRM_STATS: CrmClosedLoopStat[] = [
     status: 'scaling',
   },
   {
-    channel: 'Google Search Broad Match (Low ROAS)',
+    channel: 'Search Broad Match (Low ROAS)',
     adSpendUsd: 420.0,
     impressions: 14500,
     clicks: 380,
@@ -319,8 +319,8 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
   const [activeTab, setActiveTab] = useState<'single_prompt' | 'video_creatives' | 'landing_page' | 'ad_copy' | 'crm_optimizer' | 'launch_export'>('single_prompt');
 
   // Single-Prompt Input State
-  const [productUrl, setProductUrl] = useState('https://trueart.app/studio/ai-avatar');
-  const [productDescription, setProductDescription] = useState('Next-gen autonomous AI video creation studio for fast-growing brands. Generates 60fps viral Remotion video ads, Hormozi captions, matching landing pages, and optimizes Meta/Google campaigns from 1 prompt.');
+  const [productUrl, setProductUrl] = useState('https://trueartavatar.app/studio/avatar');
+  const [productDescription, setProductDescription] = useState('Next-gen autonomous AI video creation studio for fast-growing brands. Generates 60fps viral TrueArtAvatar CodeVid ads, kinetic punch captions, matching landing pages, and optimizes omnichannel campaigns from 1 prompt.');
   const [targetObjective, setTargetObjective] = useState<CampaignObjective>('sales_roas');
   const [targetChannels, setTargetChannels] = useState<PlatformTarget>('omnichannel');
   const [dailyBudget, setDailyBudget] = useState(150);
@@ -329,6 +329,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationStep, setGenerationStep] = useState('');
   const [generationProgress, setGenerationProgress] = useState(0);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   // Active Data
   const [videoCreatives, setVideoCreatives] = useState<VideoCreative[]>(DEFAULT_VIDEO_CREATIVES);
@@ -349,9 +350,9 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
   // CRM Optimizer Live Simulation
   const [isOptimizing, setIsOptimizing] = useState(false);
   const [optimizationLog, setOptimizationLog] = useState<string[]>([
-    'System synced 149 closed CRM deals from Stripe webhook.',
-    'Detected low real ROAS (0.31x) on Google Search Broad Match -> Auto-paused campaign to prevent burn.',
-    'Identified top winner: Meta Ads (Instagram Reels) with 4.80x Real ROAS -> Shifted $350/day budget allocation.',
+    'System synced 149 closed CRM deals from payment webhook.',
+    'Detected low real ROAS (0.31x) on Search Broad Match -> Auto-paused campaign to prevent burn.',
+    'Identified top winner: Social Vertical Reels with 4.80x Real ROAS -> Shifted $350/day budget allocation.',
   ]);
 
   // Video playback timer
@@ -383,7 +384,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
     await new Promise((r) => setTimeout(r, 900));
 
     setGenerationProgress(35);
-    setGenerationStep('Synthesizing 3 multi-angle video ad scripts (Hormozi hooks & 60fps storyboards)...');
+    setGenerationStep('Synthesizing 3 multi-angle video ad scripts (high-retention hooks & 60fps storyboards)...');
     await new Promise((r) => setTimeout(r, 1100));
 
     setGenerationProgress(65);
@@ -391,7 +392,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
     await new Promise((r) => setTimeout(r, 1000));
 
     setGenerationProgress(85);
-    setGenerationStep('Formulating Meta & Google Ads copy sets (AIDA, PAS, BAB frameworks)...');
+    setGenerationStep('Formulating omnichannel ad copy sets (AIDA, PAS, BAB frameworks)...');
     await new Promise((r) => setTimeout(r, 900));
 
     setGenerationProgress(100);
@@ -402,7 +403,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
     const cleanName = productDescription.slice(0, 32);
     setLandingPage((prev) => ({
       ...prev,
-      title: `${cleanName} - Automated Performance Ad Campaign`,
+      title: `${cleanName} - TrueArtAvatar CampMX Campaign`,
       headline: `The Ultimate High-Converting Solution for ${cleanName}`,
       subheadline: productDescription,
     }));
@@ -428,14 +429,14 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
 
     const newLogs = [
       `[Closed-Loop Sync ${new Date().toLocaleTimeString()}] Verified $19,500 total CRM closed revenue across 150 transactions.`,
-      `[Auto-Scale Rule] Boosted Meta Instagram Reels ad set budget by +25% (Winning Hook CTR: 4.12%).`,
+      `[Auto-Scale Rule] Boosted Social Vertical Reels ad set budget by +25% (Winning Hook CTR: 4.12%).`,
       `[Creative Fatigue Alert] Variant C frequency reached 3.4. Auto-queued fresh B-roll hook variations.`,
     ];
     setOptimizationLog((prev) => [...newLogs, ...prev]);
 
     setCrmStats((prev) =>
       prev.map((s) =>
-        s.channel.includes('Instagram')
+        s.channel.includes('Vertical Reels')
           ? { ...s, adSpendUsd: s.adSpendUsd + 200, crmNetRevenueUsd: s.crmNetRevenueUsd + 1100, realRoas: +( (s.crmNetRevenueUsd + 1100) / (s.adSpendUsd + 200) ).toFixed(2) }
           : s
       )
@@ -475,7 +476,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-indigo-400">
-                  CAMPAIGN AUTO-PILOT
+                  TRUEARTAVATAR CAMPMX
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
                   Closed-Loop CRM
@@ -520,7 +521,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                 onClick={onNavigateToRemotion}
                 className="px-2.5 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-indigo-500/60 text-xs font-semibold text-gray-300 hover:text-indigo-300 transition flex items-center gap-1.5"
               >
-                <span>🎬</span> Remotion Studio
+                <span>🎬</span> TrueArtAvatar CodeVid
               </button>
             )}
             {onNavigateToPaperclip && (
@@ -528,12 +529,19 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                 onClick={onNavigateToPaperclip}
                 className="px-2.5 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-purple-500/60 text-xs font-semibold text-gray-300 hover:text-purple-300 transition flex items-center gap-1.5"
               >
-                <span>📎</span> Paperclip Orchestrator
+                <span>📎</span> TrueArtAvatar SwarmOps
               </button>
             )}
           </div>
         </div>
       </header>
+
+      {statusMessage && (
+        <div className="mx-6 mt-3 px-4 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-xs text-emerald-300 flex items-center justify-between">
+          <span>{statusMessage}</span>
+          <button onClick={() => setStatusMessage(null)} className="text-emerald-200 hover:text-white font-bold ml-4">Dismiss</button>
+        </div>
+      )}
 
       {/* Main Studio Navigation Tabs */}
       <nav className="bg-[#0a0c13] border-b border-gray-800 px-6 py-1.5 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
@@ -566,7 +574,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
         </div>
 
         <div className="text-[11px] font-mono text-gray-400 hidden sm:block">
-          Channel Sync: <span className="text-emerald-400">Meta + Google + TikTok Live</span>
+          Channel Sync: <span className="text-emerald-400">Social + Search + Short Video Live</span>
         </div>
       </nav>
 
@@ -592,7 +600,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                     Generate High-Converting Video Ads, Landing Pages & Campaigns
                   </h2>
                   <p className="text-sm text-gray-300 mt-1">
-                    Enter your product URL or description. In 60 seconds, our AI synthesizes video ads with Hormozi captions, matching responsive landing pages, multi-channel ad copy, and sets up closed-loop CRM optimization.
+                    Enter your product URL or description. In 60 seconds, TrueArtAvatar CampMX synthesizes video ads with kinetic punch captions, matching responsive landing pages, multi-channel ad copy, and sets up closed-loop CRM optimization.
                   </p>
                 </div>
 
@@ -654,10 +662,10 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                         onChange={(e) => setTargetChannels(e.target.value as any)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500"
                       >
-                        <option value="omnichannel">🌐 All-In-One (Meta + Google + TikTok)</option>
-                        <option value="meta">📸 Meta Ads (Reels, Feed, Stories)</option>
-                        <option value="google">🔎 Google Ads & YouTube PMax</option>
-                        <option value="tiktok">🎵 TikTok Viral UGC Format</option>
+                        <option value="omnichannel">🌐 All-In-One (Social + Search + Short Video)</option>
+                        <option value="meta">📸 Social Feed & Stories Ads</option>
+                        <option value="google">🔎 Search Ads & Video PMax</option>
+                        <option value="tiktok">🎵 Vertical Short-Form UGC Format</option>
                       </select>
                     </div>
 
@@ -722,7 +730,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                 <div className="text-2xl mb-2">🎬</div>
                 <h4 className="text-sm font-bold text-white mb-1">AI Video Ad Generator</h4>
                 <p className="text-xs text-gray-400">
-                  Multiple hook variations, Alex Hormozi kinetic subtitles, speed ramp transitions, and 9:16/1:1 video formats.
+                  Multiple hook variations, kinetic punch subtitles, speed ramp transitions, and 9:16/1:1 video formats.
                 </p>
               </div>
 
@@ -738,7 +746,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                 <div className="text-2xl mb-2">📈</div>
                 <h4 className="text-sm font-bold text-white mb-1">Closed-Loop CRM Engine</h4>
                 <p className="text-xs text-gray-400">
-                  Optimizes campaigns based on actual closed revenue in Stripe/HubSpot, automatically pruning low ROAS ad sets.
+                  Optimizes campaigns based on actual closed revenue in connected CRM & billing feeds, automatically pruning low ROAS ad sets.
                 </p>
               </div>
             </div>
@@ -755,11 +763,11 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
                   <span>AI Video Ad Variations</span>
                   <span className="text-xs font-mono font-normal text-indigo-400">
-                    (Hormozi Captions & 60fps Remotion Timeline)
+                    (Kinetic Punch Captions & 60fps CodeVid Timeline)
                   </span>
                 </h2>
                 <p className="text-xs text-gray-400">
-                  High-retention hooks engineered for TikTok, Instagram Reels, YouTube Shorts, and Meta Feed.
+                  High-retention hooks engineered for Vertical Shorts, Video Stories, Landscape Streams, and Social Feeds.
                 </p>
               </div>
 
@@ -769,7 +777,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                     onClick={onNavigateToRemotion}
                     className="px-3 py-1.5 rounded-xl bg-indigo-900/60 border border-indigo-500/50 hover:bg-indigo-800 text-indigo-200 text-xs font-bold transition flex items-center gap-1.5"
                   >
-                    <span>🎬</span> Open in Remotion /flick Studio
+                    <span>🎬</span> Open in TrueArtAvatar CodeVid Studio
                   </button>
                 )}
               </div>
@@ -929,7 +937,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                         }
                         className="w-full bg-gray-900 border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                       >
-                        <option value="hormozi_yellow">⚡ Alex Hormozi Kinetic Yellow</option>
+                        <option value="hormozi_yellow">⚡ Kinetic Punch Yellow</option>
                         <option value="cyber_neon">💜 Cyber Neon Glow</option>
                         <option value="clean_white">⚪ Minimalist Clean White</option>
                         <option value="bold_pill">🏷️ High-Contrast Pill Badges</option>
@@ -955,11 +963,11 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                     </div>
                   </div>
 
-                  {/* 1-Click Code / Remotion Export */}
+                  {/* 1-Click Code / CodeVid Export */}
                   <div className="flex items-center gap-2 pt-2">
                     <button
                       onClick={() => {
-                        alert('Video Render Job queued! Generating 60fps MP4 with Remotion compiler.');
+                        setStatusMessage('Video render job queued! Generating 60fps MP4 with TrueArtAvatar CodeVid compiler.');
                       }}
                       className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg transition flex items-center justify-center gap-1.5"
                     >
@@ -970,7 +978,7 @@ export const CampaignAutoStudio: React.FC<CampaignAutoStudioProps> = ({
                         onClick={onNavigateToRemotion}
                         className="px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-800 hover:bg-gray-800 text-gray-300 font-bold text-xs transition"
                       >
-                        Open in Remotion /flick CLI
+                        Open in TrueArtAvatar CodeVid CLI
                       </button>
                     )}
                   </div>
@@ -1207,7 +1215,7 @@ export default function PerformanceLandingPage() {
                   </span>
                 </h2>
                 <p className="text-xs text-gray-400">
-                  Engineered for Meta Ads Manager, Google Performance Max & TikTok Ads.
+                  Engineered for Social Ads Manager, Search Performance Max & Short-Form Video.
                 </p>
               </div>
 
@@ -1216,12 +1224,12 @@ export default function PerformanceLandingPage() {
                   const newCopy: AdCopyVariant = {
                     id: `copy-${Date.now()}`,
                     framework: 'Short-Punchy',
-                    headline: 'The 60-Second Video Ad Engine That 4x Our Sales ⚡',
-                    primaryText: 'Stop guessing what ad creatives work. Type 1 sentence and get 10 video ads with Alex Hormozi captions & matching landing pages.',
+                    headline: 'The 60-Second Video Ad Engine That 4x Our Sales',
+                    primaryText: 'Stop guessing what ad creatives work. Type 1 sentence and get 10 video ads with kinetic punch captions & matching landing pages.',
                     description: 'Used by 4,200+ fast-growing e-commerce & agency brands.',
                     ctaButton: 'Claim 50% Off',
                     predictedCtr: 4.35,
-                    channels: ['Facebook', 'Instagram', 'TikTok'],
+                    channels: ['Social Feed', 'Visual Stories', 'Short-Form Video'],
                   };
                   setAdCopies([newCopy, ...adCopies]);
                 }}
@@ -1297,7 +1305,7 @@ export default function PerformanceLandingPage() {
                         navigator.clipboard?.writeText(
                           `Headline: ${variant.headline}\nPrimary Text: ${variant.primaryText}\nDescription: ${variant.description}\nCTA: ${variant.ctaButton}`
                         );
-                        alert('Ad copy variant copied to clipboard!');
+                        setStatusMessage('Ad copy variant copied to clipboard!');
                       }}
                       className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 hover:bg-gray-800 text-xs text-gray-300 font-bold transition"
                     >
@@ -1324,7 +1332,7 @@ export default function PerformanceLandingPage() {
                   </span>
                 </h2>
                 <p className="text-xs text-gray-400">
-                  Connects ad click tracking to Stripe, HubSpot & Shopify closed sales to shift budgets to real profit centers.
+                  Connects ad click tracking to billing gateways, CRM pipelines & storefront checkouts to shift budgets to real profit centers.
                 </p>
               </div>
 
@@ -1356,7 +1364,7 @@ export default function PerformanceLandingPage() {
               </div>
 
               <div className="p-4 rounded-2xl bg-[#0c0f18] border border-gray-800">
-                <div className="text-[10px] uppercase font-bold text-gray-500">Stripe/CRM Closed Revenue</div>
+                <div className="text-[10px] uppercase font-bold text-gray-500">CRM Closed Revenue</div>
                 <div className="text-2xl font-black text-emerald-400 font-mono mt-1">${totalRevenue.toFixed(2)}</div>
                 <div className="text-[11px] text-emerald-300 mt-1">{totalClosedDeals} paying customers</div>
               </div>
@@ -1480,16 +1488,16 @@ export default function PerformanceLandingPage() {
                       API READY
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-white">Push to Meta Ads Manager</h3>
+                  <h3 className="text-base font-bold text-white">Push to Social Ads Manager</h3>
                   <p className="text-xs text-gray-400 mt-1">
-                    Auto-creates campaign, configures CBO (Advantage+ Budget), uploads 3 video hooks, and sets up Reels placement.
+                    Auto-creates campaign, configures dynamic CBO budget, uploads 3 video hooks, and sets up vertical feed placement.
                   </p>
                 </div>
                 <button
-                  onClick={() => alert('Meta Ads payload synthesized! Successfully pushed 3 ad creatives to Meta Ads Manager.')}
+                  onClick={() => setStatusMessage('Social Ads payload synthesized! Pushed 3 ad creatives to Social Ads Manager.')}
                   className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow"
                 >
-                  🚀 1-Click Launch on Meta Ads
+                  🚀 1-Click Launch on Social Ads
                 </button>
               </div>
 
@@ -1501,16 +1509,16 @@ export default function PerformanceLandingPage() {
                       API READY
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-white">Push to Google Performance Max</h3>
+                  <h3 className="text-base font-bold text-white">Push to Search Performance Max</h3>
                   <p className="text-xs text-gray-400 mt-1">
-                    Packages YouTube 60fps video assets, headlines, and landing page URLs for automated Google AI bidding.
+                    Packages 60fps video assets, headlines, and landing page URLs for automated search network AI bidding.
                   </p>
                 </div>
                 <button
-                  onClick={() => alert('Google Ads Performance Max payload dispatched! Campaign ready for review.')}
+                  onClick={() => setStatusMessage('Search Performance Max payload dispatched! Campaign ready for review.')}
                   className="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs font-bold transition shadow"
                 >
-                  🚀 1-Click Launch on Google Ads
+                  🚀 1-Click Launch on Search Ads
                 </button>
               </div>
 
@@ -1524,11 +1532,11 @@ export default function PerformanceLandingPage() {
                   </div>
                   <h3 className="text-base font-bold text-white">Publish Landing Page</h3>
                   <p className="text-xs text-gray-400 mt-1">
-                    Deploy the generated high-converting landing page to custom domain with SSL & Stripe checkout.
+                    Deploy the generated high-converting landing page to custom domain with SSL & checkout webhook.
                   </p>
                 </div>
                 <button
-                  onClick={() => alert('Landing page deployed live to CDN! SSL certificate active.')}
+                  onClick={() => setStatusMessage('Landing page deployed live to CDN! SSL certificate active.')}
                   className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow"
                 >
                   🌐 Deploy Landing Page Live
@@ -1545,11 +1553,11 @@ export default function PerformanceLandingPage() {
                   </div>
                   <h3 className="text-base font-bold text-white">Download Complete Campaign ZIP</h3>
                   <p className="text-xs text-gray-400 mt-1">
-                    Includes all MP4 video files, Remotion React code, copy JSON, and HTML landing page files.
+                    Includes all MP4 video files, TrueArtAvatar CodeVid templates, copy JSON, and HTML landing page files.
                   </p>
                 </div>
                 <button
-                  onClick={() => alert('Packaging campaign assets into .zip bundle for download.')}
+                  onClick={() => setStatusMessage('Packaging campaign assets into .zip bundle for download.')}
                   className="w-full py-3 rounded-xl bg-gray-900 border border-gray-700 hover:bg-gray-800 text-white text-xs font-bold transition shadow"
                 >
                   📥 Download All Assets (.ZIP)

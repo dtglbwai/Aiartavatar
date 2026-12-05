@@ -166,7 +166,7 @@ export const INITIAL_BOM_ITEMS: BOMItem[] = [
     material: '6mm Ultra-Clear Low Iron + 0.38 EVA + PDLC Film + 0.38 EVA + 6mm Tempered Glass',
     finish: 'Satin Edge Polished',
     glass: 'PDLC Smart Film Laminated (Power: 5W/sqm)',
-    hardware: 'RF Wireless Remote + Smart Home Zigbee / Apple HomeKit Relay Controller',
+    hardware: 'RF Wireless Remote + Smart Home Zigbee / TrueArtAvatar HomeLink Controller',
     quantity: 1,
     unitFactoryPriceUSD: 980,
     traditionalRetailPriceUSD: 2800,

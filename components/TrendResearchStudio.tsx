@@ -7,7 +7,7 @@ const TrendResearchStudio: React.FC = () => {
   const [topic, setTopic] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.TREND_RESEARCH_STUDIO} title="Trend Explorer">
+    <StudioBase mode={ChatMode.TREND_RESEARCH_STUDIO} title="TrueArtAvatar TrendRadar Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input 

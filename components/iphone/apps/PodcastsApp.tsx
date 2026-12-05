@@ -16,23 +16,23 @@ export const PodcastsApp: React.FC = () => {
 
   const shows = [
     {
-      title: 'The Talk Show with John Gruber',
-      episode: 'Episode 412: Titanium & Apple Intelligence',
-      host: 'John Gruber & Craig Federighi',
+      title: 'The Studio Brief with Rohan Kapoor',
+      episode: 'Episode 412: Titanium & TrueArtAvatar Intelligence',
+      host: 'Rohan Kapoor & Aarav Mehta',
       cover: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&auto=format&fit=crop&q=80',
       duration: '1h 48m'
     },
     {
-      title: 'Waveform: The MKBHD Podcast',
-      episode: 'iPhone 16 Pro Deep Dive & Camera Control',
-      host: 'Marques Brownlee & Andrew Manganelli',
+      title: 'Creator Hardware: The MobLab Podcast',
+      episode: 'MobLab 16 Pro Deep Dive & Camera Control',
+      host: 'Devika Nair & Kabir Verma',
       cover: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&auto=format&fit=crop&q=80',
       duration: '58m'
     },
     {
-      title: 'Accidental Tech Podcast',
-      episode: '602: A18 Pro 3nm Transistor Density',
-      host: 'Marco Arment, Casey Liss, John Siracusa',
+      title: 'Silicon & Craft Weekly',
+      episode: '602: T18 Pro 3nm Transistor Density',
+      host: 'TrueArtAvatar Engineering Desk',
       cover: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80',
       duration: '2h 15m'
     }
@@ -42,7 +42,7 @@ export const PodcastsApp: React.FC = () => {
     <div className="flex-1 flex flex-col bg-[#1c1c1e] text-white p-4 overflow-y-auto custom-scrollbar justify-between select-none">
       {/* Top Header */}
       <div className="flex items-center justify-between pb-2 border-b border-white/10">
-        <h2 className="text-xl font-black text-purple-400">Apple Podcasts</h2>
+        <h2 className="text-xl font-black text-purple-400">TrueArt Casts</h2>
         <button
           onClick={() => {
             const speeds: Array<1 | 1.25 | 1.5 | 2> = [1, 1.25, 1.5, 2];

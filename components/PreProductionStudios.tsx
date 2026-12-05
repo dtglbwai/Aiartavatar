@@ -18,6 +18,6 @@ const StudioAgent: React.FC<StudioProps> = ({ title, description }) => {
   );
 };
 
-export const StoryflowStudio: React.FC = () => <StudioAgent mode={ChatMode.STORYFLOW_STUDIO} title="Storyflow Studio" description="Pre-production digital canvas with character logic." />;
+export const StoryflowStudio: React.FC = () => <StudioAgent mode={ChatMode.STORYFLOW_STUDIO} title="TrueArtAvatar StoryArc Studio" description="Pre-production digital canvas with character logic." />;
 export const LtxStudio: React.FC = () => <CinemaStudio initialStage="ltx" />;
-export const HigsfieldStudio: React.FC = () => <StudioAgent mode={ChatMode.HIGSFIELD_STUDIO} title="Higsfield Studio" description="Centralized creative control center for camera properties." />;
+export const HigsfieldStudio: React.FC = () => <StudioAgent mode={ChatMode.HIGSFIELD_STUDIO} title="TrueArtAvatar ShotRig Studio" description="Centralized creative control center for camera properties." />;

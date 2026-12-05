@@ -7,7 +7,7 @@ const MagicEraserStudio: React.FC = () => {
   const [imageUrl, setImageUrl] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.MAGIC_ERASER_STUDIO} title="AI Magic Eraser">
+    <StudioBase mode={ChatMode.MAGIC_ERASER_STUDIO} title="TrueArtAvatar MaskErase Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input 
@@ -22,7 +22,7 @@ const MagicEraserStudio: React.FC = () => {
             disabled={loading} 
             className="w-full flex items-center justify-center gap-2 bg-red-600 p-3 rounded-lg hover:bg-red-700 disabled:bg-gray-600"
           >
-            <Eraser size={20} /> {loading ? 'Erasing...' : 'Magic Erase'}
+            <Eraser size={20} /> {loading ? 'Erasing...' : 'Mask Erase'}
           </button>
         </div>
       )}

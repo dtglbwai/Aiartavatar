@@ -44,7 +44,7 @@ const ChannelStrip: React.FC<{ channel: number }> = ({ channel }) => {
 const RoxyMixerStudio: React.FC = () => {
     return (
         <div className="p-6 bg-gray-950 min-h-screen text-gray-100">
-            <h1 className="text-2xl font-bold mb-6">Roxy Mixer Studio</h1>
+            <h1 className="text-2xl font-bold mb-6">TrueArtAvatar MixDesk Studio</h1>
             
             <div className="flex bg-gray-800 p-4 rounded-xl border border-gray-700 shadow-2xl">
                 <ChannelStrip channel={1} />

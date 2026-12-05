@@ -21,7 +21,7 @@ Visual style: ${style}
 
 Break down the script into a scene-by-scene storyboard plan with:
 1. Scene breakdown with timestamps.
-2. Visual prompt for AI video generation (Wan 2.1, Sora, Veo).
+2. Visual prompt for TrueArtAvatar VidGen Ultra/Fast cinematic video generation.
 3. Voiceover narration script.
 4. On-screen text / caption graphics.
 5. Sound effects (SFX) and BGM suggestions.
@@ -109,7 +109,7 @@ Schema:
                 <option value="Cinematic">Cinematic (Photorealistic 8K)</option>
                 <option value="Cyberpunk">Cyberpunk Neon</option>
                 <option value="Anime">Anime Motion Graphics</option>
-                <option value="Documentary">National Geographic Documentary</option>
+                <option value="Documentary">Cinematic Nature Documentary</option>
                 <option value="Minimalist">Minimalist 3D Vector</option>
               </select>
             </div>

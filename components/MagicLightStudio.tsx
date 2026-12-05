@@ -7,7 +7,7 @@ const MagicLightStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.MAGICLIGHT_STUDIO} title="MagicLight AI Studio">
+    <StudioBase mode={ChatMode.MAGICLIGHT_STUDIO} title="TrueArtAvatar LuminaArt Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

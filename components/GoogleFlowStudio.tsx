@@ -39,7 +39,7 @@ First, kill the static camera. Zoom in 1.5x every single sentence.
 Second, replace boring B-roll with kinetic charts and exploding keywords in bold red.
 Third, synchronize every word to animated visual metaphors.
 When you mention 10x revenue, show the dynamic graph explode.
-Result? A 30-second video that feels like an Apple keynote commercial.`;
+Result? A 30-second video that feels like a Studio Keynote commercial.`;
 
 const PRESET_TALKING_HEADS = [
   {
@@ -106,6 +106,7 @@ export const GoogleFlowStudio: React.FC<GoogleFlowStudioProps> = ({
   const [storyboardScenes, setStoryboardScenes] = useState<StoryboardScene[]>([]);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   // Parse Script into Timecoded Motion Scenes
   useEffect(() => {
@@ -129,7 +130,7 @@ export const GoogleFlowStudio: React.FC<GoogleFlowStudioProps> = ({
       else if (line.toLowerCase().includes('kinetic')) keyword = 'KINETIC GRAPHS';
       else if (line.toLowerCase().includes('metaphors')) keyword = 'VISUAL METAPHORS';
       else if (line.toLowerCase().includes('10x')) keyword = '10X REVENUE';
-      else if (line.toLowerCase().includes('apple keynote')) keyword = 'APPLE KEYNOTE';
+      else if (line.toLowerCase().includes('keynote')) keyword = 'STUDIO KEYNOTE';
 
       const faceTransforms: StoryboardScene['faceTransform'][] = [
         'zoomed_center_2x',
@@ -170,7 +171,7 @@ export const GoogleFlowStudio: React.FC<GoogleFlowStudioProps> = ({
         keywordHighlight: keyword,
         faceTransform: faceTransforms[idx % faceTransforms.length],
         motionGraphicType: motionTypes[idx % motionTypes.length],
-        metaphorDescription: `Dynamic animated visual translation of "${line}" with explosive red typography and Apple keynote motion design.`,
+        metaphorDescription: `Dynamic animated visual translation of "${line}" with explosive red typography and Studio Keynote motion design.`,
         cameraMovement: cameras[idx % cameras.length],
         accentColor: '#EF4444',
       };
@@ -216,8 +217,8 @@ STYLE:
 - Modern viral AI/business creator content.
 - Premium motion design.
 - Fast-paced editing.
-- High-retention Instagram Reels and YouTube Shorts style (9:16 aspect ratio).
-- Apple keynote quality animations.
+- High-retention vertical Reels and Shorts style (9:16 aspect ratio).
+- Studio Keynote quality animations.
 - Clean beige, black, white, and red color palette (#F5F0EB, #111111, #FFFFFF, #EF4444).
 - Smooth motion blur and professional transitions.
 
@@ -309,11 +310,11 @@ Make the final result feel like a highly produced viral motion-design commercial
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[11px] font-black tracking-wider uppercase bg-gradient-to-r from-red-500 via-amber-200 to-stone-300 bg-clip-text text-transparent">
-                  GOOGLE FLOW • TALKING-HEAD TO VIRAL MOTION GRAPHICS
+                  TRUEARTAVATAR FLOWVID • TALKING-HEAD TO VIRAL MOTION GRAPHICS
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-red-500/20 border border-red-500/40 text-red-300 text-[10px] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-                  APPLE KEYNOTE MOTION • RED KEYWORD ACCENTS
+                  STUDIO KEYNOTE MOTION • RED KEYWORD ACCENTS
                 </span>
               </div>
               <h1 className="text-sm font-black text-white flex items-center gap-2">
@@ -330,7 +331,7 @@ Make the final result feel like a highly produced viral motion-design commercial
               onClick={onNavigateToOmniRoute}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-cyan-500/60 text-xs font-semibold text-gray-300 hover:text-cyan-300 transition flex items-center gap-1.5"
             >
-              <span>🔀</span> OmniRoute
+              <span>🔀</span> TrueArtAvatar RouteMX
             </button>
           )}
           {onNavigateToInflame && (
@@ -338,7 +339,7 @@ Make the final result feel like a highly produced viral motion-design commercial
               onClick={onNavigateToInflame}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-orange-500/60 text-xs font-semibold text-gray-300 hover:text-orange-300 transition flex items-center gap-1.5"
             >
-              <span>🔥</span> Inflame AI
+              <span>🔥</span> TrueArtAvatar CreatorUGC
             </button>
           )}
           {onNavigateToAIVideo && (
@@ -346,7 +347,7 @@ Make the final result feel like a highly produced viral motion-design commercial
               onClick={onNavigateToAIVideo}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-red-500/60 text-xs font-semibold text-gray-300 hover:text-red-300 transition flex items-center gap-1.5"
             >
-              <span>🎬</span> Wan2.1 / Hunyuan
+              <span>🎬</span> TrueArtAvatar VidGen
             </button>
           )}
         </div>
@@ -358,11 +359,11 @@ Make the final result feel like a highly produced viral motion-design commercial
           {[
             { id: 'motion_studio', label: '1️⃣ Interactive Motion Canvas & Player', badge: 'Live 60fps' },
             { id: 'script_storyboard', label: '2️⃣ Script-to-Motion Storyboard', badge: 'Auto-Timecoded' },
-            { id: 'prompt_generator', label: '3️⃣ Omni / Google Flow Prompt Engine', badge: '1-Click Copy' },
+            { id: 'prompt_generator', label: '3️⃣ TrueArtAvatar FlowVid Prompt Engine', badge: '1-Click Copy' },
             { id: 'visual_metaphors', label: '4️⃣ Concept-to-Visual Metaphors', badge: 'No Stock Video' },
             { id: 'face_subject_fx', label: '5️⃣ Face Cutouts & Zoom Disruptions', badge: '0.5s Changes' },
             { id: 'kinetic_typography', label: '6️⃣ Kinetic Red Accent Typography', badge: 'Word Explosion' },
-            { id: 'export_center', label: '7️⃣ Render, CapCut XML & Video Export', badge: '4K Ready' },
+            { id: 'export_center', label: '7️⃣ Render, NLE Timeline XML & Video Export', badge: '4K Ready' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -490,7 +491,7 @@ Make the final result feel like a highly produced viral motion-design commercial
                             <span className="text-red-500 font-bold text-lg">➔</span>
                             <div className="p-2 rounded-xl bg-red-600 text-center font-bold">
                               <span className="text-xl">⚡</span>
-                              <div className="text-[9px] font-mono mt-1">Google Flow</div>
+                              <div className="text-[9px] font-mono mt-1">TrueArtAvatar FlowVid</div>
                             </div>
                             <span className="text-red-500 font-bold text-lg">➔</span>
                             <div className="p-2 rounded-xl bg-gray-800 text-center">
@@ -677,7 +678,7 @@ Make the final result feel like a highly produced viral motion-design commercial
                     {[
                       {
                         id: 'apple_beige_red',
-                        label: 'Apple Keynote (#F5F0EB & #EF4444)',
+                        label: 'Studio Keynote (#F5F0EB & #EF4444)',
                         colors: ['bg-[#F5F0EB]', 'bg-[#111111]', 'bg-[#EF4444]'],
                       },
                       {
@@ -766,7 +767,7 @@ Make the final result feel like a highly produced viral motion-design commercial
                   Voiceover Script ➔ Second-by-Second Kinetic Storyboard 📝
                 </h2>
                 <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                  Paste your voiceover script. The engine breaks down every sentence into precise 0.5s–1.5s visual cues, kinetic red typography triggers, and Apple keynote motion graphics.
+                  Paste your voiceover script. The engine breaks down every sentence into precise 0.5s–1.5s visual cues, kinetic red typography triggers, and Studio Keynote motion graphics.
                 </p>
               </div>
 
@@ -852,13 +853,13 @@ Make the final result feel like a highly produced viral motion-design commercial
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-800">
                 <div>
                   <span className="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 text-[10px] font-mono font-bold">
-                    OFFICIAL GOOGLE FLOW SPECIFICATION FORMAT
+                    TRUEARTAVATAR FLOWVID SPECIFICATION FORMAT
                   </span>
                   <h2 className="text-xl font-black text-white mt-1">
-                    Universal Google Flow / Omni Video Editing Prompt ⚡
+                    Universal TrueArtAvatar FlowVid Motion Editing Prompt ⚡
                   </h2>
                   <p className="text-xs text-gray-400 mt-1">
-                    Ready to feed directly into Google Flow, Omni Video, Google Veo2, Runway Gen-3, or OpenAI Sora.
+                    Ready to feed directly into TrueArtAvatar FlowVid, GenVid, CineVid, or OmniVid.
                   </p>
                 </div>
 
@@ -893,7 +894,7 @@ Make the final result feel like a highly produced viral motion-design commercial
                 Zero Generic B-Roll • 100% Topic-Related Motion Metaphors 📊
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-2xl">
-                The Google Flow standard strictly replaces generic stock video clips with custom animated UI elements, exploding stat tickers, and interactive kinetic diagrams.
+                The TrueArtAvatar FlowVid standard strictly replaces generic stock video clips with custom animated UI elements, exploding stat tickers, and interactive kinetic diagrams.
               </p>
             </div>
 
@@ -920,7 +921,7 @@ Make the final result feel like a highly produced viral motion-design commercial
                 {
                   concept: 'Social Proof / Viral Views',
                   graphic: 'Notification Cascade UI',
-                  desc: 'Apple-styled push notification cards stacking in real-time with verified follower badges.',
+                  desc: 'Keynote-styled push notification cards stacking in real-time with verified follower badges.',
                   icon: '🔔',
                 },
                 {
@@ -1037,7 +1038,7 @@ Make the final result feel like a highly produced viral motion-design commercial
 
               <div className="p-8 rounded-3xl bg-[#F5F0EB] text-[#111111] space-y-6 shadow-2xl">
                 <div className="text-[10px] font-mono font-bold text-stone-500 uppercase">
-                  Live Typography Preview (Apple Keynote Beige Canvas)
+                  Live Typography Preview (Studio Keynote Beige Canvas)
                 </div>
 
                 <div className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
@@ -1081,21 +1082,30 @@ Make the final result feel like a highly produced viral motion-design commercial
                   Export Video, Storyboard JSON & NLE Project Markers 🚀
                 </h2>
                 <p className="text-xs text-gray-400 mt-1">
-                  Seamlessly export to CapCut, Adobe Premiere Pro, DaVinci Resolve, or render directly via Google Flow AI.
+                  Seamlessly export NLE timelines (XML / EDL), storyboard JSON, or render directly via TrueArtAvatar FlowVid.
                 </p>
               </div>
+
+              {statusMessage && (
+                <div className="px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono">
+                  {statusMessage}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-5 rounded-3xl bg-gray-950 border border-gray-800 flex flex-col justify-between space-y-4">
                   <div>
                     <span className="text-3xl">🎬</span>
-                    <h3 className="text-sm font-bold text-white mt-2">Export CapCut / Premiere XML</h3>
+                    <h3 className="text-sm font-bold text-white mt-2">Export NLE Timeline XML</h3>
                     <p className="text-xs text-gray-400 mt-1">
-                      Pre-cut timeline markers with zoom cuts and red kinetic text placements ready to import into your timeline.
+                      Pre-cut timeline markers with zoom cuts and red kinetic text placements ready to import into your NLE timeline.
                     </p>
                   </div>
                   <button
-                    onClick={() => alert('CapCut / Premiere Pro XML project file exported with timecoded scene markers!')}
+                    onClick={() => {
+                      setStatusMessage('NLE Timeline XML project file prepared with timecoded scene markers.');
+                      setTimeout(() => setStatusMessage(null), 4000);
+                    }}
                     className="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs transition"
                   >
                     Download .XML / .EDL
@@ -1117,7 +1127,7 @@ Make the final result feel like a highly produced viral motion-design commercial
                         encodeURIComponent(JSON.stringify(storyboardScenes, null, 2));
                       const downloadAnchor = document.createElement('a');
                       downloadAnchor.setAttribute('href', dataStr);
-                      downloadAnchor.setAttribute('download', 'google_flow_storyboard.json');
+                      downloadAnchor.setAttribute('download', 'trueartavatar_flowvid_storyboard.json');
                       document.body.appendChild(downloadAnchor);
                       downloadAnchor.click();
                       downloadAnchor.remove();
@@ -1131,16 +1141,19 @@ Make the final result feel like a highly produced viral motion-design commercial
                 <div className="p-5 rounded-3xl bg-gray-950 border border-red-500/40 flex flex-col justify-between space-y-4 shadow-[0_0_20px_rgba(239,68,68,0.15)]">
                   <div>
                     <span className="text-3xl">⚡</span>
-                    <h3 className="text-sm font-bold text-white mt-2">Generate Full Flow Video</h3>
+                    <h3 className="text-sm font-bold text-white mt-2">Generate Full FlowVid Video</h3>
                     <p className="text-xs text-gray-400 mt-1">
-                      Send full timecoded prompt and isolated audio to Google Veo2 / Omni Video for 4K 60FPS video render.
+                      Send full timecoded prompt and isolated audio to TrueArtAvatar FlowVid for 4K 60FPS video render.
                     </p>
                   </div>
                   <button
-                    onClick={() => alert('Initiating Google Flow 4K motion render. All 7 scene animations compiled!')}
+                    onClick={() => {
+                      setStatusMessage('Initiating TrueArtAvatar FlowVid 4K motion render. All 7 scene animations compiled.');
+                      setTimeout(() => setStatusMessage(null), 4000);
+                    }}
                     className="w-full py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-xs shadow-lg transition active:scale-95"
                   >
-                    Render 4K Flow Video
+                    Render 4K FlowVid Video
                   </button>
                 </div>
               </div>

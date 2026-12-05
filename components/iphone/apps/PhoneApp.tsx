@@ -38,10 +38,10 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
   const [searchContact, setSearchContact] = useState('');
 
   const recentsLog = [
-    { name: 'Craig Federighi', time: '9:24 AM', type: 'incoming', missed: false },
-    { name: 'Tim Cook', time: 'Yesterday', type: 'outgoing', missed: false },
+    { name: 'Rohan Kapoor', time: '9:24 AM', type: 'incoming', missed: false },
+    { name: 'Aarav Mehta', time: 'Yesterday', type: 'outgoing', missed: false },
     { name: '+1 (408) 555-0199', time: 'Wednesday', type: 'missed', missed: true },
-    { name: 'John Ternus', time: 'Tuesday', type: 'incoming', missed: false }
+    { name: 'Devika Nair', time: 'Tuesday', type: 'incoming', missed: false }
   ];
 
   const handleDialPress = (num: string) => {
@@ -102,7 +102,7 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
 
           <button className="w-16 h-16 rounded-full bg-white/10 text-white hover:bg-white/20 flex flex-col items-center justify-center gap-1 mx-auto">
             <Video className="w-6 h-6" />
-            <span className="text-[9px]">FaceTime</span>
+            <span className="text-[9px]">VideoCall</span>
           </button>
 
           <button className="w-16 h-16 rounded-full bg-white/10 text-white hover:bg-white/20 flex flex-col items-center justify-center gap-1 mx-auto">
@@ -173,7 +173,7 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
           {/* Action Row: Call Button + Backspace */}
           <div className="flex items-center justify-center relative py-2">
             <button
-              onClick={() => onStartCall(dialNumber || 'Craig Federighi', dialNumber || '+1 (408) 555-0199')}
+              onClick={() => onStartCall(dialNumber || 'Rohan Kapoor', dialNumber || '+1 (408) 555-0199')}
               className="w-18 h-18 rounded-full bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white flex items-center justify-center shadow-lg transition"
             >
               <PhoneCall className="w-8 h-8 fill-white" />
@@ -294,7 +294,7 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
           </div>
           <h3 className="font-bold text-sm text-white">No New Voicemails</h3>
           <p className="text-xs text-slate-400 max-w-xs">
-            Visual Voicemail is active with on-device Apple Intelligence live transcription.
+            Visual Voicemail is active with on-device TrueArtAvatar Intelligence live transcription.
           </p>
         </div>
       )}

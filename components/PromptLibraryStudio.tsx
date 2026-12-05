@@ -40,8 +40,8 @@ const PromptLibraryStudio: React.FC = () => {
 
   return (
     <div className="p-6 bg-gray-950 min-h-screen text-white">
-      <h1 className="text-2xl font-bold mb-4">AI Prompt Library</h1>
-      <p className="mb-6 text-gray-400">Manage and store prompts for cinematic AI generation.</p>
+      <h1 className="text-2xl font-bold mb-4">TrueArtAvatar PromptLib Studio</h1>
+      <p className="mb-6 text-gray-400">Manage and store prompts for TrueArtAvatar cinematic AI generation.</p>
       
       <div className="mb-8 p-4 border border-gray-700 rounded-lg bg-gray-900">
         <h2 className="text-lg font-semibold mb-2">Add New Prompt</h2>

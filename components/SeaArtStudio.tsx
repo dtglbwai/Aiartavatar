@@ -8,7 +8,7 @@ const SeaArtStudio: React.FC = () => {
   const [model, setModel] = useState('Stable Diffusion XL');
 
   return (
-    <StudioBase mode={ChatMode.SEAART_STUDIO} title="SeaArt AI Studio">
+    <StudioBase mode={ChatMode.SEAART_STUDIO} title="TrueArtAvatar RenderArt Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 
@@ -19,9 +19,9 @@ const SeaArtStudio: React.FC = () => {
           />
           <div className="grid grid-cols-1 gap-4">
             <select value={model} onChange={e => setModel(e.target.value)} className="bg-gray-700 p-2 rounded text-white">
-              <option>Stable Diffusion XL</option>
-              <option>SeaArt v2</option>
-              <option>Anime Style v4</option>
+              <option>TrueArtAvatar Diffusion XL</option>
+              <option>TrueArtAvatar RenderArt v2</option>
+              <option>TrueArtAvatar Anime v4</option>
             </select>
           </div>
           <button 

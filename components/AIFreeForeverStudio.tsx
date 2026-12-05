@@ -39,11 +39,11 @@ const ALL_AIFREE_TOOLS: AIToolMeta[] = [
     id: 'tool-img-gen',
     name: 'AI Image Generator',
     category: 'image',
-    description: 'Transform text prompts into high-resolution images with GPT Image 2.5 Flare, Flux 2 Pro & Nano Banana.',
+    description: 'Transform text prompts into high-resolution images with TrueArtAvatar ImgGen 2.5, Flux Studio & NanoArt.',
     badge: 'Popular ★',
     iconName: 'image',
     popular: true,
-    models: ['Flux 2 Pro', 'GPT Image 2.5', 'Nano Banana'],
+    models: ['TrueArtAvatar Flux Studio', 'TrueArtAvatar ImgGen 2.5', 'TrueArtAvatar NanoArt'],
     tags: ['text to image', 'flux', 'art', 'photorealistic', 'anime']
   },
   {
@@ -53,7 +53,7 @@ const ALL_AIFREE_TOOLS: AIToolMeta[] = [
     description: 'Upload sketches or photos and apply style transfer with custom prompt denoising weights.',
     badge: 'Creative',
     iconName: 'image',
-    models: ['Seedream 5', 'Imagen 4'],
+    models: ['TrueArtAvatar Dream 5', 'TrueArtAvatar Render 4'],
     tags: ['img2img', 'sketch', 'style transfer']
   },
   {
@@ -63,53 +63,53 @@ const ALL_AIFREE_TOOLS: AIToolMeta[] = [
     description: 'Automatically expand simple concepts into 8K cinematic prompt descriptors with lighting parameters.',
     badge: 'Utility',
     iconName: 'sparkles',
-    models: ['Gemini 2.5'],
+    models: ['TrueArtAvatar Engine 2.5'],
     tags: ['prompt engineering', 'cinema', 'lighting']
   },
 
   // --- Multi-Model Chat ---
   {
     id: 'tool-chat-gpt5',
-    name: 'GPT-5.2 Omni Chat',
+    name: 'TrueArtAvatar OmniCore Chat',
     category: 'chat',
     description: 'Flagship multi-modal reasoning and creative conversation with zero sign-up or credit limits.',
     badge: 'Flagship',
     iconName: 'bot',
     popular: true,
-    models: ['OpenAI GPT-5.2'],
-    tags: ['gpt', 'chat', 'reasoning', 'assistant']
+    models: ['TrueArtAvatar OmniCore'],
+    tags: ['omni', 'chat', 'reasoning', 'assistant']
   },
   {
     id: 'tool-chat-claude',
-    name: 'Claude 3.7 Sonnet Coding Chat',
+    name: 'TrueArtAvatar CodePro Sonnet Chat',
     category: 'chat',
     description: 'Precision nuance, algorithmic code debugging, and long-form technical analysis.',
     badge: 'Coding #1',
     iconName: 'bot',
     popular: true,
-    models: ['Anthropic Claude 3.7'],
+    models: ['TrueArtAvatar CodePro'],
     tags: ['coding', 'typescript', 'architecture']
   },
   {
     id: 'tool-chat-deepseek',
-    name: 'DeepSeek R1 Math & Logic',
+    name: 'TrueArtAvatar LogicR1 Math & Logic',
     category: 'chat',
     description: 'Chain-of-thought open reasoning model specializing in complex math and algorithmic proofs.',
     badge: 'Open Weights',
     iconName: 'bot',
     popular: true,
-    models: ['DeepSeek R1'],
+    models: ['TrueArtAvatar LogicR1'],
     tags: ['math', 'logic', 'chain of thought']
   },
   {
     id: 'tool-chat-grok',
-    name: 'Grok 3 Unfiltered Chat',
+    name: 'TrueArtAvatar CandidCore Chat',
     category: 'chat',
     description: 'Witty, bold perspectives with zero sanitized corporate fluff for candid insights.',
-    badge: 'xAI',
+    badge: 'Real-Time',
     iconName: 'bot',
-    models: ['Grok 3'],
-    tags: ['grok', 'humor', 'realtime']
+    models: ['TrueArtAvatar CandidCore'],
+    tags: ['candid', 'humor', 'realtime']
   },
 
   // --- Writing & Humanizer ---
@@ -173,22 +173,22 @@ const ALL_AIFREE_TOOLS: AIToolMeta[] = [
   // --- Social & Video ---
   {
     id: 'tool-yt-script',
-    name: 'Viral YouTube Script & Hook Generator',
+    name: 'Viral Video Script & Hook Generator',
     category: 'social',
     description: 'Full 8-10 minute retention scripts with 3-second opening hooks, visual cues, and thumbnail ideas.',
     badge: 'Viral',
     iconName: 'share',
     popular: true,
-    tags: ['youtube', 'scripts', 'retention']
+    tags: ['video', 'scripts', 'retention']
   },
   {
     id: 'tool-reels-maker',
-    name: 'TikTok & Reels 30s Script Generator',
+    name: 'Short-Form & Reels 30s Script Generator',
     category: 'social',
     description: 'Punchy 15s/30s/60s short-form scripts with on-screen text overlays and trending hashtag clusters.',
-    badge: 'TikTok / IG',
+    badge: 'Vertical Reels',
     iconName: 'share',
-    tags: ['reels', 'tiktok', 'shorts', 'hashtags']
+    tags: ['reels', 'vertical', 'shorts', 'hashtags']
   },
   {
     id: 'tool-content-calendar',
@@ -203,22 +203,22 @@ const ALL_AIFREE_TOOLS: AIToolMeta[] = [
   // --- E-Commerce ---
   {
     id: 'tool-shopify-desc',
-    name: 'Shopify & Amazon Product Copywriter',
+    name: 'E-Commerce Product Copywriter',
     category: 'ecommerce',
     description: 'Benefit-driven bullet points, sensory marketing prose, and technical specification formatting.',
     badge: 'E-Com',
     iconName: 'shopping',
-    tags: ['shopify', 'amazon', 'ecommerce']
+    tags: ['storefront', 'marketplace', 'ecommerce']
   },
   {
     id: 'tool-etsy-seo',
-    name: 'Etsy SEO Title & 13 Tags Generator',
+    name: 'Store SEO Title & 13 Tags Generator',
     category: 'ecommerce',
-    description: 'Generate algorithm-compliant 140-character titles and 13 high-search tags for Etsy shops.',
-    badge: 'Etsy 13 Tags',
+    description: 'Generate algorithm-compliant 140-character titles and 13 high-search tags for artisan shops.',
+    badge: '13 SEO Tags',
     iconName: 'shopping',
     popular: true,
-    tags: ['etsy', 'handmade', 'tags', 'seo']
+    tags: ['artisan', 'handmade', 'tags', 'seo']
   },
   {
     id: 'tool-policies',
@@ -243,12 +243,12 @@ const ALL_AIFREE_TOOLS: AIToolMeta[] = [
   },
   {
     id: 'tool-whisper-stt',
-    name: 'Whisper Speech-to-Text Dictation',
+    name: 'TrueArtAvatar Speech-to-Text Dictation',
     category: 'audio',
     description: 'Real-time microphone voice dictation and speech recognition with automatic punctuation.',
     badge: 'Speech-to-Text',
     iconName: 'volume',
-    tags: ['whisper', 'dictation', 'transcribe']
+    tags: ['stt', 'dictation', 'transcribe']
   },
 
   // --- Photo & Sticker Lab ---
@@ -329,7 +329,7 @@ export const AIFreeForeverStudio: React.FC<AIFreeForeverStudioProps> = ({ onBack
           </button>
           <span className="text-gray-600">/</span>
           <span className="text-emerald-400 font-semibold flex items-center gap-1">
-            <LockOpen className="w-3.5 h-3.5" /> AIFreeForever.com
+            <LockOpen className="w-3.5 h-3.5" /> TrueArtAvatar FreeHub
           </span>
           {activeToolObj && (
             <>
@@ -346,15 +346,9 @@ export const AIFreeForeverStudio: React.FC<AIFreeForeverStudioProps> = ({ onBack
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>No Account • No Watermarks • Free Forever</span>
           </span>
-          <a
-            href="https://aifreeforever.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-xs text-gray-400 hover:text-white px-2.5 py-1 bg-gray-900 rounded-lg border border-gray-800 hover:border-gray-700 transition-colors"
-          >
-            <span>aifreeforever.com</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
+          <span className="flex items-center gap-1 text-xs text-emerald-300 px-2.5 py-1 bg-gray-900 rounded-lg border border-gray-800">
+            <span>trueartavatar.studio</span>
+          </span>
         </div>
       </div>
 
@@ -521,7 +515,7 @@ export const AIFreeForeverStudio: React.FC<AIFreeForeverStudioProps> = ({ onBack
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-emerald-400" />
             <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              AIFreeForever Core Philosophy & Technical Workflow Architecture
+              TrueArtAvatar FreeHub Core Philosophy & Technical Workflow Architecture
             </h3>
           </div>
 
@@ -531,7 +525,7 @@ export const AIFreeForeverStudio: React.FC<AIFreeForeverStudioProps> = ({ onBack
                 <LockOpen className="w-4 h-4 text-emerald-400" /> 100% Free Forever Guarantee
               </h4>
               <p className="text-gray-400">
-                AIFreeForever eliminates artificial friction. There are no credit cards, registration forms, email verification delays, or daily generation throttles.
+                TrueArtAvatar FreeHub eliminates artificial friction. There are no credit cards, registration forms, email verification delays, or daily generation throttles.
               </p>
             </div>
 
@@ -540,7 +534,7 @@ export const AIFreeForeverStudio: React.FC<AIFreeForeverStudioProps> = ({ onBack
                 <Zap className="w-4 h-4 text-teal-400" /> Multi-Model Synthesis
               </h4>
               <p className="text-gray-400">
-                Instead of vendor lock-in, workflows dynamically route tasks to optimal engines: GPT-5.2 for reasoning, Claude 3.7 for coding, DeepSeek R1 for logic, and Flux 2 for art.
+                Instead of vendor lock-in, workflows dynamically route tasks to optimal engines: TrueArtAvatar OmniCore for reasoning, CodePro for coding, LogicR1 for math, and Flux Studio for art.
               </p>
             </div>
 

@@ -36,7 +36,7 @@ const TypingClubStudio: React.FC<TypingClubStudioProps> = ({ onGenerate, isSendi
 
     return (
         <div className="p-6 bg-gray-800 rounded-lg text-white">
-            <h2 className="text-2xl font-bold mb-4">Typing Club Studio</h2>
+            <h2 className="text-2xl font-bold mb-4">TrueArtAvatar KeyFlow Studio</h2>
             <div className="mb-4 p-4 bg-gray-900 rounded text-xl">{textToType}</div>
             <textarea 
                 value={typedText}

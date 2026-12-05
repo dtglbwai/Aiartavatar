@@ -8,7 +8,6 @@ import {
   RotateCcw, 
   Trash2, 
   Globe, 
-  Paperclip, 
   Download, 
   Zap, 
   ShieldCheck, 
@@ -35,12 +34,12 @@ const CHAT_MODELS: Array<{
   provider: string;
   systemTag: string;
 }> = [
-  { id: 'gpt-5.2-omni', name: 'GPT-5.2 Omni', badge: 'Ultra Reasoning', provider: 'OpenAI', systemTag: 'Deep creative reasoning & multi-modal processing' },
-  { id: 'claude-3.7-sonnet', name: 'Claude 3.7 Sonnet', badge: 'Best Coding', provider: 'Anthropic', systemTag: 'Precision nuance, long-form logic & technical accuracy' },
-  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', badge: 'Fastest 1M Context', provider: 'Google', systemTag: 'Ultra-low latency, 1M context token ingestion & live search' },
-  { id: 'deepseek-r1', name: 'DeepSeek R1', badge: 'Math & Logic', provider: 'DeepSeek', systemTag: 'Chain-of-thought open math reasoning & system architecture' },
-  { id: 'kimi-k1.5', name: 'Kimi K1.5', badge: 'Long Documents', provider: 'Moonshot', systemTag: 'Massive PDF synthesis & structured summaries' },
-  { id: 'grok-3', name: 'Grok 3', badge: 'Real-time & Unfiltered', provider: 'xAI', systemTag: 'Witty, bold perspectives with zero sanitized fluff' },
+  { id: 'gpt-5.2-omni', name: 'TrueArtAvatar OmniCore', badge: 'Ultra Reasoning', provider: 'TrueArtAvatar Core', systemTag: 'Deep creative reasoning & multi-modal processing' },
+  { id: 'claude-3.7-sonnet', name: 'TrueArtAvatar CodePro', badge: 'Best Coding', provider: 'TrueArtAvatar Code', systemTag: 'Precision nuance, long-form logic & technical accuracy' },
+  { id: 'gemini-3.8-flash', name: 'TrueArtAvatar FlashCore', badge: 'Fastest 1M Context', provider: 'TrueArtAvatar Flash', systemTag: 'Ultra-low latency, 1M context token ingestion & live search' },
+  { id: 'deepseek-r1', name: 'TrueArtAvatar LogicR1', badge: 'Math & Logic', provider: 'TrueArtAvatar Logic', systemTag: 'Chain-of-thought open math reasoning & system architecture' },
+  { id: 'kimi-k1.5', name: 'TrueArtAvatar DocSynth', badge: 'Long Documents', provider: 'TrueArtAvatar Docs', systemTag: 'Massive PDF synthesis & structured summaries' },
+  { id: 'grok-3', name: 'TrueArtAvatar CandidCore', badge: 'Real-time & Unfiltered', provider: 'TrueArtAvatar Live', systemTag: 'Witty, bold perspectives with zero sanitized fluff' },
 ];
 
 const ROLES = [
@@ -62,8 +61,8 @@ export const AIFreeForeverChatbots: React.FC = () => {
     {
       id: 'm-1',
       sender: 'ai',
-      modelName: 'GPT-5.2 Omni',
-      text: "👋 Welcome to AIFreeForever Multi-Model AI Chat! You have 100% free, unlimited access to flagship models including GPT-5.2 Omni, Claude 3.7 Sonnet, Gemini 2.5, DeepSeek R1, Kimi K1.5, and Grok 3.\n\nNo sign-up or login required. How can I help you today? Ask me any coding question, research topic, document analysis, or creative writing challenge!",
+      modelName: 'TrueArtAvatar OmniCore',
+      text: "Welcome to TrueArtAvatar FreeHub Multi-Model AI Chat! You have 100% free, unlimited access to flagship engines including TrueArtAvatar OmniCore, CodePro, FlashCore, LogicR1, DocSynth, and CandidCore.\n\nNo sign-up or login required. How can I help you today? Ask me any coding question, research topic, document analysis, or creative writing challenge!",
       timestamp: '10:00 AM'
     }
   ]);
@@ -79,7 +78,7 @@ export const AIFreeForeverChatbots: React.FC = () => {
     if (!inputMessage.trim() || isTyping) return;
 
     const currentModelObj = CHAT_MODELS.find(m => m.id === selectedModel);
-    const modelLabel = currentModelObj ? currentModelObj.name : 'AI Free Forever';
+    const modelLabel = currentModelObj ? currentModelObj.name : 'TrueArtAvatar FreeHub';
 
     const userMsg: Message = {
       id: `user-${Date.now()}`,
@@ -142,10 +141,10 @@ export const AIFreeForeverChatbots: React.FC = () => {
 
   const generateModelFallback = (model: AIModelType, role: string, prompt: string): string => {
     if (model === 'deepseek-r1') {
-      return `### 🧠 DeepSeek R1 Thought Process:\n1. Analyzing logic and constraints for: "${prompt}"\n2. Evaluating edge cases, computational complexity, and mathematical bounds.\n3. Structuring optimal solution with step-by-step clarity.\n\n### Solution & Insights:\nHere is the verified breakdown for your query:\n- **Core Principle**: Clear decomposition of variables leads to minimal algorithmic overhead.\n- **Direct Answer**: Regarding "${prompt}", the key takeaway is that utilizing vectorized execution and functional purity avoids race conditions.\n- **Implementation Tip**: Always benchmark memory allocations against baseline Big-O limits.`;
+      return `### 🧠 TrueArtAvatar LogicR1 Thought Process:\n1. Analyzing logic and constraints for: "${prompt}"\n2. Evaluating edge cases, computational complexity, and mathematical bounds.\n3. Structuring optimal solution with step-by-step clarity.\n\n### Solution & Insights:\nHere is the verified breakdown for your query:\n- **Core Principle**: Clear decomposition of variables leads to minimal algorithmic overhead.\n- **Direct Answer**: Regarding "${prompt}", the key takeaway is that utilizing vectorized execution and functional purity avoids race conditions.\n- **Implementation Tip**: Always benchmark memory allocations against baseline Big-O limits.`;
     }
     if (model === 'claude-3.7-sonnet') {
-      return `### ⚡ Claude 3.7 Sonnet Analysis:\n\nThank you for this query. Let's look closely at: "${prompt}"\n\n` +
+      return `### ⚡ TrueArtAvatar CodePro Analysis:\n\nThank you for this query. Let's look closely at: "${prompt}"\n\n` +
         '```typescript\n' +
         '// Architectural pattern for optimal performance\n' +
         'interface SolutionConfig {\n' +
@@ -162,9 +161,10 @@ export const AIFreeForeverChatbots: React.FC = () => {
         'Key considerations:\n1. Modularity: Keep interfaces lean and decoupled.\n2. Type Safety: Eliminate runtime type coercion.\n3. Practical Outcome: Your solution is scalable, maintainable, and aligned with standard best practices.';
     }
     if (model === 'grok-3') {
-      return `🔥 **Grok 3 Real-Talk Take:**\n\nLet's cut straight through the buzzwords on "${prompt}".\n\nThe fundamental truth here is simple: most people overcomplicate this. Instead of juggling five bloated libraries, solve the core bottleneck directly. Focus on high leverage, iterate fast, and don't get trapped by consensus thinking.\n\nAnything else you want the unfiltered breakdown on?`;
+      return `🔥 **TrueArtAvatar CandidCore Take:**\n\nLet's cut straight through the buzzwords on "${prompt}".\n\nThe fundamental truth here is simple: most people overcomplicate this. Instead of juggling five bloated libraries, solve the core bottleneck directly. Focus on high leverage, iterate fast, and don't get trapped by consensus thinking.\n\nAnything else you want the unfiltered breakdown on?`;
     }
-    return `### 💡 ${model.toUpperCase()} Response:\n\nHere is a comprehensive breakdown for your request on: "${prompt}"\n\n1. **Executive Summary**: The problem can be tackled efficiently by dividing it into actionable phases with clear metrics.\n2. **Actionable Steps**:\n   - Phase 1: Define clear baseline targets and resource boundaries.\n   - Phase 2: Execute iterative tests to identify bottlenecks.\n   - Phase 3: Automate repetitive workflows to maximize high-value output.\n3. **Recommended Next Step**: Refine your scope or ask for code snippets, outlines, or step-by-step guidance!`;
+    const displayEngine = CHAT_MODELS.find(m => m.id === model)?.name || 'TrueArtAvatar Engine';
+    return `### 💡 ${displayEngine} Response:\n\nHere is a comprehensive breakdown for your request on: "${prompt}"\n\n1. **Executive Summary**: The problem can be tackled efficiently by dividing it into actionable phases with clear metrics.\n2. **Actionable Steps**:\n   - Phase 1: Define clear baseline targets and resource boundaries.\n   - Phase 2: Execute iterative tests to identify bottlenecks.\n   - Phase 3: Automate repetitive workflows to maximize high-value output.\n3. **Recommended Next Step**: Refine your scope or ask for code snippets, outlines, or step-by-step guidance!`;
   };
 
   const handleCopy = (id: string, text: string) => {
@@ -179,23 +179,21 @@ export const AIFreeForeverChatbots: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `aifreeforever-chat-${Date.now()}.md`;
+    a.download = `trueartavatar-freehub-chat-${Date.now()}.md`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
   const handleClearChat = () => {
-    if (confirm('Clear entire conversation history?')) {
-      setMessages([
-        {
-          id: `m-init-${Date.now()}`,
-          sender: 'ai',
-          modelName: CHAT_MODELS.find(m => m.id === selectedModel)?.name || 'AI Assistant',
-          text: 'Conversation cleared. How can I help you today with free unlimited AI?',
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    }
+    setMessages([
+      {
+        id: `m-init-${Date.now()}`,
+        sender: 'ai',
+        modelName: CHAT_MODELS.find(m => m.id === selectedModel)?.name || 'TrueArtAvatar Assistant',
+        text: 'Conversation cleared. How can I help you today with TrueArtAvatar FreeHub?',
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      }
+    ]);
   };
 
   return (
@@ -211,7 +209,7 @@ export const AIFreeForeverChatbots: React.FC = () => {
             </span>
           </div>
           <h2 className="text-xl font-bold text-white mt-1">
-            Unlimited Chat with GPT-5.2, Claude 3.7, DeepSeek R1 & Grok 3
+            Unlimited Chat with TrueArtAvatar OmniCore, CodePro, LogicR1 & CandidCore
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
             Switch between frontier reasoning, coding, and long-context engines on the fly. Free forever with zero daily caps.
@@ -430,7 +428,7 @@ export const AIFreeForeverChatbots: React.FC = () => {
                   }
                 }}
                 rows={2}
-                placeholder="Message AI Free Forever (Shift+Enter for new line)..."
+                placeholder="Message TrueArtAvatar FreeHub (Shift+Enter for new line)..."
                 className="w-full p-3 bg-gray-900 border border-gray-800 focus:border-emerald-500 rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all resize-none shadow-inner"
               />
             </div>

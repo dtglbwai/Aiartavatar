@@ -25,7 +25,7 @@ type TranscodeAction = 'convert' | 'trim' | 'speed' | 'audio_extract';
 const FORMAT_OPTIONS: { value: OutputFormat; label: string; codec: string; isAudio?: boolean }[] = [
   { value: 'mp4', label: 'MP4 (H.264 / AAC)', codec: 'libx264' },
   { value: 'webm', label: 'WebM (VP9 / Opus)', codec: 'libvpx-vp9' },
-  { value: 'mov', label: 'MOV (Apple ProRes 422)', codec: 'prores_ks' },
+  { value: 'mov', label: 'MOV (Cinema ProRes 422)', codec: 'prores_ks' },
   { value: 'gif', label: 'Animated GIF (Palettegen)', codec: 'paletteuse' },
   { value: 'wav', label: 'WAV Audio Extract (PCM 16-bit)', codec: 'pcm_s16le', isAudio: true },
   { value: 'mp3', label: 'MP3 Audio Extract (192k)', codec: 'libmp3lame', isAudio: true },

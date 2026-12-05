@@ -45,7 +45,7 @@ export const DevPikHeader: React.FC<DevPikHeaderProps> = ({
 
   return (
     <header className="w-full bg-[#0d1117] border-b border-[#30363d] sticky top-0 z-30 shadow-xl">
-      {/* Top Banner: DevPik Brand & Privacy Guarantee */}
+      {/* Top Banner: TrueArtAvatar DevKit Brand & Privacy Guarantee */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           {onBack && (

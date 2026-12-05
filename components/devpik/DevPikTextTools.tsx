@@ -43,7 +43,7 @@ export const DevPikTextTools: React.FC<DevPikTextToolsProps> = ({ onCopy, copied
 
   // --- 2. Word & Reading Counter ---
   const [counterText, setCounterText] = useState(
-    'DevPik delivers over 55 client-side developer utilities designed for speed, privacy, and frictionless developer ergonomics. All calculations and text processing occur directly in your browser.'
+    'TrueArtAvatar DevKit delivers over 55 client-side developer utilities designed for speed, privacy, and frictionless developer ergonomics. All calculations and text processing occur directly in your browser.'
   );
 
   const counterMetrics = useMemo(() => {
@@ -58,7 +58,7 @@ export const DevPikTextTools: React.FC<DevPikTextToolsProps> = ({ onCopy, copied
   }, [counterText]);
 
   // --- 3. Case Converter ---
-  const [caseInput, setCaseInput] = useState('welcome to devpik developer platform');
+  const [caseInput, setCaseInput] = useState('welcome to trueartavatar devkit platform');
 
   const cases = useMemo(() => {
     const words = caseInput.trim().split(/[\s_\-]+/).filter(Boolean);
@@ -88,7 +88,7 @@ export const DevPikTextTools: React.FC<DevPikTextToolsProps> = ({ onCopy, copied
       const users = Array.from({ length: loremCount }, (_, i) => ({
         id: `usr_${1000 + i}`,
         username: `dev_user_${i + 1}`,
-        email: `engineer${i + 1}@mergemain.org`,
+        email: `engineer${i + 1}@trueartavatar.studio`,
         role: i === 0 ? 'admin' : 'contributor',
         active: true,
         createdAt: new Date(Date.now() - i * 86400000).toISOString(),
@@ -98,7 +98,7 @@ export const DevPikTextTools: React.FC<DevPikTextToolsProps> = ({ onCopy, copied
   };
 
   // --- 5. Duplicate Line Remover ---
-  const [listInput, setListInput] = useState("apple\norange\nbanana\napple\npear\norange\ngrape");
+  const [listInput, setListInput] = useState("mango\norange\nbanana\nmango\npear\norange\ngrape");
   const [dedupOutput, setDedupOutput] = useState('');
 
   const handleDedupAndSort = (sortOrder: 'asc' | 'desc' | 'none') => {
@@ -110,7 +110,7 @@ export const DevPikTextTools: React.FC<DevPikTextToolsProps> = ({ onCopy, copied
   };
 
   // --- 6. Slugifier ---
-  const [slugInput, setSlugInput] = useState('How Next.js 16 & Tailwind v4 Power DevPik Developer Tools!');
+  const [slugInput, setSlugInput] = useState('How TrueArtAvatar DevKit & Tailwind v4 Power Modern Developer Tools!');
   const generatedSlug = useMemo(() => {
     return slugInput
       .toLowerCase()

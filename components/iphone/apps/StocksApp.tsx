@@ -105,12 +105,12 @@ export const StocksApp: React.FC = () => {
         </div>
       </div>
 
-      {/* Apple News Financial Feed */}
+      {/* TrueArtAvatar Financial Feed */}
       <div className="p-3 bg-gradient-to-r from-red-950/40 to-slate-900 rounded-2xl border border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Newspaper className="w-4 h-4 text-rose-400 shrink-0" />
           <span className="text-[11px] font-semibold text-slate-200 truncate">
-            Apple reports record A18 Pro silicon yield rates
+            TrueArtAvatar reports record T18 Pro silicon yield rates
           </span>
         </div>
         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />

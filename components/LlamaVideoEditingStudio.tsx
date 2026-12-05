@@ -7,7 +7,7 @@ const LlamaVideoEditingStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.LLAMA_VIDEO_EDITING_STUDIO} title="Llama Video Editor">
+    <StudioBase mode={ChatMode.LLAMA_VIDEO_EDITING_STUDIO} title="TrueArtAvatar CutFlow Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

@@ -31,7 +31,7 @@ interface ModuleGuideEntry {
 
 const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
   [ChatMode.DASHBOARD]: {
-    title: 'TrueArtAvatar Studio Hub',
+    title: 'TrueArtAvatar StudioHub',
     category: 'Global Navigation',
     description:
       'Central command dashboard organizing all TrueArtAvatar creative Mega-Hubs and specialized studio pipelines across video, audio, visual design, marketing, 3D spatial labs, and developer automation.',
@@ -47,17 +47,17 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     ],
   },
   [ChatMode.VIDEO_PRO_SUITE]: {
-    title: 'Video Pro Suite',
+    title: 'TrueArtAvatar VidPro',
     category: 'Video & Motion',
     description:
       'End-to-end deterministic video and broadcast production suite featuring HyperMotion Frame & Codec Studio (seekable HTML5 clip timelines, static composition linter, frame-by-frame rasterization & server-side FFmpeg MP4/WebM/ProRes/GIF rendering), newsroom automation, dynamic speed ramping, and GPU screen recording.',
     subTools: [
-      'HyperMotion Codec Suite (HTML-to-Video & FFmpeg)',
-      'Broadcast Newsroom Ops',
-      'Cinematic Motion Studio',
-      'Multi-Engine Video Generator',
-      'Speed Ramp Pro',
-      'OpenScreen Recording Studio',
+      'TrueArtAvatar HyperCodec (HTML-to-Video & FFmpeg)',
+      'TrueArtAvatar MediaOps',
+      'TrueArtAvatar MotionFX',
+      'TrueArtAvatar VidGen',
+      'TrueArtAvatar SpeedFX',
+      'TrueArtAvatar ScreenCam',
     ],
     workflow: [
       'Author or AI-generate seekable class="clip" HTML5 motion markup synced to --t and --progress variables',
@@ -65,21 +65,21 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
       'Capture deterministic PNG frame sequences and compile to MP4, WebM, ProRes MOV, or palette GIF via native FFmpeg',
     ],
     tips: [
-      'Switch to the FFmpeg Transcoder tab inside HyperMotion to inspect input streams via ffprobe and run trim, speed ramp, or WAV audio extraction.',
+      'Switch to the FFmpeg Transcoder tab inside TrueArtAvatar HyperCodec to inspect input streams via ffprobe and run trim, speed ramp, or WAV audio extraction.',
     ],
   },
   [ChatMode.AUDIO_VOICE_LAB]: {
-    title: 'Audio & Voice Lab',
+    title: 'TrueArtAvatar VocLab',
     category: 'Sound & Music',
     description:
-      'Full-featured audio & music production suite: AI Music Composer with live Web Audio synthesis, VocalLab Stem Splitter, Audio Mastering 10-band EQ & compressor, Voice Polish & De-Echo DSP, Karaoke Maker, High-Fidelity Song Synthesis, and Neural Voice Cloner.',
+      'Full-featured audio & music production suite: AI Music Composer with live Web Audio synthesis, TrueArtAvatar VocSplit, TrueArtAvatar MasterDSP 10-band EQ & compressor, TrueArtAvatar PodClean De-Echo DSP, TrueArtAvatar KaraokeFX, High-Fidelity Song Synthesis, and TrueArtAvatar VoiceClone.',
     subTools: [
-      'AI Music Composer (3-Step DAW)',
-      'VocalLab Stem Splitter',
-      'Audio Mastering Studio',
-      'Voice Polish & De-Echo',
-      'High-Fidelity Song Synthesis',
-      'Karaoke Maker & Neural Voice Cloner',
+      'TrueArtAvatar Composer (3-Step DAW)',
+      'TrueArtAvatar VocSplit',
+      'TrueArtAvatar MasterDSP',
+      'TrueArtAvatar PodClean',
+      'TrueArtAvatar SongGen',
+      'TrueArtAvatar KaraokeFX & VoiceClone',
     ],
     workflow: [
       'Step 1 (Compose): Choose a quick preset or describe genre, mood, BPM, and instrumentation to generate playable chords, melody, bass, and drums',
@@ -87,20 +87,20 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
       'Step 3 (Master DSP): Apply EQ, compression, and reverb curves live and export PCM WAV or Type-1 MIDI files',
     ],
     tips: [
-      'Every Audio Lab tool runs real Web Audio API / OfflineAudioContext DSP in your browser so WAV exports play immediately.',
+      'Every TrueArtAvatar VocLab tool runs real Web Audio API / OfflineAudioContext DSP in your browser so WAV exports play immediately.',
     ],
   },
   [ChatMode.VISUAL_DESIGN_STUDIO]: {
-    title: 'Visual Design & Avatar Studio',
+    title: 'TrueArtAvatar DesignHub',
     category: 'Design & Art',
     description:
       'Complete visual creation suite covering multi-style avatar generation, editorial caricature illustration, node-based vector studio, auto-sketch refinement, 4K super-resolution upscaling, smart object mask removal, and UI wireframe prototyping.',
     subTools: [
-      'Visual DesignHub',
-      'TrueArt Avatar Gen',
-      'Caricature Master Studio',
-      'Vector Studio Canvas',
-      '4K Super Upscaler & Object Eraser',
+      'TrueArtAvatar DesignHub',
+      'TrueArtAvatar GenAI',
+      'TrueArtAvatar ToonLab',
+      'TrueArtAvatar VectorLab',
+      'TrueArtAvatar UpScale4K & MaskErase',
     ],
     workflow: [
       'Select your target design studio and enter a descriptive visual brief or upload an image',
@@ -108,35 +108,35 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
       'Generate artwork, refine masks/vectors, and download high-resolution images',
     ],
     tips: [
-      'Upload a reference photo in TrueArt Avatar Gen or Portrait Studio to preserve identity consistency across styles.',
+      'Upload a reference photo in TrueArtAvatar GenAI or TrueArtAvatar PhotoPro to preserve identity consistency across styles.',
     ],
   },
   [ChatMode.GROWTH_MARKETING_MATRIX]: {
-    title: 'Growth & Marketing Matrix',
+    title: 'TrueArtAvatar GrowthMX',
     category: 'Marketing & SEO',
     description:
       'Campaign orchestration and growth optimization suite with multi-channel ad planners, enterprise SEO keyword audits, creator UGC hooks, automated A/B creative generation, and high-CTR display banners.',
-    subTools: ['Omni Ads Hub', 'Enterprise SEO Suite', 'Creator UGC Growth Hub', 'Auto Campaign Engine', 'Ad Creative Studio'],
+    subTools: ['TrueArtAvatar AdsHub', 'TrueArtAvatar RankSEO', 'TrueArtAvatar CreatorUGC', 'TrueArtAvatar CampMX', 'TrueArtAvatar AdFX'],
     workflow: [
       'Define your product positioning, target audience, and conversion goal',
       'Run keyword gap analysis or generate ad copy + creative visual briefs',
       'Export campaign assets and split-test variations ready for launch',
     ],
     tips: [
-      'Start with an Enterprise SEO audit to identify high-intent keywords before launching paid display variations.',
+      'Start with a TrueArtAvatar RankSEO audit to identify high-intent keywords before launching paid display variations.',
     ],
   },
   [ChatMode.AUTOMATION_ENGINEERING_LAB]: {
-    title: 'Automation & Engineering Lab',
+    title: 'TrueArtAvatar AutoLab',
     category: 'Dev & Ops',
     description:
-      'Developer automation and media engineering suite featuring native ffprobe/FFmpeg File Conversion Matrix, CLI Terminal emulator, DevSuite regex/JSON/token tools, Multi-Agent Task Orchestrator, Git Repository Hub, and Fast Reasoning Lab.',
+      'Developer automation and media engineering suite featuring native ffprobe/FFmpeg TrueArtAvatar TranscodeMX, TrueArtAvatar TermCLI, TrueArtAvatar DevKit regex/JSON/token tools, Multi-Agent Task Orchestrator, TrueArtAvatar RepoHub, and Fast Reasoning Lab.',
     subTools: [
-      'File Conversion Matrix (ffprobe & FFmpeg)',
-      'CLI Terminal Emulator',
-      'DevSuite Utilities',
-      'Agent Orchestrator',
-      'OmniAI Task Directory',
+      'TrueArtAvatar TranscodeMX (ffprobe & FFmpeg)',
+      'TrueArtAvatar TermCLI',
+      'TrueArtAvatar DevKit',
+      'TrueArtAvatar AgentOps',
+      'TrueArtAvatar TaskDir',
     ],
     workflow: [
       'Drop video/audio into File Conversion Matrix to inspect real ffprobe stream metadata or open a dev utility',
@@ -148,16 +148,16 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     ],
   },
   [ChatMode.SOCIAL_CONTENT_FACTORY]: {
-    title: 'Social Content & Short-Form Factory',
+    title: 'TrueArtAvatar SocialFX',
     category: 'Content Creation',
     description:
       'High-velocity content factory for vertical shorts, channel management, long-to-short repurposing, faceless culinary series, algorithm CTR grading, script-to-screen storyboarding, and kinetic auto-captioning.',
     subTools: [
-      'Channel Commander',
-      'AutoShorts Factory',
-      'Autonomous Viral Factory',
-      'Smart 9:16 Re-framer',
-      'Kinetic Auto-Captioning',
+      'TrueArtAvatar ChannelOps',
+      'TrueArtAvatar AutoShorts',
+      'TrueArtAvatar ViralGen',
+      'TrueArtAvatar ReFrame',
+      'TrueArtAvatar KineticCap',
     ],
     workflow: [
       'Input a topic, script, or long-form video transcript',
@@ -165,11 +165,11 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
       'Assemble and export vertical 9:16 or widescreen episode assets',
     ],
     tips: [
-      'Pair Viral Copy & Scripting hooks with Kinetic Auto-Captioning to maximize 3-second hold rates.',
+      'Pair TrueArtAvatar ViralGen hooks with TrueArtAvatar KineticCap to maximize 3-second hold rates.',
     ],
   },
   [ChatMode.VIRTUAL_SPATIAL_REALITY]: {
-    title: 'Virtual & Spatial Reality Hub',
+    title: 'TrueArtAvatar SpatialXR',
     category: '3D & Spatial',
     description:
       'Interactive spatial computing, 3D scene composition, physical product mockups, and immersive viewport experimentation inside TrueArtAvatar.',
@@ -181,7 +181,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Use orbit controls to inspect specular lighting from multiple angles before capturing.'],
   },
   [ChatMode.AI_TOOLS_DIRECTORY]: {
-    title: 'OmniAI Task Directory',
+    title: 'TrueArtAvatar TaskDir',
     category: 'Discovery & Stack',
     description:
       'Curated task matcher and capability directory across 40+ creative and engineering workflows, helping you map tasks to the right TrueArtAvatar module and estimate stack costs.',
@@ -193,7 +193,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Use the budget calculator view to consolidate overlapping external subscriptions into one suite.'],
   },
   [ChatMode.FPV_SIMULATOR]: {
-    title: 'FPV Drone Simulator & Flight School',
+    title: 'TrueArtAvatar FPVSim',
     category: '3D Simulation',
     description:
       'Interactive 3D FPV physics simulator and flight training curriculum for practicing acro/angle maneuvers, throttle control, and aerial cinematography paths.',
@@ -205,7 +205,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Lower camera tilt angle while learning tight proximity gates before increasing speed.'],
   },
   [ChatMode.CINEMATOGRAPHY_MASTERY]: {
-    title: 'Cinematography Mastery Studio',
+    title: 'TrueArtAvatar CineCraft',
     category: 'Film Craft',
     description:
       'Interactive lighting diagram builder, virtual camera rig planner, focal length simulator, and technical shot-list breakdown workbench.',
@@ -217,7 +217,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Test high-contrast 4:1 key-to-fill ratios when designing dramatic noir or thriller scenes.'],
   },
   [ChatMode.CINEMA_STUDIO]: {
-    title: 'TrueArtAvatar Cinema Studio',
+    title: 'TrueArtAvatar CinePro',
     category: 'End-to-End Filmmaking',
     description:
       'Complete 13-stage movie production workbench covering Idea, Script, Casting, Team Build Up, Shooting Plotter & Call Sheet, Post-Production & LUTs, Dubbing, Voiceover Booth, Conclusion Final Master with deterministic FFmpeg Credits MP4 render, 30s Teaser, 120s Trailer, Promotion Campaign with Premiere Release Date, and Visual Shot Director.',
@@ -234,7 +234,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Set your Target Premiere Release Date in Stage 12 first so every marketing milestone aligns to your countdown.'],
   },
   [ChatMode.OPEN_SCREEN_STUDIO]: {
-    title: 'OpenScreen Recording Studio',
+    title: 'TrueArtAvatar ScreenCam',
     category: 'Screen Capture',
     description:
       'Browser-based screen & camera demo recorder with cursor zoom framing, canvas backdrop styling, annotation overlays, and downloadable video export.',
@@ -246,7 +246,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Use a clean 16:9 aspect canvas with subtle drop shadow for crisp software walkthroughs.'],
   },
   [ChatMode.AUTONOMOUS_VIRAL_FACTORY]: {
-    title: 'Autonomous Viral Factory',
+    title: 'TrueArtAvatar ViralGen',
     category: 'Automated Media',
     description:
       'Automated faceless content pipeline generating trending concepts, narration scripts, visual prompts, voiceover tracks, and caption timelines end-to-end.',
@@ -258,7 +258,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Keep intro hooks under 12 words so the opening caption hits immediately.'],
   },
   [ChatMode.AUTONOMOUS_COOKING_STUDIO]: {
-    title: 'Autonomous AI Cooking Studio',
+    title: 'TrueArtAvatar CulinaryFX',
     category: 'Culinary Media',
     description:
       'Specialized recipe ideation and culinary video production studio with ingredient breakdowns, multi-language narration, step-by-step shot cues, and publishing metadata.',
@@ -270,7 +270,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Use overhead 90-degree flat-lay lighting notes for clean step-by-step prep visuals.'],
   },
   [ChatMode.TRUEARTAVATAR_OVERCHORDS_STUDIO]: {
-    title: 'TrueArtAvatar Music Theory & Practice Studio',
+    title: 'TrueArtAvatar ChordLab',
     category: 'Music Theory',
     description:
       'Interactive fretboard, piano chord & scale explorer, harmonic progression builder, and live Web Audio practice studio with playable voicings and tablature.',
@@ -282,7 +282,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Toggle scale degrees overlay to visualize chord extensions like 7ths and 9ths cleanly.'],
   },
   [ChatMode.ARTMA_IO_STUDIO]: {
-    title: 'TrueArt AI Art & Masterpiece Gallery',
+    title: 'TrueArtAvatar ArtGen',
     category: 'Fine Art',
     description:
       'Fine-art generation canvas and curated gallery featuring painterly media presets, composition controls, lighting studies, and downloadable high-res artwork.',
@@ -294,7 +294,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Combine specific pigment and canvas texture terms for museum-grade painterly detail.'],
   },
   [ChatMode.PHYSICAL_KEY_NOTCH_SIMULATOR]: {
-    title: 'Physical Key Notches & Pin-Tumbler Simulator',
+    title: 'TrueArtAvatar KeyCAD',
     category: 'Mechanical Sim',
     description:
       'Educational mechanical locksmithing & bitting geometry visualizer that identifies keyway notch depths and simulates pin-tumbler shear line alignment.',
@@ -306,10 +306,10 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Intended for educational mechanical engineering and hardware keyway visualization.'],
   },
   [ChatMode.POCKET_TTS_STUDIO]: {
-    title: 'Voice TTS Studio',
+    title: 'TrueArtAvatar VoiceTTS',
     category: 'Speech Synthesis',
     description:
-      'Clean neural text-to-speech studio powered by server-side Gemini TTS models to synthesize natural voiceovers with downloadable PCM WAV audio.',
+      'Clean neural text-to-speech studio powered by server-side TrueArtAvatar Neural TTS models to synthesize natural voiceovers with downloadable PCM WAV audio.',
     workflow: [
       'Enter or paste your narration script',
       'Choose voice persona, pacing, and expressive delivery style',
@@ -318,7 +318,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Use punctuation (commas, em-dashes) to shape natural breathing pauses in longer reads.'],
   },
   [ChatMode.SOCIAL_MEDIA_AGENT_TEAM]: {
-    title: 'AI Social Media Agent Team',
+    title: 'TrueArtAvatar AgentOps',
     category: 'Multi-Agent',
     description:
       'Collaborative team of specialized AI agents—Strategist, Researcher, Copywriter, and Art Director—working in sequence to plan full multi-platform social campaigns.',
@@ -330,7 +330,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Include your brand tone-of-voice dos and don’ts for sharply tailored copywriter outputs.'],
   },
   [ChatMode.TRUEART_MOVIE_FLOW_STUDIO]: {
-    title: 'TrueArt Cinematic Flow Studio',
+    title: 'TrueArtAvatar CineFlow',
     category: 'Film Production',
     description:
       'Long-form narrative flow studio linking screenplay beats, visual keyframe concepts, camera transitions, and sound design cues into cohesive film sequences.',
@@ -342,7 +342,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Maintain consistent color palette keywords across all beat cards for filmic cohesion.'],
   },
   [ChatMode.TRUEART_VOCAL_PRACTICE_STUDIO]: {
-    title: 'TrueArt Vocal Practice Studio',
+    title: 'TrueArtAvatar VocalCoach',
     category: 'Vocal Training',
     description:
       'Interactive daily vocal warm-up and pitch training studio featuring guided scale patterns, swara/note reference tones, breath timing, and live microphone pitch feedback.',
@@ -354,7 +354,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Start with gentle lip trills or hums in your mid-range before pushing high chest notes.'],
   },
   [ChatMode.TRUEART_PORTRAIT_PHOTO_STUDIO]: {
-    title: 'TrueArt AI Portrait & Product Photo Studio',
+    title: 'TrueArtAvatar PhotoPro',
     category: 'Photography',
     description:
       'Virtual photography studio for generating studio-lit portraits, editorial headshots, and commercial product photography with lens, backdrop, and key-light controls.',
@@ -366,7 +366,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Use 85mm f/1.8 with softbox Rembrandt lighting for flattering editorial portraits.'],
   },
   [ChatMode.WARDROBE_STUDIO]: {
-    title: 'Virtual Wardrobe & Styling Studio',
+    title: 'TrueArtAvatar StyleLab',
     category: 'Fashion & Try-On',
     description:
       'Organize clothing garments, build curated outfits, and experiment with styling combinations synced with your TrueArtAvatar library.',
@@ -378,7 +378,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Tag garments with color and fabric details for sharper styling prompts.'],
   },
   [ChatMode.ENGRAVING_IMAGE_CREATOR]: {
-    title: 'Engraving & Relief Studio',
+    title: 'TrueArtAvatar EngraveCAM',
     category: 'Laser · CNC · Vector',
     description:
       'Complete fabrication-ready engraving file creator converting photos, line-art, or AI-generated relief subjects into DPI-calibrated PNGs, vector SVGs, AutoCAD R12 DXF geometry, GRBL/Marlin G-code (.nc), and watertight Binary 3D STL relief meshes.',
@@ -398,13 +398,13 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     ],
   },
   [ChatMode.AUTO_SHORTS_FACTORY]: {
-    title: 'TrueArtAvatar AutoShorts Factory',
+    title: 'TrueArtAvatar AutoShorts',
     category: 'Short-Form Automation',
     description:
-      'End-to-end automated topic-to-video pipeline converting topics or custom scripts into vertical 9:16, 16:9, or 1:1 shorts with keyword extraction, key-rotated Pexels/Pixabay stock search, neural TTS or uploaded narration audio, word-aligned SRT captions, -18dB BGM auto-ducking WAV mixing, multi-variant batch queuing, and FFmpeg MP4/WebM/GIF compilation.',
+      'End-to-end automated topic-to-video pipeline converting topics or custom scripts into vertical 9:16, 16:9, or 1:1 shorts with keyword extraction, key-rotated TrueArtAvatar StockVault / 4KStock search, neural TTS or uploaded narration audio, word-aligned SRT captions, -18dB BGM auto-ducking WAV mixing, multi-variant batch queuing, and FFmpeg MP4/WebM/GIF compilation.',
     subTools: [
       'AI Script & Visual Keyword Extractor',
-      'Pexels/Pixabay Key-Rotated Stock Sourcing & Local Pool',
+      'TrueArtAvatar StockVault / 4KStock Sourcing & Local Pool',
       'Neural Voiceover, Audio Transcription & -18dB BGM Auto-Ducking',
       'Kinetic Subtitle Burner, Editable SRT & FFmpeg MP4 Renderer',
       'Multi-Variant Batch Queue & REST API v1 Endpoint',
@@ -418,11 +418,53 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
       'Click Export SRT or Export WAV in the live viewport anytime to inspect captions or the -18dB auto-ducked audio mix directly.',
     ],
   },
+  [ChatMode.ULTRON_AI_STUDIO]: {
+    title: 'TrueArtAvatar UltronAI',
+    category: '8-Step Autonomous Operator',
+    description:
+      'Complete 8-step agentic assistant uniting Mission Brief, TrueArtAvatar VoiceTTS, server-side CoreBrain reasoning, editable AgentCore master prompt, 4 live autonomous operators (VidChannel 60-day monetization, CalendarOps .ics meetings, VoiceDesk call handler, search-grounded Stock briefs), MemVault persistent memory, "Hey Ultron!" voice trigger, and portable code kit export.',
+    subTools: [
+      'Command & "Hey Ultron!" Wake-Word Voice Deck',
+      'VidChannel 60-Day Partner Monetization Planner',
+      'CalendarOps Meeting Scheduler & .ics Exporter',
+      'VoiceDesk Incoming Call Receptionist & WAV Reply',
+      'MarketPulse Search-Grounded Stock Analyzer & MemVault',
+    ],
+    workflow: [
+      'Write your Step 1 Mission Brief, audition a Step 2 neural voice, and verify Step 6 MemVault rules',
+      'Run commands via text or the "Hey Ultron!" microphone trigger, or launch any of the 4 operator desks directly',
+      'Customize the Step 4 Master Prompt and download the complete Step 8 prompt, React UI, and Express backend kit',
+    ],
+    tips: [
+      'Keep Memory ON in the top bar so Ultron automatically applies your niche goals, meeting hours, and stock watchlist across every briefing.',
+    ],
+  },
+  [ChatMode.FREE_CHANNEL_AUTOMATION_STUDIO]: {
+    title: 'TrueArtAvatar TubeFlow',
+    category: '5-Step Channel Chain',
+    description:
+      'Complete 5-step free-tier video channel automation stack combining competitor transcript hook analysis, original retention scripting, neural TTS voiceovers, AI scenes & stock B-roll, watermark-free canvas auto-caption assembly, PNG thumbnail creation, 9:16 clip repurposing, batch scheduling, and monetization compliance checks.',
+    subTools: [
+      'Step 01 ScriptCore (Transcript Deconstructor & Niche Prompts)',
+      'Step 02 VoiceTTS (10,000-Char Meter & 24kHz WAV Export)',
+      'Step 03 WhiskArt & StockVault (AI Visuals + Stock B-Roll)',
+      'Step 04 CutLine (Zoom/Pan Transitions, Auto-Captions, .SRT & .WebM)',
+      'Step 05 ThumbCraft, ClipSplit 9:16 & Altered-Media Guard',
+    ],
+    workflow: [
+      'Select your niche and Shorts 9:16 or Long-Form 16:9 format, then deconstruct a competitor hook into an original script',
+      'Synthesize paced neural narration WAV and auto-fill scene visuals with zoom/pan motion curves',
+      'Preview burned-in auto-captions on canvas, export PNG thumbnails & .ics batch schedules, and confirm monetization checks',
+    ],
+    tips: [
+      'Always enable Altered or Synthetic Content disclosure when publishing realistic AI-generated voices or scenes.',
+    ],
+  },
   [ChatMode.CHAT]: {
-    title: 'AI Creative Assistant Chat',
+    title: 'TrueArtAvatar AI Chat',
     category: 'Conversational AI',
     description:
-      'Multimodal Gemini creative assistant supporting text brainstorming, image/video analysis, grounded web search, and real-time voice interaction.',
+      'Multimodal TrueArtAvatar creative assistant supporting text brainstorming, image/video analysis, grounded web search, and real-time voice interaction.',
     workflow: [
       'Type any creative, technical, or strategic prompt in the input bar',
       'Attach images or toggle search grounding / thinking mode as needed',
@@ -431,7 +473,7 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Enable search grounding when asking about live market trends or current events.'],
   },
   [ChatMode.CODE_ASSISTANT]: {
-    title: 'AI Code & Architecture Assistant',
+    title: 'TrueArtAvatar CodeAssist',
     category: 'Engineering',
     description:
       'Focused coding companion for debugging TypeScript, React, Node.js APIs, shaders, and automation scripts with structured technical explanations.',
@@ -443,16 +485,16 @@ const MODULE_EXPLANATIONS: Record<string, ModuleGuideEntry> = {
     tips: ['Include expected vs actual behavior and relevant types for fastest debugging.'],
   },
   [ChatMode.MODEL_EXPLORER]: {
-    title: 'Gemini Model Explorer',
+    title: 'TrueArtAvatar ModelLab',
     category: 'Capabilities',
     description:
-      'Interactive workbench for comparing reasoning speed, multimodal inputs, and structured generation capabilities across available Gemini models.',
+      'Interactive workbench for comparing reasoning speed, multimodal inputs, and structured generation capabilities across available TrueArtAvatar Core models.',
     workflow: [
       'Select a model tier suited for speed or deep reasoning',
       'Run benchmark prompts and inspect latency and response depth',
       'Choose the optimal configuration for your studio pipeline',
     ],
-    tips: ['Use lightweight flash models for real-time responsiveness and hydrogen/pro models for complex planning.'],
+    tips: ['Use lightweight flash models for real-time responsiveness and reasoning-pro models for complex planning.'],
   },
 };
 
@@ -841,7 +883,7 @@ export const StudioExplainerAgent: React.FC<StudioExplainerAgentProps> = ({ curr
             {/* Footer */}
             <div className="px-6 py-3 bg-[#070912] border-t border-white/10 flex items-center justify-between text-[11px] text-slate-500 shrink-0">
               <span>TrueArtAvatar Studio AI Agentic Guide</span>
-              <span className="font-mono">SGSR14061977820DLVR</span>
+              <span className="font-mono">TRUEART-PROD-2026</span>
             </div>
           </div>
         </div>

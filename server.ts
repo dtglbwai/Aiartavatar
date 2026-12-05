@@ -369,10 +369,10 @@ async function startServer() {
     }
   });
 
-  // Server-side generate speech endpoint
+  // Server-side generate speech endpoint (v1beta required for speechMetadata/speechConfig)
   app.post("/api/gemini/generate-speech", async (req, res) => {
     try {
-      const { text, voiceName } = req.body;
+      const { text, voiceName, style } = req.body || {};
       const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
       if (!apiKey) {
         return res.status(503).json({
@@ -380,25 +380,38 @@ async function startServer() {
           error: "GEMINI_API_KEY is not configured on the server."
         });
       }
+      if (!text || !String(text).trim()) {
+        return res.status(400).json({ audioBase64: "", error: "Speech text is required." });
+      }
       const { GoogleGenAI, Modality } = await import("@google/genai");
-      const ai = new GoogleGenAI({
+      const ttsAi = new GoogleGenAI({
         apiKey,
+        apiVersion: "v1beta",
         httpOptions: { headers: { "User-Agent": "aistudio-build" } }
       });
 
-      const response = await ai.models.generateContent({
+      const partInput: any = { text: String(text).trim() };
+      if (style && String(style).trim()) {
+        partInput.speechMetadata = { style: String(style).trim() };
+      }
+
+      const response = await ttsAi.models.generateContent({
         model: 'gemini-3.8-flash-lite-tts',
-        contents: [{ parts: [{ text }] }],
+        contents: [{ role: 'user', parts: [partInput] }],
         config: {
           responseModalities: [Modality.AUDIO],
-          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName || 'Zephyr' } } }
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: voiceName || 'Zephyr' }
+            }
+          }
         }
       });
       const part = response.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData);
       if (part?.inlineData?.data) {
         return res.json({
           audioBase64: part.inlineData.data,
-          mimeType: part.inlineData.mimeType || 'audio/pcm;rate=24000'
+          mimeType: part.inlineData.mimeType || 'audio/wav'
         });
       }
 
@@ -406,6 +419,109 @@ async function startServer() {
     } catch (err: any) {
       console.error("Generate speech error:", err);
       res.status(err?.status || 500).json({ audioBase64: "", error: err?.message || "Speech generation failed." });
+    }
+  });
+
+  // TrueArtAvatar UltronAI — Server-side Agentic Brain & Operator Execution Endpoint
+  app.post("/api/ultron/execute", async (req, res) => {
+    try {
+      const {
+        taskType = 'command',
+        prompt,
+        missionBrief,
+        systemPrompt,
+        memoryItems = [],
+        languageMode = 'bilingual',
+        useSearchGrounding = false,
+        useThinkingMode = false,
+      } = req.body || {};
+
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "GEMINI_API_KEY is not configured on the server.",
+          text: "",
+          sourceUrls: []
+        });
+      }
+      if (!prompt || !String(prompt).trim()) {
+        return res.status(400).json({
+          error: "Command or operator brief is required.",
+          text: "",
+          sourceUrls: []
+        });
+      }
+
+      const { GoogleGenAI, ThinkingLevel } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const memoryBlock = Array.isArray(memoryItems) && memoryItems.length > 0
+        ? `\n\n[ACTIVE PERSISTENT MEMORY VAULT]\n${memoryItems
+            .slice(0, 20)
+            .map((m: any) => `- (${m.category || 'fact'}) ${m.content || m}`)
+            .join('\n')}`
+        : '\n\n[PERSISTENT MEMORY VAULT: OFF / EMPTY]';
+
+      const langDirective =
+        languageMode === 'hinglish'
+          ? 'Respond in crisp, confident conversational Hinglish (Roman Hindi + clear English technical/business terms).'
+          : languageMode === 'english'
+          ? 'Respond in crisp, executive English.'
+          : 'Match the user language seamlessly (English or conversational Hinglish) with crisp executive clarity.';
+
+      const taskDirectives: Record<string, string> = {
+        command: 'Route the user command across VidChannel growth, Calendar/Meetings, Incoming Calls, or Stock Market Intelligence and deliver concrete next actions plus a concise spoken-ready summary.',
+        vidchannel_sprint: 'Build a week-by-week 60-day VidChannel monetization roadmap targeting partner milestones (1,000 subscribers, 4,000 watch hours or 10M shorts views), complete with viral hook formulas, upload cadence, and initial scripts.',
+        meeting_plan: 'Prepare a high-leverage meeting agenda, conflict notes, key questions, and concrete post-meeting action items.',
+        call_handler: 'Act as the executive AI call handler: provide the exact spoken greeting/response script, caller qualification summary, and follow-up action item.',
+        stock_analysis: 'Perform a live search-grounded equity/stock research brief covering current market context, bull thesis, bear risks, key technical/valuation checkpoints, and an objective risk disclaimer (educational research only, not financial advice).',
+      };
+
+      const fullSystemInstruction = [
+        'You are TrueArtAvatar UltronAI, an autonomous executive AI agent built on TrueArtAvatar AgentCore and CoreBrain.',
+        systemPrompt ? `Custom Master Directives:\n${String(systemPrompt).trim()}` : '',
+        missionBrief ? `Operator Mission Brief:\n${String(missionBrief).trim()}` : '',
+        `Mode Focus (${taskType}): ${taskDirectives[taskType] || taskDirectives.command}`,
+        langDirective,
+        'Always name proprietary components using TrueArtAvatar nomenclature (TrueArtAvatar VoiceTTS, CoreBrain, AgentCore, VidChannel, CalendarOps, MemVault). Never invent fabricated live stock prices if search grounding did not return them.',
+        memoryBlock,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      const config: any = {
+        systemInstruction: fullSystemInstruction,
+      };
+      if (useSearchGrounding || taskType === 'stock_analysis') {
+        config.tools = [{ googleSearch: {} }];
+      }
+      if (useThinkingMode) {
+        config.thinkingConfig = { thinkingLevel: ThinkingLevel.HIGH };
+      }
+
+      const result = await safeGenerateContent(
+        ai,
+        'gemini-4-hydrogen',
+        [{ role: 'user', parts: [{ text: String(prompt).trim() }] }],
+        config
+      );
+
+      res.json({
+        text: result.text,
+        sourceUrls: result.sourceUrls || [],
+        taskType,
+        executedAt: new Date().toISOString(),
+      });
+    } catch (err: any) {
+      console.error("Ultron execute error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Ultron CoreBrain execution failed."),
+        text: "",
+        sourceUrls: []
+      });
     }
   });
 

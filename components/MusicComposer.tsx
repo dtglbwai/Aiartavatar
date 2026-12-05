@@ -527,10 +527,10 @@ const MusicComposer: React.FC<MusicComposerProps> = ({ onGenerate, onVocalFeedba
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                AI Music Composer & Mastering Workstation
+                TrueArtAvatar MusicLab & Mastering Workstation
               </h1>
               <p className="text-xs text-slate-400">
-                Compose polyphonic arrangements with Gemini AI, audition live with Web Audio synthesis, record vocals, & export WAV/MIDI.
+                Compose polyphonic arrangements with TrueArtAvatar AI, audition live with Web Audio synthesis, record vocals, & export WAV/MIDI.
               </p>
             </div>
           </div>
@@ -572,7 +572,7 @@ const MusicComposer: React.FC<MusicComposerProps> = ({ onGenerate, onVocalFeedba
                   Composition Brief
                 </h2>
                 <span className="text-[10px] font-mono text-indigo-300 bg-indigo-500/15 px-2 py-0.5 rounded-md border border-indigo-500/30">
-                  Gemini 4 + Web Audio
+                  TrueArtAvatar Engine + Web Audio
                 </span>
               </div>
 

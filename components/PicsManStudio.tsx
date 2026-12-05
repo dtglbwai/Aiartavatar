@@ -7,7 +7,7 @@ const PicsManStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.PICSMAN_STUDIO} title="PicsMan AI Studio">
+    <StudioBase mode={ChatMode.PICSMAN_STUDIO} title="TrueArtAvatar RetouchFX Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input 

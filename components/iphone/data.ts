@@ -28,7 +28,7 @@ export const INITIAL_TRACKS: IPhoneTrack[] = [
     id: 't-2',
     title: 'Cruel Summer',
     artist: 'Taylor Swift',
-    album: 'Lover (Apple Lossless)',
+    album: 'Lover (TrueArt Lossless)',
     cover: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&auto=format&fit=crop&q=80',
     duration: '2:58',
     lyrics: [
@@ -59,40 +59,40 @@ export const INITIAL_TRACKS: IPhoneTrack[] = [
 export const INITIAL_CONTACTS: IPhoneContact[] = [
   {
     id: 'c-1',
-    name: 'Tim Cook',
-    role: 'CEO, Apple Inc.',
+    name: 'Aarav Mehta',
+    role: 'Chief Executive, TrueArtAvatar Labs',
     phone: '+1 (408) 996-1010',
-    email: 'tcook@apple.com',
+    email: 'aarav@trueartavatar.studio',
     avatarColor: 'from-blue-600 to-indigo-700',
     posterBg: 'from-slate-900 via-blue-950 to-black',
     favorite: true
   },
   {
     id: 'c-2',
-    name: 'Craig Federighi',
-    role: 'SVP Software Engineering',
+    name: 'Rohan Kapoor',
+    role: 'VP Software Architecture',
     phone: '+1 (408) 555-0199',
-    email: 'craig@apple.com',
+    email: 'rohan@trueartavatar.studio',
     avatarColor: 'from-amber-500 to-orange-600',
     posterBg: 'from-amber-950 via-slate-900 to-black',
     favorite: true
   },
   {
     id: 'c-3',
-    name: 'John Ternus',
-    role: 'SVP Hardware Engineering',
+    name: 'Devika Nair',
+    role: 'VP Hardware Systems',
     phone: '+1 (408) 555-0144',
-    email: 'jternus@apple.com',
+    email: 'devika@trueartavatar.studio',
     avatarColor: 'from-emerald-500 to-teal-700',
     posterBg: 'from-emerald-950 via-slate-900 to-black',
     favorite: true
   },
   {
     id: 'c-4',
-    name: 'Greg Joswiak',
-    role: 'SVP Worldwide Marketing',
+    name: 'Kabir Verma',
+    role: 'VP Global Creative Production',
     phone: '+1 (408) 555-0182',
-    email: 'joz@apple.com',
+    email: 'kabir@trueartavatar.studio',
     avatarColor: 'from-purple-600 to-pink-600',
     posterBg: 'from-purple-950 via-slate-900 to-black',
     favorite: false
@@ -101,8 +101,8 @@ export const INITIAL_CONTACTS: IPhoneContact[] = [
 
 export const INITIAL_STOCKS: IPhoneStock[] = [
   {
-    symbol: 'AAPL',
-    name: 'Apple Inc.',
+    symbol: 'TAAV',
+    name: 'TrueArtAvatar Labs Inc.',
     price: 232.45,
     change: 3.18,
     changePercent: 1.39,
@@ -113,8 +113,8 @@ export const INITIAL_STOCKS: IPhoneStock[] = [
     low52: 164.08
   },
   {
-    symbol: 'NVDA',
-    name: 'NVIDIA Corp',
+    symbol: 'TAIG',
+    name: 'TrueArt Compute Systems',
     price: 128.92,
     change: 4.82,
     changePercent: 3.88,
@@ -125,8 +125,8 @@ export const INITIAL_STOCKS: IPhoneStock[] = [
     low52: 39.23
   },
   {
-    symbol: 'MSFT',
-    name: 'Microsoft Corporation',
+    symbol: 'TACL',
+    name: 'TrueArt Cloud Core',
     price: 448.15,
     change: -1.25,
     changePercent: -0.28,
@@ -137,8 +137,8 @@ export const INITIAL_STOCKS: IPhoneStock[] = [
     low52: 309.45
   },
   {
-    symbol: 'GOOGL',
-    name: 'Alphabet Inc.',
+    symbol: 'TANE',
+    name: 'TrueArt Neural Search',
     price: 182.60,
     change: 2.14,
     changePercent: 1.19,
@@ -149,8 +149,8 @@ export const INITIAL_STOCKS: IPhoneStock[] = [
     low52: 120.21
   },
   {
-    symbol: 'TSLA',
-    name: 'Tesla, Inc.',
+    symbol: 'TAAV-E',
+    name: 'TrueArt Robotics & Motion',
     price: 218.80,
     change: -4.35,
     changePercent: -1.95,
@@ -190,7 +190,7 @@ export const INITIAL_NOTES: IPhoneNote[] = [
 export const INITIAL_REMINDERS: IPhoneReminder[] = [
   {
     id: 'r-1',
-    title: 'Review iOS 18 Titanium chassis thermal telemetry',
+    title: 'Review TrueArtOS 18 Titanium chassis thermal telemetry',
     completed: false,
     list: 'Today',
     priority: 'high',
@@ -198,7 +198,7 @@ export const INITIAL_REMINDERS: IPhoneReminder[] = [
   },
   {
     id: 'r-2',
-    title: 'Test Apple Intelligence Siri Writing Tools integration',
+    title: 'Test TrueArt Intelligence & Assist Writing Tools integration',
     completed: false,
     list: 'Today',
     priority: 'medium',
@@ -206,7 +206,7 @@ export const INITIAL_REMINDERS: IPhoneReminder[] = [
   },
   {
     id: 'r-3',
-    title: 'Finalize Keynote demo rehearsal with Craig Federighi',
+    title: 'Finalize Keynote demo rehearsal with Rohan Kapoor',
     completed: true,
     list: 'Scheduled',
     priority: 'high',
@@ -214,7 +214,7 @@ export const INITIAL_REMINDERS: IPhoneReminder[] = [
   },
   {
     id: 'r-4',
-    title: 'Sync Apple Health 3-Ring activity and sleep data',
+    title: 'Sync TrueArt Health 3-Ring activity and sleep data',
     completed: false,
     list: 'All',
     priority: 'low',
@@ -225,8 +225,8 @@ export const INITIAL_REMINDERS: IPhoneReminder[] = [
 export const INITIAL_NOTIFICATIONS: IPhoneNotification[] = [
   {
     id: 'notif-1',
-    title: 'Messages • Tim Cook',
-    message: 'The new A18 Pro benchmark results are outstanding. Great work team!',
+    title: 'Messages • Aarav Mehta',
+    message: 'The new T18 Pro Neural benchmark results are outstanding. Great work team!',
     time: '2m ago',
     app: 'messages',
     iconBg: 'bg-emerald-500'
@@ -241,8 +241,8 @@ export const INITIAL_NOTIFICATIONS: IPhoneNotification[] = [
   },
   {
     id: 'notif-3',
-    title: 'Stocks • AAPL',
-    message: 'Apple Inc. is up +1.39% to $232.45 in active afternoon trading.',
+    title: 'Stocks • TAAV',
+    message: 'TrueArtAvatar Labs Inc. is up +1.39% to $232.45 in active afternoon trading.',
     time: '1h ago',
     app: 'stocks',
     iconBg: 'bg-blue-600'
@@ -253,7 +253,7 @@ export const INITIAL_SHORTCUTS: IPhoneShortcut[] = [
   {
     id: 'sc-1',
     name: 'Morning Briefing',
-    description: 'Speaks today’s weather, calendar events, and plays Apple Music playlist.',
+    description: 'Speaks today’s weather, calendar events, and plays TrueArt Music playlist.',
     icon: 'Sun',
     color: 'from-amber-500 to-orange-600',
     actionCount: 5
@@ -287,7 +287,7 @@ export const INITIAL_SHORTCUTS: IPhoneShortcut[] = [
 export const WALLPAPERS = [
   { id: 'titanium_dune', name: 'Desert Titanium Dune', bgClass: 'bg-gradient-to-br from-amber-950 via-stone-900 to-black' },
   { id: 'natural_titanium', name: 'Natural Titanium Flow', bgClass: 'bg-gradient-to-br from-slate-900 via-stone-800 to-zinc-950' },
-  { id: 'nebula_aurora', name: 'iOS 18 Dark Nebula', bgClass: 'bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950' },
+  { id: 'nebula_aurora', name: 'TrueArtOS 18 Dark Nebula', bgClass: 'bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950' },
   { id: 'cyber_cyan', name: 'ProMotion Azure Pulse', bgClass: 'bg-gradient-to-br from-sky-950 via-blue-900 to-black' }
 ];
 
@@ -311,9 +311,9 @@ export const PHOTOS_GALLERY = [
   {
     id: 'p-3',
     url: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&auto=format&fit=crop&q=80',
-    title: 'Apple Park Infinite Loop',
+    title: 'TrueArtAvatar Studio Campus',
     date: 'Aug 24, 2026',
-    location: 'Cupertino, CA',
+    location: 'TrueArtAvatar Hub, CA',
     exif: '12MP • 120mm ƒ/2.8 5x • ISO 50 • 1/500s'
   },
   {

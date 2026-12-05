@@ -22,7 +22,7 @@ const YouTubeControls: React.FC<YouTubeControlsProps> = ({ onLoad, isLoading }) 
     if (videoId) {
       onLoad(videoId);
     } else {
-      setError('Invalid YouTube URL. Please use a valid video URL.');
+      setError('Invalid video URL. Please provide a valid TrueArtAvatar VidChannel / share video link.');
     }
   };
 
@@ -33,7 +33,7 @@ const YouTubeControls: React.FC<YouTubeControlsProps> = ({ onLoad, isLoading }) 
           type="text"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="Paste YouTube video URL here..."
+          placeholder="Paste video share URL here..."
           className="flex-grow bg-gray-700 text-gray-100 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
           disabled={isLoading}
         />

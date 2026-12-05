@@ -6,7 +6,7 @@ import { Layout } from 'lucide-react';
 const OpenUIStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
   return (
-    <StudioBase mode={ChatMode.OPENUI_STUDIO} title="OpenUI Prototyper">
+    <StudioBase mode={ChatMode.OPENUI_STUDIO} title="TrueArtAvatar CompUI Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea value={prompt} onChange={e => setPrompt(e.target.value)} className="w-full h-32 p-4 bg-gray-700 rounded-lg text-white" placeholder="Describe your UI component..." />

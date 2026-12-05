@@ -7,7 +7,7 @@ const HardwareRegistryStudio: React.FC = () => {
   const simulateScan = () => {
     setIsScanning(true);
     setTimeout(() => {
-        setDetectedHardware(['Arri Alexa 35', 'Nvidia RTX 5090 GPU', 'Blackmagic DeckLink 8K Pro']);
+        setDetectedHardware(['Cinema 35 RAW Camera Body', 'TrueArtAvatar Tensor Neural GPU', 'TrueArtAvatar DeckLink 8K Capture']);
         setIsScanning(false);
     }, 2000);
   };

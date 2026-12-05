@@ -31,12 +31,12 @@ interface GenerationItem {
 }
 
 const MODELS = [
-  { id: 'gpt-image-2.5', name: 'GPT Image 2.5 Flare', tag: 'Fastest & Photorealistic' },
-  { id: 'flux-2-pro', name: 'Flux 2 Pro', tag: 'Ultra High Detail & Lighting' },
-  { id: 'nano-banana', name: 'Nano Banana', tag: 'Lightweight & Expressive' },
-  { id: 'seedream-5', name: 'Seedream 5', tag: 'Cinematic Dreamscapes' },
-  { id: 'ideogram-v3', name: 'Ideogram V3 Turbo', tag: 'Best Text & Typography' },
-  { id: 'imagen-4', name: 'Imagen 4', tag: 'DeepMind Precision Art' },
+  { id: 'gpt-image-2.5', name: 'TrueArtAvatar ImgGen 2.5', tag: 'Fastest & Photorealistic' },
+  { id: 'flux-2-pro', name: 'TrueArtAvatar Flux Pro', tag: 'Ultra High Detail & Lighting' },
+  { id: 'nano-banana', name: 'TrueArtAvatar NanoArt', tag: 'Lightweight & Expressive' },
+  { id: 'seedream-5', name: 'TrueArtAvatar Dream 5', tag: 'Cinematic Dreamscapes' },
+  { id: 'ideogram-v3', name: 'TrueArtAvatar TypeArt V3', tag: 'Best Text & Typography' },
+  { id: 'imagen-4', name: 'TrueArtAvatar Render 4', tag: 'Neural Precision Art' },
 ];
 
 const ASPECT_RATIOS: Array<{
@@ -57,7 +57,7 @@ const STYLE_PRESETS = [
   { id: 'photorealistic', name: 'Photorealistic 8K', promptSuffix: ', 8k resolution, raw photo, realistic lighting, shot on 35mm lens, f/1.8, high detail' },
   { id: 'anime', name: 'Anime & Manga', promptSuffix: ', vibrant anime artwork, Makoto Shinkai aesthetic, clean linework, atmospheric lighting, 4k' },
   { id: 'cinematic', name: 'Cinematic Movie Still', promptSuffix: ', cinematic movie scene, anamorphic lens flare, moody color grading, volumetric smoke, 35mm film grain' },
-  { id: '3d-render', name: '3D Pixar / Disney', promptSuffix: ', 3d stylized character render, octane render, soft ambient occlusion, subsurface scattering, disney pixar style' },
+  { id: '3d-render', name: '3D Stylized Cinema', promptSuffix: ', 3d stylized character render, octane render, soft ambient occlusion, subsurface scattering, animated cinema style' },
   { id: 'cyberpunk', name: 'Cyberpunk Neon', promptSuffix: ', cyberpunk futuristic metropolis, neon lights, rainy reflections, chromatic aberration, holographic signs' },
   { id: 'oil-painting', name: 'Vintage Oil Painting', promptSuffix: ', classic oil painting on textured canvas, impressionist brushstrokes, rich impasto pigments, Rembrandt lighting' },
   { id: 'watercolor', name: 'Delicate Watercolor', promptSuffix: ', delicate watercolor wash, fluid ink bleeding on arches cold-press paper, pastel color palette' },
@@ -90,7 +90,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
     id: 'gen-init-1',
     prompt: SAMPLE_PROMPTS[0],
     imageUrl: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop',
-    model: 'GPT Image 2.5 Flare',
+    model: 'TrueArtAvatar ImgGen 2.5',
     aspectRatio: '1:1',
     style: 'Photorealistic 8K',
     seed: 482910,
@@ -102,7 +102,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
       id: 'gen-1',
       prompt: SAMPLE_PROMPTS[1],
       imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop',
-      model: 'Flux 2 Pro',
+      model: 'TrueArtAvatar Flux Pro',
       aspectRatio: '1:1',
       style: 'Photorealistic 8K',
       seed: 881249,
@@ -112,7 +112,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
       id: 'gen-2',
       prompt: SAMPLE_PROMPTS[2],
       imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop',
-      model: 'GPT Image 2.5 Flare',
+      model: 'TrueArtAvatar ImgGen 2.5',
       aspectRatio: '16:9',
       style: 'Cinematic Movie Still',
       seed: 391204,
@@ -122,7 +122,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
       id: 'gen-3',
       prompt: SAMPLE_PROMPTS[4],
       imageUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop',
-      model: 'Seedream 5',
+      model: 'TrueArtAvatar Dream 5',
       aspectRatio: '3:2',
       style: 'Cinematic Movie Still',
       seed: 948123,
@@ -168,7 +168,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
         id: `gen-${Date.now()}`,
         prompt,
         imageUrl: chosenUrl,
-        model: modelObj ? modelObj.name : 'GPT Image 2.5 Flare',
+        model: modelObj ? modelObj.name : 'TrueArtAvatar ImgGen 2.5',
         aspectRatio,
         style: styleObj ? styleObj.name : 'Photorealistic 8K',
         seed: seed || Math.floor(Math.random() * 1000000),
@@ -190,7 +190,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
   const handleDownload = () => {
     const link = document.createElement('a');
     link.href = currentImage.imageUrl;
-    link.download = `aifreeforever-${currentImage.id}.jpg`;
+    link.download = `trueartavatar-freehub-${currentImage.id}.jpg`;
     link.target = '_blank';
     link.click();
   };
@@ -202,7 +202,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
             <Sparkles className="w-4 h-4" />
-            <span>AI Image Generator • 100% Free Forever</span>
+            <span>TrueArtAvatar ImgGen • 100% Free Forever</span>
             <span className="bg-emerald-500/20 text-emerald-300 text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/40">
               Zero Watermarks
             </span>
@@ -211,7 +211,7 @@ export const AIFreeForeverImageGen: React.FC = () => {
             Unlimited Text-to-Image Generation
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
-            Powered by GPT Image 2.5 Flare, Flux 2 Pro, Nano Banana, Seedream 5 & Ideogram V3. No login, no credits, full commercial rights.
+            Powered by TrueArtAvatar ImgGen 2.5, Flux Pro, NanoArt, Dream 5 & TypeArt V3. No login, no credits, full commercial rights.
           </p>
         </div>
 

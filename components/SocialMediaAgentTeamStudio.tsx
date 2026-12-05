@@ -96,7 +96,7 @@ interface CrmLead {
   stage: 'Qualified Lead' | 'Demo Requested' | 'Support Escalated';
 }
 
-const ALL_PLATFORMS = ['X', 'LinkedIn', 'Instagram', 'TikTok'] as const;
+const ALL_PLATFORMS = ['Microblog Feed', 'Executive Network', 'Visual Carousel', 'Short Video'] as const;
 
 const INITIAL_AGENTS: AgentNodeInfo[] = [
   {
@@ -118,7 +118,7 @@ const INITIAL_AGENTS: AgentNodeInfo[] = [
   {
     id: 'copywriters',
     role: 'Platform Copywriter Agents',
-    responsibility: 'Tailors hooks, body copy, and CTAs natively for X, LinkedIn, Instagram, and TikTok.',
+    responsibility: 'Tailors hooks, body copy, and CTAs natively for Microblog Feed, Executive Network, Visual Carousel, and Short Video.',
     status: 'idle',
     outputSummary: 'Awaiting research brief.',
     ioContract: 'Trends + Platform Rules -> Native Multi-Channel Drafts',
@@ -152,7 +152,7 @@ const INITIAL_AGENTS: AgentNodeInfo[] = [
 const INITIAL_DRAFTS: PlatformDraft[] = [
   {
     id: 'draft-x',
-    platform: 'X',
+    platform: 'Microblog Feed',
     format: 'Concise Launch Thread',
     hook: 'Most social workflows break because one prompt tries to do research, copy, design, and CRM triage.',
     body: 'We split the lifecycle across 6 specialized agents under a single orchestrator—with mandatory Draft Mode before anything ships.\n\n1/ Research scans live topics\n2/ Copywriters adapt per channel\n3/ Engagement routes leads straight to CRM',
@@ -167,10 +167,10 @@ const INITIAL_DRAFTS: PlatformDraft[] = [
   },
   {
     id: 'draft-li',
-    platform: 'LinkedIn',
+    platform: 'Executive Network',
     format: 'Executive Breakdown',
     hook: 'How AI-native marketing teams separate orchestration from execution.',
-    body: 'Treating social media as a single copywriting prompt produces generic posts. High-performing teams deploy a coordinated agent graph:\n\n• Research & Trend Agent: surfaces competitor gaps and live search signals.\n• Channel Copywriters: adapt tone natively for LinkedIn depth vs. X brevity.\n• Human Approval Gate: keeps every scheduled asset in Draft Mode until signed off.\n• Engagement Agent: routes high-intent DMs directly to Sales CRM.',
+    body: 'Treating social media as a single copywriting prompt produces generic posts. High-performing teams deploy a coordinated agent graph:\n\n• Research & Trend Agent: surfaces competitor gaps and live search signals.\n• Channel Copywriters: adapt tone natively for executive depth vs. short-post brevity.\n• Human Approval Gate: keeps every scheduled asset in Draft Mode until signed off.\n• Engagement Agent: routes high-intent DMs directly to Sales CRM.',
     cta: 'How is your team balancing autonomy with human review?',
     hashtags: ['#MarketingEngineering', '#MultiAgentSystems', '#B2BGrowth'],
     recommendedSlot: 'Wed · 08:45 AM',
@@ -182,7 +182,7 @@ const INITIAL_DRAFTS: PlatformDraft[] = [
   },
   {
     id: 'draft-ig',
-    platform: 'Instagram',
+    platform: 'Visual Carousel',
     format: 'Visual Carousel (5 Slides)',
     hook: 'Stop writing the same caption for four different algorithms.',
     body: 'Slide 1: Why single-prompt social tools sound robotic\nSlide 2: Dedicated Trend & Keyword Agent\nSlide 3: Native Visual & Copy Adaptation\nSlide 4: Draft Mode Guardrails\nSlide 5: Auto-triaging DMs into leads',
@@ -197,7 +197,7 @@ const INITIAL_DRAFTS: PlatformDraft[] = [
   },
   {
     id: 'draft-tt',
-    platform: 'TikTok',
+    platform: 'Short Video',
     format: '45s Short Script',
     hook: '[0–3s Visual Hook]: Watch 6 AI agents build an entire launch week in 20 seconds.',
     body: '[03–15s]: Master orchestrator delegates live web research first, then passes keywords to channel-specific copywriters.\n[15–30s]: Nothing posts automatically without your click in Draft Mode.\n[30–45s]: Comment triage flags buyers and escalates edge cases.',
@@ -215,7 +215,7 @@ const INITIAL_DRAFTS: PlatformDraft[] = [
 const INITIAL_INBOX: EngagementItem[] = [
   {
     id: 'msg-1',
-    platform: 'LinkedIn',
+    platform: 'Executive Network',
     channelType: 'DM',
     authorHandle: 'maya.patel.ops',
     messageText: 'We have a 12-person marketing team and want to integrate Draft Mode approval + CRM lead routing across 4 regional brand accounts. Do you support custom webhook exports and team seats?',
@@ -224,7 +224,7 @@ const INITIAL_INBOX: EngagementItem[] = [
   },
   {
     id: 'msg-2',
-    platform: 'X',
+    platform: 'Microblog Feed',
     channelType: 'Comment',
     authorHandle: '@dev_marcus',
     messageText: 'Does the Research Agent use live web search grounding or only static training weights?',
@@ -233,7 +233,7 @@ const INITIAL_INBOX: EngagementItem[] = [
   },
   {
     id: 'msg-3',
-    platform: 'Instagram',
+    platform: 'Visual Carousel',
     channelType: 'DM',
     authorHandle: '@studio_nordic',
     messageText: 'Urgent: We saw an unauthorized reseller claiming to license your enterprise plan and threatening chargebacks. Please escalate to someone on your legal/billing team.',
@@ -242,7 +242,7 @@ const INITIAL_INBOX: EngagementItem[] = [
   },
   {
     id: 'msg-4',
-    platform: 'TikTok',
+    platform: 'Short Video',
     channelType: 'Comment',
     authorHandle: '@kyle_builds',
     messageText: 'Cleanest separation between copywriting and human approval guardrails I have seen this year.',
@@ -291,7 +291,7 @@ export const SocialMediaAgentTeamStudio: React.FC<SocialMediaAgentTeamStudioProp
     { agent: string; task: string; deliverable: string }[]
   >([
     { agent: 'Research & Trend Agent', task: 'Analyze live AI workflow & social automation topics', deliverable: '4 trend angles + 6 keywords' },
-    { agent: 'Copywriter Agents', task: 'Draft native posts for X, LinkedIn, Instagram, TikTok', deliverable: '4 platform-tailored drafts' },
+    { agent: 'Copywriter Agents', task: 'Draft native posts for Microblog, Executive, Visual, Short Video', deliverable: '4 platform-tailored drafts' },
     { agent: 'Visual / Media Agent', task: 'Compose aspect-matched visual assets & prompts', deliverable: '4 graphic layouts' },
     { agent: 'Scheduling Agent', task: 'Assign non-overlapping launch slots under Draft Mode', deliverable: 'Weekly publishing queue' },
   ]);
@@ -320,7 +320,7 @@ export const SocialMediaAgentTeamStudio: React.FC<SocialMediaAgentTeamStudioProp
   const [visualTheme, setVisualTheme] = useState<'slate' | 'cobalt' | 'emerald'>('slate');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [webhookEndpoint, setWebhookEndpoint] = useState<string>('https://hooks.your-workspace.example/social-pipeline');
-  const [sheetSyncTarget, setSheetSyncTarget] = useState<string>('Campaign_Drafts_Q4 (Google Sheets / Docs Sync)');
+  const [sheetSyncTarget, setSheetSyncTarget] = useState<string>('Campaign_Drafts_Q4 (Cloud Sheet / Docs Sync)');
   const [pipelineMessage, setPipelineMessage] = useState<string | null>(null);
 
   const visualCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -329,7 +329,7 @@ export const SocialMediaAgentTeamStudio: React.FC<SocialMediaAgentTeamStudioProp
   const [inbox, setInbox] = useState<EngagementItem[]>(INITIAL_INBOX);
   const [crmLeads, setCrmLeads] = useState<CrmLead[]>([]);
   const [newMsgAuthor, setNewMsgAuthor] = useState<string>('');
-  const [newMsgPlatform, setNewMsgPlatform] = useState<string>('LinkedIn');
+  const [newMsgPlatform, setNewMsgPlatform] = useState<string>('Executive Network');
   const [newMsgType, setNewMsgType] = useState<'Comment' | 'DM'>('DM');
   const [newMsgText, setNewMsgText] = useState<string>('');
   const [engagementError, setEngagementError] = useState<string | null>(null);
@@ -342,7 +342,7 @@ export const SocialMediaAgentTeamStudio: React.FC<SocialMediaAgentTeamStudioProp
     );
   };
 
-  // Run full multi-agent orchestration via server-side Gemini endpoint
+  // Run full multi-agent orchestration via server-side TrueArtAvatar endpoint
   const handleRunAgentTeam = async () => {
     if (!campaignGoal.trim() || isOrchestrating) return;
     setIsOrchestrating(true);
@@ -352,7 +352,7 @@ export const SocialMediaAgentTeamStudio: React.FC<SocialMediaAgentTeamStudioProp
     setAgents((prev) =>
       prev.map((a) =>
         a.id === 'orchestrator' || a.id === 'research'
-          ? { ...a, status: 'running', outputSummary: 'Processing via Gemini server orchestrator...' }
+          ? { ...a, status: 'running', outputSummary: 'Processing via TrueArtAvatar server orchestrator...' }
           : { ...a, status: 'idle', outputSummary: 'Queued in multi-agent graph...' }
       )
     );
@@ -716,7 +716,7 @@ export interface SocialCampaignState {
   goal: string;
   brandVoice: string;
   trends: string[];
-  drafts: Record<"X" | "LinkedIn" | "Instagram" | "TikTok", PostDraft>;
+  drafts: Record<"Microblog Feed" | "Executive Network" | "Visual Carousel" | "Short Video", PostDraft>;
   humanApproved: boolean;
   crmLeads: LeadRecord[];
 }

@@ -86,7 +86,7 @@ const SynthesiaStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.SYNTHESIA_STUDIO} title="Synthesia Studio – Enterprise Multi-Slide Video Presenter">
+    <StudioBase mode={ChatMode.SYNTHESIA_STUDIO} title="TrueArtAvatar SlideCast – Enterprise Multi-Slide Video Presenter">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header */}
@@ -97,7 +97,7 @@ const SynthesiaStudio: React.FC = () => {
                 <span>120+ Languages</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Presentation className="text-indigo-400 w-6 h-6" /> Synthesia AI Presentation Studio
+                <Presentation className="text-indigo-400 w-6 h-6" /> TrueArtAvatar SlideCast Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Build professional multi-scene training modules, pitch decks, and explainer videos with synchronized slide layouts and gestural avatars.

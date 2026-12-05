@@ -47,7 +47,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({
         <Lock className="w-4 h-4 text-white/80" />
       </div>
 
-      {/* Hero Time & Date with iOS 18 Bold Typography & Widgets */}
+      {/* Hero Time & Date with TrueArtOS 18 Bold Typography & Widgets */}
       <div className="text-center space-y-1 my-auto">
         <div className="text-xs font-semibold uppercase tracking-wider text-slate-200">
           {dateString}

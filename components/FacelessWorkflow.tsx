@@ -16,7 +16,7 @@ const FacelessWorkflow: React.FC<FacelessWorkflowProps> = ({ onGenerate, isSendi
 
     return (
         <div className="p-6 bg-gray-800 rounded-lg text-white">
-            <h2 className="text-2xl font-bold mb-4">Faceless YouTube Workflow</h2>
+            <h2 className="text-2xl font-bold mb-4">Faceless VidChannel Workflow</h2>
             <div className="space-y-4">
                 <div>
                     <label className="block text-sm font-medium mb-1">Niche</label>

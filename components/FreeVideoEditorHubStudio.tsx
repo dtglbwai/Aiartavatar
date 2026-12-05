@@ -20,17 +20,17 @@ const FreeVideoEditorHubStudio: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 text-orange-400 font-bold uppercase tracking-widest text-xs mb-2">
               <span className="px-3 py-1 bg-orange-500/20 border border-orange-500/40 rounded-full flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-400" /> 3 FREE Websites Video Editor Toolkit
+                <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-400" /> TrueArtAvatar PostPack Toolkit
               </span>
               <span>Pro Level Video Production</span>
             </div>
 
             <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight">
-              3 FREE Websites Use Video Editor 🔥
+              TrueArtAvatar PostPack Video Suite
             </h1>
 
             <p className="text-gray-300 text-sm md:text-base mt-2 max-w-3xl leading-relaxed">
-              अगर आपको Editing का <strong>E</strong> भी नहीं आता, तो ये 3 FREE Websites आपकी Editing को <strong>Pro Level</strong> बना सकती हैं! Free Premium Assets, 4K Stock Footage, BGM, SFX, और Trending Animations — सब कुछ 1-Click में।
+              अगर आपको Editing का <strong>E</strong> भी नहीं आता, तो ये 3 TrueArtAvatar Modules आपकी Editing को <strong>Pro Level</strong> बना सकते हैं! Premium Assets, 4K Stock Footage, BGM, SFX, और Trending Animations — सब कुछ 1-Click में।
             </p>
           </div>
 
@@ -62,7 +62,7 @@ const FreeVideoEditorHubStudio: React.FC = () => {
                 : 'bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800'
             }`}
           >
-            <Film size={16} /> 🥇 Cosmos (Cinematic Assets)
+            <Film size={16} /> TrueArtAvatar Cosmos3D (Cinematic Assets)
           </button>
 
           <button
@@ -73,7 +73,7 @@ const FreeVideoEditorHubStudio: React.FC = () => {
                 : 'bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800'
             }`}
           >
-            <Video size={16} /> 🥈 Pixabay (Stock, BGM & SFX)
+            <Video size={16} /> TrueArtAvatar 4KStock (Stock, BGM & SFX)
           </button>
 
           <button
@@ -84,7 +84,7 @@ const FreeVideoEditorHubStudio: React.FC = () => {
                 : 'bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800'
             }`}
           >
-            <Zap size={16} /> 🥉 AutoAE (Trending Animations)
+            <Zap size={16} /> TrueArtAvatar MotionAE (Trending Animations)
           </button>
         </div>
       </div>
@@ -103,19 +103,19 @@ const FreeVideoEditorHubStudio: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 mb-4 group-hover:bg-amber-500 group-hover:text-black transition">
                   <Film className="w-6 h-6" />
                 </div>
-                <div className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">🥇 Website #1</div>
-                <h3 className="text-xl font-extrabold text-white">Cosmos</h3>
+                <div className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Module #1</div>
+                <h3 className="text-xl font-extrabold text-white">TrueArtAvatar Cosmos3D</h3>
                 <p className="text-xs text-gray-300 mt-2 leading-relaxed">
-                  Cinematic और Premium Editing Assets Free में डाउनलोड करें। 4K Film Grain, Anamorphic Light Leaks, LUTs, Transitions और Hollywood Trailer SFX।
+                  Cinematic और Premium Editing Assets डाउनलोड करें। 4K Film Grain, Anamorphic Light Leaks, LUTs, Transitions और Trailer SFX।
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between text-xs font-bold text-amber-400">
-                <span>Launch Cosmos Studio</span>
+                <span>Launch TrueArtAvatar Cosmos3D</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition" />
               </div>
             </div>
 
-            {/* Card 2: Pixabay */}
+            {/* Card 2: 4KStock */}
             <div 
               onClick={() => setActiveSubStudio('pixabay')}
               className="bg-gradient-to-b from-gray-900 to-emerald-950/30 border border-emerald-500/40 rounded-3xl p-6 cursor-pointer hover:border-emerald-400 hover:scale-[1.02] transition shadow-xl group flex flex-col justify-between"
@@ -124,19 +124,19 @@ const FreeVideoEditorHubStudio: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-4 group-hover:bg-emerald-500 group-hover:text-black transition">
                   <Video className="w-6 h-6" />
                 </div>
-                <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">🥈 Website #2</div>
-                <h3 className="text-xl font-extrabold text-white">Pixabay</h3>
+                <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">Module #2</div>
+                <h3 className="text-xl font-extrabold text-white">TrueArtAvatar 4KStock</h3>
                 <p className="text-xs text-gray-300 mt-2 leading-relaxed">
-                  Free Stock Photos, 4K Videos, Background Music (BGM), Sound Effects (SFX) और बहुत कुछ। Unlimited Free Commercial Downloads!
+                  Stock Photos, 4K Videos, Background Music (BGM), Sound Effects (SFX) और बहुत कुछ। Unlimited Commercial Downloads!
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between text-xs font-bold text-emerald-400">
-                <span>Launch Pixabay Media</span>
+                <span>Launch TrueArtAvatar 4KStock</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition" />
               </div>
             </div>
 
-            {/* Card 3: AutoAE */}
+            {/* Card 3: MotionAE */}
             <div 
               onClick={() => setActiveSubStudio('autoae')}
               className="bg-gradient-to-b from-gray-900 to-purple-950/30 border border-purple-500/40 rounded-3xl p-6 cursor-pointer hover:border-purple-400 hover:scale-[1.02] transition shadow-xl group flex flex-col justify-between"
@@ -145,14 +145,14 @@ const FreeVideoEditorHubStudio: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 mb-4 group-hover:bg-purple-500 group-hover:text-black transition">
                   <Zap className="w-6 h-6" />
                 </div>
-                <div className="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">🥉 Website #3</div>
-                <h3 className="text-xl font-extrabold text-white">AutoAE</h3>
+                <div className="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Module #3</div>
+                <h3 className="text-xl font-extrabold text-white">TrueArtAvatar MotionAE</h3>
                 <p className="text-xs text-gray-300 mt-2 leading-relaxed">
-                  कम समय में Trending Animations और Editing Effects बनाएं। Alex Hormozi style bold captions, neon glowing callouts, और sound waves!
+                  कम समय में Trending Animations और Editing Effects बनाएं। Kinetic bold captions, neon glowing callouts, और sound waves!
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between text-xs font-bold text-purple-400">
-                <span>Launch AutoAE Studio</span>
+                <span>Launch TrueArtAvatar MotionAE</span>
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition" />
               </div>
             </div>
@@ -167,25 +167,25 @@ const FreeVideoEditorHubStudio: React.FC = () => {
               <div className="p-4 bg-gray-800/70 border border-gray-700 rounded-2xl space-y-2">
                 <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center">1</span>
                 <h4 className="font-bold text-white text-sm">Grab Stock B-Roll</h4>
-                <p className="text-xs text-gray-400">Use <strong>Pixabay</strong> for 4K video clips that visualize your script without filming.</p>
+                <p className="text-xs text-gray-400">Use <strong>TrueArtAvatar 4KStock</strong> for 4K video clips that visualize your script without filming.</p>
               </div>
 
               <div className="p-4 bg-gray-800/70 border border-gray-700 rounded-2xl space-y-2">
                 <span className="w-7 h-7 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center">2</span>
                 <h4 className="font-bold text-white text-sm">Cinematic Polish</h4>
-                <p className="text-xs text-gray-400">Drop <strong>Cosmos</strong> 35mm grain, light leak overlays, and LUTs to give a movie feel.</p>
+                <p className="text-xs text-gray-400">Drop <strong>TrueArtAvatar Cosmos3D</strong> 35mm grain, light leak overlays, and LUTs to give a movie feel.</p>
               </div>
 
               <div className="p-4 bg-gray-800/70 border border-gray-700 rounded-2xl space-y-2">
                 <span className="w-7 h-7 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xs flex items-center justify-center">3</span>
                 <h4 className="font-bold text-white text-sm">Viral Motion Graphics</h4>
-                <p className="text-xs text-gray-400">Add <strong>AutoAE</strong> Hormozi kinetic captions and neon callouts for 90%+ retention.</p>
+                <p className="text-xs text-gray-400">Add <strong>TrueArtAvatar MotionAE</strong> kinetic captions and neon callouts for 90%+ retention.</p>
               </div>
 
               <div className="p-4 bg-gray-800/70 border border-gray-700 rounded-2xl space-y-2">
                 <span className="w-7 h-7 rounded-full bg-orange-500/20 text-orange-400 font-bold text-xs flex items-center justify-center">4</span>
                 <h4 className="font-bold text-white text-sm">Audio & Sound FX</h4>
-                <p className="text-xs text-gray-400">Sync <strong>Pixabay</strong> lo-fi beats with <strong>Cosmos</strong> sub-bass braams and whooshes.</p>
+                <p className="text-xs text-gray-400">Sync <strong>TrueArtAvatar 4KStock</strong> lo-fi beats with <strong>Cosmos3D</strong> sub-bass braams and whooshes.</p>
               </div>
             </div>
           </div>

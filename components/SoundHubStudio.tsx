@@ -17,14 +17,14 @@ const SoundHubStudio: React.FC = () => {
     const tool = tools.find(t => t.id === selectedTool);
     return (
       <div className="space-y-4">
-        <button onClick={() => setSelectedTool(null)} className="text-blue-400 hover:text-blue-300">← Back to Sound Hub</button>
+        <button onClick={() => setSelectedTool(null)} className="text-blue-400 hover:text-blue-300">← Back to TrueArtAvatar SoundHub</button>
         {tool?.component}
       </div>
     );
   }
 
   return (
-    <StudioBase mode={ChatMode.SOUND_HUB} title="Music & Sound Hub">
+    <StudioBase mode={ChatMode.SOUND_HUB} title="TrueArtAvatar SoundHub Studio">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {tools.map(tool => (
           <button

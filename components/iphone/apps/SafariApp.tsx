@@ -16,20 +16,20 @@ import {
 } from 'lucide-react';
 
 export const SafariApp: React.FC = () => {
-  const [urlInput, setUrlInput] = useState('apple.com/iphone-16-pro');
-  const [currentUrl, setCurrentUrl] = useState('apple.com/iphone-16-pro');
+  const [urlInput, setUrlInput] = useState('trueartavatar.studio/moblab-16-pro');
+  const [currentUrl, setCurrentUrl] = useState('trueartavatar.studio/moblab-16-pro');
   const [readerMode, setReaderMode] = useState(false);
   const [showTabSwitcher, setShowTabSwitcher] = useState(false);
   const [tabs, setTabs] = useState([
-    { id: '1', title: 'iPhone 16 Pro - Apple', url: 'apple.com/iphone-16-pro', preview: 'https://images.unsplash.com/photo-1510519138171-c7027649725f?w=600&auto=format&fit=crop&q=80' },
-    { id: '2', title: 'WWDC25 Platforms State of the Union', url: 'developer.apple.com', preview: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80' }
+    { id: '1', title: 'MobLab 16 Pro - TrueArtAvatar', url: 'trueartavatar.studio/moblab-16-pro', preview: 'https://images.unsplash.com/photo-1510519138171-c7027649725f?w=600&auto=format&fit=crop&q=80' },
+    { id: '2', title: 'TrueArtDev25 Platforms State of the Union', url: 'developer.trueartavatar.studio', preview: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80' }
   ]);
 
   const handleNavigate = (e: React.FormEvent) => {
     e.preventDefault();
     let target = urlInput.trim();
     if (!target.includes('.')) {
-      target = `google.com/search?q=${encodeURIComponent(target)}`;
+      target = `trueartavatar.studio/search?q=${encodeURIComponent(target)}`;
     }
     setCurrentUrl(target);
   };
@@ -67,7 +67,7 @@ export const SafariApp: React.FC = () => {
           <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-bold">
             <button
               onClick={() => {
-                const newTab = { id: String(Date.now()), title: 'New Tab', url: 'apple.com', preview: 'https://images.unsplash.com/photo-1510519138171-c7027649725f?w=600' };
+                const newTab = { id: String(Date.now()), title: 'New Tab', url: 'trueartavatar.studio', preview: 'https://images.unsplash.com/photo-1510519138171-c7027649725f?w=600' };
                 setTabs([...tabs, newTab]);
                 setCurrentUrl(newTab.url);
                 setUrlInput(newTab.url);
@@ -116,11 +116,11 @@ export const SafariApp: React.FC = () => {
         <div className="flex-1 bg-black overflow-y-auto custom-scrollbar p-5">
           {readerMode ? (
             <div className="space-y-4 max-w-lg mx-auto font-serif text-slate-200">
-              <h1 className="text-2xl font-bold text-white font-sans">iPhone 16 Pro: Designed for Apple Intelligence</h1>
-              <div className="text-xs text-slate-400">Published by Apple Newsroom • 4 min read</div>
+              <h1 className="text-2xl font-bold text-white font-sans">MobLab 16 Pro: Designed for TrueArtAvatar Intelligence</h1>
+              <div className="text-xs text-slate-400">Published by TrueArtAvatar Newsroom • 4 min read</div>
               <p className="text-sm leading-relaxed">
-                Featuring the groundbreaking A18 Pro chip with 38-core Neural Engine and desktop-class ray tracing,
-                iPhone 16 Pro introduces Camera Control, 4K 120 fps Dolby Vision recording, and unmatched battery endurance.
+                Featuring the groundbreaking T18 Pro chip with 38-core Neural Engine and desktop-class ray tracing,
+                MobLab 16 Pro introduces Camera Control, 4K 120 fps TrueHDR recording, and unmatched battery endurance.
               </p>
               <div className="p-4 bg-slate-900 rounded-2xl border border-white/10 text-xs font-sans space-y-2">
                 <span className="font-bold text-amber-400">Key Engineering Highlights:</span>
@@ -128,22 +128,22 @@ export const SafariApp: React.FC = () => {
                   <li>Grade 5 Titanium with micro-blasted satin texture</li>
                   <li>48MP Fusion Camera with second-generation quad-pixel sensor</li>
                   <li>ProMotion 120Hz Super Retina XDR display with Always-On</li>
-                  <li>Qi2 and MagSafe up to 25W wireless charging</li>
+                  <li>Qi2 and MagDock up to 25W wireless charging</li>
                 </ul>
               </div>
             </div>
           ) : (
             <div className="space-y-5">
-              {/* Apple Product Header Banner */}
+              {/* TrueArtAvatar Product Header Banner */}
               <div className="rounded-3xl bg-gradient-to-b from-stone-900 via-neutral-900 to-black p-6 border border-white/10 text-center space-y-3 shadow-2xl">
                 <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">
-                  iPhone 16 Pro
+                  MobLab 16 Pro
                 </span>
                 <h1 className="text-2xl font-black tracking-tight text-white">
-                  Hello, Apple Intelligence.
+                  Hello, TrueArtAvatar Intelligence.
                 </h1>
                 <p className="text-xs text-slate-300 max-w-xs mx-auto">
-                  Built for private, personal AI that understands you. Powered by the A18 Pro chip.
+                  Built for private, personal AI that understands you. Powered by the T18 Pro chip.
                 </p>
                 <div className="flex justify-center gap-3 pt-2">
                   <button className="px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs">
@@ -158,7 +158,7 @@ export const SafariApp: React.FC = () => {
               {/* Specs Grid */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-4 bg-[#2c2c2e] rounded-2xl border border-white/10 space-y-1">
-                  <div className="text-xl font-black text-amber-400">A18 Pro</div>
+                  <div className="text-xl font-black text-amber-400">T18 Pro</div>
                   <div className="text-[10px] text-slate-300">3nm 2nd-gen architecture with 6-core GPU</div>
                 </div>
                 <div className="p-4 bg-[#2c2c2e] rounded-2xl border border-white/10 space-y-1">

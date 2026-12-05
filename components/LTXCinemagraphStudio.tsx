@@ -17,7 +17,7 @@ const LTXCinemagraphStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.LTX_CINEMAGRAPH_STUDIO} title="LTX Cinemagraph Studio">
+    <StudioBase mode={ChatMode.LTX_CINEMAGRAPH_STUDIO} title="TrueArtAvatar CineLoop Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <button 

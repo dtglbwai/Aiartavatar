@@ -28,7 +28,7 @@ export const PhotosApp: React.FC<PhotosAppProps> = ({ capturedPhotos }) => {
       url,
       title: 'Captured Photo',
       date: 'Today, 9:41 AM',
-      location: 'Cupertino, CA',
+      location: 'TrueArt Hub, CA',
       exif: '48MP Fusion • 24mm ƒ/1.78 • ISO 64 • 1/500s'
     })),
     ...PHOTOS_GALLERY
@@ -67,7 +67,7 @@ export const PhotosApp: React.FC<PhotosAppProps> = ({ capturedPhotos }) => {
               <span className="flex items-center gap-1">
                 <Info className="w-3.5 h-3.5 text-blue-400" /> {selectedPhoto.title}
               </span>
-              <span className="text-amber-400 font-mono text-[10px]">Apple ProRAW</span>
+              <span className="text-amber-400 font-mono text-[10px]">TrueArt ProRAW</span>
             </div>
             <div className="text-[10px] text-slate-300 font-mono">{selectedPhoto.exif}</div>
             <div className="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-white/5">

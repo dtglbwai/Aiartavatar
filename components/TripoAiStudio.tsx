@@ -3,18 +3,20 @@ import React, { useState } from 'react';
 const TripoAiStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const handleGenerate = () => {
     setIsGenerating(true);
+    setStatusMessage(null);
     setTimeout(() => {
         setIsGenerating(false);
-        alert('3D model generation requested!');
+        setStatusMessage('3D model generation requested via TrueArtAvatar Mesh3D.');
     }, 2000);
   };
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">TripoAI 3D Generator</h1>
+      <h1 className="text-2xl font-bold mb-4">TrueArtAvatar Mesh3D Studio</h1>
       <p className="mb-6 text-gray-600">Turn text or images into high-quality 3D models.</p>
       
       <div className="p-4 border rounded shadow">
@@ -31,6 +33,7 @@ const TripoAiStudio: React.FC = () => {
         >
             {isGenerating ? 'Generating...' : 'Generate 3D Model'}
         </button>
+        {statusMessage && <p className="mt-3 text-sm text-blue-600 font-medium">{statusMessage}</p>}
       </div>
     </div>
   );

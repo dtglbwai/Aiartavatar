@@ -338,12 +338,12 @@ export const FactoryPricingLogistics: React.FC<FactoryPricingLogisticsProps> = (
           <div className="bg-neutral-900 border border-neutral-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center font-black text-black text-xl">
-                  L
+                <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center font-black text-black text-base">
+                  TA
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">LumiSpace Direct Manufacturer Quotation</h3>
-                  <p className="text-xs text-neutral-400 font-mono">PROPOSAL NO: LUMI-2026-{(Math.random() * 10000).toFixed(0)}</p>
+                  <h3 className="text-lg font-bold text-white">TrueArtAvatar SpatialStudio Direct Manufacturer Quotation</h3>
+                  <p className="text-xs text-neutral-400 font-mono">PROPOSAL NO: TA-SPATIAL-2026-{(Math.random() * 10000).toFixed(0)}</p>
                 </div>
               </div>
               <button
@@ -393,7 +393,7 @@ export const FactoryPricingLogistics: React.FC<FactoryPricingLogisticsProps> = (
             <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs space-y-1 text-emerald-300">
               <div className="font-bold flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                LumiSpace Sourcing SLA & Warranty Guarantee
+                TrueArtAvatar SpatialStudio Sourcing SLA & Warranty Guarantee
               </div>
               <p className="text-[11px] text-emerald-400/80">
                 Guaranteed 3-day factory price lock. 10-Year structural warranty on aluminum profiles and Austrian hardware. Pre-shipment 100% video inspection protocol.

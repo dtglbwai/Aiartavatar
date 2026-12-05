@@ -7,7 +7,7 @@ const PromptifyStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
 
   return (
-    <StudioBase mode={ChatMode.PROMPTIFY_STUDIO} title="Promptify AI">
+    <StudioBase mode={ChatMode.PROMPTIFY_STUDIO} title="TrueArtAvatar PromptGen Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <textarea 

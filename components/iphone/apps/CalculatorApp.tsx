@@ -78,7 +78,7 @@ export const CalculatorApp: React.FC = () => {
         >
           {isScientific ? 'Scientific Mode • ON' : 'Switch to Scientific'}
         </button>
-        <span className="text-[10px] text-slate-500 font-mono">iOS 18 Calculator</span>
+        <span className="text-[10px] text-slate-500 font-mono">TrueArtOS 18 Calculator</span>
       </div>
 
       {/* Calculator Display */}

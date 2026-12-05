@@ -156,7 +156,7 @@ export const BGM_PRESET_TRACKS: BgmPresetTrack[] = [
   { id: 'cinematic_build', name: 'Horizon Orchestral Swell', genre: 'Cinematic Score', bpm: 100, rootHz: 130.81, scaleIntervals: [0, 2, 3, 7, 10], mood: 'Epic Documentary' },
   { id: 'lofi_tech', name: 'Silicon Skyline Lo-Fi', genre: 'Lo-Fi Beats', bpm: 88, rootHz: 146.83, scaleIntervals: [0, 4, 7, 11, 14], mood: 'Tech Explainer' },
   { id: 'energetic_pulse', name: 'Velocity Arcade Drive', genre: 'Synthwave', bpm: 136, rootHz: 164.81, scaleIntervals: [0, 3, 5, 7, 10], mood: 'Fast Facts' },
-  { id: 'ambient_doc', name: 'Deep Cosmos Atmosphere', genre: 'Ambient Drone', bpm: 76, rootHz: 98.0, scaleIntervals: [0, 5, 7, 12, 14], mood: 'Science & Space' },
+  { id: 'ambient_doc', name: 'Deep Nebula Atmosphere', genre: 'Ambient Drone', bpm: 76, rootHz: 98.0, scaleIntervals: [0, 5, 7, 12, 14], mood: 'Science & Space' },
   { id: 'warm_acoustic', name: 'Morning Studio Rhodes', genre: 'Warm Neo-Soul', bpm: 94, rootHz: 174.61, scaleIntervals: [0, 4, 7, 9, 11], mood: 'Lifestyle & Recipes' },
 ];
 

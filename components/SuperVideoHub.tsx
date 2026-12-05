@@ -40,14 +40,14 @@ const SuperVideoHub: React.FC = () => {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">SuperVideoHub</h1>
+      <h1 className="text-2xl font-bold mb-6">TrueArtAvatar SuperVid Hub</h1>
       
       <div className="space-y-4">
         <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Select Model</label>
             <select value={model} onChange={(e) => setModel(e.target.value as 'Geminigen' | 'Hunyuan')} className="w-full p-2 border rounded text-gray-900">
-                <option value="Geminigen">Geminigen AI</option>
-                <option value="Hunyuan">Hunyuan Video</option>
+                <option value="Geminigen">TrueArtAvatar GenSuite Video</option>
+                <option value="Hunyuan">TrueArtAvatar CineVid Video</option>
             </select>
         </div>
 
@@ -87,7 +87,7 @@ const SuperVideoHub: React.FC = () => {
         </div>
         
         <button onClick={handleGenerate} disabled={!!status} className="w-full bg-blue-600 text-white px-4 py-3 rounded font-medium hover:bg-blue-700 disabled:bg-gray-400">
-          {status || `Generate Video (${model})`}
+          {status || `Generate Video (${model === 'Geminigen' ? 'TrueArtAvatar GenSuite' : 'TrueArtAvatar CineVid'})`}
         </button>
       </div>
       

@@ -10,7 +10,7 @@ const PenUpStudio: React.FC<PenUpStudioProps> = ({ onGenerate }) => {
   return (
     <div className="flex-1 flex flex-col p-6 bg-gray-900 rounded-2xl border border-gray-800 text-gray-200">
       <div className="flex items-center justify-between mb-8 border-b border-gray-800 pb-4">
-        <h2 className="text-2xl font-black italic tracking-tighter">PENUP STUDIO</h2>
+        <h2 className="text-2xl font-black italic tracking-tighter">TRUEARTAVATAR PENLAB STUDIO</h2>
         <div className="flex gap-2">
             {(['drawing', 'coloring', 'community'] as const).map(tab => (
                 <button 

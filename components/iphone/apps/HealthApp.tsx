@@ -19,7 +19,7 @@ export const HealthApp: React.FC = () => {
       <div className="p-4 bg-[#1c1c1e] rounded-3xl border border-white/10 space-y-4">
         <div className="flex items-center justify-between pb-1 border-b border-white/10">
           <h2 className="text-sm font-black text-white">Summary</h2>
-          <span className="text-[10px] text-slate-400">Apple Watch Synced</span>
+          <span className="text-[10px] text-slate-400">TrueArt Watch Synced</span>
         </div>
 
         <div className="flex items-center gap-4">

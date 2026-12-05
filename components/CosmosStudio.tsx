@@ -23,7 +23,7 @@ interface CinematicAsset {
 const COSMOS_ASSETS: CinematicAsset[] = [
   {
     id: 'cosmos-1',
-    title: '35mm Kodak 500T Real Film Grain',
+    title: '35mm Cinema 500T Real Film Grain',
     category: 'overlay',
     badge: 'Cinematic Grain',
     resolution: '4K ProRes',
@@ -68,7 +68,7 @@ const COSMOS_ASSETS: CinematicAsset[] = [
     previewUrl: 'https://actions.google.com/sounds/v1/science_fiction/deep_whoosh.ogg',
     downloadUrl: 'https://actions.google.com/sounds/v1/science_fiction/deep_whoosh.ogg',
     duration: '0:06',
-    description: 'Hans Zimmer style massive brass sub-bass hit designed for movie trailers and high-tension scene cuts.'
+    description: 'Blockbuster orchestral style massive brass sub-bass hit designed for movie trailers and high-tension scene cuts.'
   },
   {
     id: 'cosmos-5',
@@ -137,25 +137,25 @@ const CosmosStudio: React.FC = () => {
   };
 
   return (
-    <StudioBase mode={ChatMode.COSMOS_STUDIO} title="Cosmos – Cinematic & Premium Editing Assets Hub">
+    <StudioBase mode={ChatMode.COSMOS_STUDIO} title="TrueArtAvatar Cosmos3D Studio">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header Banner */}
           <div className="bg-gradient-to-r from-amber-950 via-slate-900 to-amber-900 border border-amber-500/30 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-amber-400 font-bold uppercase tracking-widest text-xs mb-1">
-                <span className="px-2 py-0.5 bg-amber-500/20 border border-amber-500/40 rounded-full">🥇 Website #1</span>
+                <span className="px-2 py-0.5 bg-amber-500/20 border border-amber-500/40 rounded-full">Cinema Asset Vault</span>
                 <span>Pro Cinematic Assets</span>
               </div>
               <h1 className="text-2xl md:text-3xl font-extrabold text-white flex items-center gap-2">
-                <Sparkles className="text-amber-400 w-7 h-7" /> Cosmos Asset Studio
+                <Sparkles className="text-amber-400 w-7 h-7" /> TrueArtAvatar Cosmos3D Studio
               </h1>
               <p className="text-gray-300 text-sm mt-1 max-w-2xl">
-                Free 4K Film Grain, Anamorphic Light Leaks, Hollywood LUTs, Cinematic SFX, and Transitions to take your video editing to Pro Level.
+                4K Film Grain, Anamorphic Light Leaks, Cinema LUTs, Trailer SFX, and Transitions to take your video editing to Pro Level.
               </p>
             </div>
             <div className="flex items-center gap-2 bg-black/40 border border-amber-500/30 px-4 py-2 rounded-xl text-xs text-amber-200">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Free for Commercial & YouTube Use
+              <ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Free for Commercial & Creator Use
             </div>
           </div>
 
@@ -278,7 +278,7 @@ const CosmosStudio: React.FC = () => {
                   <span>AI Cinematic Asset & Look Generator</span>
                 </div>
                 <p className="text-xs text-gray-400">
-                  Generate bespoke cinematic scene directions, color recipes, and lighting parameters for your Premiere Pro, CapCut, or DaVinci Resolve timelines.
+                  Generate bespoke cinematic scene directions, color recipes, and lighting parameters for your TrueArtAvatar NLE timelines.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <select 
@@ -301,7 +301,7 @@ const CosmosStudio: React.FC = () => {
                   />
                 </div>
                 <button 
-                  onClick={() => handleGenerate(`Generate Cosmos Cinematic Film Asset Blueprint for: "${aiPrompt || 'Pro Cinematic Sequence'}" with style "${customStyle}". Output complete Color Grade Formula (Shadows, Midtones, Highlights), Lighting Overlay Recommendations, SFX Soundscape suggestions, and Step-by-Step Editor implementation for CapCut/Premiere Pro.`)}
+                  onClick={() => handleGenerate(`Generate TrueArtAvatar Cosmos3D Cinematic Film Asset Blueprint for: "${aiPrompt || 'Pro Cinematic Sequence'}" with style "${customStyle}". Output complete Color Grade Formula (Shadows, Midtones, Highlights), Lighting Overlay Recommendations, SFX Soundscape suggestions, and Step-by-Step Editor implementation for TrueArtAvatar NLE timelines.`)}
                   disabled={loading}
                   className="w-full py-3 bg-gray-800 hover:bg-gray-700 border border-amber-500/40 text-amber-300 font-semibold text-xs rounded-xl flex items-center justify-center gap-2 transition"
                 >

@@ -61,7 +61,7 @@ const AdCreativeStudio: React.FC<AdCreativeStudioProps> = ({ onGenerate, isSendi
     <div className="flex-1 flex flex-col items-center justify-start p-4 bg-gray-800 overflow-y-auto custom-scrollbar">
       <div className="w-full max-w-3xl bg-gray-900/50 p-6 rounded-2xl shadow-lg border border-gray-700/50">
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-white">AI Ad Creative Studio</h1>
+          <h1 className="text-2xl font-bold text-white">TrueArtAvatar AdFX Studio</h1>
           <p className="text-md text-gray-400 mt-2">Generate a complete ad creative with visuals and copy.</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-6">

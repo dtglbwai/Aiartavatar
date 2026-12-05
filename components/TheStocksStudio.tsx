@@ -6,7 +6,7 @@ import { LayoutGrid } from 'lucide-react';
 const TheStocksStudio: React.FC = () => {
   const [topic, setTopic] = useState('');
   return (
-    <StudioBase mode={ChatMode.THESTOCKS_STUDIO} title="TheStocks Assets">
+    <StudioBase mode={ChatMode.THESTOCKS_STUDIO} title="TrueArtAvatar StockVault Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input type="text" value={topic} onChange={e => setTopic(e.target.value)} className="w-full p-3 bg-gray-700 rounded-lg text-white" placeholder="Search stock assets..." />

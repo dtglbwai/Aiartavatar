@@ -137,7 +137,7 @@ export const AIDesignStudio: React.FC<AIDesignStudioProps> = ({ onAddToBOM, onOp
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              LumiSpace AI Free Architectural Design Engine
+              TrueArtAvatar Arch3D Design Engine
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
               AI Space Customizer & Visual Generator
@@ -168,7 +168,7 @@ export const AIDesignStudio: React.FC<AIDesignStudioProps> = ({ onAddToBOM, onOp
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  Render with Gemini AI
+                  Render with TrueArtAvatar AI
                 </>
               )}
             </button>
@@ -329,7 +329,7 @@ export const AIDesignStudio: React.FC<AIDesignStudioProps> = ({ onAddToBOM, onOp
               <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                 <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white text-xs font-semibold flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  Gemini 8K Spatial Render
+                  TrueArtAvatar 8K Spatial Render
                 </span>
                 <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-amber-300 text-xs font-semibold">
                   {ARCHITECTURAL_STYLE_DETAILS[selectedStyle].title}
@@ -364,7 +364,7 @@ export const AIDesignStudio: React.FC<AIDesignStudioProps> = ({ onAddToBOM, onOp
                     href={currentImage}
                     target="_blank"
                     rel="noreferrer"
-                    download="LumiSpace-Design-Render.jpg"
+                    download="TrueArtAvatar-Arch3D-Render.jpg"
                     className="p-2.5 rounded-xl bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white transition-all"
                     title="Download Render"
                   >

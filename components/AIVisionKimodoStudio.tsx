@@ -451,7 +451,7 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
           // Top Info HUD
           ctx.fillStyle = '#38bdf8';
           ctx.font = 'bold 11px monospace';
-          ctx.fillText(`NVIDIA KIMODO-3D • MODEL: ${kimodoModel} • SKELETON: ${skeletonType.toUpperCase()}`, 14, 24);
+          ctx.fillText(`TRUEARTAVATAR KINEMA3D • MODEL: ${kimodoModel} • SKELETON: ${skeletonType.toUpperCase()}`, 14, 24);
           ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
           ctx.fillText(`PROMPT: "${kimodoPrompt.slice(0, 52)}..." | FRAME: ${Math.floor((t * 24) % 120)}/120`, 14, 40);
         }
@@ -505,15 +505,15 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-cyan-400">
-                  AI VISION • NVIDIA KIMODO & PEOPLE FOOTFALL COUNTING
+                  TRUEARTAVATAR VISIONCV • KINEMA3D & PEOPLE FOOTFALL COUNTING
                 </span>
                 <span className="px-2 py-0.2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  YOLO11 + KIMODO ACTIVE
+                  YOLO11 + KINEMA3D ACTIVE
                 </span>
               </div>
               <div className="text-sm font-bold text-white flex items-center gap-2">
-                <span>Real-Time CCTV Footfall Tracking • NVIDIA Kinematic Motion Diffusion</span>
+                <span>Real-Time CCTV Footfall Tracking • TrueArtAvatar Kinematic Motion Diffusion</span>
               </div>
             </div>
           </div>
@@ -526,7 +526,7 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
               onClick={onNavigateToYouTube}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-red-500/60 text-xs font-semibold text-gray-300 hover:text-red-300 transition flex items-center gap-1.5"
             >
-              <span>🔴</span> YouTube Studio
+              <span>🔴</span> TrueArtAvatar VidChannel
             </button>
           )}
           {onNavigateToMoneyPrinter && (
@@ -534,7 +534,7 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
               onClick={onNavigateToMoneyPrinter}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-emerald-500/60 text-xs font-semibold text-gray-300 hover:text-emerald-300 transition flex items-center gap-1.5"
             >
-              <span>⚡</span> AutoShorts Factory
+              <span>⚡</span> TrueArtAvatar AutoShorts
             </button>
           )}
           {onNavigateToRankChief && (
@@ -542,7 +542,7 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
               onClick={onNavigateToRankChief}
               className="px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 hover:border-blue-500/60 text-xs font-semibold text-gray-300 hover:text-blue-300 transition flex items-center gap-1.5"
             >
-              <span>👑</span> RankChief SEO
+              <span>👑</span> TrueArtAvatar RankSEO
             </button>
           )}
           {onNavigateToCommandLine && (
@@ -561,12 +561,12 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
         <div className="flex items-center gap-1.5">
           {[
             { id: 'footfall_counter', label: '👥 People Footfall Counting', badge: 'Live YOLO' },
-            { id: 'nvidia_kimodo_3d', label: '🤖 NVIDIA Kimodo 3D Motion', badge: 'HuggingFace' },
+            { id: 'nvidia_kimodo_3d', label: '🤖 TrueArtAvatar Kinema3D Motion', badge: 'ModelHub' },
             { id: 'heatmap_dwell_time', label: '🔥 Spatial Heatmaps & Dwell', badge: 'Density HUD' },
             { id: 'zone_security_alerts', label: '🚨 Zone Intrusion & Tripwire', badge: `${alertLogs.length} Alerts` },
-            { id: 'desktop_app_source', label: '💻 AI Vision App & Python Code', badge: 'Free GitHub' },
+            { id: 'desktop_app_source', label: '💻 AI Vision App & Python Code', badge: 'Local Suite' },
             { id: 'analytics_reports', label: '📊 Footfall Reports & BI', badge: 'Export CSV' },
-            { id: 'camera_rtsp_config', label: '⚙️ RTSP & YOLO Settings', badge: 'CUDA 12' },
+            { id: 'camera_rtsp_config', label: '⚙️ RTSP & YOLO Settings', badge: 'CloudGPU' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -588,7 +588,7 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
         </div>
 
         <div className="text-[11px] font-mono text-gray-400 hidden lg:block">
-          Engine: <span className="text-cyan-400 font-bold">NVIDIA CUDA • YOLOv11 + Kimodo-SOMA</span>
+          Engine: <span className="text-cyan-400 font-bold">TrueArtAvatar CloudGPU • YOLOv11 + Kinema3D-SOMA</span>
         </div>
       </nav>
 
@@ -835,12 +835,12 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono font-bold">
-                    HUGGING FACE OFFICIAL
+                    MODELHUB OFFICIAL
                   </span>
-                  <span className="text-xs text-gray-400">nvidia/Kimodo-SOMA-RP-v1</span>
+                  <span className="text-xs text-gray-400">trueartavatar/Kinema3D-SOMA-v1</span>
                 </div>
                 <h2 className="text-lg font-black text-white mt-1">
-                  NVIDIA Kimodo • Kinematic Motion Diffusion Model
+                  TrueArtAvatar Kinema3D • Kinematic Motion Diffusion Model
                 </h2>
                 <p className="text-xs text-gray-300 mt-0.5 max-w-2xl">
                   Generates photorealistic 3D human and robot skeletal motion trajectories from natural text prompts and spatial joint constraints.
@@ -848,14 +848,13 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <a
-                  href="https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-700 hover:border-yellow-400 text-xs font-bold text-yellow-300 transition flex items-center gap-1.5"
+                <button
+                  type="button"
+                  onClick={() => handleCopy('trueartavatar/Kinema3D-SOMA-v1', 'model_ref')}
+                  className="px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-700 hover:border-cyan-400 text-xs font-bold text-cyan-300 transition flex items-center gap-1.5"
                 >
-                  <span>🤗</span> HuggingFace Hub
-                </a>
+                  <span>📦</span> {copiedCode === 'model_ref' ? 'Copied Checkpoint ID' : 'Copy Checkpoint ID'}
+                </button>
               </div>
             </div>
 
@@ -986,17 +985,17 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
                   <div className="space-y-3">
                     <div>
                       <label className="block text-[10px] font-bold text-gray-400 uppercase mb-1">
-                        HuggingFace Kimodo Checkpoint
+                        TrueArtAvatar Kinema3D Checkpoint
                       </label>
                       <select
                         value={kimodoModel}
                         onChange={(e) => setKimodoModel(e.target.value)}
                         className="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
                       >
-                        <option value="Kimodo-SOMA-RP-v1">nvidia/Kimodo-SOMA-RP-v1 (SOMA Optical Mocap)</option>
-                        <option value="Kimodo-G1-RP">nvidia/Kimodo-G1-RP (Unitree G1 Humanoid Robot)</option>
-                        <option value="Kimodo-SMPLX-RP">nvidia/Kimodo-SMPLX-RP (SMPL-X Expressive Body)</option>
-                        <option value="Kimodo-SOMA-SEED">nvidia/Kimodo-SOMA-SEED (Seed Diffusion Prior)</option>
+                        <option value="Kimodo-SOMA-RP-v1">trueartavatar/Kinema3D-SOMA-v1 (Optical Mocap)</option>
+                        <option value="Kimodo-G1-RP">trueartavatar/Kinema3D-G1 (Humanoid Robot)</option>
+                        <option value="Kimodo-SMPLX-RP">trueartavatar/Kinema3D-SMPLX (Expressive Body)</option>
+                        <option value="Kimodo-SOMA-SEED">trueartavatar/Kinema3D-SEED (Seed Diffusion Prior)</option>
                       </select>
                     </div>
 
@@ -1027,7 +1026,7 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
                     ) : (
                       <>
                         <span>⚡</span>
-                        <span>GENERATE 3D MOTION WITH NVIDIA KIMODO</span>
+                        <span>GENERATE 3D MOTION WITH TRUEARTAVATAR KINEMA3D</span>
                       </>
                     )}
                   </button>
@@ -1035,13 +1034,13 @@ export const AIVisionKimodoStudio: React.FC<AIVisionKimodoStudioProps> = ({
                   {/* Export Options */}
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <button
-                      onClick={() => handleCopy(`// NVIDIA Kimodo BVH Motion Export\nHIERARCHY\nROOT Hips\n{\n  OFFSET 0.00 0.00 0.00\n  CHANNELS 6 Xposition Yposition Zposition Zrotation Xrotation Yrotation\n...`, 'bvh')}
+                      onClick={() => handleCopy(`// TrueArtAvatar Kinema3D BVH Motion Export\nHIERARCHY\nROOT Hips\n{\n  OFFSET 0.00 0.00 0.00\n  CHANNELS 6 Xposition Yposition Zposition Zrotation Xrotation Yrotation\n...`, 'bvh')}
                       className="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-300 transition"
                     >
                       {copiedCode === 'bvh' ? '✅ Copied!' : '💾 Export .BVH Mocap'}
                     </button>
                     <button
-                      onClick={() => handleCopy(`import torch\nfrom kimodo.models import KimodoDiffusion\nmodel = KimodoDiffusion.from_pretrained('nvidia/Kimodo-SOMA-RP-v1')\nmotion = model.generate(prompt='${kimodoPrompt}', steps=50)`, 'py_inf')}
+                      onClick={() => handleCopy(`import torch\nfrom trueartavatar_kinema.models import KinemaDiffusion\nmodel = KinemaDiffusion.from_pretrained('trueartavatar/Kinema3D-SOMA-v1')\nmotion = model.generate(prompt='${kimodoPrompt}', steps=50)`, 'py_inf')}
                       className="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-300 transition"
                     >
                       {copiedCode === 'py_inf' ? '✅ Copied!' : '🐍 Copy Python API'}
@@ -1513,9 +1512,9 @@ if __name__ == "__main__":
                       onChange={(e) => setHardwareEngine(e.target.value as any)}
                       className="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500"
                     >
-                      <option value="nvidia_cuda">NVIDIA CUDA 12.4 (RTX / Tensor Cores)</option>
-                      <option value="tensorrt">NVIDIA TensorRT 10.x FP16 Engine</option>
-                      <option value="cpu_openvino">Intel OpenVINO / CPU Multithreading</option>
+                      <option value="nvidia_cuda">TrueArtAvatar CloudGPU Engine 12.4 (Tensor Acceleration)</option>
+                      <option value="tensorrt">TrueArtAvatar TensorFP16 Inference Engine</option>
+                      <option value="cpu_openvino">Local CPU Multithreaded Vision Pipeline</option>
                     </select>
                   </div>
                 </div>

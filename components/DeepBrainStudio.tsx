@@ -5,7 +5,7 @@ const DeepBrainStudio: React.FC = () => {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">DeepBrain AI Studio</h1>
+      <h1 className="text-2xl font-bold mb-4">TrueArtAvatar AnchorAI Studio</h1>
       <p className="mb-6 text-gray-600">High-volume video production and digital avatar studio.</p>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

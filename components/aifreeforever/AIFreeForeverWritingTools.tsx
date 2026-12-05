@@ -124,15 +124,15 @@ Creators no longer spend hours tracing subject masks pixel by pixel. Modern AI t
 ## 2. Dynamic Audio Restoration and Vocal Isolation
 Background HVAC hum, wind noise, and room reverb can ruin an otherwise pristine take. Deep neural speech isolation filters out unwanted audio artifacts while preserving the natural acoustic harmonics of the speaker's voice.
 
-## 3. Kinetic Hormozi Captions and Semantic Hooks
-Retention curves live and die by the first three seconds. Autonomous caption engines now transcribe, highlight viral keywords, inject emoji accents, and bounce kinetic motion graphics without manual keyframe placement.
+## 3. Kinetic High-Contrast Captions and Semantic Hooks
+Retention curves live and die by the first three seconds. Autonomous caption engines now transcribe, highlight key phrases, inject visual accents, and bounce kinetic motion graphics without manual keyframe placement.
 
 ## Frequently Asked Questions (FAQ)
 **Q: Will AI video tools replace human video editors?**  
 *A: No. AI replaces the repetitive technical drudgery (cutting silence, rotoscoping, noise cleanup), freeing human directors to focus on emotional storytelling, pacing, and comedic timing.*
 
 **Q: Do I need expensive GPU hardware to run these workflows?**  
-*A: Not anymore. Platforms like AIFreeForever process these workloads on edge neural servers, delivering pristine results directly in the browser.*
+*A: Not anymore. Platforms like TrueArtAvatar FreeHub process these workloads on edge neural servers, delivering pristine results directly in the browser.*
       `.trim());
       setIsGeneratingBlog(false);
     }, 800);
@@ -238,7 +238,7 @@ Best regards,
               value={humanizerInput}
               onChange={(e) => setHumanizerInput(e.target.value)}
               rows={8}
-              placeholder="Paste ChatGPT or AI text here to rewrite into natural human voice..."
+              placeholder="Paste AI-generated text here to rewrite into natural human voice..."
               className="w-full p-3.5 bg-black/60 border border-gray-800 focus:border-blue-500 rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none shadow-inner"
             />
             <button

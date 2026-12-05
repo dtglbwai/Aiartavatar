@@ -25,18 +25,18 @@ const LumaStudio: React.FC = () => {
   const [mode, setMode] = useState<'text2video' | 'keyframes'>('text2video');
 
   return (
-    <StudioBase mode={ChatMode.LUMA_STUDIO} title="Luma Dream Machine – Next-Gen Camera Orbit & Keyframe Diffusion">
+    <StudioBase mode={ChatMode.LUMA_STUDIO} title="TrueArtAvatar OrbitVid – Camera Orbit & Keyframe Diffusion">
       {(handleGenerate, loading) => (
         <div className="space-y-6">
           {/* Header */}
           <div className="bg-gradient-to-r from-teal-950 via-slate-900 to-cyan-950 border border-teal-500/30 p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
             <div>
               <div className="flex items-center gap-2 text-teal-400 font-bold uppercase tracking-widest text-xs mb-1">
-                <span className="px-2 py-0.5 bg-teal-500/20 border border-teal-500/40 rounded-full">Dream Machine 1.5</span>
+                <span className="px-2 py-0.5 bg-teal-500/20 border border-teal-500/40 rounded-full">OrbitVid 1.5</span>
                 <span>Camera Paths & Keyframing</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white flex items-center gap-2">
-                <Camera className="text-teal-400 w-6 h-6" /> Luma Labs AI Video Studio
+                <Camera className="text-teal-400 w-6 h-6" /> TrueArtAvatar OrbitVid Studio
               </h2>
               <p className="text-xs text-gray-300 mt-1 max-w-xl">
                 Synthesize photorealistic video sequences with first-frame & last-frame anchors, 360° orbital camera control, and realistic liquid/cloth physics.
@@ -71,7 +71,7 @@ const LumaStudio: React.FC = () => {
                     <Wand2 size={14} className="text-teal-400" /> Scene Description & Physics Prompt
                   </h3>
                   <span className="text-[10px] text-teal-400 bg-teal-400/10 px-2 py-0.5 rounded border border-teal-400/20">
-                    Dream Machine 1.5
+                    OrbitVid 1.5
                   </span>
                 </div>
 
@@ -195,7 +195,7 @@ const LumaStudio: React.FC = () => {
                   disabled={loading || !prompt.trim()}
                   className="w-full py-3 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20 transition disabled:opacity-50"
                 >
-                  <Camera size={16} /> {loading ? 'Synthesizing Dream Machine Shot...' : 'Generate Luma Dream Video'}
+                  <Camera size={16} /> {loading ? 'Synthesizing OrbitVid Shot...' : 'Generate TrueArtAvatar OrbitVid Video'}
                 </button>
               </div>
             </div>

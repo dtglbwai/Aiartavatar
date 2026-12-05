@@ -6,7 +6,7 @@ import { ImageIcon } from 'lucide-react';
 const FreeImageStudio: React.FC = () => {
   const [prompt, setPrompt] = useState('');
   return (
-    <StudioBase mode={ChatMode.FREE_IMAGE_STUDIO} title="FreeImage AI">
+    <StudioBase mode={ChatMode.FREE_IMAGE_STUDIO} title="TrueArtAvatar OpenImg Studio">
       {(handleGenerate, loading) => (
         <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg space-y-4">
           <input type="text" value={prompt} onChange={e => setPrompt(e.target.value)} className="w-full p-3 bg-gray-700 rounded-lg text-white" placeholder="Describe image..." />

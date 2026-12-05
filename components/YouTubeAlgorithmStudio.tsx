@@ -76,11 +76,11 @@ const SCENARIOS: ScenarioPreset[] = [
     id: 'ai-tech-explainer',
     name: 'Tech Video Essay (Deep Dive)',
     category: 'Education / Tech',
-    title: 'How The YouTube Algorithm ACTUALLY Works in 2026 (Reverse Engineered)',
-    description: 'We breakdown the two-step candidate generation and ranking models used by YouTube engineers to pull personalized videos to over 2.5 billion users.',
+    title: 'How The TrueArtAvatar AlgoLab ACTUALLY Works in 2026 (Reverse Engineered)',
+    description: 'We breakdown the two-step candidate generation and ranking models used by TrueArtAvatar VidChannel engineers to pull personalized videos to over 2.5 billion viewers.',
     transcript: 'Stop uploading videos until you understand this exact two-step machine learning model. In this video, we are reverse engineering candidate generation, neural ranking, and the 4-stage ripple test so your videos finally get pulled to the right audience.',
-    tags: 'youtube algorithm, youtube growth, how youtube works, video seo, ctr optimization',
-    thumbnailIdea: 'High-contrast split image of YouTube recommendation pipeline with a glowing neural network diagram and bold text "PULL VS PUSH"',
+    tags: 'vidchannel algorithm, channel growth, video recommendation engine, video seo, ctr optimization',
+    thumbnailIdea: 'High-contrast split image of VidChannel recommendation pipeline with a glowing neural network diagram and bold text "PULL VS PUSH"',
     format: 'long_form',
     niche: 'Creator Economy & Technology',
     mockMetrics: { ctr: 9.4, avdPercent: 58, satisfaction: 4.8, shares: 1420 }
@@ -246,7 +246,7 @@ export const YouTubeAlgorithmStudio: React.FC<YouTubeAlgorithmStudioProps> = ({
   const handleCopyReport = () => {
     if (!analysisResult) return;
     const report = `
-# YouTube Algorithm Deep Evaluation Report
+# TrueArtAvatar AlgoLab Deep Evaluation Report
 **Title:** ${inputTitle}
 **Target Niche:** ${inputNiche}
 **Format:** ${inputFormat}
@@ -271,7 +271,7 @@ ${analysisResult.retentionPrediction.recommendations.map((r: string) => `  * ${r
 ### 4. 5 Recommendation Sub-Systems Fit
 - Home Feed: ${analysisResult.subsystemsFit.homeFeed.score}/100 (${analysisResult.subsystemsFit.homeFeed.notes})
 - Suggested Videos: ${analysisResult.subsystemsFit.suggestedVideos.score}/100 (${analysisResult.subsystemsFit.suggestedVideos.notes})
-- YouTube Search: ${analysisResult.subsystemsFit.search.score}/100 (${analysisResult.subsystemsFit.search.notes})
+- VidChannel Search: ${analysisResult.subsystemsFit.search.score}/100 (${analysisResult.subsystemsFit.search.notes})
 
 ### 5. High-Retention Viral Hook Alternatives
 ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. "${h}"`).join('\n')}
@@ -292,7 +292,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black text-white tracking-tight">YouTube Algorithm Standards Studio</h1>
+              <h1 className="text-xl font-black text-white tracking-tight">TrueArtAvatar AlgoLab Studio</h1>
               <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest bg-red-600/20 text-red-400 border border-red-500/30 rounded-full">
                 Pull Model • ML Ranking 2026
               </span>
@@ -380,7 +380,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
               <div>
                 <h4 className="text-xs font-bold text-white uppercase tracking-wider">Personalized Pull System</h4>
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                  YouTube does <strong className="text-slate-200">not push</strong> videos to an audience; it <strong className="text-blue-300">pulls videos for a specific user</strong> based on individual watch history and behavior.
+                  TrueArtAvatar VidChannel does <strong className="text-slate-200">not push</strong> videos to an audience; it <strong className="text-blue-300">pulls videos for a specific viewer</strong> based on individual watch history and behavior.
                 </p>
               </div>
             </div>
@@ -421,7 +421,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                   The 5 Distinct Recommendation Sub-Systems
                 </h2>
                 <p className="text-xs text-slate-400">
-                  YouTube does not evaluate all surfaces identically. Explore how each browsing surface operates:
+                  TrueArtAvatar VidChannel does not evaluate all surfaces identically. Explore how each browsing surface operates:
                 </p>
               </div>
 
@@ -430,7 +430,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                 {[
                   { id: SubSystemType.HOME, label: '🏠 Home Feed', icon: Home },
                   { id: SubSystemType.SUGGESTED, label: '🎬 Suggested Videos', icon: Tv },
-                  { id: SubSystemType.SEARCH, label: '🔍 YouTube Search', icon: Search },
+                  { id: SubSystemType.SEARCH, label: '🔍 VidChannel Search', icon: Search },
                   { id: SubSystemType.SUBSCRIPTIONS, label: '📬 Subscriptions Tab', icon: UserCheck },
                   { id: SubSystemType.SHORTS, label: '⚡ Shorts Feed', icon: Zap },
                 ].map(sub => {
@@ -476,7 +476,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                     </div>
 
                     <p className="text-xs text-slate-300 leading-relaxed">
-                      The Home Feed is the most personalized surface on YouTube. It operates by constantly balancing two candidate pools:
+                      The Home Feed is the most personalized surface on TrueArtAvatar VidChannel. It operates by constantly balancing two candidate pools:
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -564,7 +564,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                           <Search className="w-6 h-6" />
                         </div>
                         <div>
-                          <h3 className="text-base font-black text-white">YouTube Search Recommendation Sub-System</h3>
+                          <h3 className="text-base font-black text-white">VidChannel Search Recommendation Sub-System</h3>
                           <span className="text-xs text-blue-400 font-bold">Relevance, Query Intent & Transcript NLP</span>
                         </div>
                       </div>
@@ -581,14 +581,14 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                       <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-2">
                         <h4 className="text-xs font-bold text-blue-400">Semantic Transcript Indexing</h4>
                         <p className="text-[11px] text-slate-400 leading-relaxed">
-                          YouTube automatically transcribes spoken audio. Videos where spoken words closely match the title, description, and query intent receive prioritized indexing.
+                          TrueArtAvatar VidChannel automatically transcribes spoken audio. Videos where spoken words closely match the title, description, and query intent receive prioritized indexing.
                         </p>
                       </div>
 
                       <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-2">
                         <h4 className="text-xs font-bold text-emerald-400">Query Satisfaction & Search CTR</h4>
                         <p className="text-[11px] text-slate-400 leading-relaxed">
-                          Videos that resolve the user’s search problem (preventing them from returning to search again) rise to position #1 over time.
+                          Videos that resolve the viewer’s search problem (preventing them from returning to search again) rise to position #1 over time.
                         </p>
                       </div>
                     </div>
@@ -615,7 +615,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                     <div className="p-4 bg-emerald-950/20 border border-emerald-500/30 rounded-2xl space-y-2">
                       <h4 className="text-xs font-bold text-emerald-300">Why Subscriber Count ≠ Views:</h4>
                       <p className="text-xs text-slate-300 leading-relaxed">
-                        The Subscriptions feed is <strong className="text-white">strictly chronological</strong>. YouTube does not filter or re-order this feed. Every uploaded public video is delivered here to 100% of subscribers.
+                        The Subscriptions feed is <strong className="text-white">strictly chronological</strong>. TrueArtAvatar VidChannel does not filter or re-order this feed. Every uploaded public video is delivered here to 100% of subscribers.
                       </p>
                       <p className="text-xs text-slate-400 leading-relaxed">
                         However, less than 15-20% of viewers browse via the Subscriptions tab. The remaining 80%+ consume content through the algorithmic Home and Suggested feeds.
@@ -645,7 +645,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                       <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-2">
                         <h4 className="text-xs font-bold text-amber-400">Viewed vs. Swiped Away (%)</h4>
                         <p className="text-[11px] text-slate-400 leading-relaxed">
-                          If more than 25-30% of users swipe away in the first 2 seconds, the Short is immediately dropped from the rapid-fire testing loop.
+                          If more than 25-30% of viewers swipe away in the first 2 seconds, the Short is immediately dropped from the rapid-fire testing loop.
                         </p>
                       </div>
 
@@ -658,7 +658,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                     </div>
 
                     <p className="text-xs text-slate-400">
-                      💡 <strong className="text-slate-200">Testing Ground:</strong> YouTube frequently tests new viewers on a creator's Shorts before introducing them to the creator's higher-monetization long-form videos.
+                      💡 <strong className="text-slate-200">Testing Ground:</strong> TrueArtAvatar VidChannel frequently tests new viewers on a creator's Shorts before introducing them to the creator's higher-monetization long-form videos.
                     </p>
                   </div>
                 )}
@@ -678,7 +678,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                       <div className="text-[10px] font-bold text-blue-400 uppercase">Step 1: Candidate Generation</div>
                       <div className="text-xs font-bold text-white mt-1">Filtering Millions down to ~Hundreds</div>
                       <p className="text-[10px] text-slate-400 mt-1">
-                        Uses collaborative filtering, co-watch embeddings, and user search history.
+                        Uses collaborative filtering, co-watch embeddings, and viewer search history.
                       </p>
                     </div>
 
@@ -698,7 +698,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                 </div>
 
                 <div className="p-3 bg-slate-950/80 rounded-2xl border border-slate-800 text-[11px] text-slate-400">
-                  <span className="font-bold text-slate-200">Key Takeaway:</span> You don't compete with every video on YouTube; you only compete with videos in the candidate pool for that specific viewer.
+                  <span className="font-bold text-slate-200">Key Takeaway:</span> You don't compete with every video on TrueArtAvatar VidChannel; you only compete with videos in the candidate pool for that specific viewer.
                 </div>
               </div>
             </div>
@@ -906,7 +906,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
 
                 <div className="p-3 bg-blue-950/30 border border-blue-600/20 rounded-xl text-[11px] text-blue-300 flex items-center gap-2">
                   <Info className="w-4 h-4 shrink-0 text-blue-400" />
-                  <span>Recommendation power scales with <strong>Session Watch Time</strong> — keeping viewers on YouTube after your video is the ultimate algorithm signal.</span>
+                  <span>Recommendation power scales with <strong>Session Watch Time</strong> — keeping viewers on TrueArtAvatar VidChannel after your video is the ultimate algorithm signal.</span>
                 </div>
               </div>
             </div>
@@ -1082,10 +1082,10 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
               <div>
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-red-500" />
-                  AI YouTube Content & Algorithm Evaluator
+                  TrueArtAvatar VidChannel Content & Algorithm Evaluator
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Audit your title, opening 30-second script, and metadata consistency using Gemini AI
+                  Audit your title, opening 30-second script, and metadata consistency using TrueArtAvatar Core AI
                 </p>
               </div>
 
@@ -1144,7 +1144,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                     type="text"
                     value={inputTitle}
                     onChange={e => setInputTitle(e.target.value)}
-                    placeholder="e.g., How The YouTube Algorithm Actually Works..."
+                    placeholder="e.g., How The TrueArtAvatar AlgoLab Actually Works..."
                     className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:ring-2 focus:ring-red-500 outline-none"
                   />
                 </div>
@@ -1295,7 +1295,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                     <div>
                       <p className="text-sm font-bold text-slate-300">Ready to Evaluate</p>
                       <p className="text-xs text-slate-500 max-w-xs mt-1">
-                        Fill in your video title and first 30 seconds of script to test against YouTube's recommendation ranking criteria.
+                        Fill in your video title and first 30 seconds of script to test against TrueArtAvatar VidChannel recommendation ranking criteria.
                       </p>
                     </div>
                   </div>
@@ -1315,7 +1315,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                   Personal Recommendation Feed Reset & Tuning Toolkit
                 </h2>
                 <p className="text-xs text-slate-400">
-                  How viewers and researchers can retrain, reset, or take complete control over their YouTube recommendation algorithm
+                  How viewers and researchers can retrain, reset, or take complete control over their TrueArtAvatar VidChannel recommendation algorithm
                 </p>
               </div>
             </div>
@@ -1345,7 +1345,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                   </div>
                   <h3 className="text-sm font-bold text-white">Delete Search Query History</h3>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
-                    YouTube links temporary interest spikes from search queries to your Home Feed. Delete specific search history entries to stop seeing related suggested videos.
+                    TrueArtAvatar VidChannel links temporary interest spikes from search queries to your Home Feed. Delete specific search history entries to stop seeing related suggested videos.
                   </p>
                 </div>
                 <div className="text-[10px] text-purple-400 font-bold bg-purple-950/40 p-2 rounded-xl border border-purple-500/20">
@@ -1422,7 +1422,7 @@ ${analysisResult.viralHookAlternatives.map((h: string, i: number) => `${i + 1}. 
                   <span className="text-emerald-400 font-black">✓</span>
                   <div>
                     <strong className="text-xs text-white block">Engineer Binge Sessions via End Screens</strong>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Point viewers directly into structured playlists to maximize total session watch time on YouTube.</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Point viewers directly into structured playlists to maximize total session watch time on TrueArtAvatar VidChannel.</p>
                   </div>
                 </div>
               </div>
