@@ -1,6 +1,6 @@
 {
-  "name": "TrueArt Avatar",
-  "description": "TrueArtAvatar Studio ecosystem featuring TrueArtAvatar MediaOps (newsroom automation, Show Radar, FlowX AI writing, in-timeline Edit with AI, Live Studio OnAir, Approvals & multi-platform publishing), TrueArtAvatar VocalLab audio suite, TrueArtAvatar VideoAgent, and integrated production modules.",
+  "name": "taaytstudio",
+  "description": "taaytstudio ecosystem featuring taaytstudio MediaOps, VocalLab audio suite, VideoAgent, and integrated production modules.",
   "requestFramePermissions": [
     "microphone",
     "camera",
@@ -9,5 +9,5 @@
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"],
   "ownershipCode": "SGSR14061977820DLVR",
   "ownerEmail": "dtglbw@gmail.com",
-  "license": "Proprietary - All Rights Reserved (Prior written permission required for copying, distribution, or replication)"
+  "license": "Proprietary - All Rights Reserved"
 }

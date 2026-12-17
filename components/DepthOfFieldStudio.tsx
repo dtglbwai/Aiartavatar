@@ -175,16 +175,16 @@ export const DepthOfFieldStudio: React.FC<DepthOfFieldStudioProps> = ({ onBack }
       <footer className="w-full bg-[#161b22] border-t border-[#30363d] py-5 text-xs text-gray-500 font-mono">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-white font-bold">jherr.github.io/depth-of-field</span>
+            <span className="text-white font-bold">TrueArtAvatar OpticalLab</span>
             <span>•</span>
-            <span>Interactive Depth of Field & Optics System</span>
+            <span>Interactive Depth of Field &amp; Optics System</span>
           </div>
           <div className="flex items-center gap-4 text-gray-400">
             <span>Ray Cone Simulator</span>
             <span>•</span>
-            <span>Circle of Confusion ($c$)</span>
+            <span>Circle of Confusion (c)</span>
             <span>•</span>
-            <span>Hyperfocal Focus ($H$)</span>
+            <span>Hyperfocal Focus (H)</span>
           </div>
         </div>
       </footer>

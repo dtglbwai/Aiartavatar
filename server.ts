@@ -308,6 +308,116 @@ async function startServer() {
     }
   });
 
+  // Server-side Multimodal Raster-to-SVG Tracing Route (TrueArtAvatar VectorSVG)
+  app.post("/api/svg/trace", async (req, res) => {
+    try {
+      const {
+        imageBase64,
+        domain = "icon_logo",
+        temperature = 0.2,
+        targetViewBox = "0 0 2048 2048",
+        decimalPrecision = 1,
+        customInstruction = "",
+      } = req.body || {};
+
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          error: "Gemini API key is not configured on the server. Use Deterministic Local Vectorizer or configure GEMINI_API_KEY in Settings > Secrets."
+        });
+      }
+
+      if (!imageBase64 || typeof imageBase64 !== "string") {
+        return res.status(400).json({ error: "Preprocessed raster imageBase64 is required." });
+      }
+
+      const match = imageBase64.match(/^data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+);base64,([\s\S]+)$/);
+      const mimeType = match ? match[1] : "image/png";
+      const base64Data = match ? match[2] : imageBase64;
+
+      const { GoogleGenAI, ThinkingLevel } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+
+      const domainDirectives: Record<string, string> = {
+        cad_technical:
+          "CAD & Architectural Floorplan mode: emit exact orthogonal walls, thin geometric lines, arcs, dimensions, and structured <g id='layer-...'> layers matching spatial coordinates precisely.",
+        diagram_flowchart:
+          "Technical Diagram & Wireframe mode: emit crisp rounded <rect> containers, <line>/<path> connectors with arrowheads, clean <text> labels, and logical semantic <g> layers.",
+        icon_logo:
+          "Brand Icon & Vector Mark mode: emit clean symmetric closed Bezier <path> shapes, circles, polygons, and distinct color fill <g> layers with crisp silhouette fidelity.",
+        illustration_art:
+          "Illustration & Natural Scene mode: emit rich back-to-front layered <path> and <g> shapes capturing gradients, horizons, silhouettes, and multi-tone details.",
+      };
+
+      const directive = domainDirectives[String(domain)] || domainDirectives.icon_logo;
+      const tempNum = Number(temperature);
+      const precisionStyle =
+        tempNum <= 0.3
+          ? "Strict geometric deterministic reconstruction (low variance, exact coordinates, zero hallucinated embellishments)."
+          : "Balanced artistic vector reconstruction (smooth expressive curves and rich tonal layering).";
+
+      const systemInstruction = [
+        "You are an expert multimodal Raster-to-SVG Vectorizer.",
+        `Target coordinate space: <svg xmlns="http://www.w3.org/2000/svg" viewBox="${targetViewBox}">.`,
+        `Round all SVG coordinates to at most ${Number(decimalPrecision) || 1} decimal place(s).`,
+        "Group elements into clean, semantic <g id='...' data-layer-name='...'> layers (backdrop, primary structure, accents, text/details).",
+        directive,
+        precisionStyle,
+        customInstruction ? `Additional user constraint: ${String(customInstruction).trim()}` : "",
+        "Output ONLY valid, self-contained <svg>...</svg> XML markup with zero markdown fences or commentary.",
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      const response = await ai.models.generateContent({
+        model: "gemini-4-hydrogen",
+        contents: [
+          {
+            parts: [
+              { inlineData: { mimeType, data: base64Data } },
+              { text: "<image> SVG:" }
+            ]
+          }
+        ],
+        config: {
+          systemInstruction,
+          thinkingConfig: {
+            thinkingLevel: tempNum <= 0.25 ? ThinkingLevel.HIGH : ThinkingLevel.LOW
+          }
+        }
+      });
+
+      const rawText = (response.text || "").trim();
+      const fenced = rawText.match(/```(?:svg|xml|html)?\s*([\s\S]*?)```/i);
+      let svgCode = fenced && fenced[1] ? fenced[1].trim() : rawText;
+      const startIdx = svgCode.indexOf("<svg");
+      const endIdx = svgCode.lastIndexOf("</svg>");
+      if (startIdx !== -1 && endIdx !== -1) {
+        svgCode = svgCode.slice(startIdx, endIdx + 6);
+      }
+
+      if (!svgCode.startsWith("<svg")) {
+        return res.status(502).json({
+          error: "Multimodal trace did not return valid <svg> XML output."
+        });
+      }
+
+      if (!/xmlns=/.test(svgCode)) {
+        svgCode = svgCode.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+
+      res.json({ svgCode });
+    } catch (err: any) {
+      console.error("SVG multimodal trace error:", err);
+      res.status(err?.status || 500).json({
+        error: extractReadableGeminiError(err, "Multimodal SVG trace failed.")
+      });
+    }
+  });
+
   // Server-side generate video endpoint
   app.post("/api/gemini/generate-video", async (req, res) => {
     try {

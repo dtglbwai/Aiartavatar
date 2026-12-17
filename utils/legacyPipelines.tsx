@@ -28,6 +28,9 @@ import {
   Cuboid,
   Mic2,
   Database,
+  FileText,
+  Layers,
+  ShieldCheck,
 } from 'lucide-react';
 
 export interface LegacyPipelineItem {
@@ -38,6 +41,12 @@ export interface LegacyPipelineItem {
 }
 
 export const LEGACY_PIPELINES: LegacyPipelineItem[] = [
+  { label: 'TrueArtAvatarTVS Live', icon: <Radio className="w-3.5 h-3.5 text-rose-400" />, mode: ChatMode.TRUEARTAVATARTVS_STUDIO, color: 'hover:border-rose-400/50 hover:text-rose-200' },
+  { label: 'Trueartavataryt ClipShield', icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />, mode: ChatMode.CLIPSHIELD_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
+  { label: 'TrueArtAvatar RackCAD', icon: <Box className="w-3.5 h-3.5 text-indigo-400" />, mode: ChatMode.RACK_CAD_STUDIO, color: 'hover:border-indigo-400/50 hover:text-indigo-200' },
+  { label: 'TrueArtAvatar VectorSVG', icon: <Layers className="w-3.5 h-3.5 text-indigo-400" />, mode: ChatMode.UNLIMITED_SVG_STUDIO, color: 'hover:border-indigo-400/50 hover:text-indigo-200' },
+  { label: 'TrueArtAvatar Okapi L10n', icon: <Globe className="w-3.5 h-3.5 text-cyan-400" />, mode: ChatMode.OKAPI_LOCALIZATION_STUDIO, color: 'hover:border-cyan-400/50 hover:text-cyan-200' },
+  { label: 'TrueArtAvatarS Script', icon: <FileText className="w-3.5 h-3.5 text-cyan-400" />, mode: ChatMode.TRUEARTAVATAR_SCRIPT_STUDIO, color: 'hover:border-cyan-400/50 hover:text-cyan-200' },
   { label: 'TrueArtAvatar MediaOps', icon: <Radio className="w-3.5 h-3.5 text-rose-400" />, mode: ChatMode.MEDIAOPS_STUDIO, color: 'hover:border-rose-400/50 hover:text-rose-200' },
   { label: 'TrueArtAvatar VocSplit', icon: <Music className="w-3.5 h-3.5 text-pink-400" />, mode: ChatMode.VOCAL_REMOVER_STUDIO, color: 'hover:border-pink-400/50 hover:text-pink-200' },
   { label: 'TrueArtAvatar ClipAgent', icon: <PlaySquare className="w-3.5 h-3.5 text-red-400" />, mode: ChatMode.YOUTUBE_AGENT_SKILLS_STUDIO, color: 'hover:border-red-400/50 hover:text-red-200' },

@@ -144,6 +144,27 @@ export enum ChatMode {
   // 26. TrueArtAvatar TubeFlow (5-Step Free-Tier Channel Automation Chain & Monetization Guard)
   FREE_CHANNEL_AUTOMATION_STUDIO = 'free_channel_automation_studio',
 
+  // 27. TrueArtAvatarS (Uniform Screenwriting Suite: Fountain, FDX, OSF, Beat Board, Stripboard & Revisions)
+  TRUEARTAVATAR_SCRIPT_STUDIO = 'trueartavatar_script_studio',
+
+  // 28. TrueArtAvatar Okapi (Localization Standards: Rainbow Pipeline, XLIFF 1.2/2.0, TMX, SRX, TBX, CheckMate QA & Tikal CLI)
+  OKAPI_LOCALIZATION_STUDIO = 'okapi_localization_studio',
+
+  // 29. TrueAvatarM (Loomtune Counterpart: AI Track Mastering, EQ Balancing, Loudness Normalization & YouTube Playlist Compilation)
+  TRUEAVATARM_STUDIO = 'trueavatarm_studio',
+
+  // 30. TrueArtAvatar VectorSVG (2048px Multimodal & Deterministic Raster-to-SVG Tracing, Semantic Layers & Optimizer)
+  UNLIMITED_SVG_STUDIO = 'unlimited_svg_studio',
+
+  // 31. TrueArtAvatar RackCAD Studio (3D Scanned Motherboard 1U/2U Rackmount Enclosure Designer & CFD Airflow)
+  RACK_CAD_STUDIO = 'rack_cad_studio',
+
+  // 32. Trueartavataryt ClipShield Pro (9-Layer Audio-Visual Fingerprint Protection & Copyright Match Bypass)
+  CLIPSHIELD_STUDIO = 'clipshield_studio',
+
+  // 33. TrueArtAvatarTVS (Multi-Cam Live Production Switcher, NDI/PTZ, Chroma Key, Instant Replay, Scoreboard, Audio Mixer & Multi-Destination Bonding)
+  TRUEARTAVATARTVS_STUDIO = 'trueartavatartvs_studio',
+
   // --- Core Functional Modes (Used for internal routing or legacy) ---
   CHAT = 'chat',
   CODE_ASSISTANT = 'code_assistant',
@@ -800,6 +821,11 @@ export interface PhotographyBrief {
   composition: CompositionStyle;
   filmStock: string;
   filmboxStyle: FilmboxStyle;
+  // Beginner 4 Sliders 🎚️
+  exposure: number; // -2 to +2 (brighter default +0.5)
+  contrast: number; // -2 to +2 (a little +0.4)
+  temperature: number; // -2 to +2 (less orange default -0.5)
+  vibrance: number; // -2 to +2 (more color default +0.6)
 }
 
 export enum PhotoStyle {

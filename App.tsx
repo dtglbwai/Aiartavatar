@@ -78,6 +78,12 @@ import EngravingImageStudio from './components/EngravingImageStudio';
 import AutoShortsFactoryStudio from './components/MoneyPrinterTurboStudio';
 import UltronAIStudio from './components/UltronAIStudio';
 import TubeFlowStudio from './components/TubeFlowStudio';
+import TrueArtAvatarSStudio from './components/TrueArtAvatarSStudio';
+import OkapiLocalizationStudio from './components/OkapiLocalizationStudio';
+import UnlimitedSvgStudio from './components/UnlimitedSvgStudio';
+import RackMountEnclosureStudio from './components/RackMountEnclosureStudio';
+import ClipShieldStudio from './components/ClipShieldStudio';
+import TrueArtAvatarTvsStudio from './components/TrueArtAvatarTvsStudio';
 import { Clapperboard, Gauge, Box, Grid, Menu, AlertTriangle, RefreshCw } from 'lucide-react';
 import { getFilmboxDescription } from './utils/styleUtils';
 import { getColorGradePrompt, getVfxPrompt } from './utils/vfxUtils';
@@ -1376,6 +1382,40 @@ const App: React.FC = () => {
           onNavigate={(m) => setCurrentMode(m)}
         />
       );
+    }
+
+    if (currentMode === ChatMode.TRUEARTAVATAR_SCRIPT_STUDIO) {
+      return (
+        <TrueArtAvatarSStudio
+          onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
+          onNavigate={(m) => setCurrentMode(m)}
+        />
+      );
+    }
+
+    if (currentMode === ChatMode.OKAPI_LOCALIZATION_STUDIO) {
+      return (
+        <OkapiLocalizationStudio
+          onBack={() => setCurrentMode(ChatMode.DASHBOARD)}
+          onNavigate={(m) => setCurrentMode(m)}
+        />
+      );
+    }
+
+    if (currentMode === ChatMode.UNLIMITED_SVG_STUDIO) {
+      return <UnlimitedSvgStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.RACK_CAD_STUDIO) {
+      return <RackMountEnclosureStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.CLIPSHIELD_STUDIO) {
+      return <ClipShieldStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.TRUEARTAVATARTVS_STUDIO) {
+      return <TrueArtAvatarTvsStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
     }
 
     if (CHAT_TOOL_MODES.includes(currentMode)) {
