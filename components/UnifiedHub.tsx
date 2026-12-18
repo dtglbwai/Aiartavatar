@@ -46,6 +46,8 @@ import {
   ArrowLeft,
   ArrowRight,
   X,
+  ShieldCheck,
+  Globe,
 } from 'lucide-react';
 
 // Core Mega-Studio Consolidated Modules
@@ -67,6 +69,7 @@ import HeyGenStudio from './HeyGenStudio';
 import SynthesiaStudio from './SynthesiaStudio';
 import CinematographyMasteryStudio from './CinematographyMasteryStudio';
 import TrueArtAvatarTvsStudio from './TrueArtAvatarTvsStudio';
+import CutoutAnimationStudio from './CutoutAnimationStudio';
 
 import PocketTtsStudio from './PocketTtsStudio';
 import TrueAvatarMStudio from './TrueAvatarMStudio';
@@ -127,6 +130,8 @@ import CleanYourTvStudio from './CleanYourTvStudio';
 import OpalStudio from './OpalStudio';
 import GeminiSparkStudio from './GeminiSparkStudio';
 import RackMountEnclosureStudio from './RackMountEnclosureStudio';
+import CyberSecurityStudio from './CyberSecurityStudio';
+import ApiAnythingStudio from './ApiAnythingStudio';
 
 import EmulatorGamesZoneStudio from './EmulatorGamesZoneStudio';
 import NuageCloudGamingStudio from './NuageCloudGamingStudio';
@@ -194,42 +199,32 @@ const LEGACY_MODE_REDIRECT: Partial<Record<ChatMode, { hub: ChatMode; toolId: st
   [ChatMode.TRUEARTAVATAR_SCRIPT_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'trueartavatars' },
   [ChatMode.OPEN_SCREEN_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'opensource_screen' },
   [ChatMode.CINEMATOGRAPHY_MASTERY]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cinematography' },
-  [ChatMode.MEDIAOPS_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'mediaops' },
-  [ChatMode.LATEST_AI_VIDEO_GENERATOR_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'videogen' },
-  [ChatMode.REMOTION_FLICK_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'flick' },
-  [ChatMode.SPEED_RAMPING_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'speedramp' },
-  [ChatMode.COSMOS_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cosmos' },
-  [ChatMode.GOOGLE_FLOW_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cineflow' },
-  [ChatMode.NVIDIA_KIMODO_VISION_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'vibemotion' },
+  [ChatMode.CINEMA_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cinepro' },
+  [ChatMode.TRUEART_MOVIE_FLOW_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cineflow' },
   [ChatMode.TRUEARTAVATARTVS_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'trueartavatartvs' },
   [ChatMode.TRUEAVATARM_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'trueavatarm' },
-  [ChatMode.VOCAL_REMOVER_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'vocalremover' },
-  [ChatMode.VOICE_AUDIO_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'voicetts' },
-  [ChatMode.AIFREEFOREVER_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'artgen' },
-  [ChatMode.DEPTH_OF_FIELD_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'photopro' },
+  [ChatMode.POCKET_TTS_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'voicetts' },
+  [ChatMode.TRUEARTAVATAR_OVERCHORDS_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'chordlab' },
+  [ChatMode.TRUEART_VOCAL_PRACTICE_STUDIO]: { hub: ChatMode.AUDIO_VOICE_LAB, toolId: 'vocalcoach' },
+  [ChatMode.TRUEART_PORTRAIT_PHOTO_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'photopro' },
   [ChatMode.UNLIMITED_SVG_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'vectorsvg' },
-  [ChatMode.SKETCH_TO_ANIMATION_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'autodraw' },
-  [ChatMode.AESTHETIC_FONT_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'imagehub' },
+  [ChatMode.ARTMA_IO_STUDIO]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'artgen' },
+  [ChatMode.ENGRAVING_IMAGE_CREATOR]: { hub: ChatMode.VISUAL_DESIGN_STUDIO, toolId: 'engraving' },
   [ChatMode.AUTONOMOUS_VIRAL_FACTORY]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'viral_factory' },
-  [ChatMode.MONEY_PRINTER_TURBO_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'moneyprinter' },
-  [ChatMode.YOUTUBE_CHANNEL_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'ytchannel' },
-  [ChatMode.YOUTUBE_AGENT_SKILLS_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'ytagent' },
-  [ChatMode.YOUTUBE_ALGORITHM_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'ytalgo' },
+  [ChatMode.AUTONOMOUS_COOKING_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'cooking_agent' },
+  [ChatMode.AUTO_SHORTS_FACTORY]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'moneyprinter' },
+  [ChatMode.FREE_CHANNEL_AUTOMATION_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'tubeflow' },
   [ChatMode.CLIPSHIELD_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'clipshield' },
-  [ChatMode.PIXABAY_MEDIA_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'moneyprinter' },
-  [ChatMode.RANKCHIEF_STUDIO]: { hub: ChatMode.GROWTH_MARKETING_MATRIX, toolId: 'rankchief' },
-  [ChatMode.INFLAME_AI_STUDIO]: { hub: ChatMode.GROWTH_MARKETING_MATRIX, toolId: 'inflame' },
-  [ChatMode.CAMPAIGN_AUTO_STUDIO]: { hub: ChatMode.GROWTH_MARKETING_MATRIX, toolId: 'campaign' },
+  [ChatMode.SOCIAL_MEDIA_AGENT_TEAM]: { hub: ChatMode.GROWTH_MARKETING_MATRIX, toolId: 'agentops' },
+  [ChatMode.ULTRON_AI_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'ultronai' },
   [ChatMode.OKAPI_LOCALIZATION_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'okapi' },
-  [ChatMode.DEVPIK_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'devpik' },
+  [ChatMode.AI_TOOLS_DIRECTORY]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'aitools' },
+  [ChatMode.PHYSICAL_KEY_NOTCH_SIMULATOR]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'keycad' },
   [ChatMode.RACK_CAD_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'rackcad' },
-  [ChatMode.ILOVEFASTTOOLS_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'devpik' },
-  [ChatMode.COMMAND_LINE_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'cli' },
-  [ChatMode.PAPERCLIP_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'paperclip' },
-  [ChatMode.OMNI_ROUTE_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'opal' },
-  [ChatMode.CREATOR_TV_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'cleanyourtv' },
-  [ChatMode.LUMISPACE_STUDIO]: { hub: ChatMode.VIRTUAL_SPATIAL_REALITY, toolId: 'lumispace' },
-  [ChatMode.APPLE_IPHONE_STUDIO]: { hub: ChatMode.VIRTUAL_SPATIAL_REALITY, toolId: 'iphone' },
+  [ChatMode.CYBER_SECURITY_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'cybershield' },
+  [ChatMode.API_ANYTHING_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'apianything' },
+  [ChatMode.CUTOUT_ANIMATION_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cutoutanim' },
+  [ChatMode.FPV_SIMULATOR]: { hub: ChatMode.VIRTUAL_SPATIAL_REALITY, toolId: 'fpv' },
 };
 
 const UnifiedHub: React.FC<UnifiedHubProps> = ({
@@ -278,6 +273,7 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'heygen', name: 'TrueArtAvatar TwinCast', subtitle: 'Talking head video & 120+ language lip sync', category: 'Presenters', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <HeyGenStudio /> },
       { id: 'synthesia', name: 'TrueArtAvatar SlideCast', subtitle: 'Enterprise training & presentation presenters', category: 'Presenters', icon: <Tv className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#0ea5e9', component: <SynthesiaStudio /> },
       { id: 'cinematography', name: 'TrueArtAvatar CineCraft', subtitle: 'Lighting designer, camera rigs & technical breakdowns', category: 'Cinema', icon: <Clapperboard className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#4f46e5', component: <CinematographyMasteryStudio /> },
+      { id: 'cutoutanim', name: 'TrueArtAvatar CutoutAnim', subtitle: '2D vector cutout puppet animation, bone rigging, timeline keyframing & neural voiceover sync for reels', category: 'Animation', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <CutoutAnimationStudio onBack={() => setActiveSubTool(null)} /> },
     ],
     [ChatMode.AUDIO_VOICE_LAB]: [
       { id: 'trueavatarm', name: 'TrueAvatarM Master', subtitle: 'AI track mastering, EQ balancing, YouTube loudness normalization (-14 LUFS) & seamless mix compilation', category: 'Mastering', icon: <Sliders className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <TrueAvatarMStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
@@ -301,7 +297,7 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'imagehub', name: 'TrueArtAvatar ImageHub', subtitle: 'Multi-model generator, TypoGen & CanvasRT real-time', category: 'Generation', icon: <Palette className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#a855f7', component: <ImageHubStudio /> },
       { id: 'caricature', name: 'TrueArtAvatar ToonLab', subtitle: '12 world-class editorial caricature styles', category: 'Illustration', icon: <Wand2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#c084fc', component: <CaricatureStudio onBack={() => setActiveSubTool(null)} onGenerate={(p) => onGenerateDesign?.({ task: 'caricature', data: p })} /> },
       { id: 'creatorview', name: 'TrueArtAvatar VectorLab', subtitle: 'Node-based layout, vector logos & asset compositor', category: 'Vector', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <DesignStudio onGenerate={onGenerateDesign as any} isSending={isSending} messages={messages} /> },
-      { id: 'autodraw', name: 'TrueArtAvatar SketchAI', subtitle: 'Smart sketch-to-glyph symbol recognition', category: 'Illustration', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutoDrawStudio isSending={isSending} onFinalize={(img) => addMessage?.({ id: Date.now().toString(), role: 'model', images: [img], text: 'Drawing refined!' })} /> },
+      { id: 'autodraw', name: 'TrueArtAvatar SketchAI', subtitle: 'Smart sketch-to-glyph symbol recognition', category: 'Illustration', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ec4899', component: <AutoDrawStudio isSending={!!isSending} onSuggest={() => {}} onFinalize={(img) => addMessage?.({ id: Date.now().toString(), role: 'model', images: [img], text: 'Drawing refined!' })} /> },
       { id: 'trueartavatar', name: 'TrueArtAvatar PortraitAI', subtitle: 'Hyper-stylized avatar & portrait illustration', category: 'Illustration', icon: <Camera className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <TrueArtAvatar onGenerate={(p: any) => onGenerateDesign?.({ task: 'generate', data: p })} isSending={isSending} addMessage={addMessage as any} /> },
       { id: 'magnific', name: 'TrueArtAvatar UpScale4K', subtitle: 'Hallucinatory 4K detail enhancement & texture fix', category: 'Enhance', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <MagnificStudio /> },
       { id: 'magiceraser', name: 'TrueArtAvatar MaskErase', subtitle: 'Context-aware neural fill and unwanted subject wipe', category: 'Retouch', icon: <Brush className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <MagicEraserStudio /> },
@@ -330,6 +326,8 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'adcreative', name: 'TrueArtAvatar AdFX', subtitle: 'Dynamic display banners with high-CTR typography', category: 'Creatives', icon: <Image className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <AdCreativeStudio isSending={isSending} onGenerate={(brief) => onGenerateDesign?.({ task: 'banner', data: brief })} /> },
     ],
     [ChatMode.AUTOMATION_ENGINEERING_LAB]: [
+      { id: 'apianything', name: 'TrueArtAvatar ApiAnything', subtitle: 'Turn any website into an agent-callable API with layered codecs, credential scrubbing, MCP tools, CLI & self-healing', category: 'API Bridge', icon: <Globe className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <ApiAnythingStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'cybershield', name: 'TrueArtAvatar CyberShield', subtitle: 'Active WAF, rate limiting, Origin CSRF guard, SSRF blocking, scrypt admin gate & verification lab', category: 'Cybersecurity', icon: <ShieldCheck className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <CyberSecurityStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'ultronai', name: 'TrueArtAvatar UltronAI', subtitle: '8-step autonomous operator: VoiceTTS, MemVault, VidChannel, CalendarOps & Stocks', category: 'Operator', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <UltronAIStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
       { id: 'okapi', name: 'TrueArtAvatar Okapi', subtitle: 'Rainbow pipeline, XLIFF 1.2/2.0, TMX 1.4b, Ratel SRX 2.0, TBX glossary, CheckMate LQA & Tikal CLI', category: 'Localization', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#0ea5e9', component: <OkapiLocalizationStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
       { id: 'aitools', name: 'TrueArtAvatar TaskDir', subtitle: '40+ modules, task matcher & monthly software stack budget calculator', category: 'Directory', icon: <Grid className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AIToolsDirectoryStudio /> },

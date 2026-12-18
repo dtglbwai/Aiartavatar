@@ -2,6 +2,7 @@ import React from 'react';
 import { ChatMessage, ChatRole, AdPlatform, AvailableVoices } from '../types';
 import { geminiService } from '../services/geminiService';
 import { OUTPUT_AUDIO_SAMPLE_RATE, AUDIO_CHANNELS } from '../constants';
+import { safeExternalUrl } from '../utils/clientSecurity';
 
 interface MessageProps {
   message: ChatMessage;
@@ -404,13 +405,17 @@ const Message: React.FC<MessageProps> = ({ message, onExtendVideo }) => {
           <div className="mt-2 text-xs text-gray-300">
             <p className="font-semibold">Sources:</p>
             <ul className="list-disc list-inside">
-              {message.sourceUrls.map((source, index) => (
-                <li key={index}>
-                  <a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-blue-300 hover:underline">
-                    {source.title || source.uri}
-                  </a>
-                </li>
-              ))}
+              {message.sourceUrls.map((source, index) => {
+                const safeHref = safeExternalUrl(source.uri);
+                if (!safeHref) return null;
+                return (
+                  <li key={index}>
+                    <a href={safeHref} target="_blank" rel="noopener noreferrer" className="text-blue-300 hover:underline">
+                      {source.title || safeHref}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}

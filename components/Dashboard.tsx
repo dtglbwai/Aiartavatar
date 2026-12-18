@@ -14,6 +14,7 @@ import {
   LayoutGrid,
   List,
   X,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface ToolItem {
@@ -202,18 +203,20 @@ const ALL_STUDIOS: ToolItem[] = [
   },
   {
     mode: ChatMode.AUTOMATION_ENGINEERING_LAB,
-    title: 'TrueArtAvatar AutoLab • Operators, CAD & Dev Engineering',
+    title: 'TrueArtAvatar AutoLab • Operators, API Bridge & Engineering',
     shortTitle: 'TrueArtAvatar AutoLab',
-    subtitle: 'UltronAI • Okapi L10n • TaskDir • KeyCAD • TermCLI',
+    subtitle: 'ApiAnything • UltronAI • Okapi L10n • TaskDir • KeyCAD',
     category: 'AI & Engineering',
     description:
-      'Consolidated automation & engineering lab uniting UltronAI 8-step autonomous operator, Okapi localization standards workbench (Rainbow Pipeline, XLIFF 1.2/2.0, TMX, SRX, TBX, CheckMate LQA & Tikal CLI), TaskDir 40+ modules, KeyCAD optical caliper, TermCLI, DevKit, SwarmOps, RepoHub, TranscodeMX, TVOps, OpalCore, and SparkLab.',
+      'Consolidated automation & engineering lab uniting ApiAnything (site-to-API layered codecs, credential scrubbing, MCP server, CLI & self-healing), UltronAI 8-step autonomous operator, Okapi localization standards workbench, TaskDir 40+ modules, KeyCAD, TermCLI, DevKit, SwarmOps, RepoHub, TranscodeMX, TVOps, OpalCore, and SparkLab.',
     tags: [
+      'ApiAnything',
+      'MCP Server',
+      'Self-Healing',
       'UltronAI',
       'Okapi',
       'XLIFF 2.0',
       'TMX / SRX',
-      'CheckMate QA',
       'TaskDir',
       'KeyCAD',
       'TermCLI',
@@ -221,15 +224,9 @@ const ALL_STUDIOS: ToolItem[] = [
       'SwarmOps',
       'RepoHub',
       'TranscodeMX',
-      'TVOps',
-      'OpalCore',
-      'SparkLab',
-      '8-Step Operator',
-      'FFmpeg',
-      'Pin-Tumbler',
     ],
     accentColor: '#06b6d4',
-    moduleCount: 12,
+    moduleCount: 15,
     icon: <Cpu className="w-10 h-10 sm:w-11 sm:h-11 text-cyan-100 drop-shadow-[0_4px_12px_rgba(6,182,212,0.7)]" strokeWidth={2.2} />,
   },
   {
@@ -254,6 +251,29 @@ const ALL_STUDIOS: ToolItem[] = [
     accentColor: '#f59e0b',
     moduleCount: 5,
     icon: <Gamepad2 className="w-10 h-10 sm:w-11 sm:h-11 text-amber-100 drop-shadow-[0_4px_12px_rgba(245,158,11,0.7)]" strokeWidth={2.2} />,
+  },
+  {
+    mode: ChatMode.CYBER_SECURITY_STUDIO,
+    title: 'TrueArtAvatar CyberShield • Anti-Hacking & WAF Safeguards',
+    shortTitle: 'TrueArtAvatar CyberShield',
+    subtitle: 'Active WAF • Rate Limiter • Origin CSRF • SSRF Lock • Verification Lab',
+    category: 'AI & Engineering',
+    description:
+      'Enterprise platform security center with active JSON/query payload firewall, sliding-window IP rate limiting, cross-site Origin CSRF verification, SSRF & path-confinement guards, scrypt admin authentication, and interactive attack verification probes.',
+    tags: [
+      'CyberShield',
+      'WAF',
+      'Rate Limiting',
+      'Anti-Hacking',
+      'SSRF Guard',
+      'CSRF Protection',
+      'XSS Sanitizer',
+      'ReDoS Guard',
+      'IP Quarantine',
+    ],
+    accentColor: '#10b981',
+    moduleCount: 8,
+    icon: <ShieldCheck className="w-10 h-10 sm:w-11 sm:h-11 text-emerald-100 drop-shadow-[0_4px_12px_rgba(16,185,129,0.7)]" strokeWidth={2.2} />,
   },
 ];
 

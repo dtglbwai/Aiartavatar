@@ -211,24 +211,18 @@ export const HyperMotionVideoStudio: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [isPlaying, totalFrames, fps]);
 
-  // Write isolated seekable HTML document whenever htmlCode/duration/fps changes
-  useEffect(() => {
-    const iframe = previewIframeRef.current;
-    if (!iframe) return;
-    const doc = iframe.contentDocument;
-    if (!doc) return;
-    doc.open();
-    doc.write(buildSeekableHtmlDocument(htmlCode, currentTimeSec, duration, fps));
-    doc.close();
-  }, [htmlCode, duration, fps]);
+  const seekableSrcDoc = useMemo(
+    () => buildSeekableHtmlDocument(htmlCode, 0, duration, fps),
+    [htmlCode, duration, fps]
+  );
 
-  // Deterministically seek iframe playhead whenever currentFrame updates
+  // Deterministically seek sandboxed iframe playhead via postMessage whenever currentFrame updates
   useEffect(() => {
-    const win = previewIframeRef.current?.contentWindow as any;
-    if (win && typeof win.__seekTimeline === 'function') {
-      win.__seekTimeline(currentTimeSec, duration);
-    }
-  }, [currentFrame, currentTimeSec, duration]);
+    previewIframeRef.current?.contentWindow?.postMessage(
+      { type: 'TA_SEEK', tSec: currentTimeSec, totalSec: duration },
+      '*'
+    );
+  }, [currentFrame, currentTimeSec, duration, seekableSrcDoc]);
 
   const getTargetDimensions = () => {
     if (resolutionPreset === 'shorts') return { width: 720, height: 1280 };
@@ -504,9 +498,10 @@ export const HyperMotionVideoStudio: React.FC = () => {
                 <div className={`w-full bg-black relative flex items-center justify-center overflow-hidden ${resolutionPreset === 'shorts' ? 'aspect-[9/16] max-h-[460px] mx-auto' : 'aspect-video'}`}>
                   <iframe
                     ref={previewIframeRef}
+                    srcDoc={seekableSrcDoc}
                     title="Deterministic Frame Viewport"
                     className="w-full h-full border-none pointer-events-none"
-                    sandbox="allow-scripts allow-same-origin"
+                    sandbox="allow-scripts"
                   />
                 </div>
 

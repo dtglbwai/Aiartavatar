@@ -165,6 +165,15 @@ export enum ChatMode {
   // 33. TrueArtAvatarTVS (Multi-Cam Live Production Switcher, NDI/PTZ, Chroma Key, Instant Replay, Scoreboard, Audio Mixer & Multi-Destination Bonding)
   TRUEARTAVATARTVS_STUDIO = 'trueartavatartvs_studio',
 
+  // 34. TrueArtAvatar CyberShield (WAF, Anti-Hacking Protection, Rate Limiter, Scrypt Admin Access & Attack Verification Lab)
+  CYBER_SECURITY_STUDIO = 'cyber_security_studio',
+
+  // 35. TrueArtAvatar ApiAnything (Turn any website into an agent-callable HTTP/MCP API with layered codecs, scrubbing & self-healing)
+  API_ANYTHING_STUDIO = 'api_anything_studio',
+
+  // 36. TrueArtAvatar CutoutAnim (2D Vector Cutout Puppet Animation Studio for Social Reels & Moral Stories)
+  CUTOUT_ANIMATION_STUDIO = 'cutout_animation_studio',
+
   // --- Core Functional Modes (Used for internal routing or legacy) ---
   CHAT = 'chat',
   CODE_ASSISTANT = 'code_assistant',

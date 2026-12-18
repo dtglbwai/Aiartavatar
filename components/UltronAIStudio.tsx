@@ -32,6 +32,7 @@ import {
 import { ChatMode } from '../types';
 import { pcmBase64ToWavBlobUrl } from '../utils/musicAudioEngine';
 import { PROJECT_OWNERSHIP_CODE, PROJECT_OWNER_EMAIL } from '../constants';
+import { safeExternalUrl } from '../utils/clientSecurity';
 
 interface UltronAIStudioProps {
   onBack?: () => void;
@@ -1246,18 +1247,22 @@ ${SAMPLE_SERVER_STARTER_CODE}
                       </div>
                       {msg.sourceUrls && msg.sourceUrls.length > 0 && (
                         <div className="mt-3 pt-2 border-t border-slate-800 flex flex-wrap gap-2">
-                          {msg.sourceUrls.slice(0, 5).map((src, i) => (
-                            <a
-                              key={i}
-                              href={src.uri}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[11px] text-cyan-300 hover:text-cyan-200 underline underline-offset-2 flex items-center gap-1"
-                            >
-                              <ExternalLink className="w-3 h-3" />
-                              <span className="truncate max-w-[200px]">{src.title || src.uri}</span>
-                            </a>
-                          ))}
+                          {msg.sourceUrls.slice(0, 5).map((src, i) => {
+                            const safeHref = safeExternalUrl(src.uri);
+                            if (!safeHref) return null;
+                            return (
+                              <a
+                                key={i}
+                                href={safeHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[11px] text-cyan-300 hover:text-cyan-200 underline underline-offset-2 flex items-center gap-1"
+                              >
+                                <ExternalLink className="w-3 h-3" />
+                                <span className="truncate max-w-[200px]">{src.title || safeHref}</span>
+                              </a>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
@@ -1842,18 +1847,22 @@ ${SAMPLE_SERVER_STARTER_CODE}
                           <div className="pt-3 border-t border-slate-800">
                             <div className="text-[11px] font-mono uppercase text-slate-400 mb-2">Verified Grounding Sources</div>
                             <div className="flex flex-wrap gap-2">
-                              {stockReport.sourceUrls.map((src, idx) => (
-                                <a
-                                  key={idx}
-                                  href={src.uri}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-[11px] text-cyan-300 flex items-center gap-1"
-                                >
-                                  <ExternalLink className="w-3 h-3" />
-                                  <span className="truncate max-w-[240px]">{src.title || src.uri}</span>
-                                </a>
-                              ))}
+                              {stockReport.sourceUrls.map((src, idx) => {
+                                const safeHref = safeExternalUrl(src.uri);
+                                if (!safeHref) return null;
+                                return (
+                                  <a
+                                    key={idx}
+                                    href={safeHref}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-[11px] text-cyan-300 flex items-center gap-1"
+                                  >
+                                    <ExternalLink className="w-3 h-3" />
+                                    <span className="truncate max-w-[240px]">{src.title || safeHref}</span>
+                                  </a>
+                                );
+                              })}
                             </div>
                           </div>
                         )}

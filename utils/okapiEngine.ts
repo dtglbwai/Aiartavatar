@@ -1,5 +1,6 @@
 // TrueArtAvatar Okapi — Localization Standards, File Filters, SRX Segmentation,
 // XLIFF 1.2/2.0, TMX 1.4b, TBX, Pseudo-Translation, Pipeline & CheckMate LQA Engine
+import { compileSafeRegex } from './clientSecurity';
 
 export type OkapiFilterFormat =
   | 'json'
@@ -343,7 +344,8 @@ export function segmentTextWithSrx(text: string, rules: SrxRule[]): string[] {
         ? `${rule.beforeBreak}${rule.afterBreak ? `(?=${rule.afterBreak})` : ''}`
         : rule.afterBreak;
       if (!pattern) continue;
-      const re = new RegExp(pattern, 'g');
+      const { regex: re } = compileSafeRegex(pattern, 'g');
+      if (!re) continue;
       let match: RegExpExecArray | null;
       while ((match = re.exec(text)) !== null) {
         if (match[0].length === 0) {

@@ -1,21 +1,43 @@
 import express from "express";
 import path from "path";
+import crypto from "crypto";
 import { createServer as createViteServer } from "vite";
+import {
+  securityHeadersMiddleware,
+  antiHackingWafMiddleware,
+  registerSecurityRoutes,
+  validatePublicHttpsUrl,
+  resolveConfinedPath,
+  sanitizeErrorMessage,
+  incrementSsrfBlockStat,
+} from "./utils/serverSecurityEngine";
 
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  app.use(express.json({ limit: '100mb' }));
+  app.set("trust proxy", 1);
+  app.disable("x-powered-by");
+
+  app.use(
+    express.json({
+      limit: "60mb",
+      verify: (req: any, _res, buf) => {
+        if (buf.length <= 256 * 1024) {
+          req.rawBody = buf.toString("utf8");
+        }
+      },
+    })
+  );
+
+  // Security Headers & Active Anti-Hacking WAF (Rate Limiting, Origin CSRF, Prototype Pollution & Injection Guard)
+  app.use(securityHeadersMiddleware);
 
   // Encapsulation & Proprietary Protection Middleware
   app.use((req, res, next) => {
     res.setHeader("X-Copyright-Owner", "SGSR14061977820DLVR");
     res.setHeader("X-Owner-Contact", "dtglbw@gmail.com");
     res.setHeader("X-License-Type", "Proprietary-All-Rights-Reserved");
-    res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-    res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
 
     const reqPath = req.path.toLowerCase();
     const isViteImport = process.env.NODE_ENV !== "production" && typeof req.query.import !== "undefined";
@@ -51,6 +73,8 @@ async function startServer() {
     next();
   });
 
+  app.use(antiHackingWafMiddleware);
+
   // Health check endpoint (Required by platform - available immediately)
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok" });
@@ -59,6 +83,9 @@ async function startServer() {
   app.get("/health", (req, res) => {
     res.json({ status: "ok" });
   });
+
+  // Cybersecurity Operations & Admin Verification Routes
+  registerSecurityRoutes(app);
 
   // Start listening immediately to satisfy container health checks without delay
   app.listen(PORT, "0.0.0.0", () => {
@@ -1718,12 +1745,15 @@ Draft a concise, helpful, on-brand reply.`;
 
   // Studio API routes
   app.post("/api/studio/:studio", async (req, res) => {
-    const { studio } = req.params;
-    const { action, data } = req.body;
-    console.log(`Processing studio action: ${studio} - ${action}`, data);
+    const studio = String(req.params.studio || "").toLowerCase();
+    if (!/^[a-z0-9_]{1,64}$/.test(studio)) {
+      return res.status(400).json({ success: false, error: "Invalid studio identifier." });
+    }
+    const { action, data = {} } = req.body || {};
+    const safeAction = String(action || "run").slice(0, 64);
 
     try {
-      let result = '';
+      let result: any = '';
       switch (studio) {
         case 'heygen_studio':
           result = { type: 'video', url: 'https://cdn.pixabay.com/video/2023/11/20/190209-885449271_tiny.mp4' };
@@ -1862,7 +1892,7 @@ Draft a concise, helpful, on-brand reply.`;
           };
           break;
         default:
-          result = `Action ${action} processed for ${studio}`;
+          result = `Action ${safeAction} processed for ${studio}`;
       }
       res.json({ success: true, result });
     } catch (error) {
@@ -1912,13 +1942,17 @@ Draft a concise, helpful, on-brand reply.`;
     let tempDir = "";
     try {
       const { fileBase64, filename } = req.body || {};
-      if (!fileBase64) {
+      if (!fileBase64 || typeof fileBase64 !== "string") {
         return res.status(400).json({ error: "Missing media file payload (fileBase64)." });
+      }
+      const mediaBuf = decodeBase64Payload(fileBase64);
+      if (mediaBuf.length === 0 || mediaBuf.length > 55 * 1024 * 1024) {
+        return res.status(400).json({ error: "Media file size must be between 1 byte and 55MB." });
       }
       tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "ta_probe_"));
       const ext = safeExtension(filename, "mp4");
-      const inputPath = path.join(tempDir, `input.${ext}`);
-      await fs.writeFile(inputPath, decodeBase64Payload(fileBase64));
+      const inputPath = resolveConfinedPath(tempDir, `input.${ext}`);
+      await fs.writeFile(inputPath, mediaBuf);
 
       const { stdout } = await runExecFile("ffprobe", [
         "-v", "quiet",
@@ -1931,7 +1965,7 @@ Draft a concise, helpful, on-brand reply.`;
       res.json({ probe: parsed });
     } catch (err: any) {
       console.error("FFprobe error:", err);
-      res.status(500).json({ error: err?.message || "Failed to probe media stream with ffprobe." });
+      res.status(500).json({ error: sanitizeErrorMessage(err, "Failed to probe media stream with ffprobe.") });
     } finally {
       if (tempDir) {
         try { await fs.rm(tempDir, { recursive: true, force: true }); } catch {}
@@ -1970,18 +2004,33 @@ Draft a concise, helpful, on-brand reply.`;
       for (let i = 0; i < frameList.length; i++) {
         const frameNum = String(i + 1).padStart(5, "0");
         const frameBuf = decodeBase64Payload(frameList[i]);
-        await fs.writeFile(path.join(tempDir, `frame_${frameNum}.png`), frameBuf);
+        // Validate PNG signature (\x89PNG) and bounded per-frame size (<= 3MB)
+        if (
+          frameBuf.length < 16 ||
+          frameBuf.length > 3 * 1024 * 1024 ||
+          frameBuf[0] !== 0x89 ||
+          frameBuf[1] !== 0x50 ||
+          frameBuf[2] !== 0x4e ||
+          frameBuf[3] !== 0x47
+        ) {
+          return res.status(400).json({ error: `Invalid PNG frame signature or oversized frame at index ${i}.` });
+        }
+        await fs.writeFile(resolveConfinedPath(tempDir, `frame_${frameNum}.png`), frameBuf);
       }
 
       let hasAudio = false;
-      const audioPath = path.join(tempDir, "audio.wav");
+      const audioPath = resolveConfinedPath(tempDir, "audio.wav");
       if (audioBase64 && typeof audioBase64 === "string" && audioBase64.length > 40) {
-        await fs.writeFile(audioPath, decodeBase64Payload(audioBase64));
+        const audioBuf = decodeBase64Payload(audioBase64);
+        if (audioBuf.length > 20 * 1024 * 1024) {
+          return res.status(400).json({ error: "Audio track exceeds 20MB limit." });
+        }
+        await fs.writeFile(audioPath, audioBuf);
         hasAudio = true;
       }
 
       const outExt = safeFormat === "mov" ? "mov" : safeFormat;
-      const outPath = path.join(tempDir, `output.${outExt}`);
+      const outPath = resolveConfinedPath(tempDir, `output.${outExt}`);
       const args: string[] = [
         "-y",
         "-framerate", String(safeFps),
@@ -2049,7 +2098,7 @@ Draft a concise, helpful, on-brand reply.`;
       });
     } catch (err: any) {
       console.error("FFmpeg render-frames error:", err);
-      res.status(500).json({ error: err?.message || "FFmpeg frame sequence compilation failed." });
+      res.status(500).json({ error: sanitizeErrorMessage(err, "FFmpeg frame sequence compilation failed.") });
     } finally {
       if (tempDir) {
         try { await fs.rm(tempDir, { recursive: true, force: true }); } catch {}
@@ -2077,14 +2126,18 @@ Draft a concise, helpful, on-brand reply.`;
         audioFormat,
       } = req.body || {};
 
-      if (!fileBase64) {
+      if (!fileBase64 || typeof fileBase64 !== "string") {
         return res.status(400).json({ error: "Upload a source media file to run FFmpeg transcoding." });
+      }
+      const mediaBuf = decodeBase64Payload(fileBase64);
+      if (mediaBuf.length === 0 || mediaBuf.length > 55 * 1024 * 1024) {
+        return res.status(400).json({ error: "Uploaded media size must be between 1 byte and 55MB." });
       }
 
       tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "ta_transcode_"));
       const inExt = safeExtension(filename, "mp4");
-      const inputPath = path.join(tempDir, `input.${inExt}`);
-      await fs.writeFile(inputPath, decodeBase64Payload(fileBase64));
+      const inputPath = resolveConfinedPath(tempDir, `input.${inExt}`);
+      await fs.writeFile(inputPath, mediaBuf);
 
       // Probe input to know whether audio stream exists
       const probeRes = await runExecFile("ffprobe", [
@@ -2185,7 +2238,8 @@ Draft a concise, helpful, on-brand reply.`;
         wav: "audio/wav",
       };
 
-      const baseName = path.basename(String(filename || "media"), path.extname(String(filename || "media"))) || "media";
+      const rawBase = path.basename(String(filename || "media"), path.extname(String(filename || "media")));
+      const baseName = rawBase.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64) || "media";
       res.json({
         outputBase64: outBuffer.toString("base64"),
         mimeType: mimeMap[outExt] || "application/octet-stream",
@@ -2196,7 +2250,7 @@ Draft a concise, helpful, on-brand reply.`;
       });
     } catch (err: any) {
       console.error("FFmpeg transcode error:", err);
-      res.status(500).json({ error: err?.message || "FFmpeg transcode job failed." });
+      res.status(500).json({ error: sanitizeErrorMessage(err, "FFmpeg transcode job failed.") });
     } finally {
       if (tempDir) {
         try { await fs.rm(tempDir, { recursive: true, force: true }); } catch {}
@@ -2512,7 +2566,6 @@ RULES:
   app.get("/api/autoshorts/proxy-media", async (req, res) => {
     try {
       const targetUrl = String(req.query.url || "");
-      const parsed = new URL(targetUrl);
       const allowedHosts = new Set([
         "images.pexels.com",
         "videos.pexels.com",
@@ -2520,10 +2573,15 @@ RULES:
         "cdn.pixabay.com",
         "images.unsplash.com",
       ]);
-      if (parsed.protocol !== "https:" || !allowedHosts.has(parsed.hostname)) {
-        return res.status(403).json({ error: "Host not in verified stock media allowlist." });
+      const check = validatePublicHttpsUrl(targetUrl, allowedHosts);
+      if (!check.ok) {
+        incrementSsrfBlockStat(req, `Media proxy SSRF blocked: ${check.reason}`);
+        return res.status(403).json({ error: check.reason });
       }
-      const upstream = await fetch(parsed.toString(), { signal: AbortSignal.timeout(10000) });
+      const upstream = await fetch(check.url.toString(), {
+        redirect: "error",
+        signal: AbortSignal.timeout(10000),
+      });
       if (!upstream.ok) {
         return res.status(upstream.status).json({ error: "Upstream stock asset fetch failed." });
       }
@@ -2532,11 +2590,14 @@ RULES:
         return res.status(400).json({ error: "Proxy supports image payloads only." });
       }
       const buf = Buffer.from(await upstream.arrayBuffer());
+      if (buf.length > 15 * 1024 * 1024) {
+        return res.status(413).json({ error: "Upstream image exceeds 15MB proxy cap." });
+      }
       res.setHeader("Content-Type", contentType);
       res.setHeader("Cache-Control", "public, max-age=3600");
       res.send(buf);
     } catch (err: any) {
-      res.status(400).json({ error: err?.message || "Invalid media proxy request." });
+      res.status(400).json({ error: sanitizeErrorMessage(err, "Invalid media proxy request.") });
     }
   });
 
@@ -2586,7 +2647,7 @@ RULES:
     if (!subject && !body.video_script) {
       return res.status(400).json({ status: 400, message: "video_subject or video_script is required." });
     }
-    const taskId = `ta_short_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const taskId = `ta_short_${crypto.randomUUID()}`;
     const taskRecord = {
       task_id: taskId,
       state: 1,
@@ -2611,16 +2672,237 @@ RULES:
       },
       message: "Task registered in TrueArtAvatar AutoShorts REST queue.",
     };
+    if (autoShortsTasks.size >= 500) {
+      const oldestKey = autoShortsTasks.keys().next().value;
+      if (oldestKey) autoShortsTasks.delete(oldestKey);
+    }
     autoShortsTasks.set(taskId, taskRecord);
     res.json({ status: 200, data: { task_id: taskId, task: taskRecord } });
   });
 
   app.get("/api/autoshorts/v1/tasks/:taskId", (req, res) => {
-    const task = autoShortsTasks.get(req.params.taskId);
+    const taskId = String(req.params.taskId || "");
+    if (!/^[a-zA-Z0-9_-]{8,80}$/.test(taskId)) {
+      return res.status(400).json({ status: 400, message: "Invalid Task ID format." });
+    }
+    const task = autoShortsTasks.get(taskId);
     if (!task) {
       return res.status(404).json({ status: 404, message: "Task ID not found." });
     }
     res.json({ status: 200, data: task });
+  });
+
+  // ApiAnything: Tier-1 HTTP Execution Proxy & Challenge Detection (SSRF-hardened)
+  app.post("/api/apianything/execute", async (req, res) => {
+    try {
+      const { url, method = "GET", headers = {}, body } = req.body || {};
+      const check = validatePublicHttpsUrl(String(url || ""));
+      if (!check.ok) {
+        incrementSsrfBlockStat(req, check.reason);
+        return res.status(403).json({
+          ok: false,
+          status: 403,
+          error: `Blocked target URL: ${check.reason}`,
+          challengeDetected: false,
+        });
+      }
+
+      const normalizedMethod = String(method || "GET").toUpperCase();
+      if (!["GET", "POST"].includes(normalizedMethod)) {
+        return res.status(400).json({ ok: false, status: 400, error: "Only GET and POST methods are permitted." });
+      }
+
+      const outboundHeaders: Record<string, string> = {
+        "User-Agent": "TrueArtAvatar-ApiAnything/1.0",
+        Accept: "application/json, text/plain;q=0.9, */*;q=0.8",
+      };
+      if (headers && typeof headers === "object") {
+        for (const [hk, hv] of Object.entries(headers)) {
+          const cleanKey = String(hk).trim();
+          const cleanVal = String(hv ?? "").trim();
+          if (
+            cleanKey &&
+            cleanKey.length <= 64 &&
+            /^[a-zA-Z0-9-]+$/.test(cleanKey) &&
+            !cleanVal.startsWith("[SCRUBBED:") &&
+            !cleanVal.startsWith("ref://vault/") &&
+            !["host", "connection", "content-length"].includes(cleanKey.toLowerCase())
+          ) {
+            outboundHeaders[cleanKey] = cleanVal.slice(0, 2048);
+          }
+        }
+      }
+
+      const started = Date.now();
+      const upstream = await fetch(check.url.toString(), {
+        method: normalizedMethod,
+        headers: outboundHeaders,
+        body: normalizedMethod === "POST" && typeof body === "string" ? body : undefined,
+        redirect: "error",
+        signal: AbortSignal.timeout(8000),
+      });
+      const latencyMs = Date.now() - started;
+
+      const contentType = upstream.headers.get("content-type") || "application/octet-stream";
+      const arrayBuf = await upstream.arrayBuffer();
+      if (arrayBuf.byteLength > 5 * 1024 * 1024) {
+        return res.status(413).json({ ok: false, status: 413, error: "Upstream payload exceeded 5 MB cap." });
+      }
+
+      const rawText = Buffer.from(arrayBuf).toString("utf8");
+      let parsedData: any = rawText;
+      if (contentType.includes("json") || rawText.trim().startsWith("{") || rawText.trim().startsWith("[")) {
+        try {
+          parsedData = JSON.parse(rawText);
+        } catch {
+          parsedData = rawText;
+        }
+      }
+
+      const challengeDetected =
+        upstream.status === 403 ||
+        upstream.status === 429 ||
+        upstream.status === 503 ||
+        (contentType.includes("text/html") &&
+          /cloudflare|captcha|challenge|just a moment|enable javascript/i.test(rawText));
+
+      res.json({
+        ok: upstream.ok,
+        status: upstream.status,
+        latencyMs,
+        rawBytes: arrayBuf.byteLength,
+        contentType,
+        data: parsedData,
+        challengeDetected,
+      });
+    } catch (err: any) {
+      res.status(502).json({
+        ok: false,
+        status: 502,
+        error: sanitizeErrorMessage(err, "Upstream HTTPS execution failed."),
+        challengeDetected: false,
+      });
+    }
+  });
+
+  // ApiAnything: AI Schema & Operation Inference via Gemini Interactions API
+  app.post("/api/apianything/learn", async (req, res) => {
+    try {
+      const { captureText, siteHint } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          ok: false,
+          error: "GEMINI_API_KEY is not configured on the server. Using local deterministic parser.",
+        });
+      }
+
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      });
+
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        system_instruction:
+          "You convert raw HTTP network traces, cURL snippets, or website descriptions into structured ApiAnything OperationSchema JSON templates. Scrub any auth headers/cookies and parameterize user inputs cleanly with {{slotName}}.",
+        input: `Site hint: ${String(siteHint || "unspecified").slice(0, 200)}\nCapture input:\n${String(captureText || "").slice(0, 6000)}`,
+        store: false,
+        response_format: {
+          type: "text",
+          mime_type: "application/json",
+          schema: {
+            type: "object",
+            properties: {
+              siteId: { type: "string" },
+              domain: { type: "string" },
+              title: { type: "string" },
+              baseUrl: { type: "string" },
+              operationId: { type: "string" },
+              operationName: { type: "string" },
+              description: { type: "string" },
+              method: { type: "string" },
+              pathTemplate: { type: "string" },
+              extractPath: { type: "string" },
+              slots: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    name: { type: "string" },
+                    location: { type: "string" },
+                    type: { type: "string" },
+                    defaultValue: { type: "string" },
+                    description: { type: "string" },
+                  },
+                  required: ["name", "location", "type", "description"],
+                },
+              },
+            },
+            required: ["siteId", "domain", "title", "baseUrl", "operationId", "operationName", "method", "pathTemplate", "extractPath", "slots"],
+          },
+        },
+      });
+
+      const parsed = JSON.parse((interaction.output_text || "{}").trim());
+      res.json({ ok: true, spec: parsed });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "Failed to infer operation schema."),
+      });
+    }
+  });
+
+  // ApiAnything: Self-Healing Drift Diagnosis & Route Repair via Gemini Interactions API
+  app.post("/api/apianything/heal", async (req, res) => {
+    try {
+      const { domain, brokenPath, extractPath, errorSummary } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          ok: false,
+          error: "GEMINI_API_KEY is not configured on the server. Using deterministic drift repair.",
+        });
+      }
+
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      });
+
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        system_instruction:
+          "You diagnose broken or drifted ApiAnything web operation templates and propose updated pathTemplate, extractPath, and Tier (http_tier1 or browser_tier2) fixes.",
+        input: JSON.stringify({ domain, brokenPath, extractPath, errorSummary }),
+        store: false,
+        response_format: {
+          type: "text",
+          mime_type: "application/json",
+          schema: {
+            type: "object",
+            properties: {
+              diagnosis: { type: "string" },
+              repairedPath: { type: "string" },
+              repairedExtractPath: { type: "string" },
+              recommendedTier: { type: "string" },
+            },
+            required: ["diagnosis", "repairedPath", "repairedExtractPath", "recommendedTier"],
+          },
+        },
+      });
+
+      const parsed = JSON.parse((interaction.output_text || "{}").trim());
+      res.json({ ok: true, repair: parsed });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "Failed to run AI self-healing diagnosis."),
+      });
+    }
   });
 
   // Vite middleware for development

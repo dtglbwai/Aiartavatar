@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChatMode } from '../types';
 import { LEGACY_PIPELINES } from '../utils/legacyPipelines';
-import { Layers, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
+import { Layers, PanelLeftOpen, PanelLeftClose, ShieldCheck } from 'lucide-react';
 
 interface SidebarProps {
   currentMode?: ChatMode;
@@ -88,6 +88,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
         </svg>
       ),
+    },
+    {
+      mode: ChatMode.CYBER_SECURITY_STUDIO,
+      title: 'TrueArtAvatar CyberShield',
+      icon: <ShieldCheck className="w-5 h-5" />,
     },
   ];
 

@@ -17,6 +17,7 @@ import {
   Flame,
   Radio,
   Share2,
+  RefreshCw,
 } from 'lucide-react';
 import { PROJECT_OWNERSHIP_CODE, PROJECT_OWNER_EMAIL } from '../constants';
 import { geminiService } from '../services/geminiService';

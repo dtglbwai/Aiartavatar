@@ -41,6 +41,9 @@ export interface LegacyPipelineItem {
 }
 
 export const LEGACY_PIPELINES: LegacyPipelineItem[] = [
+  { label: 'TrueArtAvatar CutoutAnim', icon: <Layers className="w-3.5 h-3.5 text-emerald-400" />, mode: ChatMode.CUTOUT_ANIMATION_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
+  { label: 'TrueArtAvatar ApiAnything', icon: <Globe className="w-3.5 h-3.5 text-emerald-400" />, mode: ChatMode.API_ANYTHING_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
+  { label: 'TrueArtAvatar CyberShield', icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />, mode: ChatMode.CYBER_SECURITY_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
   { label: 'TrueArtAvatarTVS Live', icon: <Radio className="w-3.5 h-3.5 text-rose-400" />, mode: ChatMode.TRUEARTAVATARTVS_STUDIO, color: 'hover:border-rose-400/50 hover:text-rose-200' },
   { label: 'Trueartavataryt ClipShield', icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />, mode: ChatMode.CLIPSHIELD_STUDIO, color: 'hover:border-emerald-400/50 hover:text-emerald-200' },
   { label: 'TrueArtAvatar RackCAD', icon: <Box className="w-3.5 h-3.5 text-indigo-400" />, mode: ChatMode.RACK_CAD_STUDIO, color: 'hover:border-indigo-400/50 hover:text-indigo-200' },

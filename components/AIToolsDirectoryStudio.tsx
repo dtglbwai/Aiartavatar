@@ -45,6 +45,7 @@ import {
   Headphones,
 } from 'lucide-react';
 import { geminiService } from '../services/geminiService';
+import { safeExternalUrl } from '../utils/clientSecurity';
 
 const getCategoryIcon = (category: string) => {
   switch (category) {
@@ -1461,9 +1462,9 @@ Please provide a structured, professional recommendation in clean markdown using
                         </button>
 
                         <a
-                          href={tool.url}
+                          href={safeExternalUrl(tool.url) || '#'}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-500 text-slate-400 hover:text-white transition-colors"
                           title="Visit Website"
@@ -1829,9 +1830,9 @@ Please provide a structured, professional recommendation in clean markdown using
                       </div>
 
                       <a
-                        href={tool.url}
+                        href={safeExternalUrl(tool.url) || '#'}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="w-full py-2 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all block text-center"
                       >
                         Visit Official Site <ExternalLink className="w-3.5 h-3.5" />
@@ -2088,9 +2089,9 @@ Please provide a structured, professional recommendation in clean markdown using
               </div>
 
               <a
-                href={detailModalTool.url}
+                href={safeExternalUrl(detailModalTool.url) || '#'}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 via-indigo-600 to-fuchsia-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-cyan-900/40 flex items-center gap-2 transition-all"
               >
                 Launch Official Site <ExternalLink className="w-4 h-4" />

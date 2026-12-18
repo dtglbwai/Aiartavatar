@@ -24,6 +24,7 @@ import {
   Database,
 } from 'lucide-react';
 import { PROJECT_OWNERSHIP_CODE, PROJECT_OWNER_EMAIL } from '../constants';
+import { safeExternalUrl } from '../utils/clientSecurity';
 
 interface SocialMediaAgentTeamStudioProps {
   onBack?: () => void;
@@ -1108,18 +1109,22 @@ export interface SocialCampaignState {
                   {groundingSources.length > 0 && (
                     <div className="pt-1 flex flex-wrap items-center gap-3">
                       <span className="text-slate-400">Sources:</span>
-                      {groundingSources.slice(0, 4).map((src, idx) => (
-                        <a
-                          key={`src-${idx}`}
-                          href={src.uri}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-sky-400 hover:underline inline-flex items-center gap-1"
-                        >
-                          <span>{src.title || 'Web Reference'}</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      ))}
+                      {groundingSources.slice(0, 4).map((src, idx) => {
+                        const safeHref = safeExternalUrl(src.uri);
+                        if (!safeHref) return null;
+                        return (
+                          <a
+                            key={`src-${idx}`}
+                            href={safeHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sky-400 hover:underline inline-flex items-center gap-1"
+                          >
+                            <span>{src.title || 'Web Reference'}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

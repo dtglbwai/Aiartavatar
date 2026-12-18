@@ -87,14 +87,14 @@ export const DOFGuide: React.FC = () => {
             Near & Far Limits of Sharpness
           </h3>
           <p className="text-gray-400 text-[11px] leading-relaxed">
-            Acceptable sharpness boundaries define the depth window $\Delta D = D_{far} - D_{near}$ around the focused subject at distance $s$:
+            Acceptable sharpness boundaries define the depth window ΔD = D_far − D_near around the focused subject at distance s:
           </p>
           <div className="bg-[#0d1117] p-3 rounded-lg border border-[#21262d] text-cyan-300 text-xs font-mono space-y-1">
             <div>D_near = (s × (H - f)) / (H + s - 2f)</div>
             <div>D_far = (s × (H - f)) / (H - s)   [if s &lt; H]</div>
           </div>
           <p className="text-gray-500 text-[10px]">
-            If $s \ge H$, then $D_{far} = \infty$ (infinity).
+            If s ≥ H, then D_far = ∞ (infinity).
           </p>
         </div>
       </div>
@@ -113,7 +113,7 @@ export const DOFGuide: React.FC = () => {
               Landscape Max Sharpness
             </span>
             <p className="text-gray-400 text-[11px] leading-relaxed">
-              Never focus on the distant horizon in landscapes! Instead, calculate your lens's hyperfocal distance (e.g. 24mm @ f/8 has $H \approx 2.4\text{m}$). Focus at 2.4m, and your foreground from 1.2m all the way to infinity will be sharp.
+              Never focus on the distant horizon in landscapes! Instead, calculate your lens's hyperfocal distance (e.g. 24mm @ f/8 has H ≈ 2.4m). Focus at 2.4m, and your foreground from 1.2m all the way to infinity will be sharp.
             </p>
           </div>
 

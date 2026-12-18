@@ -432,7 +432,7 @@ export const OmniRouteStudio: React.FC<OmniRouteStudioProps> = ({
 
   // Gateway Config State
   const [gatewayPort, setGatewayPort] = useState(8080);
-  const [gatewayApiKey, setGatewayApiKey] = useState('sk-trueart-gateway-prod-live-9482');
+  const [gatewayApiKey, setGatewayApiKey] = useState('tr-gw-configure-in-server-secrets');
   const [activeRoutingStrategy, setActiveRoutingStrategy] = useState('cost-optimized');
   const [isCompressionEnabled, setIsCompressionEnabled] = useState(true);
   const [activeCompressionEngine, setActiveCompressionEngine] = useState<'RTK_V4' | 'CAVEMAN_HYPER' | 'AST_TRIMMER' | 'SEMANTIC_DEDUP'>('RTK_V4');

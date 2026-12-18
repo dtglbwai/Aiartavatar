@@ -20,6 +20,7 @@ import {
   Sparkles,
   Download
 } from 'lucide-react';
+import { compileSafeRegex } from '../../utils/clientSecurity';
 
 interface DevPikCoreToolsProps {
   onCopy: (text: string, key: string) => void;
@@ -103,9 +104,13 @@ export const DevPikCoreTools: React.FC<DevPikCoreToolsProps> = ({ onCopy, copied
   const [regexMatches, setRegexMatches] = useState<string[]>([]);
 
   useEffect(() => {
+    const { regex } = compileSafeRegex(regexPattern, regexFlags);
+    if (!regex) {
+      setRegexMatches([]);
+      return;
+    }
     try {
-      const reg = new RegExp(regexPattern, regexFlags);
-      const matches = regexTestText.match(reg);
+      const matches = regexTestText.slice(0, 20000).match(regex);
       setRegexMatches(matches ? Array.from(matches) : []);
     } catch {
       setRegexMatches([]);

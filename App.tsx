@@ -84,6 +84,10 @@ import UnlimitedSvgStudio from './components/UnlimitedSvgStudio';
 import RackMountEnclosureStudio from './components/RackMountEnclosureStudio';
 import ClipShieldStudio from './components/ClipShieldStudio';
 import TrueArtAvatarTvsStudio from './components/TrueArtAvatarTvsStudio';
+import CyberSecurityStudio from './components/CyberSecurityStudio';
+import ApiAnythingStudio from './components/ApiAnythingStudio';
+import CutoutAnimationStudio from './components/CutoutAnimationStudio';
+import { ensureClientSecuritySession } from './utils/clientSecurity';
 import { Clapperboard, Gauge, Box, Grid, Menu, AlertTriangle, RefreshCw } from 'lucide-react';
 import { getFilmboxDescription } from './utils/styleUtils';
 import { getColorGradePrompt, getVfxPrompt } from './utils/vfxUtils';
@@ -182,9 +186,10 @@ const App: React.FC = () => {
   const [videoToExtend, setVideoToExtend] = useState<any>(null);
   const [garments, setGarments] = useState<Garment[]>([]);
 
-  // Sync default theme attribute to <html> tag
+  // Sync default theme attribute to <html> tag and initialize signed client security session
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'obsidian');
+    ensureClientSecuritySession();
   }, []);
 
   
@@ -1416,6 +1421,18 @@ const App: React.FC = () => {
 
     if (currentMode === ChatMode.TRUEARTAVATARTVS_STUDIO) {
       return <TrueArtAvatarTvsStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.CYBER_SECURITY_STUDIO) {
+      return <CyberSecurityStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.API_ANYTHING_STUDIO) {
+      return <ApiAnythingStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.CUTOUT_ANIMATION_STUDIO) {
+      return <CutoutAnimationStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
     }
 
     if (CHAT_TOOL_MODES.includes(currentMode)) {

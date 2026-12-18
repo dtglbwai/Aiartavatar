@@ -1,4 +1,5 @@
 // TrueArtAvatar Deterministic HTML5-to-Video Engine, Linter & Frame Rasterizer
+import { sanitizeRenderHtml } from './clientSecurity';
 
 export interface TimelineClipItem {
   id: string;
@@ -186,10 +187,11 @@ export function lintCompositionHtml(htmlCode: string): CompositionLintReport {
 }
 
 export function autoFixCompositionHtml(htmlCode: string): string {
-  if (typeof window === 'undefined' || !htmlCode.trim()) return htmlCode;
+  const safeInput = sanitizeRenderHtml(htmlCode);
+  if (typeof window === 'undefined' || !safeInput.trim()) return safeInput;
   try {
     const parser = new DOMParser();
-    const doc = parser.parseFromString(htmlCode, 'text/html');
+    const doc = parser.parseFromString(safeInput, 'text/html');
 
     doc.querySelectorAll('[data-start], [data-duration]').forEach((el) => {
       if (!el.classList.contains('clip')) {
@@ -206,13 +208,13 @@ export function autoFixCompositionHtml(htmlCode: string): string {
     }
     return doc.body.innerHTML;
   } catch {
-    return htmlCode;
+    return safeInput;
   }
 }
 
 /**
  * Generates an HTML document with embedded deterministic timeline seeking runtime.
- * Supports window.__seekTimeline(tSec, totalDurSec) for 0ms scrub accuracy.
+ * Supports window.postMessage({ type: 'TA_SEEK', tSec, totalSec }) without allow-same-origin.
  */
 export function buildSeekableHtmlDocument(
   htmlCode: string,
@@ -223,6 +225,7 @@ export function buildSeekableHtmlDocument(
   const safeTotal = Math.max(0.1, totalDurationSec);
   const clampedT = Math.min(safeTotal, Math.max(0, initialTimeSec));
   const initialProgress = clampedT / safeTotal;
+  const sanitizedMarkup = sanitizeRenderHtml(htmlCode);
 
   return `<!DOCTYPE html>
 <html>
@@ -254,7 +257,7 @@ export function buildSeekableHtmlDocument(
   </style>
 </head>
 <body>
-  ${htmlCode}
+  ${sanitizedMarkup}
   <script>
     (function() {
       function seekAll(tSec, totalSec) {
@@ -326,6 +329,11 @@ export function buildSeekableHtmlDocument(
       }
 
       window.__seekTimeline = seekAll;
+      window.addEventListener('message', function(ev) {
+        if (ev && ev.data && ev.data.type === 'TA_SEEK') {
+          seekAll(ev.data.tSec, ev.data.totalSec);
+        }
+      });
       seekAll(${clampedT}, ${safeTotal});
     })();
   </script>
@@ -344,12 +352,13 @@ function buildStaticSvgFrameMarkup(
   height: number
 ): string {
   const progress = Math.max(0, Math.min(1, tSec / Math.max(0.1, totalSec)));
-  let processedHtml = htmlCode;
+  const cleanHtml = sanitizeRenderHtml(htmlCode);
+  let processedHtml = cleanHtml;
 
   if (typeof window !== 'undefined') {
     try {
       const parser = new DOMParser();
-      const doc = parser.parseFromString(htmlCode, 'text/html');
+      const doc = parser.parseFromString(cleanHtml, 'text/html');
       doc.querySelectorAll('.clip, [data-start], [data-duration]').forEach((el) => {
         const htmlEl = el as HTMLElement;
         const start = parseFloat(htmlEl.getAttribute('data-start') || '0') || 0;
