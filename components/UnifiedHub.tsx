@@ -70,6 +70,7 @@ import SynthesiaStudio from './SynthesiaStudio';
 import CinematographyMasteryStudio from './CinematographyMasteryStudio';
 import TrueArtAvatarTvsStudio from './TrueArtAvatarTvsStudio';
 import CutoutAnimationStudio from './CutoutAnimationStudio';
+import TrueArtVidProStudio from './TrueArtVidProStudio';
 
 import PocketTtsStudio from './PocketTtsStudio';
 import TrueAvatarMStudio from './TrueAvatarMStudio';
@@ -109,6 +110,8 @@ import ScriptToScreenStudio from './ScriptToScreenStudio';
 import SmartReframingStudio from './SmartReframingStudio';
 import AutoCaptionStudio from './AutoCaptionStudio';
 import ClipShieldStudio from './ClipShieldStudio';
+import TrueArtAvatarVdqStudio from './TrueArtAvatarVdqStudio';
+import YouTubeMcpStudio from './YouTubeMcpStudio';
 
 import SocialMediaAgentTeamStudio from './SocialMediaAgentTeamStudio';
 import AdHubStudio from './AdHubStudio';
@@ -224,6 +227,7 @@ const LEGACY_MODE_REDIRECT: Partial<Record<ChatMode, { hub: ChatMode; toolId: st
   [ChatMode.CYBER_SECURITY_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'cybershield' },
   [ChatMode.API_ANYTHING_STUDIO]: { hub: ChatMode.AUTOMATION_ENGINEERING_LAB, toolId: 'apianything' },
   [ChatMode.CUTOUT_ANIMATION_STUDIO]: { hub: ChatMode.VIDEO_PRO_SUITE, toolId: 'cutoutanim' },
+  [ChatMode.TRUEARTAVATAR_VDQ_STUDIO]: { hub: ChatMode.SOCIAL_CONTENT_FACTORY, toolId: 'vdq' },
   [ChatMode.FPV_SIMULATOR]: { hub: ChatMode.VIRTUAL_SPATIAL_REALITY, toolId: 'fpv' },
 };
 
@@ -253,6 +257,7 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
 
   const hubTools: Record<string, HubTool[]> = {
     [ChatMode.VIDEO_PRO_SUITE]: [
+      { id: 'trueartvidpro', name: 'trueartvidpro', subtitle: '12 YAML/Markdown agent video pipelines, 25 BaseTool modules, NASA/Wikimedia archive grounding, Ken Burns compositor & FFmpeg MP4 render', category: 'Agent Production', icon: <Film className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#0ea5e9', component: <TrueArtVidProStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'trueartavatars', name: 'TrueArtAvatarS', subtitle: 'Fountain, FDX XML, OSF screenplay editor, Beat Board, Index Cards, Stripboard, Revision Colors & PDF Sheet', category: 'Screenwriting', icon: <FileText className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <TrueArtAvatarSStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
       { id: 'trueartavatartvs', name: 'TrueArtAvatarTVS', subtitle: 'All-in-one multi-cam live switcher (16:9 & 9:16), NDI/PTZ, Chroma Key, Instant Replay, Scoreboard, 6-ch Mixer & 5-Link Bonding', category: 'Live Switcher', icon: <Radio className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#e11d48', component: <TrueArtAvatarTvsStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'cinepro', name: 'TrueArtAvatar CinePro', subtitle: '12-stage film production studio: script, cast, shoot plotter, LUT post, dubs & release', category: 'Cinema', icon: <Clapperboard className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <CinemaStudio onBack={() => setActiveSubTool(null)} /> },
@@ -286,7 +291,7 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'musicstudio', name: 'TrueArtAvatar TrackDAW', subtitle: 'Virtual DAW tracking & microphone input polish', category: 'DAW', icon: <Mic2 className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#6366f1', component: <MusicStudio isSending={isSending} /> },
       { id: 'adobepodcast', name: 'TrueArtAvatar PodClean', subtitle: 'Studio-grade neural voice enhancement & denoiser', category: 'Speech', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#06b6d4', component: <AdobePodcastStudio /> },
       { id: 'karaoke', name: 'TrueArtAvatar KaraokeFX', subtitle: 'Synchronized lyric subtitles & instrumental track', category: 'Vocals', icon: <Music className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <KaraokeStudio /> },
-      { id: 'udio', name: 'TrueArtAvatar SongGen', subtitle: 'Full-length vocal song synthesis with verses & drop', category: 'Composition', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <UdioStudio /> },
+      { id: 'udio', name: 'TrueArtAvatar SongGen', subtitle: 'Complete song maker: lyrics, singer vocals, BGM mixer, chorus harmony stack & WAV/MIDI/LRC export', category: 'Composition', icon: <Sparkles className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f59e0b', component: <UdioStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'voicecloner', name: 'TrueArtAvatar VoiceClone', subtitle: 'Clone speaker voice from 30 seconds audio sample', category: 'Speech', icon: <Mic className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#d946ef', component: <VoiceClonerStudio /> },
     ],
     [ChatMode.VISUAL_DESIGN_STUDIO]: [
@@ -304,10 +309,12 @@ const UnifiedHub: React.FC<UnifiedHubProps> = ({
       { id: 'uizard', name: 'TrueArtAvatar UIProto', subtitle: 'Screenshot to responsive mobile & web layout design', category: 'UI Design', icon: <Layers className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#3b82f6', component: <UizardStudio /> },
     ],
     [ChatMode.SOCIAL_CONTENT_FACTORY]: [
+      { id: 'ytmcp', name: 'TrueArtAvatar ChannelMCP', subtitle: 'Custom MCP server, public channel video analyzer, live trending Shorts radar & next title, hook and description writer', category: 'MCP Autopilot', icon: <Bot className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <YouTubeMcpStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'vdq', name: 'trueartavatarvdq', subtitle: 'Keyword research, daily ideas, outliers/VPH, SEO scorecard, bulk SEO, tag inspector, thumbnail composer, competitor tracker & AI coach', category: 'Growth & SEO', icon: <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#2563eb', component: <TrueArtAvatarVdqStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'tubeflow', name: 'TrueArtAvatar TubeFlow', subtitle: '5-step free-tier channel stack: ScriptCore, VoiceTTS, WhiskArt, CutLine & ThumbCraft', category: 'Channel Stack', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#10b981', component: <TubeFlowStudio onBack={() => setActiveSubTool(null)} onNavigate={onNavigate} /> },
       { id: 'moneyprinter', name: 'TrueArtAvatar AutoShorts', subtitle: 'AI scripts, stock B-roll pool, neural TTS, SRT & FFmpeg MP4 render', category: 'Shorts Synth', icon: <Zap className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#0ea5e9', component: <MoneyPrinterTurboStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTube={() => setActiveSubTool('ytchannel')} onNavigateToRankChief={() => onNavigate(ChatMode.GROWTH_MARKETING_MATRIX)} onNavigateToCommandLine={() => onNavigate(ChatMode.AUTOMATION_ENGINEERING_LAB)} /> },
       { id: 'viral_factory', name: 'TrueArtAvatar ViralGen', subtitle: '24/7 automated faceless video production, ShortsLab & thread ingestion', category: 'Faceless Auto', icon: <Flame className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f43f5e', component: <AutonomousViralFactory onBack={() => setActiveSubTool(null)} /> },
-      { id: 'cooking_agent', name: 'TrueArtAvatar ChefAI', subtitle: 'Viral recipe discovery, faceless culinary scripts, subtitles & multi-language export', category: 'Niche Agent', icon: <ChefHat className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f97316', component: <AutonomousCookingStudio onBack={() => setActiveSubTool(null)} /> },
+      { id: 'cooking_agent', name: 'TrueArtAvatar ChefAI', subtitle: '8-stage YouTube automation skill: outlier research, SSML/SRT scripts, FFmpeg LUFS, packaging & policy gate', category: 'Niche Agent', icon: <ChefHat className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#f97316', component: <AutonomousCookingStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'ytchannel', name: 'TrueArtAvatar ChannelOps', subtitle: 'Automated video publishing, title optimizer & metadata', category: 'Channel Ops', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#ef4444', component: <YouTubeChannelStudio onBack={() => setActiveSubTool(null)} onNavigateToAlgorithmStandards={() => setActiveSubTool('ytalgo')} /> },
       { id: 'ytagent', name: 'TrueArtAvatar ClipAgent', subtitle: 'Ingest and repurpose long-form videos into viral clips', category: 'Repurpose', icon: <PlaySquare className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#dc2626', component: <YouTubeAgentSkillsStudio onBack={() => setActiveSubTool(null)} /> },
       { id: 'ytalgo', name: 'TrueArtAvatar AlgoLab', subtitle: 'CTR benchmarks, retention graphs & thumbnail grading', category: 'Analytics', icon: <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.2} />, accentColor: '#8b5cf6', component: <YouTubeAlgorithmStudio onBack={() => setActiveSubTool(null)} onNavigateToYouTubeStudio={() => setActiveSubTool('ytchannel')} /> },

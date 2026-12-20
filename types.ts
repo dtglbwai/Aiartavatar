@@ -174,6 +174,9 @@ export enum ChatMode {
   // 36. TrueArtAvatar CutoutAnim (2D Vector Cutout Puppet Animation Studio for Social Reels & Moral Stories)
   CUTOUT_ANIMATION_STUDIO = 'cutout_animation_studio',
 
+  // 37. trueartavatarvdq (YouTube SEO, Keyword Research, Outliers/VPH, Daily Ideas, Thumbnail Composer, Bulk SEO, Competitors & AI Coach)
+  TRUEARTAVATAR_VDQ_STUDIO = 'trueartavatar_vdq_studio',
+
   // --- Core Functional Modes (Used for internal routing or legacy) ---
   CHAT = 'chat',
   CODE_ASSISTANT = 'code_assistant',

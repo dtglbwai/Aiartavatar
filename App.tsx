@@ -87,6 +87,7 @@ import TrueArtAvatarTvsStudio from './components/TrueArtAvatarTvsStudio';
 import CyberSecurityStudio from './components/CyberSecurityStudio';
 import ApiAnythingStudio from './components/ApiAnythingStudio';
 import CutoutAnimationStudio from './components/CutoutAnimationStudio';
+import TrueArtAvatarVdqStudio from './components/TrueArtAvatarVdqStudio';
 import { ensureClientSecuritySession } from './utils/clientSecurity';
 import { Clapperboard, Gauge, Box, Grid, Menu, AlertTriangle, RefreshCw } from 'lucide-react';
 import { getFilmboxDescription } from './utils/styleUtils';
@@ -1433,6 +1434,10 @@ const App: React.FC = () => {
 
     if (currentMode === ChatMode.CUTOUT_ANIMATION_STUDIO) {
       return <CutoutAnimationStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
+    }
+
+    if (currentMode === ChatMode.TRUEARTAVATAR_VDQ_STUDIO) {
+      return <TrueArtAvatarVdqStudio onBack={() => setCurrentMode(ChatMode.DASHBOARD)} />;
     }
 
     if (CHAT_TOOL_MODES.includes(currentMode)) {

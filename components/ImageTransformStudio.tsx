@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Slider, RotateCw, FlipHorizontal, FlipVertical, Crop, Sun, Sliders, Type, Download, ArrowLeft, Check, Sparkles } from 'lucide-react';
+import { RotateCw, FlipHorizontal, FlipVertical, Crop, Sun, Sliders, Type, Download, ArrowLeft, Check, Sparkles } from 'lucide-react';
 
 interface ImageTransformStudioProps {
   onBack: () => void;

@@ -15,6 +15,7 @@ import {
   VEO_BILLING_DOC_URL
 } from "../constants";
 import { AdCreative, AdCreativeBrief, AdPlatform, AudioDecodedData, ImageAspectRatio, VideoAspectRatio, VideoResolution, AvailableVideoModels, PromptStrategy, SocialGrowthBrief, SocialGrowthStrategy, AvailableVoices, OmniAdBrief, MediaKitBrief, SponsorshipBrief } from "../types";
+import { getSecurityRequestHeaders } from "../utils/clientSecurity";
 
 // Helper for Base64 encoding/decoding
 function encode(bytes: Uint8Array): string {
@@ -303,6 +304,32 @@ class GeminiService {
     return await res.json();
   }
 
+  public async generateText(prompt: string, model: string = GEMINI_FLASH_MODEL): Promise<string> {
+    const res = await fetch('/api/gemini/generate-content', {
+      method: 'POST',
+      headers: getSecurityRequestHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ prompt, model })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || `Text generation failed (HTTP ${res.status}).`);
+    }
+    return String(data?.text || '');
+  }
+
+  public async chat(prompt: string, messages: Array<{ role?: string; content?: string }> = []): Promise<string> {
+    const res = await fetch('/api/gemini/chat', {
+      method: 'POST',
+      headers: getSecurityRequestHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ prompt, messages })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || `Chat request failed (HTTP ${res.status}).`);
+    }
+    return String(data?.reply || data?.text || '');
+  }
+
   public async enhanceImagePrompt(prompt: string): Promise<string> {
     const res = await fetch('/api/gemini/run', {
       method: 'POST',
@@ -372,6 +399,10 @@ class GeminiService {
 
   public async generateImageFromMultipleImages(prompt: string, images: string[]): Promise<string> {
     return this.generateImage(prompt, ImageAspectRatio.ONE_TO_ONE, images[0]);
+  }
+
+  public async generateImageFromSources(prompt: string, sources: string[]): Promise<string> {
+    return this.generateImageFromMultipleImages(prompt, sources);
   }
 
   public async generateImageFromSketchAndPrompt(prompt: string, sketchImageBase64: string): Promise<string> {

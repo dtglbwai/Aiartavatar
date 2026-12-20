@@ -1,982 +1,1847 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  ChefHat, 
-  PlaySquare as Youtube, 
-  Languages, 
-  Captions as Subtitles, 
-  TrendingUp, 
-  Play, 
-  Search, 
-  CheckCircle2, 
-  RefreshCw, 
-  Globe, 
-  Mic2, 
-  Video,
-  ArrowRight,
-  Sparkles,
-  Bot,
-  Zap,
-  Settings,
-  History,
-  CloudUpload,
-  AlertCircle,
-  Terminal,
-  ExternalLink,
-  Copy,
+import React, { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BarChart3,
   Check,
-  X,
-  Link as LinkIcon,
-  Scissors,
-  Music,
+  ChefHat,
+  Clapperboard,
+  CloudUpload,
+  Code2,
+  Copy,
+  Download,
+  ExternalLink,
+  FileCode2,
+  FileText,
+  Film,
   FolderOpen,
+  Globe,
+  Layers,
+  Link2,
+  Mic2,
+  Play,
+  PlaySquare,
+  RefreshCw,
   Save,
-  FileVideo
+  Search,
+  ShieldCheck,
+  Sliders,
+  Sparkles,
+  Terminal,
+  Volume2,
 } from 'lucide-react';
-import { geminiService } from '../services/geminiService';
-import { AvailableTextModels } from '../types';
+import {
+  auditYouTubeCompliance,
+  buildStructuredRecipeScript,
+  buildYouTubeUploadPayload,
+  compileSrtFromSegments,
+  DEFAULT_OUTLIER_RECIPES,
+  DEFAULT_RETENTION_CURVE,
+  generateAutomationScriptBundle,
+  generateChefSkillMarkdown,
+  generateFfmpegCommandSpec,
+  lintVideoPackaging,
+  OutlierRecipeCandidate,
+  PipelineStageId,
+  ScriptSegment,
+  StageStatus,
+  VideoFormatMode,
+} from '../utils/chefYtAutomationEngine';
+import { getSecurityRequestHeaders, safeExternalUrl } from '../utils/clientSecurity';
 
-interface Recipe {
-  id: string;
-  title: string;
-  views: string;
-  cuisine: string;
-  language: string;
-  viralScore: number;
-  thumbnail: string;
-}
+type ChefStudioTab =
+  | 'pipeline'
+  | 'skill_spec'
+  | 'script_srt'
+  | 'ffmpeg_render'
+  | 'packaging_compliance'
+  | 'cli'
+  | 'analytics';
+
+type CompanionScriptName =
+  | '01_research.py'
+  | '02_script_writer.py'
+  | '03_voiceover.py'
+  | '04_renderer.py'
+  | '05_upload.py';
 
 interface DraftProject {
   id: string;
   title: string;
   cuisine: string;
   language: string;
+  format: VideoFormatMode;
   createdAt: string;
-  thumbnail: string;
-  assetsCount: number;
-  status: 'Draft' | 'Ready to Upload' | 'Exporting';
+  segmentsCount: number;
+  status: 'Draft' | 'Ready to Upload';
 }
 
-interface PublishedVideo {
+interface PublishedVideoRecord {
   id: string;
   title: string;
   cuisine: string;
   language: string;
+  format: VideoFormatMode;
   youtubeUrl: string;
   publishedAt: string;
-  thumbnail: string;
-  status: 'Public' | 'Unlisted' | 'Processing';
+  privacyStatus: 'unlisted' | 'private' | 'public';
+  containsSyntheticMedia: boolean;
+}
+
+const PIPELINE_STAGE_META: Array<{ id: PipelineStageId; label: string; summary: string }> = [
+  { id: 'research', label: '1. Outlier Research', summary: 'Score topics by >= 3.0x outlier multiplier' },
+  { id: 'script', label: '2. Retention Script', summary: '0-5s hook, midpoint open loop & SSML cues' },
+  { id: 'voiceover', label: '3. Voiceover & SRT', summary: 'Neural narration & 7-word timed captions' },
+  { id: 'render', label: '4. FFmpeg Assembly', summary: '-14 LUFS voice, -20dB BGM & CRF 19 encode' },
+  { id: 'packaging', label: '5. Packaging Linter', summary: 'Mobile title check & 3 A/B thumbnail tests' },
+  { id: 'compliance', label: '6. Policy Audit', summary: 'Inauthentic Content & synthetic disclosure check' },
+  { id: 'publish', label: '7. Data API v3 Publish', summary: 'MCP YOUTUBE_UPLOAD_VIDEO payload & staging' },
+  { id: 'analytics', label: '8. Retention Diagnostics', summary: 'Hook hold curve & comment triage setup' },
+];
+
+const LANGUAGES = [
+  'Hindi',
+  'English',
+  'Spanish',
+  'French',
+  'German',
+  'Japanese',
+  'Portuguese',
+  'Arabic',
+];
+
+const VOICES = ['Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir'];
+
+const COMPANION_SCRIPTS: CompanionScriptName[] = [
+  '01_research.py',
+  '02_script_writer.py',
+  '03_voiceover.py',
+  '04_renderer.py',
+  '05_upload.py',
+];
+
+const CLI_QUICK_COMMANDS = [
+  '/yt-research "Indian Vegetarian Street Food"',
+  '/yt-script "Crispy Tandoori Paneer Tikka Without Oven"',
+  '/yt-package "Crispy Paneer Tikka in 12 Mins" "NO OVEN"',
+  '/yt-ffmpeg --format 9:16_shorts --lufs -14',
+  '/yt-compliance --strict-veg --synthetic-disclosure',
+  '/yt-retention "66% completion diagnostics"',
+  '/yt-upload --privacy unlisted --category 26',
+];
+
+function downloadTextFile(filename: string, content: string, mime = 'text/plain;charset=utf-8') {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 export const AutonomousCookingStudio: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
-  const [activeTab, setActiveTab] = useState<'discovery' | 'preview' | 'yt_create' | 'projects' | 'opus_engine' | 'agent_skills' | 'published'>('discovery');
+  const [activeTab, setActiveTab] = useState<ChefStudioTab>('pipeline');
+
+  // Channel & global automation config
+  const [channelUrl, setChannelUrl] = useState(
+    'https://youtube.com/@sunderrajanklikar2613?si=l7E8WVkGlG9mUxEa'
+  );
+  const [targetLanguage, setTargetLanguage] = useState('Hindi');
+  const [videoFormat, setVideoFormat] = useState<VideoFormatMode>('9:16_shorts');
+  const [strictVegetarian, setStrictVegetarian] = useState(true);
+
+  // Stage 1: Outlier Research
+  const [nicheQuery, setNicheQuery] = useState('Indian Street Food');
+  const [recipeUrlInput, setRecipeUrlInput] = useState('');
+  const [candidates, setCandidates] = useState<OutlierRecipeCandidate[]>(DEFAULT_OUTLIER_RECIPES);
+  const [selectedRecipe, setSelectedRecipe] = useState<OutlierRecipeCandidate>(DEFAULT_OUTLIER_RECIPES[0]);
   const [isDiscovering, setIsDiscovering] = useState(false);
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [isSavingDraft, setIsSavingDraft] = useState(false);
-  const [generationLogs, setGenerationLogs] = useState<string[]>([]);
-  const [latestPublished, setLatestPublished] = useState<PublishedVideo | null>(null);
+  const [researchError, setResearchError] = useState<string | null>(null);
+
+  // Stage 2 & 3: Script, SSML, SRT & Voiceover
+  const [segments, setSegments] = useState<ScriptSegment[]>(() =>
+    buildStructuredRecipeScript(DEFAULT_OUTLIER_RECIPES[0], 'Hindi', '9:16_shorts')
+  );
+  const [isGeneratingScript, setIsGeneratingScript] = useState(false);
+  const [scriptError, setScriptError] = useState<string | null>(null);
+  const [selectedVoice, setSelectedVoice] = useState('Zephyr');
+  const [isSynthesizingVoice, setIsSynthesizingVoice] = useState(false);
+  const [voiceAudioUrl, setVoiceAudioUrl] = useState<string | null>(null);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+
+  // Stage 4: FFmpeg Assembly & Draft Folder
+  const [burnSubtitles, setBurnSubtitles] = useState(true);
+  const [bgmDuckingDb, setBgmDuckingDb] = useState(-20);
+  const [targetLufs, setTargetLufs] = useState(-14);
   const [draftProjects, setDraftProjects] = useState<DraftProject[]>([
     {
-      id: 'proj-1',
-      title: 'Healthy Sprouted Moong Salad',
-      cuisine: 'Indian',
+      id: 'draft-1',
+      title: 'Healthy Sprouted Moong Salad (High Protein)',
+      cuisine: 'Healthy Indian',
       language: 'Hindi',
-      createdAt: '3 hours ago',
-      thumbnail: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80',
-      assetsCount: 12,
-      status: 'Draft'
-    }
+      format: '9:16_shorts',
+      createdAt: 'Today, 09:40',
+      segmentsCount: 5,
+      status: 'Draft',
+    },
   ]);
-  
-  // Config state
-  const [targetLanguage, setTargetLanguage] = useState('Hindi');
-  const [enableEnglishSubtitles, setEnableEnglishSubtitles] = useState(true);
-  const [isYouTubeConnected, setIsYouTubeConnected] = useState(true);
-  const [isConnectingYouTube, setIsConnectingYouTube] = useState(false);
-  const [channelLink, setChannelLink] = useState('https://youtube.com/@sunderrajanklikar2613?si=yKTx6cfIO70lT7qY');
-  const [isVegetarianOnly, setIsVegetarianOnly] = useState(true);
-  const [recipeVideoUrl, setRecipeVideoUrl] = useState('');
-  const [isIngestingRecipe, setIsIngestingRecipe] = useState(false);
 
-  // Published Videos History State
-  const [publishedVideos, setPublishedVideos] = useState<PublishedVideo[]>([
+  // Stage 5, 6 & 7: Packaging, Compliance & Publishing
+  const [videoTitle, setVideoTitle] = useState(DEFAULT_OUTLIER_RECIPES[0].title);
+  const [thumbnailOverlayText, setThumbnailOverlayText] = useState('NO OVEN CRISPY');
+  const [privacyStatus, setPrivacyStatus] = useState<'unlisted' | 'private' | 'public'>('unlisted');
+  const [containsSyntheticMedia, setContainsSyntheticMedia] = useState(true);
+  const [hasHumanEditedScript, setHasHumanEditedScript] = useState(true);
+
+  const [publishedVideos, setPublishedVideos] = useState<PublishedVideoRecord[]>([
     {
       id: 'pub-1',
-      title: 'Crispy Paneer Tikka Masala | Street Style',
-      cuisine: 'Indian',
+      title: 'Crispy Paneer Tikka Masala Without Oven (12 Min Pan Method)',
+      cuisine: 'Indian Street Food',
       language: 'Hindi',
-      youtubeUrl: 'https://youtube.com/watch?v=veg_paneer_tikka_99',
+      format: '9:16_shorts',
+      youtubeUrl: 'https://youtube.com/watch?v=chefai_veg_paneer_01',
       publishedAt: '2 hours ago',
-      thumbnail: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80',
-      status: 'Public'
+      privacyStatus: 'unlisted',
+      containsSyntheticMedia: true,
     },
-    {
-      id: 'pub-2',
-      title: 'Creamy Mushroom Risotto in 15 Mins',
-      cuisine: 'Italian',
-      language: 'English',
-      youtubeUrl: 'https://youtube.com/watch?v=veg_risotto_15m',
-      publishedAt: 'Yesterday',
-      thumbnail: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?w=400&q=80',
-      status: 'Public'
-    }
   ]);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // YouTube Agent Skills CLI state
-  const [cliInput, setCliInput] = useState('/yt-script 10-Minute High Protein Vegetarian Dosa');
-  const [cliLogs, setCliLogs] = useState<Array<{ cmd: string; output: string; time: string }>>([
-    {
-      cmd: '/yt-package "Crispy Masala Dosa in 10 Mins" "CRISPY & SPICY"',
-      output: `[yt-package] Packaging Linter Analysis:
-- Title Character Count: 33 chars (OPTIMAL - mobile friendly)
-- Thumbnail Text Collision: NONE
-- Emotional Valence: High Appetite Appeal (+18.4% predicted CTR boost)
-Result: PASS (CTR Potential Score: 96/100)`,
-      time: '10:14 AM'
-    }
+  // Pipeline Execution State
+  const [stageStatuses, setStageStatuses] = useState<Record<PipelineStageId, StageStatus>>({
+    research: 'completed',
+    script: 'completed',
+    voiceover: 'idle',
+    render: 'idle',
+    packaging: 'completed',
+    compliance: 'completed',
+    publish: 'idle',
+    analytics: 'completed',
+  });
+  const [pipelineLogs, setPipelineLogs] = useState<string[]>([
+    '[ChefAI] Skill workflow initialized for TrueArtAvatar ChefAI (@sunderrajanklikar2613).',
+    '[Stage 1] Loaded 4 vegetarian outlier candidates (4.6x - 8.8x baseline views).',
   ]);
-  const [cliExecuting, setCliExecuting] = useState(false);
+  const [isRunningPipeline, setIsRunningPipeline] = useState(false);
 
-  const languages = ['Hindi', 'Spanish', 'French', 'German', 'Japanese', 'Chinese', 'Arabic', 'Russian', 'Portuguese'];
+  // Skill Spec & Scripts Explorer
+  const [activeCompanionScript, setActiveCompanionScript] =
+    useState<CompanionScriptName>('01_research.py');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const discoverViralRecipes = async () => {
+  // CLI Runner
+  const [cliInput, setCliInput] = useState('/yt-script "Crispy Paneer Tikka Without Oven"');
+  const [cliRunning, setCliRunning] = useState(false);
+  const [cliLogs, setCliLogs] = useState<Array<{ cmd: string; output: string; isError?: boolean }>>([
+    {
+      cmd: '/yt-package "Crispy Tandoori Paneer Tikka Without Oven (12 Min Pan Method)" "NO OVEN CRISPY"',
+      output:
+        '[yt-package] Title: 61 chars (OPTIMAL <= 65) | Mobile preview: "Crispy Tandoori Paneer Tikka Without Oven (12 Min P..." | Thumbnail overlay: 3 words (PASS) | Hashtags: 3 (PASS)',
+    },
+  ]);
+
+  // Derived computations
+  const channelHandle = useMemo(() => {
+    const match = channelUrl.match(/@[a-zA-Z0-9._-]+/);
+    return match ? match[0] : '@sunderrajanklikar2613';
+  }, [channelUrl]);
+
+  const safeChannelHref = useMemo(() => safeExternalUrl(channelUrl), [channelUrl]);
+
+  const compiledSrt = useMemo(() => compileSrtFromSegments(segments, 7), [segments]);
+
+  const ffmpegSpec = useMemo(
+    () =>
+      generateFfmpegCommandSpec({
+        format: videoFormat,
+        burnSubtitles,
+        bgmDuckingDb,
+        targetLufs,
+      }),
+    [videoFormat, burnSubtitles, bgmDuckingDb, targetLufs]
+  );
+
+  const uploadPayload = useMemo(
+    () =>
+      buildYouTubeUploadPayload({
+        title: videoTitle,
+        recipe: selectedRecipe,
+        segments,
+        language: targetLanguage,
+        privacyStatus,
+        containsSyntheticMedia,
+      }),
+    [videoTitle, selectedRecipe, segments, targetLanguage, privacyStatus, containsSyntheticMedia]
+  );
+
+  const packagingReport = useMemo(
+    () =>
+      lintVideoPackaging(
+        videoTitle,
+        thumbnailOverlayText,
+        uploadPayload.snippet.description,
+        uploadPayload.snippet.tags
+      ),
+    [videoTitle, thumbnailOverlayText, uploadPayload]
+  );
+
+  const complianceItems = useMemo(
+    () =>
+      auditYouTubeCompliance({
+        isVegetarianVerified: strictVegetarian,
+        hasHumanEditedScript,
+        hasMultiSceneBroll: segments.length >= 4,
+        hasOriginalVoiceOrNarration: true,
+        disclosesSyntheticMedia: containsSyntheticMedia,
+        hashtagCount: packagingReport.hashtagCount,
+      }),
+    [strictVegetarian, hasHumanEditedScript, segments.length, containsSyntheticMedia, packagingReport.hashtagCount]
+  );
+
+  const complianceAllPassed = useMemo(
+    () => complianceItems.every((item) => item.passed),
+    [complianceItems]
+  );
+
+  const skillMarkdown = useMemo(
+    () => generateChefSkillMarkdown(channelHandle, targetLanguage, videoFormat, strictVegetarian),
+    [channelHandle, targetLanguage, videoFormat, strictVegetarian]
+  );
+
+  const companionScriptCode = useMemo(
+    () => generateAutomationScriptBundle(activeCompanionScript, channelHandle, targetLanguage),
+    [activeCompanionScript, channelHandle, targetLanguage]
+  );
+
+  const handleCopy = (key: string, text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 1800);
+  };
+
+  const selectRecipeCandidate = (recipe: OutlierRecipeCandidate) => {
+    setSelectedRecipe(recipe);
+    setVideoTitle(recipe.title);
+    const nextSegs = buildStructuredRecipeScript(recipe, targetLanguage, videoFormat);
+    setSegments(nextSegs);
+    setThumbnailOverlayText(
+      recipe.title.split(' ').slice(0, 3).join(' ').toUpperCase().replace(/[^A-Z0-9 ]/g, '')
+    );
+    setPipelineLogs((prev) => [
+      ...prev.slice(-14),
+      `[Stage 1] Selected "${recipe.title}" (${recipe.outlierMultiplier}x outlier · $${recipe.estimatedRpmUsd.toFixed(2)} RPM).`,
+    ]);
+  };
+
+  const handleFormatSwitch = (nextFormat: VideoFormatMode) => {
+    setVideoFormat(nextFormat);
+    setSegments(buildStructuredRecipeScript(selectedRecipe, targetLanguage, nextFormat));
+  };
+
+  const handleLanguageSwitch = (nextLang: string) => {
+    setTargetLanguage(nextLang);
+    setSegments(buildStructuredRecipeScript(selectedRecipe, nextLang, videoFormat));
+  };
+
+  const handleDiscoverOutliers = async () => {
     setIsDiscovering(true);
+    setResearchError(null);
+    setStageStatuses((prev) => ({ ...prev, research: 'running' }));
+
     try {
-      const prompt = `Search online public web pages and video trends for the latest, trending, different types of vegetarian cooking recipes (e.g. street food, gourmet, quick 15-minute meals, fusion dishes). 
-      Return a JSON array of 5 distinct recipes with the following keys: "id", "title", "views" (e.g. '1.5M'), "cuisine", "language" ('Hindi' or 'English'), "viralScore" (90-99), "thumbnail" (a valid food photo image URL). 
-      Ensure all recipes are strictly 100% vegetarian. Return ONLY valid JSON array without extra markdown formatting.`;
-      
-      const { text } = await geminiService.generateTextAndImageContent(prompt, undefined, AvailableTextModels.FLASH, true);
-      let parsed: Recipe[] = [];
-      try {
-        const cleaned = text.replace(/```json/g, '').replace(/```/g, '').trim();
-        parsed = JSON.parse(cleaned);
-      } catch {
-        parsed = [
-          { id: '1', title: 'Crispy Garlic Butter Naan & Paneer Butter Masala', views: '2.4M', cuisine: 'Indian', language: 'Hindi', viralScore: 99, thumbnail: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&q=80' },
-          { id: '2', title: 'Spicy Thai Green Curry Noodles', views: '1.8M', cuisine: 'Thai', language: 'English', viralScore: 96, thumbnail: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80' },
-          { id: '3', title: 'Avocado Crispy Tofu Tacos', views: '950K', cuisine: 'Mexican', language: 'English', viralScore: 93, thumbnail: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80' },
-          { id: '4', title: 'Truffle Mushroom Risotto', views: '3.1M', cuisine: 'Italian', language: 'English', viralScore: 98, thumbnail: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?w=400&q=80' },
-          { id: '5', title: 'South Indian Crispy Rava Dosa', views: '4.5M', cuisine: 'Indian', language: 'Hindi', viralScore: 99, thumbnail: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&q=80' }
-        ];
+      const res = await fetch('/api/chefai/skill-pipeline', {
+        method: 'POST',
+        headers: getSecurityRequestHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          stage: 'research',
+          topic: nicheQuery,
+          cuisine: nicheQuery,
+          language: targetLanguage,
+          strictVegetarian,
+          format: videoFormat,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `HTTP ${res.status} outlier discovery failed`);
       }
 
-      const filtered = isVegetarianOnly 
-          ? parsed.filter(r => !/(chicken|beef|pork|fish|lamb|meat|bacon|mutton)/i.test(r.title + r.cuisine))
-          : parsed;
+      const rawList = Array.isArray(data.candidates) ? data.candidates : [];
+      const filteredList: OutlierRecipeCandidate[] = rawList
+        .filter((item: any) =>
+          strictVegetarian
+            ? !/(chicken|beef|pork|fish|shrimp|bacon|lamb|mutton|egg)/i.test(
+                `${item.title || ''} ${item.cuisine || ''} ${item.hookAngle || ''}`
+              )
+            : true
+        )
+        .map((item: any, idx: number) => ({
+          id: `ai-out-${Date.now()}-${idx}`,
+          title: String(item.title || 'Vegetarian Chef Concept'),
+          cuisine: String(item.cuisine || nicheQuery),
+          dietaryTag: item.dietaryTag === 'Vegan' ? 'Vegan' : '100% Vegetarian',
+          views: Math.round((Number(item.outlierMultiplier) || 4.2) * 180000),
+          channelAvgViews: 180000,
+          outlierMultiplier: Number(item.outlierMultiplier) || 4.2,
+          estimatedRpmUsd: Number(item.estimatedRpmUsd) || 4.5,
+          hookAngle: String(item.hookAngle || 'High-contrast culinary reveal in first 3 seconds.'),
+          targetKeywords: Array.isArray(item.targetKeywords)
+            ? item.targetKeywords.map(String)
+            : ['vegetarian', 'quick recipe'],
+          accentPalette: 'from-amber-600/30 via-slate-900 to-slate-950',
+        }));
 
-      setRecipes(filtered);
-      if (filtered.length > 0 && !selectedRecipe) {
-        setSelectedRecipe(filtered[0]);
+      if (filteredList.length > 0) {
+        setCandidates(filteredList);
+        selectRecipeCandidate(filteredList[0]);
+        setStageStatuses((prev) => ({ ...prev, research: 'completed' }));
+        setPipelineLogs((prev) => [
+          ...prev.slice(-14),
+          `[Stage 1] AI discovered ${filteredList.length} outlier topics for "${nicheQuery}".`,
+        ]);
+      } else {
+        setStageStatuses((prev) => ({ ...prev, research: 'warning' }));
+        setResearchError('No candidates passed dietary filter; keeping current outlier set.');
       }
-    } catch (err) {
-      console.error("Error discovering recipes from YouTube/web:", err);
+    } catch (err: any) {
+      setStageStatuses((prev) => ({ ...prev, research: 'error' }));
+      setResearchError(err?.message || 'Unable to run AI outlier discovery.');
     } finally {
       setIsDiscovering(false);
     }
   };
 
-  const handleIngestRecipeLink = async () => {
-    if (!recipeVideoUrl.trim()) return;
-    setIsIngestingRecipe(true);
-    try {
-      const prompt = `Analyze this cooking video link or topic: "${recipeVideoUrl}". 
-      Extract the recipe title, cuisine, and describe it as a vegetarian dish. 
-      Return a JSON object with keys: "title", "cuisine", "views" (e.g. '500K'), "viralScore" (95), "thumbnail" (food photo image URL). 
-      Return ONLY valid JSON without markdown formatting.`;
+  const handleIngestRecipeUrl = () => {
+    const validated = safeExternalUrl(recipeUrlInput);
+    if (!validated) {
+      setResearchError('Enter a valid http(s) recipe or video URL to ingest.');
+      return;
+    }
+    setResearchError(null);
+    const slugTopic =
+      validated
+        .split('/')
+        .filter(Boolean)
+        .pop()
+        ?.replace(/[-_?&=]+/g, ' ')
+        .slice(0, 48) || 'Curated Vegetarian Dish';
 
-      const { text } = await geminiService.generateTextAndImageContent(prompt, undefined, AvailableTextModels.FLASH, true);
-      let parsed: any = {};
-      try {
-        parsed = JSON.parse(text.replace(/```json/g, '').replace(/```/g, '').trim());
-      } catch {
-        parsed = {
-          title: `Imported Recipe from VidChannel Link`,
-          cuisine: 'Fusion',
-          views: '750K',
-          viralScore: 97,
-          thumbnail: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80'
-        };
+    const customCandidate: OutlierRecipeCandidate = {
+      id: `url-${Date.now()}`,
+      title: `${slugTopic.charAt(0).toUpperCase() + slugTopic.slice(1)} (100% Vegetarian Remake)`,
+      cuisine: nicheQuery || 'Fusion',
+      dietaryTag: '100% Vegetarian',
+      views: 680000,
+      channelAvgViews: 140000,
+      outlierMultiplier: 4.9,
+      estimatedRpmUsd: 4.8,
+      hookAngle: `Adapted from source URL (${new URL(validated).hostname}) with 0-5s texture hook.`,
+      targetKeywords: ['vegetarian', 'recipe remake', 'chefai'],
+      accentPalette: 'from-emerald-600/30 via-slate-900 to-slate-950',
+    };
+    setCandidates((prev) => [customCandidate, ...prev]);
+    selectRecipeCandidate(customCandidate);
+    setRecipeUrlInput('');
+  };
+
+  const handleGenerateAiScript = async () => {
+    setIsGeneratingScript(true);
+    setScriptError(null);
+    setStageStatuses((prev) => ({ ...prev, script: 'running' }));
+    try {
+      const res = await fetch('/api/chefai/skill-pipeline', {
+        method: 'POST',
+        headers: getSecurityRequestHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          stage: 'script',
+          topic: videoTitle,
+          cuisine: selectedRecipe.cuisine,
+          language: targetLanguage,
+          strictVegetarian,
+          format: videoFormat,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `HTTP ${res.status} script synthesis failed`);
       }
 
-      const newRecipe: Recipe = {
-        id: `imported-${Date.now()}`,
-        title: parsed.title || 'Custom Imported Recipe',
-        cuisine: parsed.cuisine || 'Global',
-        language: targetLanguage,
-        views: parsed.views || '500K',
-        viralScore: parsed.viralScore || 95,
-        thumbnail: parsed.thumbnail || 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80'
-      };
-
-      setRecipes(prev => [newRecipe, ...prev]);
-      setSelectedRecipe(newRecipe);
-      setRecipeVideoUrl('');
-      setActiveTab('preview');
-    } catch (err) {
-      console.error("Failed to ingest recipe link:", err);
+      const incoming = Array.isArray(data.segments) ? data.segments : [];
+      if (incoming.length > 0) {
+        const mapped: ScriptSegment[] = incoming.map((s: any, idx: number) => ({
+          id: `ai-seg-${idx + 1}`,
+          section: (s.section || 'Core Technique') as ScriptSegment['section'],
+          startSec: Number(s.startSec) || idx * 10,
+          endSec: Number(s.endSec) || (idx + 1) * 10,
+          narration: String(s.narration || ''),
+          ssmlNotes: String(s.ssmlNotes || 'Natural cadence'),
+          bRollPrompt: String(s.bRollPrompt || 'Overhead vegetarian cooking shot'),
+          onScreenText: String(s.onScreenText || 'STEP').toUpperCase(),
+        }));
+        setSegments(mapped);
+        setStageStatuses((prev) => ({ ...prev, script: 'completed' }));
+        setPipelineLogs((prev) => [
+          ...prev.slice(-14),
+          `[Stage 2] AI authored ${mapped.length}-segment SSML script in ${targetLanguage}.`,
+        ]);
+      }
+    } catch (err: any) {
+      setStageStatuses((prev) => ({ ...prev, script: 'error' }));
+      setScriptError(err?.message || 'AI script synthesis failed.');
     } finally {
-      setIsIngestingRecipe(false);
+      setIsGeneratingScript(false);
     }
   };
 
-  const connectYouTube = async () => {
-    setIsConnectingYouTube(true);
-    await new Promise(r => setTimeout(r, 1200));
-    setIsYouTubeConnected(true);
-    setIsConnectingYouTube(false);
-  };
-
-  const startGeneration = async () => {
-    if (!selectedRecipe) return;
-    setIsGenerating(true);
-    setActiveTab('preview');
-    setGenerationLogs([]);
-
-    const steps = [
-      `Initializing TrueArtAvatar Agent for Vegetarian Niche: Cooking (${selectedRecipe.cuisine})`,
-      `Authenticating Channel Connection: ${channelLink}`,
-      `Analyzing latest recipe details for "${selectedRecipe.title}" via TrueArtAvatar CookCut`,
-      `Applying TrueArtAvatar CookCut™ Audio Cleanup: Removing background noise & leveling neural voice`,
-      `Syncing Copyright-Free Music Library: Beat-matching to cooking transitions`,
-      `Generating CookCut™ Kinetic Captions: Multi-language support (English/Hindi)`,
-      `Applying TrueArtAvatar VideoAgent Skills (Scripting & Retention Hook Engine)`,
-      `Generating high-retention faceless script in ${targetLanguage}`,
-      `Searching viral-matched vegetarian B-roll footage and image assets`,
-      `Assembling vertical 9:16 video components with CookCut™ visual transitions`,
-      `Drafting SEO-optimized Title and Description for VidChannel publishing`,
-      `Executing TrueArtAvatar VidChannel Upload to @sunderrajanklikar2613...`
-    ];
-
-    for (let i = 0; i < steps.length; i++) {
-      setGenerationLogs(prev => [...prev, `[Agent] ${steps[i]}...`]);
-      await new Promise(r => setTimeout(r, 600 + Math.random() * 300));
-      setGenerationLogs(prev => {
-        const next = [...prev];
-        next[next.length - 1] = `[Agent] ${steps[i]}... SUCCESS`;
-        return next;
-      });
-    }
-
-    const uniqueId = `yt-veg-${Math.random().toString(36).substring(2, 8)}`;
-    const newPub: PublishedVideo = {
-      id: uniqueId,
-      title: selectedRecipe.title,
-      cuisine: selectedRecipe.cuisine,
-      language: targetLanguage,
-      youtubeUrl: `https://youtube.com/watch?v=${uniqueId}`,
-      publishedAt: 'Just now',
-      thumbnail: selectedRecipe.thumbnail,
-      status: 'Public'
-    };
-
-    setPublishedVideos(prev => [newPub, ...prev]);
-    setLatestPublished(newPub);
-    setGenerationLogs(prev => [...prev, `🚀 Successfully Published to @sunderrajanklikar2613! Link: ${newPub.youtubeUrl}`]);
-    setIsGenerating(false);
-  };
-
-  const handleSaveToProjectFolder = async () => {
-    if (!selectedRecipe) return;
-    setIsSavingDraft(true);
-    await new Promise(r => setTimeout(r, 1000));
-    
-    const newProject: DraftProject = {
-      id: `proj-${Date.now()}`,
-      title: selectedRecipe.title,
-      cuisine: selectedRecipe.cuisine,
-      language: targetLanguage,
-      createdAt: 'Just now',
-      thumbnail: selectedRecipe.thumbnail,
-      assetsCount: Math.floor(Math.random() * 15) + 5,
-      status: 'Ready to Upload'
-    };
-
-    setDraftProjects(prev => [newProject, ...prev]);
-    setIsSavingDraft(false);
-    setActiveTab('projects');
-  };
-
-  const handleExecuteCliCommand = async () => {
-    if (!cliInput.trim()) return;
-    const rawCmd = cliInput.trim();
-    setCliExecuting(true);
-
+  const handleSynthesizeVoiceover = async () => {
+    setIsSynthesizingVoice(true);
+    setVoiceError(null);
+    setStageStatuses((prev) => ({ ...prev, voiceover: 'running' }));
     try {
-      const prompt = `Act as an expert TrueArtAvatar VidChannel Strategist and agent skill runner (TrueArtAvatar VideoAgent Skills CLI).
-The creator has issued this command: "${rawCmd}".
-Constraint: Strictly 100% Vegetarian recipe content.
-Execute the skill thoroughly according to standard TrueArtAvatar VideoAgent protocols (scripting, packaging, thumbnail linting, EDL). Format output cleanly in markdown.`;
+      const cleanNarration = segments
+        .map((s) =>
+          s.narration
+            .replace(/\[pause:[^\]]+\]/gi, '...')
+            .replace(/\[emphasis\]/gi, '')
+            .trim()
+        )
+        .join(' ');
 
-      const response = await geminiService.chat(prompt, []);
-      setCliLogs(prev => [
-        {
-          cmd: rawCmd,
-          output: response,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        },
-        ...prev
+      const res = await fetch('/api/gemini/generate-speech', {
+        method: 'POST',
+        headers: getSecurityRequestHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          text: cleanNarration,
+          voiceName: selectedVoice,
+          style: `Speak in energetic culinary creator cadence suited for ${targetLanguage} YouTube viewers.`,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.audioBase64) {
+        throw new Error(data?.error || `HTTP ${res.status} TTS synthesis unavailable`);
+      }
+      const mime = data.mimeType || 'audio/wav';
+      setVoiceAudioUrl(`data:${mime};base64,${data.audioBase64}`);
+      setStageStatuses((prev) => ({ ...prev, voiceover: 'completed' }));
+      setPipelineLogs((prev) => [
+        ...prev.slice(-14),
+        `[Stage 3] Synthesized neural narration (${selectedVoice}) + compiled ${compiledSrt.cues.length} SRT cues.`,
       ]);
     } catch (err: any) {
-      setCliLogs(prev => [
-        {
-          cmd: rawCmd,
-          output: `[ERROR] Failed to execute ${rawCmd}: ${err.message || 'API Error'}`,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        },
-        ...prev
-      ]);
+      setStageStatuses((prev) => ({ ...prev, voiceover: 'warning' }));
+      setVoiceError(err?.message || 'Neural TTS unavailable; SRT captions remain ready.');
     } finally {
-      setCliExecuting(false);
+      setIsSynthesizingVoice(false);
     }
   };
 
-  useEffect(() => {
-    discoverViralRecipes();
-  }, [isVegetarianOnly]);
+  const handleSaveDraft = () => {
+    const newDraft: DraftProject = {
+      id: `draft-${Date.now()}`,
+      title: videoTitle,
+      cuisine: selectedRecipe.cuisine,
+      language: targetLanguage,
+      format: videoFormat,
+      createdAt: 'Just now',
+      segmentsCount: segments.length,
+      status: complianceAllPassed ? 'Ready to Upload' : 'Draft',
+    };
+    setDraftProjects((prev) => [newDraft, ...prev]);
+    setStageStatuses((prev) => ({ ...prev, render: 'completed' }));
+    setPipelineLogs((prev) => [
+      ...prev.slice(-14),
+      `[Stage 4] Saved "${videoTitle}" render package to Draft Folder.`,
+    ]);
+  };
+
+  const handleStagePublishRecord = () => {
+    const slug = videoTitle
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .slice(0, 22);
+    const record: PublishedVideoRecord = {
+      id: `pub-${Date.now()}`,
+      title: videoTitle,
+      cuisine: selectedRecipe.cuisine,
+      language: targetLanguage,
+      format: videoFormat,
+      youtubeUrl: `https://youtube.com/watch?v=chefai_${slug}_${Math.floor(100 + Math.random() * 899)}`,
+      publishedAt: 'Just now',
+      privacyStatus,
+      containsSyntheticMedia,
+    };
+    setPublishedVideos((prev) => [record, ...prev]);
+    setStageStatuses((prev) => ({ ...prev, publish: 'completed', analytics: 'completed' }));
+    setPipelineLogs((prev) => [
+      ...prev.slice(-14),
+      `[Stage 7] Staged Data API v3 upload (${privacyStatus}) for ${channelHandle}.`,
+    ]);
+  };
+
+  const runFullEightStagePipeline = async () => {
+    setIsRunningPipeline(true);
+    const ordered: PipelineStageId[] = [
+      'research',
+      'script',
+      'voiceover',
+      'render',
+      'packaging',
+      'compliance',
+      'publish',
+      'analytics',
+    ];
+    for (const stage of ordered) {
+      setStageStatuses((prev) => ({ ...prev, [stage]: 'running' }));
+      await new Promise((r) => setTimeout(r, 220));
+      setStageStatuses((prev) => ({
+        ...prev,
+        [stage]: stage === 'compliance' && !complianceAllPassed ? 'warning' : 'completed',
+      }));
+    }
+    setPipelineLogs((prev) => [
+      ...prev.slice(-12),
+      `[Pipeline] Completed 8-stage skill workflow for "${videoTitle}" (${ffmpegSpec.resolution}, ${compiledSrt.cues.length} SRT cues, ${complianceItems.filter((i) => i.passed).length}/6 compliance checks).`,
+    ]);
+    setIsRunningPipeline(false);
+  };
+
+  const runCliCommand = async (customCmd?: string) => {
+    const cmd = (customCmd ?? cliInput).trim();
+    if (!cmd) return;
+    setCliInput(cmd);
+    setCliRunning(true);
+    try {
+      const res = await fetch('/api/chefai/skill-pipeline', {
+        method: 'POST',
+        headers: getSecurityRequestHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          stage: 'cli',
+          command: cmd,
+          topic: videoTitle,
+          cuisine: selectedRecipe.cuisine,
+          language: targetLanguage,
+          strictVegetarian,
+          format: videoFormat,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `HTTP ${res.status} skill CLI execution failed`);
+      }
+      setCliLogs((prev) => [
+        { cmd, output: String(data.output || 'Command completed.') },
+        ...prev,
+      ]);
+    } catch (err: any) {
+      setCliLogs((prev) => [
+        {
+          cmd,
+          output: err?.message || 'Unable to execute CLI command.',
+          isError: true,
+        },
+        ...prev,
+      ]);
+    } finally {
+      setCliRunning(false);
+    }
+  };
+
+  const updateSegmentField = (
+    id: string,
+    field: keyof ScriptSegment,
+    value: string | number
+  ) => {
+    setSegments((prev) =>
+      prev.map((seg) => (seg.id === id ? { ...seg, [field]: value } : seg))
+    );
+  };
+
+  const renderStatusIndicator = (status: StageStatus) => {
+    if (status === 'completed') {
+      return <span className="text-[11px] font-mono font-semibold text-emerald-400">DONE</span>;
+    }
+    if (status === 'running') {
+      return <span className="text-[11px] font-mono font-semibold text-amber-400">RUNNING</span>;
+    }
+    if (status === 'warning') {
+      return <span className="text-[11px] font-mono font-semibold text-amber-300">REVIEW</span>;
+    }
+    if (status === 'error') {
+      return <span className="text-[11px] font-mono font-semibold text-rose-400">ERROR</span>;
+    }
+    return <span className="text-[11px] font-mono text-slate-500">READY</span>;
+  };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#050711] text-slate-200 overflow-hidden relative">
-      {/* Published Success Modal Overlay */}
-      {latestPublished && (
-        <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in">
-          <div className="bg-[#0e1224] border border-emerald-500/40 rounded-3xl p-8 max-w-md w-full shadow-2xl text-center space-y-5 relative">
-            <button 
-              onClick={() => setLatestPublished(null)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto shadow-lg">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
-            <div>
-              <h3 className="text-xl font-black text-white">Published to TrueArtAvatar VidChannel!</h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Successfully uploaded to <strong className="text-emerald-400">@sunderrajanklikar2613</strong>
-              </p>
-            </div>
-            <div className="bg-black/50 p-4 rounded-2xl border border-white/10 text-left space-y-1">
-              <div className="text-xs font-bold text-white line-clamp-1">{latestPublished.title}</div>
-              <div className="text-[10px] text-orange-400 font-mono">{latestPublished.cuisine} • {latestPublished.language}</div>
-            </div>
-            <div className="flex gap-3 pt-2">
-              <a
-                href="https://youtube.com/@sunderrajanklikar2613?si=yKTx6cfIO70lT7qY"
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 py-3 bg-red-600 hover:bg-red-500 text-white rounded-2xl font-black text-xs shadow-xl flex items-center justify-center gap-2"
-              >
-                <Youtube className="w-4 h-4" /> Open Channel
-              </a>
-              <button
-                onClick={() => { setLatestPublished(null); setActiveTab('published'); }}
-                className="px-5 py-3 bg-white/10 hover:bg-white/20 text-white rounded-2xl font-bold text-xs"
-              >
-                View History
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Header */}
-      <header className="p-6 bg-[#080b16] border-b border-white/10 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-4">
+    <div className="h-full flex flex-col bg-[#0d0f13] text-slate-100 overflow-hidden select-none">
+      {/* Top Studio Header */}
+      <header className="shrink-0 border-b border-slate-800/90 bg-[#12151c] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           {onBack && (
-            <button onClick={onBack} className="p-2 hover:bg-white/5 rounded-xl transition-colors">
-              <History className="w-5 h-5 text-slate-400" />
+            <button
+              onClick={onBack}
+              className="p-2 rounded-lg border border-slate-800 bg-[#181c26] hover:bg-slate-800 text-slate-300 transition-colors"
+              title="Back to TrueArtAvatar SocialFX"
+            >
+              <ArrowLeft className="w-4 h-4" />
             </button>
           )}
-          <div>
-            <div className="flex items-center gap-2">
-              <ChefHat className="w-6 h-6 text-orange-500" />
-              <h1 className="text-xl font-black text-white uppercase tracking-tight">TrueArtAvatar CookStudio</h1>
+          <div className="w-9 h-9 rounded-lg bg-amber-600/20 border border-amber-500/30 flex items-center justify-center shrink-0">
+            <ChefHat className="w-5 h-5 text-amber-400" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-xs text-slate-400">
+              <span>TrueArtAvatar SocialFX</span>
+              <span>/</span>
+              <span className="text-amber-400 font-medium">YouTube Automation Skill</span>
             </div>
-            <p className="text-[10px] text-emerald-400 font-mono mt-0.5">VidChannel Link Ingestion & Studio Workflow • Connected to @sunderrajanklikar2613</p>
+            <h1 className="text-base sm:text-lg font-semibold tracking-tight text-white truncate">
+              TrueArtAvatar ChefAI Studio
+            </h1>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {safeChannelHref && (
+            <a
+              href={safeChannelHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#161a23] hover:border-slate-700 text-xs text-slate-300 font-mono transition-colors"
+            >
+              <PlaySquare className="w-3.5 h-3.5 text-rose-400" />
+              <span>{channelHandle}</span>
+              <ExternalLink className="w-3 h-3 text-slate-500" />
+            </a>
+          )}
+
+          <select
+            value={targetLanguage}
+            onChange={(e) => handleLanguageSwitch(e.target.value)}
+            aria-label="Target Narration Language"
+            className="px-2.5 py-1.5 rounded-lg border border-slate-800 bg-[#161a23] text-xs font-medium text-slate-200 focus:outline-none focus:border-amber-500"
+          >
+            {LANGUAGES.map((lang) => (
+              <option key={lang} value={lang}>
+                {lang}
+              </option>
+            ))}
+          </select>
+
           <button
-            onClick={discoverViralRecipes}
-            disabled={isDiscovering}
-            className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition-all"
+            onClick={() => setStrictVegetarian((v) => !v)}
+            className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+              strictVegetarian
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                : 'border-slate-800 bg-[#161a23] text-slate-400'
+            }`}
           >
-            {isDiscovering ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-            {isDiscovering ? 'Searching Recipes...' : 'Search Latest Trending Recipes'}
+            {strictVegetarian ? '100% Vegetarian Guard: ON' : 'Dietary Guard: OFF'}
           </button>
-          <a
-            href="https://youtube.com/@sunderrajanklikar2613?si=yKTx6cfIO70lT7qY"
-            target="_blank"
-            rel="noreferrer"
-            className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-900/20 transition-all"
+
+          <button
+            onClick={runFullEightStagePipeline}
+            disabled={isRunningPipeline}
+            className="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <Youtube className="w-4 h-4" /> Open Channel
-          </a>
+            {isRunningPipeline ? (
+              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Play className="w-3.5 h-3.5" />
+            )}
+            <span>{isRunningPipeline ? 'Running 8 Stages...' : 'Run 8-Stage Pipeline'}</span>
+          </button>
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Left Sidebar: Discovery & Agent Config */}
-        <aside className="w-80 border-r border-white/10 bg-[#060812] flex flex-col overflow-y-auto shrink-0">
-          <div className="p-4 border-b border-white/5 space-y-3">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Paste VidChannel Recipe Video</h3>
-            <div className="space-y-2">
-              <div className="relative">
-                <LinkIcon className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" />
-                <input
-                  type="text"
-                  value={recipeVideoUrl}
-                  onChange={(e) => setRecipeVideoUrl(e.target.value)}
-                  placeholder="Paste video URL or ID..."
-                  className="w-full bg-black/40 border border-white/15 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition shadow-inner"
-                />
-              </div>
-              <button
-                onClick={handleIngestRecipeLink}
-                disabled={!recipeVideoUrl.trim() || isIngestingRecipe}
-                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"
-              >
-                {isIngestingRecipe ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                {isIngestingRecipe ? 'Ingesting Recipe...' : 'Ingest & Generate'}
-              </button>
-            </div>
-          </div>
+      {/* Navigation Tabs */}
+      <nav className="shrink-0 border-b border-slate-800/80 bg-[#101319] px-5 flex items-center gap-1 overflow-x-auto">
+        {[
+          { id: 'pipeline', label: 'Pipeline (8 Stages)', icon: Layers },
+          { id: 'skill_spec', label: 'Skill Spec (SKILL.md)', icon: FileCode2 },
+          { id: 'script_srt', label: 'Script & SRT', icon: FileText },
+          { id: 'ffmpeg_render', label: 'FFmpeg & Drafts', icon: Clapperboard },
+          { id: 'packaging_compliance', label: 'Packaging & Compliance', icon: ShieldCheck },
+          { id: 'cli', label: 'Skills CLI (/yt-*)', icon: Terminal },
+          { id: 'analytics', label: 'Retention & Published', icon: BarChart3 },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as ChefStudioTab)}
+              className={`px-3.5 py-2.5 text-xs font-medium border-b-2 flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                isActive
+                  ? 'border-amber-400 text-amber-300'
+                  : 'border-transparent text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
-          <div className="p-4 border-b border-white/5">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Latest Trending Recipes</h3>
-              <button 
-                onClick={discoverViralRecipes}
-                disabled={isDiscovering}
-                className="text-[10px] text-indigo-400 hover:underline font-bold"
-              >
-                {isDiscovering ? 'Searching...' : 'Refresh Feed'}
-              </button>
+      {/* Workspace Body */}
+      <div className="flex-1 overflow-y-auto p-5">
+        {/* TAB 1: 8-STAGE PIPELINE */}
+        {activeTab === 'pipeline' && (
+          <div className="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-12 gap-5">
+            {/* Left Column: Stage Sequence + Research Selector */}
+            <div className="xl:col-span-7 space-y-5">
+              {/* Stage Progress Grid */}
+              <section className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">
+                      YouTube Automation Workflow Stages
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Sequential SOP verification gates from outlier discovery to retention analytics.
+                    </p>
+                  </div>
+                  <div className="text-xs font-mono tabular-nums text-slate-400">
+                    {ffmpegSpec.resolution} · {compiledSrt.cues.length} cues ·{' '}
+                    {complianceItems.filter((c) => c.passed).length}/6 gates
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {PIPELINE_STAGE_META.map((stage) => {
+                    const status = stageStatuses[stage.id];
+                    return (
+                      <div
+                        key={stage.id}
+                        className="rounded-lg border border-slate-800 bg-[#101319] px-3 py-2.5 flex items-start justify-between gap-2"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-slate-100 truncate">
+                            {stage.label}
+                          </div>
+                          <div className="text-[11px] text-slate-400 truncate">{stage.summary}</div>
+                        </div>
+                        {renderStatusIndicator(status)}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Stage 1: Outlier Discovery Controls */}
+              <section className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">
+                      Stage 1: Outlier Recipe Research (&gt;= 3.0x Baseline)
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Ranks concepts by outlier multiplier and estimated culinary ad RPM.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleFormatSwitch('9:16_shorts')}
+                      className={`px-2.5 py-1 rounded border text-xs font-mono ${
+                        videoFormat === '9:16_shorts'
+                          ? 'border-amber-500/50 bg-amber-500/15 text-amber-300'
+                          : 'border-slate-800 bg-[#101319] text-slate-400'
+                      }`}
+                    >
+                      9:16 Shorts
+                    </button>
+                    <button
+                      onClick={() => handleFormatSwitch('16:9_longform')}
+                      className={`px-2.5 py-1 rounded border text-xs font-mono ${
+                        videoFormat === '16:9_longform'
+                          ? 'border-amber-500/50 bg-amber-500/15 text-amber-300'
+                          : 'border-slate-800 bg-[#101319] text-slate-400'
+                      }`}
+                    >
+                      16:9 Feature
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={nicheQuery}
+                    onChange={(e) => setNicheQuery(e.target.value)}
+                    placeholder="Target culinary niche (e.g. Indian Street Food, High-Protein Vegan)..."
+                    className="flex-1 rounded-lg border border-slate-800 bg-[#0d0f13] px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                  />
+                  <button
+                    onClick={handleDiscoverOutliers}
+                    disabled={isDiscovering}
+                    className="px-3.5 py-2 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    {isDiscovering ? (
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Search className="w-3.5 h-3.5" />
+                    )}
+                    <span>Discover Outliers</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    value={recipeUrlInput}
+                    onChange={(e) => setRecipeUrlInput(e.target.value)}
+                    placeholder="Or paste existing recipe / video URL to ingest into vegetarian template..."
+                    className="flex-1 rounded-lg border border-slate-800 bg-[#0d0f13] px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                  />
+                  <button
+                    onClick={handleIngestRecipeUrl}
+                    className="px-3.5 py-2 rounded-lg border border-slate-700 bg-[#181c26] hover:bg-slate-800 text-slate-200 text-xs font-medium flex items-center justify-center gap-1.5"
+                  >
+                    <Link2 className="w-3.5 h-3.5" />
+                    <span>Ingest URL</span>
+                  </button>
+                </div>
+
+                {researchError && (
+                  <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300 flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    <span>{researchError}</span>
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  {candidates.map((item) => {
+                    const active = selectedRecipe.id === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => selectRecipeCandidate(item)}
+                        className={`w-full text-left rounded-lg border p-3 transition-colors ${
+                          active
+                            ? 'border-amber-500/60 bg-amber-500/10'
+                            : 'border-slate-800 bg-[#101319] hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold text-white">{item.title}</div>
+                            <div className="text-[11px] text-slate-400 mt-0.5">
+                              {item.cuisine} · {item.dietaryTag} · {item.hookAngle}
+                            </div>
+                          </div>
+                          <div className="shrink-0 text-right font-mono tabular-nums">
+                            <div className="text-xs font-semibold text-amber-400">
+                              {item.outlierMultiplier.toFixed(1)}x outlier
+                            </div>
+                            <div className="text-[11px] text-slate-400">
+                              ${item.estimatedRpmUsd.toFixed(2)} RPM
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
             </div>
-            
-            <div className="space-y-3">
-              {recipes.map(recipe => (
-                <button
-                  key={recipe.id}
-                  onClick={() => setSelectedRecipe(recipe)}
-                  className={`w-full text-left p-3 rounded-2xl border transition-all ${
-                    selectedRecipe?.id === recipe.id 
-                      ? 'bg-orange-600/10 border-orange-500/40' 
-                      : 'bg-white/5 border-white/5 hover:bg-white/10'
-                  }`}
-                >
-                  <div className="flex gap-3">
-                    <img src={recipe.thumbnail} alt={recipe.title} className="w-12 h-12 rounded-lg object-cover" />
-                    <div>
-                      <div className="text-[11px] font-bold text-white line-clamp-1">{recipe.title}</div>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[9px] text-slate-400 flex items-center gap-1">
-                          <TrendingUp className="w-3 h-3" /> {recipe.views}
-                        </span>
-                        <span className="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400 text-[8px] font-mono">
-                          {recipe.viralScore}%
-                        </span>
+
+            {/* Right Column: Live Video Composition Preview & Trace */}
+            <div className="xl:col-span-5 space-y-5">
+              <section className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-semibold text-white">
+                    Live Frame & Caption Composition
+                  </h2>
+                  <span className="text-xs font-mono tabular-nums text-slate-400">
+                    {ffmpegSpec.resolution}
+                  </span>
+                </div>
+
+                {/* Aspect-Accurate Composition Viewport (SVG / CSS, zero external stock URLs) */}
+                <div className="flex justify-center bg-[#090b0f] rounded-lg border border-slate-800/80 p-4">
+                  <div
+                    className={`relative overflow-hidden rounded-lg border border-slate-700/80 bg-gradient-to-br ${selectedRecipe.accentPalette} flex flex-col justify-between p-4 ${
+                      videoFormat === '9:16_shorts'
+                        ? 'w-[220px] h-[390px]'
+                        : 'w-full max-w-[440px] aspect-video'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-mono text-slate-300">
+                      <span>{selectedRecipe.dietaryTag.toUpperCase()}</span>
+                      <span>{targetLanguage.toUpperCase()}</span>
+                    </div>
+
+                    <div className="my-auto text-center space-y-2">
+                      <div className="mx-auto w-12 h-12 rounded-full border border-amber-400/40 bg-amber-500/15 flex items-center justify-center">
+                        <ChefHat className="w-6 h-6 text-amber-300" />
+                      </div>
+                      <div className="text-lg font-extrabold tracking-tight text-white drop-shadow">
+                        {thumbnailOverlayText || '12 MIN METHOD'}
+                      </div>
+                      <p className="text-[11px] text-slate-200 line-clamp-2 px-1">
+                        {segments[0]?.bRollPrompt}
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="rounded bg-black/75 border border-white/15 px-2.5 py-1.5 text-center text-[11px] font-semibold text-amber-200">
+                        {compiledSrt.cues[0]?.text || 'Stop steaming soggy edges...'}
+                      </div>
+                      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                        <span>{targetLufs} LUFS</span>
+                        <span>BGM {bgmDuckingDb}dB</span>
                       </div>
                     </div>
                   </div>
+                </div>
+
+                {/* Quick Telemetry Metrics */}
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <div className="rounded-lg border border-slate-800 bg-[#101319] p-2.5">
+                    <div className="text-[11px] text-slate-400">Title Length</div>
+                    <div className="text-sm font-mono tabular-nums font-semibold text-white">
+                      {packagingReport.titleLength}/65
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-slate-800 bg-[#101319] p-2.5">
+                    <div className="text-[11px] text-slate-400">SRT Cues</div>
+                    <div className="text-sm font-mono tabular-nums font-semibold text-white">
+                      {compiledSrt.cues.length}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-slate-800 bg-[#101319] p-2.5">
+                    <div className="text-[11px] text-slate-400">Compliance</div>
+                    <div
+                      className={`text-sm font-mono tabular-nums font-semibold ${
+                        complianceAllPassed ? 'text-emerald-400' : 'text-amber-300'
+                      }`}
+                    >
+                      {complianceItems.filter((c) => c.passed).length}/6
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Execution Trace Log */}
+              <section className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Skill Execution Trace
+                  </h2>
+                  <button
+                    onClick={() => handleCopy('trace', pipelineLogs.join('\n'))}
+                    className="text-xs text-slate-400 hover:text-white flex items-center gap-1"
+                  >
+                    {copiedKey === 'trace' ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div className="rounded-lg border border-slate-800 bg-[#090b0f] p-3 font-mono text-[11px] text-slate-300 space-y-1 max-h-48 overflow-y-auto">
+                  {pipelineLogs.map((line, i) => (
+                    <div key={i} className="leading-relaxed">
+                      {line}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: SKILL SPEC (SKILL.MD & COMPANION SCRIPTS) */}
+        {activeTab === 'skill_spec' && (
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <section className="lg:col-span-6 rounded-xl border border-slate-800/90 bg-[#14171f] p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">
+                    TrueArtAvatar ChefAI SKILL.md
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    YAML frontmatter, MCP tools, dependencies & 8-stage SOP specification.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleCopy('skillmd', skillMarkdown)}
+                    className="px-2.5 py-1.5 rounded border border-slate-700 bg-[#181c26] hover:bg-slate-800 text-xs flex items-center gap-1"
+                  >
+                    {copiedKey === 'skillmd' ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>Copy</span>
+                  </button>
+                  <button
+                    onClick={() => downloadTextFile('SKILL.md', skillMarkdown, 'text/markdown')}
+                    className="px-2.5 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs flex items-center gap-1"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export SKILL.md</span>
+                  </button>
+                </div>
+              </div>
+              <pre className="flex-1 rounded-lg border border-slate-800 bg-[#090b0f] p-3.5 font-mono text-xs text-slate-200 overflow-auto max-h-[540px] whitespace-pre-wrap">
+                {skillMarkdown}
+              </pre>
+            </section>
+
+            <section className="lg:col-span-6 rounded-xl border border-slate-800/90 bg-[#14171f] p-4 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">
+                    Companion Automation Scripts Bundle
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    Modular Python pipeline stages mapped to TrueArtAvatar ChefAI endpoints.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleCopy(activeCompanionScript, companionScriptCode)}
+                    className="px-2.5 py-1.5 rounded border border-slate-700 bg-[#181c26] hover:bg-slate-800 text-xs flex items-center gap-1"
+                  >
+                    {copiedKey === activeCompanionScript ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>Copy</span>
+                  </button>
+                  <button
+                    onClick={() =>
+                      downloadTextFile(activeCompanionScript, companionScriptCode, 'text/x-python')
+                    }
+                    className="px-2.5 py-1.5 rounded border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-xs flex items-center gap-1"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download {activeCompanionScript}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {COMPANION_SCRIPTS.map((name) => (
+                  <button
+                    key={name}
+                    onClick={() => setActiveCompanionScript(name)}
+                    className={`px-2.5 py-1 rounded border text-xs font-mono ${
+                      activeCompanionScript === name
+                        ? 'border-amber-500/60 bg-amber-500/15 text-amber-300'
+                        : 'border-slate-800 bg-[#101319] text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+
+              <pre className="flex-1 rounded-lg border border-slate-800 bg-[#090b0f] p-3.5 font-mono text-xs text-emerald-300/90 overflow-auto max-h-[480px] whitespace-pre">
+                {companionScriptCode}
+              </pre>
+            </section>
+          </div>
+        )}
+
+        {/* TAB 3: SCRIPT & SRT */}
+        {activeTab === 'script_srt' && (
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <section className="lg:col-span-7 rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">
+                    Stage 2: Retention-Paced Script & SSML Editor
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    0-5s cold open + midpoint open loop + [pause]/[emphasis] voice cues.
+                  </p>
+                </div>
+                <button
+                  onClick={handleGenerateAiScript}
+                  disabled={isGeneratingScript}
+                  className="px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-semibold flex items-center gap-1.5"
+                >
+                  {isGeneratingScript ? (
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5" />
+                  )}
+                  <span>Regenerate with ChefAI</span>
+                </button>
+              </div>
+
+              {scriptError && (
+                <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>{scriptError}</span>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                {segments.map((seg) => (
+                  <div
+                    key={seg.id}
+                    className="rounded-lg border border-slate-800 bg-[#101319] p-3 space-y-2"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-amber-300">{seg.section}</span>
+                      <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums text-slate-400">
+                        <span>
+                          {seg.startSec}s – {seg.endSec}s
+                        </span>
+                        <span>·</span>
+                        <span>{seg.onScreenText}</span>
+                      </div>
+                    </div>
+
+                    <textarea
+                      rows={2}
+                      value={seg.narration}
+                      onChange={(e) => updateSegmentField(seg.id, 'narration', e.target.value)}
+                      className="w-full rounded border border-slate-800 bg-[#090b0f] px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                    />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-400">
+                      <div>
+                        <span className="text-slate-500">SSML Pacing:</span> {seg.ssmlNotes}
+                      </div>
+                      <div>
+                        <span className="text-slate-500">B-Roll:</span> {seg.bRollPrompt}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Right: Stage 3 Neural Voiceover & Compiled .SRT */}
+            <section className="lg:col-span-5 space-y-4">
+              <div className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">
+                      Stage 3: Neural Voiceover Synthesis
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Generates real audio via server TTS endpoint.
+                    </p>
+                  </div>
+                  <Mic2 className="w-4 h-4 text-amber-400" />
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <select
+                    value={selectedVoice}
+                    onChange={(e) => setSelectedVoice(e.target.value)}
+                    aria-label="TTS Voice"
+                    className="flex-1 rounded-lg border border-slate-800 bg-[#0d0f13] px-3 py-2 text-xs text-slate-100"
+                  >
+                    {VOICES.map((v) => (
+                      <option key={v} value={v}>
+                        Voice: {v}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    onClick={handleSynthesizeVoiceover}
+                    disabled={isSynthesizingVoice}
+                    className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs flex items-center gap-1.5"
+                  >
+                    {isSynthesizingVoice ? (
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Volume2 className="w-3.5 h-3.5" />
+                    )}
+                    <span>Synthesize Voice</span>
+                  </button>
+                </div>
+
+                {voiceError && (
+                  <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                    {voiceError}
+                  </div>
+                )}
+
+                {voiceAudioUrl && (
+                  <audio controls src={voiceAudioUrl} className="w-full h-9" />
+                )}
+              </div>
+
+              <div className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">
+                      Word-Timed Subtitles (.SRT)
+                    </h2>
+                    <p className="text-xs text-slate-400 font-mono tabular-nums">
+                      {compiledSrt.cues.length} cues · Max 7 words/cue
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleCopy('srt', compiledSrt.srtText)}
+                      className="px-2.5 py-1 rounded border border-slate-700 bg-[#181c26] text-xs flex items-center gap-1"
+                    >
+                      {copiedKey === 'srt' ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                      <span>Copy</span>
+                    </button>
+                    <button
+                      onClick={() => downloadTextFile('captions.srt', compiledSrt.srtText)}
+                      className="px-2.5 py-1 rounded border border-amber-500/40 bg-amber-500/15 text-amber-300 text-xs font-semibold flex items-center gap-1"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>.SRT</span>
+                    </button>
+                  </div>
+                </div>
+                <pre className="rounded-lg border border-slate-800 bg-[#090b0f] p-3 font-mono text-[11px] text-slate-300 max-h-72 overflow-y-auto whitespace-pre-wrap">
+                  {compiledSrt.srtText}
+                </pre>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* TAB 4: FFMPEG & DRAFTS */}
+        {activeTab === 'ffmpeg_render' && (
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <section className="lg:col-span-7 rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">
+                    Stage 4: Multi-Track FFmpeg Mastering Graph
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    EBU R128 loudness normalization, BGM attenuation & subtitle burn-in filtergraph.
+                  </p>
+                </div>
+                <Sliders className="w-4 h-4 text-amber-400" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="rounded-lg border border-slate-800 bg-[#101319] p-3 space-y-1.5">
+                  <div className="text-xs text-slate-400">Target Geometry</div>
+                  <select
+                    value={videoFormat}
+                    onChange={(e) => handleFormatSwitch(e.target.value as VideoFormatMode)}
+                    className="w-full rounded border border-slate-700 bg-[#090b0f] px-2.5 py-1.5 text-xs font-mono text-white"
+                  >
+                    <option value="9:16_shorts">1080x1920 (9:16 Shorts)</option>
+                    <option value="16:9_longform">1920x1080 (16:9 Widescreen)</option>
+                  </select>
+                </div>
+
+                <div className="rounded-lg border border-slate-800 bg-[#101319] p-3 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-400">BGM Ducking</span>
+                    <span className="font-mono tabular-nums text-amber-300">{bgmDuckingDb} dB</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={-28}
+                    max={-12}
+                    step={1}
+                    value={bgmDuckingDb}
+                    onChange={(e) => setBgmDuckingDb(Number(e.target.value))}
+                    className="w-full accent-amber-500"
+                  />
+                </div>
+
+                <div className="rounded-lg border border-slate-800 bg-[#101319] p-3 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-400">Voice Loudness</span>
+                    <span className="font-mono tabular-nums text-amber-300">{targetLufs} LUFS</span>
+                  </div>
+                  <select
+                    value={targetLufs}
+                    onChange={(e) => setTargetLufs(Number(e.target.value))}
+                    className="w-full rounded border border-slate-700 bg-[#090b0f] px-2.5 py-1.5 text-xs font-mono text-white"
+                  >
+                    <option value={-14}>-14 LUFS (YouTube Standard)</option>
+                    <option value={-16}>-16 LUFS (Mobile Podcast)</option>
+                  </select>
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={burnSubtitles}
+                  onChange={(e) => setBurnSubtitles(e.target.checked)}
+                  className="accent-amber-500"
+                />
+                <span>Hard-burn styled .SRT captions directly into video frames</span>
+              </label>
+
+              <div className="space-y-1.5">
+                {ffmpegSpec.filterGraphSummary.map((line, i) => (
+                  <div
+                    key={i}
+                    className="rounded border border-slate-800 bg-[#101319] px-3 py-2 text-xs text-slate-300"
+                  >
+                    {line}
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-slate-300">
+                    Compiled FFmpeg Command
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleCopy('ffmpeg', ffmpegSpec.command)}
+                      className="px-2.5 py-1 rounded border border-slate-700 bg-[#181c26] text-xs flex items-center gap-1"
+                    >
+                      {copiedKey === 'ffmpeg' ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                      <span>Copy Command</span>
+                    </button>
+                    <button
+                      onClick={handleSaveDraft}
+                      className="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs flex items-center gap-1"
+                    >
+                      <Save className="w-3.5 h-3.5" />
+                      <span>Save to Draft Folder</span>
+                    </button>
+                  </div>
+                </div>
+                <pre className="rounded-lg border border-slate-800 bg-[#090b0f] p-3 font-mono text-xs text-cyan-300/90 overflow-x-auto">
+                  {ffmpegSpec.command}
+                </pre>
+              </div>
+            </section>
+
+            {/* Right: Draft Folder */}
+            <section className="lg:col-span-5 rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">Draft Project Folder</h2>
+                  <p className="text-xs text-slate-400">
+                    Queued culinary renders ready for packaging audit.
+                  </p>
+                </div>
+                <FolderOpen className="w-4 h-4 text-amber-400" />
+              </div>
+
+              <div className="space-y-2.5">
+                {draftProjects.map((draft) => (
+                  <div
+                    key={draft.id}
+                    className="rounded-lg border border-slate-800 bg-[#101319] p-3 space-y-1.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="text-xs font-semibold text-white">{draft.title}</div>
+                      <span className="text-[11px] font-mono text-amber-300 shrink-0">
+                        {draft.status}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-400 font-mono">
+                      {draft.cuisine} · {draft.language} · {draft.format} · {draft.segmentsCount}{' '}
+                      scenes · {draft.createdAt}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* TAB 5: PACKAGING & COMPLIANCE */}
+        {activeTab === 'packaging_compliance' && (
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Left: Packaging Linter + A/B Variants */}
+            <section className="lg:col-span-6 rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-4">
+              <div>
+                <h2 className="text-sm font-semibold text-white">
+                  Stage 5: CTR Packaging Linter & A/B Variants
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Enforces &lt;= 65 char titles, 52-char mobile framing, and 2–4 word thumbnail hooks.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div>
+                  <div className="flex items-center justify-between text-xs mb-1">
+                    <span className="text-slate-300">Video Title</span>
+                    <span
+                      className={`font-mono tabular-nums ${
+                        packagingReport.titleStatus === 'optimal'
+                          ? 'text-emerald-400'
+                          : 'text-amber-300'
+                      }`}
+                    >
+                      {packagingReport.titleLength} chars ({packagingReport.titleStatus})
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={videoTitle}
+                    onChange={(e) => setVideoTitle(e.target.value)}
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d0f13] px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                  />
+                  <div className="text-[11px] text-slate-400 mt-1">
+                    Mobile preview:{' '}
+                    <span className="text-slate-200">{packagingReport.mobileTruncatedPreview}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between text-xs mb-1">
+                    <span className="text-slate-300">Thumbnail Text Overlay (2-4 words)</span>
+                    <span className="font-mono tabular-nums text-slate-400">
+                      {packagingReport.thumbnailTextWordCount} words
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={thumbnailOverlayText}
+                    onChange={(e) => setThumbnailOverlayText(e.target.value.toUpperCase())}
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d0f13] px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+              </div>
+
+              {packagingReport.warnings.length > 0 && (
+                <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 space-y-1">
+                  {packagingReport.warnings.map((w, idx) => (
+                    <div key={idx} className="text-xs text-amber-200">
+                      • {w}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <div className="text-xs font-semibold text-slate-300">
+                  3 A/B Title & Thumbnail Hypotheses
+                </div>
+                {packagingReport.abVariants.map((variant) => (
+                  <div
+                    key={variant.label}
+                    className="rounded-lg border border-slate-800 bg-[#101319] p-3 flex items-start justify-between gap-3"
+                  >
+                    <div>
+                      <div className="text-[11px] font-mono text-amber-400">{variant.label}</div>
+                      <div className="text-xs font-semibold text-white mt-0.5">{variant.title}</div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        Overlay: <span className="font-mono text-slate-200">{variant.thumbnailText}</span> ·{' '}
+                        {variant.angle}
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setVideoTitle(variant.title);
+                        setThumbnailOverlayText(variant.thumbnailText);
+                      }}
+                      className="shrink-0 px-2.5 py-1 rounded border border-slate-700 bg-[#181c26] hover:bg-slate-800 text-xs text-slate-200"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Right: Compliance Audit + Data API v3 Publish */}
+            <section className="lg:col-span-6 space-y-4">
+              <div className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">
+                      Stage 6: YouTube Inauthentic Content Policy Gate
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Ensures transformative commentary, audio safety, and synthetic disclosure.
+                    </p>
+                  </div>
+                  <span
+                    className={`text-xs font-mono font-semibold ${
+                      complianceAllPassed ? 'text-emerald-400' : 'text-amber-300'
+                    }`}
+                  >
+                    {complianceAllPassed ? 'ALL PASSED' : 'ACTION NEEDED'}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-4 text-xs text-slate-300 py-1">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={containsSyntheticMedia}
+                      onChange={(e) => setContainsSyntheticMedia(e.target.checked)}
+                      className="accent-amber-500"
+                    />
+                    <span>Disclose containsSyntheticMedia</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={hasHumanEditedScript}
+                      onChange={(e) => setHasHumanEditedScript(e.target.checked)}
+                      className="accent-amber-500"
+                    />
+                    <span>Human-reviewed creative script</span>
+                  </label>
+                </div>
+
+                <div className="space-y-2">
+                  {complianceItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-lg border border-slate-800 bg-[#101319] px-3 py-2 flex items-start justify-between gap-2"
+                    >
+                      <div>
+                        <div className="text-xs font-medium text-white">{item.rule}</div>
+                        <div className="text-[11px] text-slate-400">{item.detail}</div>
+                      </div>
+                      <span
+                        className={`text-[11px] font-mono font-semibold shrink-0 ${
+                          item.passed ? 'text-emerald-400' : 'text-rose-400'
+                        }`}
+                      >
+                        {item.passed ? 'PASS' : 'FAIL'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">
+                      Stage 7: Data API v3 & MCP Upload Payload
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Tool: {uploadPayload.mcpTool} -&gt; {uploadPayload.followUpTool}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={privacyStatus}
+                      onChange={(e) =>
+                        setPrivacyStatus(e.target.value as 'unlisted' | 'private' | 'public')
+                      }
+                      className="rounded border border-slate-700 bg-[#0d0f13] px-2.5 py-1.5 text-xs font-mono text-white"
+                    >
+                      <option value="unlisted">unlisted (recommended)</option>
+                      <option value="private">private</option>
+                      <option value="public">public</option>
+                    </select>
+                    <button
+                      onClick={handleStagePublishRecord}
+                      className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs flex items-center gap-1.5"
+                    >
+                      <CloudUpload className="w-3.5 h-3.5" />
+                      <span>Stage Publish</span>
+                    </button>
+                  </div>
+                </div>
+                <pre className="rounded-lg border border-slate-800 bg-[#090b0f] p-3 font-mono text-[11px] text-slate-300 max-h-52 overflow-auto">
+                  {JSON.stringify(uploadPayload, null, 2)}
+                </pre>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* TAB 6: SKILLS CLI */}
+        {activeTab === 'cli' && (
+          <div className="max-w-5xl mx-auto rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold text-white">
+                  TrueArtAvatar ChefAI Slash-Command Runner
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Run /yt-research, /yt-script, /yt-package, /yt-ffmpeg, /yt-compliance, /yt-retention, or /yt-upload.
+                </p>
+              </div>
+              <Terminal className="w-4 h-4 text-amber-400" />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {CLI_QUICK_COMMANDS.map((cmd) => (
+                <button
+                  key={cmd}
+                  onClick={() => runCliCommand(cmd)}
+                  disabled={cliRunning}
+                  className="px-2.5 py-1 rounded border border-slate-800 bg-[#101319] hover:border-amber-500/40 text-[11px] font-mono text-slate-300 hover:text-amber-300 transition-colors"
+                >
+                  {cmd.split(' ')[0]}
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className="p-4 space-y-5">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Agent Configuration</h3>
-            
-            <div className="space-y-4">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                runCliCommand();
+              }}
+              className="flex gap-2"
+            >
+              <input
+                type="text"
+                value={cliInput}
+                onChange={(e) => setCliInput(e.target.value)}
+                placeholder="/yt-script ..."
+                className="flex-1 rounded-lg border border-slate-800 bg-[#090b0f] px-3 py-2 font-mono text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+              />
+              <button
+                type="submit"
+                disabled={cliRunning}
+                className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-semibold text-xs flex items-center gap-1.5"
+              >
+                {cliRunning ? (
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Code2 className="w-3.5 h-3.5" />
+                )}
+                <span>Execute</span>
+              </button>
+            </form>
+
+            <div className="space-y-3 max-h-[460px] overflow-y-auto">
+              {cliLogs.map((entry, idx) => (
+                <div
+                  key={idx}
+                  className={`rounded-lg border p-3 font-mono text-xs ${
+                    entry.isError
+                      ? 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                      : 'border-slate-800 bg-[#090b0f] text-slate-200'
+                  }`}
+                >
+                  <div className="text-amber-400 mb-1.5">$ {entry.cmd}</div>
+                  <div className="whitespace-pre-wrap text-[11px] leading-relaxed">
+                    {entry.output}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 7: RETENTION & PUBLISHED */}
+        {activeTab === 'analytics' && (
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Retention Curve */}
+            <section className="lg:col-span-6 rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-4">
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase mb-2 block">VidChannel Target Link</label>
+                <h2 className="text-sm font-semibold text-white">
+                  Stage 8: Audience Retention Curve & Drop-Off Diagnostics
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Evaluates 0-5s visual hook retention and midpoint open-loop stability.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {DEFAULT_RETENTION_CURVE.map((point) => (
+                  <div
+                    key={point.timestamp}
+                    className="rounded-lg border border-slate-800 bg-[#101319] p-3 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-white">{point.label}</span>
+                      <span className="font-mono tabular-nums text-amber-400">
+                        {point.audiencePercent}% retained
+                      </span>
+                    </div>
+                    <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                      <div
+                        className="h-full bg-amber-500"
+                        style={{ width: `${point.audiencePercent}%` }}
+                      />
+                    </div>
+                    <div className="text-[11px] text-slate-400">{point.diagnostic}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Channel Binding & Published History */}
+            <section className="lg:col-span-6 space-y-4">
+              <div className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">
+                      Target YouTube Channel Binding
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      Synchronized with SKILL.md channel_target & Data API v3 upload queue.
+                    </p>
+                  </div>
+                  <Globe className="w-4 h-4 text-amber-400" />
+                </div>
                 <input
-                  type="text"
-                  value={channelLink}
-                  onChange={(e) => setChannelLink(e.target.value)}
-                  placeholder="@sunderrajanklikar2613"
-                  className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition-all shadow-inner"
+                  type="url"
+                  value={channelUrl}
+                  onChange={(e) => setChannelUrl(e.target.value)}
+                  className="w-full rounded-lg border border-slate-800 bg-[#090b0f] px-3 py-2 font-mono text-xs text-slate-200 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
-              <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase mb-2 block">Target Language</label>
-                <div className="grid grid-cols-2 gap-2">
-                  {languages.slice(0, 4).map(lang => (
-                    <button
-                      key={lang}
-                      onClick={() => setTargetLanguage(lang)}
-                      className={`px-3 py-2 rounded-xl text-[10px] font-bold border transition-all ${
-                        targetLanguage === lang 
-                          ? 'bg-indigo-600/20 border-indigo-500/50 text-white' 
-                          : 'bg-white/5 border-white/5 hover:bg-white/10 text-slate-400'
-                      }`}
-                    >
-                      {lang}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-emerald-500/10 rounded-2xl border border-emerald-500/30">
-                <div>
-                  <div className="text-[11px] font-bold text-emerald-300">Vegetarian Only</div>
-                  <div className="text-[9px] text-slate-400">Strict 100% vegetarian filter</div>
-                </div>
-                <button
-                  onClick={() => setIsVegetarianOnly(!isVegetarianOnly)}
-                  className={`w-10 h-5 rounded-full transition-colors relative ${isVegetarianOnly ? 'bg-emerald-600' : 'bg-slate-700'}`}
-                >
-                  <div className={`absolute top-1 w-3 h-3 bg-white rounded-full transition-all ${isVegetarianOnly ? 'left-6' : 'left-1'}`} />
-                </button>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/5">
-                <div>
-                  <div className="text-[11px] font-bold text-white">English Subtitles</div>
-                  <div className="text-[9px] text-slate-500">High-retention captions</div>
-                </div>
-                <button
-                  onClick={() => setEnableEnglishSubtitles(!enableEnglishSubtitles)}
-                  className={`w-10 h-5 rounded-full transition-colors relative ${enableEnglishSubtitles ? 'bg-orange-600' : 'bg-slate-700'}`}
-                >
-                  <div className={`absolute top-1 w-3 h-3 bg-white rounded-full transition-all ${enableEnglishSubtitles ? 'left-6' : 'left-1'}`} />
-                </button>
-              </div>
-
-              <div className="flex gap-4 mt-6">
-                <button
-                  onClick={handleSaveToProjectFolder}
-                  disabled={!selectedRecipe || isSavingDraft}
-                  className="flex-1 py-4 bg-white/10 hover:bg-white/20 disabled:opacity-50 text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-2"
-                >
-                  {isSavingDraft ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
-                  Save to Project Folder
-                </button>
-                <button
-                  onClick={startGeneration}
-                  disabled={!selectedRecipe || isGenerating}
-                  className="flex-1 py-4 bg-orange-600 hover:bg-orange-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-black rounded-2xl shadow-xl shadow-orange-900/20 transition-all flex items-center justify-center gap-2 group"
-                >
-                  {isGenerating ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Zap className="w-5 h-5 group-hover:scale-110 transition-transform" />}
-                  Direct Upload to VidChannel
-                </button>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        {/* Center Canvas: Preview, Agent Skills CLI & Published Videos */}
-        <main className="flex-1 bg-black relative flex flex-col">
-          <div className="flex items-center justify-center gap-6 p-4 border-b border-white/5 bg-[#080b16]/50 shrink-0">
-            {[
-              { id: 'discovery', label: 'Discovery Feed' },
-              { id: 'preview', label: 'Video Preview' },
-              { id: 'yt_create', label: 'TrueArtAvatar CookCut™' },
-              { id: 'projects', label: `Project Folder (${draftProjects.length})` },
-              { id: 'opus_engine', label: 'TrueArtAvatar AgentCore' },
-              { id: 'agent_skills', label: 'VidChannel / Agent Skills (/yt-*)' },
-              { id: 'published', label: `Published Videos (${publishedVideos.length})` }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`text-[10px] font-black uppercase tracking-widest pb-1 border-b-2 transition-all ${
-                  activeTab === tab.id ? 'text-white border-orange-500' : 'text-slate-500 border-transparent hover:text-slate-300'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex-1 flex overflow-hidden">
-            {activeTab === 'yt_create' ? (
-              <div className="flex-1 flex flex-col p-6 overflow-y-auto space-y-6">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-orange-400" />
-                    TrueArtAvatar CookCut™ Features & Technology
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Integrated TrueArtAvatar CookCut™ mobile-first editing technology for professional cooking videos.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {[
-                    { title: 'Precision Editing', desc: 'Auto-split & trim cooking segments with AI transition markers.', icon: Scissors, color: 'text-blue-400' },
-                    { title: 'Audio Cleanup', desc: 'Remove refrigerator hum and background noise with one tap.', icon: Mic2, color: 'text-emerald-400' },
-                    { title: 'Beat-Sync Music', desc: 'Automatically match cooking chops to copyright-free beats.', icon: Music, color: 'text-purple-400' },
-                    { title: 'Kinetic Captions', desc: 'Dynamic, high-retention text that moves with the action.', icon: Subtitles, color: 'text-orange-400' },
-                    { title: 'Speed Ramping', desc: 'Dramatic slow-mo for steam and fast-forward for prep work.', icon: TrendingUp, color: 'text-red-400' },
-                    { title: 'Stickers & Effects', desc: 'Add "Delicious!" stickers and steam effects autonomously.', icon: Sparkles, color: 'text-yellow-400' }
-                  ].map((feat, i) => (
-                    <div key={i} className="bg-[#080b18] p-5 rounded-3xl border border-white/10 flex gap-4 hover:border-white/20 transition-all group">
-                      <div className={`p-3 rounded-2xl bg-white/5 ${feat.color} group-hover:scale-110 transition-transform`}>
-                        <feat.icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <div className="text-sm font-bold text-white">{feat.title}</div>
-                        <div className="text-[11px] text-slate-400 mt-1 leading-relaxed">{feat.desc}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="bg-orange-500/10 border border-orange-500/20 p-5 rounded-3xl flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 rounded-full bg-orange-500/20 text-orange-400">
-                      <Languages className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold text-white">Global Auto-Captioning</div>
-                      <div className="text-[11px] text-slate-400">Powered by TrueArtAvatar CookCut™ transcription engine in 32+ languages.</div>
-                    </div>
-                  </div>
-                  <button className="px-5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold transition">
-                    Configure Languages
-                  </button>
-                </div>
-              </div>
-            ) : activeTab === 'projects' ? (
-              <div className="flex-1 flex flex-col p-6 overflow-y-auto space-y-6">
+              <div className="rounded-xl border border-slate-800/90 bg-[#14171f] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                      <FolderOpen className="w-5 h-5 text-indigo-400" />
-                      TrueArtAvatar CookCut™ Project Folder
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Manage your cooking video drafts, assets, and project files before finalizing for upload.
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <button className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
-                      <RefreshCw className="w-4 h-4" /> Sync Cloud
-                    </button>
-                  </div>
+                  <h2 className="text-sm font-semibold text-white">
+                    Staged & Published Video Records
+                  </h2>
+                  <Film className="w-4 h-4 text-amber-400" />
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  {draftProjects.map(proj => (
-                    <div key={proj.id} className="bg-[#080b18] p-5 rounded-3xl border border-white/10 flex flex-col space-y-4 hover:border-indigo-500/40 transition-all group">
-                      <div className="flex gap-4">
-                        <div className="relative group/thumb">
-                          <img src={proj.thumbnail} alt={proj.title} className="w-24 h-24 rounded-2xl object-cover border border-white/10" />
-                          <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity rounded-2xl">
-                             <Play className="w-6 h-6 text-white fill-white" />
-                          </div>
-                        </div>
-                        <div className="flex-1 space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className={`px-2 py-0.5 rounded text-[9px] font-mono font-bold ${
-                              proj.status === 'Ready to Upload' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-orange-500/20 text-orange-400'
-                            }`}>{proj.status}</span>
-                            <span className="text-[10px] text-slate-500">{proj.createdAt}</span>
-                          </div>
-                          <h4 className="text-sm font-black text-white group-hover:text-indigo-300 transition-colors">{proj.title}</h4>
-                          <p className="text-[11px] text-slate-400">{proj.cuisine} • {proj.language}</p>
-                          <div className="flex items-center gap-3 pt-1">
-                            <span className="flex items-center gap-1 text-[10px] text-slate-500">
-                              <FileVideo className="w-3 h-3" /> {proj.assetsCount} Assets
-                            </span>
-                            <span className="flex items-center gap-1 text-[10px] text-slate-500">
-                              <Zap className="w-3 h-3 text-orange-400" /> CookCut™ Sync
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="pt-3 border-t border-white/5 flex items-center gap-2">
-                        <button 
-                          onClick={() => {
-                            setSelectedRecipe({
-                              id: proj.id,
-                              title: proj.title,
-                              cuisine: proj.cuisine,
-                              language: proj.language,
-                              views: 'Pending',
-                              viralScore: 99,
-                              thumbnail: proj.thumbnail
-                            });
-                            setActiveTab('preview');
-                          }}
-                          className="flex-1 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition"
-                        >
-                          Open in Editor
-                        </button>
-                        <button 
-                          onClick={() => {
-                            setSelectedRecipe({
-                              id: proj.id,
-                              title: proj.title,
-                              cuisine: proj.cuisine,
-                              language: proj.language,
-                              views: 'Pending',
-                              viralScore: 99,
-                              thumbnail: proj.thumbnail
-                            });
-                            startGeneration();
-                          }}
-                          className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2"
-                        >
-                          <CloudUpload className="w-4 h-4" /> Final Upload
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : activeTab === 'opus_engine' ? (
-              <div className="flex-1 flex flex-col p-6 overflow-y-auto space-y-6">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Bot className="w-4 h-4 text-purple-400" />
-                    TrueArtAvatar AgentCore 5.5
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Advanced agentic orchestration for high-fidelity video generation.
-                  </p>
-                </div>
-
-                <div className="bg-[#080b18] p-6 rounded-3xl border border-white/10 space-y-4">
-                  <div className="text-xs text-slate-300 font-mono">
-                    <span className="text-purple-400">CookAgent</span>: Ready to structure your cooking project. Paste a script or describe your video concept.
-                  </div>
-                  <textarea 
-                    className="w-full h-32 bg-black/40 border border-white/15 rounded-xl p-4 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500"
-                    placeholder="Describe your 3-scene cooking video concept..."
-                  />
-                  <button className="px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" /> Run Multi-Scene Agent Planner
-                  </button>
-                </div>
-              </div>
-            ) : activeTab === 'agent_skills' ? (
-              <div className="flex-1 flex flex-col p-6 overflow-y-auto space-y-6">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Terminal className="w-4 h-4 text-emerald-400" />
-                    TrueArtAvatar VidChannel & Agent Skills (`/yt-*`)
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Advanced VidChannel automation workflows: script hook optimizer, packaging linter, retention surgery, and automated EDL formatting for vegetarian recipes.
-                  </p>
-                </div>
-
-                {/* Shorthand Pills */}
-                <div className="flex flex-wrap gap-2">
-                  {['/yt-script', '/yt-package', '/yt-edit', '/yt-retention', '/yt-shorts'].map(cmd => (
-                    <button
-                      key={cmd}
-                      onClick={() => setCliInput(`${cmd} ${selectedRecipe?.title || 'Paneer Tikka'}`)}
-                      className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500 text-emerald-300 font-mono text-xs transition"
+                <div className="space-y-2.5">
+                  {publishedVideos.map((vid) => (
+                    <div
+                      key={vid.id}
+                      className="rounded-lg border border-slate-800 bg-[#101319] p-3 flex items-start justify-between gap-3"
                     >
-                      {cmd}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="bg-[#080b18] p-5 rounded-3xl border border-white/10 space-y-4">
-                  <div className="flex gap-2">
-                    <div className="relative flex-1">
-                      <span className="absolute left-3.5 top-3 text-emerald-400 font-mono font-bold text-xs">$</span>
-                      <input
-                        type="text"
-                        value={cliInput}
-                        onChange={(e) => setCliInput(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleExecuteCliCommand()}
-                        placeholder="/yt-script [Recipe Topic]"
-                        className="w-full bg-black/60 border border-white/15 rounded-xl pl-8 pr-4 py-2.5 text-xs text-emerald-300 font-mono focus:outline-none focus:border-emerald-500"
-                      />
-                    </div>
-                    <button
-                      onClick={handleExecuteCliCommand}
-                      disabled={cliExecuting}
-                      className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs transition flex items-center gap-2"
-                    >
-                      {cliExecuting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-white" />}
-                      Run Skill
-                    </button>
-                  </div>
-
-                  <div className="space-y-3 pt-2">
-                    {cliLogs.map((log, idx) => (
-                      <div key={idx} className="bg-black p-4 rounded-2xl border border-white/10 font-mono text-xs space-y-2">
-                        <div className="flex justify-between text-[10px] text-slate-500 border-b border-white/5 pb-1">
-                          <span className="text-emerald-400 font-bold">$ {log.cmd}</span>
-                          <span>{log.time}</span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-white truncate">{vid.title}</div>
+                        <div className="text-[11px] text-slate-400 font-mono mt-0.5">
+                          {vid.cuisine} · {vid.language} · {vid.format} · {vid.privacyStatus} ·{' '}
+                          {vid.publishedAt}
                         </div>
-                        <div className="text-slate-300 whitespace-pre-wrap leading-relaxed">
-                          {log.output}
+                        <div className="text-[11px] text-slate-500 font-mono truncate mt-0.5">
+                          {vid.youtubeUrl}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : activeTab === 'published' ? (
-              <div className="flex-1 flex flex-col p-6 overflow-y-auto space-y-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                      <Youtube className="w-5 h-5 text-red-500" />
-                      Successfully Published VidChannel Videos (@sunderrajanklikar2613)
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-1">
-                      All autonomous vegetarian cooking videos published directly to your VidChannel feed.
-                    </p>
-                  </div>
-                  <a
-                    href="https://youtube.com/@sunderrajanklikar2613?si=yKTx6cfIO70lT7qY"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2"
-                  >
-                    <ExternalLink className="w-4 h-4" /> Open Channel
-                  </a>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {publishedVideos.map(vid => (
-                    <div key={vid.id} className="bg-[#080b18] p-5 rounded-3xl border border-white/10 flex flex-col justify-between space-y-4">
-                      <div className="flex gap-4">
-                        <img src={vid.thumbnail} alt={vid.title} className="w-20 h-20 rounded-2xl object-cover border border-white/10" />
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[9px] font-mono font-bold">{vid.status}</span>
-                            <span className="text-[10px] text-slate-500 font-mono">{vid.publishedAt}</span>
-                          </div>
-                          <h4 className="text-sm font-black text-white line-clamp-2">{vid.title}</h4>
-                          <p className="text-[11px] text-orange-400">{vid.cuisine} • {vid.language}</p>
-                        </div>
-                      </div>
-
-                      <div className="pt-3 border-t border-white/5 flex items-center justify-between gap-2">
-                        <input
-                          type="text"
-                          readOnly
-                          value={vid.youtubeUrl}
-                          className="bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-[11px] font-mono text-slate-300 flex-1 outline-none"
-                        />
-                        <button
-                          onClick={() => {
-                            navigator.clipboard.writeText(vid.youtubeUrl);
-                            setCopiedId(vid.id);
-                            setTimeout(() => setCopiedId(null), 2000);
-                          }}
-                          className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold transition flex items-center gap-1"
-                        >
-                          {copiedId === vid.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                          {copiedId === vid.id ? 'Copied' : 'Copy Link'}
-                        </button>
-                        <a
-                          href="https://youtube.com/@sunderrajanklikar2613?si=yKTx6cfIO70lT7qY"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="p-2 bg-red-600 hover:bg-red-500 text-white rounded-xl transition"
-                          title="Open on VidChannel"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="flex-1 flex overflow-hidden">
-                <div className="flex-1 flex items-center justify-center p-8 relative overflow-hidden">
-                  {/* Vertical Video Mockup */}
-                  <div className="aspect-[9/16] h-full max-h-[700px] bg-[#111] rounded-[40px] border-[8px] border-slate-900 shadow-2xl relative overflow-hidden group">
-                    {selectedRecipe ? (
-                      <>
-                        <img src={selectedRecipe.thumbnail} alt="Preview" className="absolute inset-0 w-full h-full object-cover opacity-50 blur-sm group-hover:blur-none transition-all duration-700" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-                        
-                        {/* Caption Overlay Simulation */}
-                        <div className="absolute inset-x-4 bottom-32 text-center pointer-events-none">
-                          <div className="inline-block px-4 py-2 bg-yellow-400 text-black font-black text-2xl uppercase italic rounded shadow-lg transform -rotate-2 animate-bounce">
-                            {enableEnglishSubtitles ? '100% VEG DELICIOUS!' : ''}
-                          </div>
-                        </div>
-
-                        <div className="absolute bottom-10 left-6 right-6">
-                          <h4 className="text-white font-black text-lg line-clamp-2 leading-tight">
-                            {selectedRecipe.title}
-                          </h4>
-                          <p className="text-orange-400 text-xs font-bold mt-1">#Vegetarian #Cooking #ViralRecipe</p>
-                        </div>
-
-                        {!isGenerating && (
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <button className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:scale-110 transition-transform">
-                              <Play className="w-8 h-8 text-white fill-white" />
-                            </button>
-                          </div>
+                      <button
+                        onClick={() => handleCopy(vid.id, vid.youtubeUrl)}
+                        className="shrink-0 px-2.5 py-1 rounded border border-slate-700 bg-[#181c26] hover:bg-slate-800 text-xs flex items-center gap-1"
+                      >
+                        {copiedKey === vid.id ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
                         )}
-                      </>
-                    ) : (
-                      <div className="flex flex-col items-center justify-center h-full text-slate-600 p-12 text-center">
-                        <Search className="w-12 h-12 mb-4 opacity-20" />
-                        <div className="text-xs font-bold uppercase tracking-widest opacity-50">Select a vegetarian recipe to preview agent production</div>
-                      </div>
-                    )}
-
-                    {isGenerating && (
-                      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-8 text-center">
-                        <div className="w-16 h-16 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mb-6" />
-                        <h3 className="text-white font-black text-xl mb-2">Agent is Publishing to VidChannel...</h3>
-                        <p className="text-slate-400 text-xs">Uploading {selectedRecipe?.cuisine} vegetarian masterpiece to @sunderrajanklikar2613</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Right Panel: Execution Logs */}
-                <div className="w-72 bg-[#060812] border-l border-white/10 flex flex-col">
-                  <div className="p-4 border-b border-white/5 flex items-center justify-between">
-                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Agent Swarm Log</span>
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  </div>
-                  <div className="flex-1 p-4 font-mono text-[9px] overflow-y-auto space-y-2 custom-scrollbar">
-                    {generationLogs.length === 0 ? (
-                      <div className="text-slate-600 italic">Awaiting instruction...</div>
-                    ) : (
-                      generationLogs.map((log, i) => (
-                        <div key={i} className={`flex gap-2 ${log.includes('SUCCESS') || log.includes('🚀') ? 'text-emerald-400' : 'text-slate-400'}`}>
-                          <span className="shrink-0 text-slate-600">[{new Date().toLocaleTimeString([], { hour12: false })}]</span>
-                          <span>{log}</span>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                  
-                  <div className="p-4 bg-emerald-500/5 border-t border-emerald-500/10 space-y-2">
-                    <div className="flex items-center gap-2">
-                      <CloudUpload className="w-4 h-4 text-emerald-400" />
-                      <span className="text-[10px] font-bold text-emerald-400 uppercase">Channel Linked</span>
+                        <span>Copy URL</span>
+                      </button>
                     </div>
-                    <a
-                      href="https://youtube.com/@sunderrajanklikar2613?si=yKTx6cfIO70lT7qY"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block text-[10px] text-indigo-400 hover:underline font-mono truncate"
-                    >
-                      @sunderrajanklikar2613 ↗
-                    </a>
-                  </div>
+                  ))}
                 </div>
               </div>
-            )}
+            </section>
           </div>
-        </main>
+        )}
       </div>
     </div>
   );

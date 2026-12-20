@@ -14,7 +14,11 @@ import {
 
 async function startServer() {
   const app = express();
-  const PORT = Number(process.env.PORT) || 3000;
+  const PORT =
+    process.env.NODE_ENV !== "production" ||
+    (process.env.NGINX_PORT && process.env.PORT === process.env.NGINX_PORT)
+      ? Number(process.env.DEFAULT_APP_PORT) || 3000
+      : Number(process.env.PORT) || 3000;
 
   app.set("trust proxy", 1);
   app.disable("x-powered-by");
@@ -2905,10 +2909,582 @@ RULES:
     }
   });
 
+  // TrueArtAvatar ChefAI: YouTube Automation Skill Pipeline Route
+  app.post("/api/chefai/skill-pipeline", async (req, res) => {
+    try {
+      const { stage, topic, cuisine, language = "Hindi", strictVegetarian = true, format = "9:16_shorts", command } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          ok: false,
+          error: "GEMINI_API_KEY is not configured on the server. Add your key in Settings > Secrets to run AI skill synthesis.",
+        });
+      }
+
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      });
+
+      const vegGuard = strictVegetarian
+        ? "Strict rule: 100% vegetarian/vegan recipes ONLY. Zero meat, poultry, fish, eggs, or gelatin."
+        : "Culinary recipe format.";
+
+      if (stage === "research") {
+        const interaction = await ai.interactions.create({
+          model: "gemini-4-hydrogen",
+          system_instruction: `You are a YouTube outlier research analyst for TrueArtAvatar ChefAI. ${vegGuard}`,
+          input: `Discover 4 high-outlier culinary video concepts for niche "${String(topic || cuisine || "Indian Street Food").slice(0, 140)}" in ${language}. Return JSON matching schema.`,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                candidates: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      title: { type: "string" },
+                      cuisine: { type: "string" },
+                      dietaryTag: { type: "string" },
+                      outlierMultiplier: { type: "number" },
+                      estimatedRpmUsd: { type: "number" },
+                      hookAngle: { type: "string" },
+                      targetKeywords: { type: "array", items: { type: "string" } },
+                    },
+                    required: ["title", "cuisine", "outlierMultiplier", "estimatedRpmUsd", "hookAngle", "targetKeywords"],
+                  },
+                },
+              },
+              required: ["candidates"],
+            },
+          },
+        });
+        const parsed = JSON.parse((interaction.output_text || "{}").trim());
+        return res.json({ ok: true, candidates: parsed.candidates || [] });
+      }
+
+      if (stage === "script") {
+        const interaction = await ai.interactions.create({
+          model: "gemini-4-hydrogen",
+          system_instruction: `You write TTS-optimized, retention-paced culinary YouTube scripts for TrueArtAvatar ChefAI. Include [pause:0.3s] and [emphasis] hints naturally inside narration. ${vegGuard}`,
+          input: `Write a 5-segment script for "${String(topic || "Crispy Paneer Tikka").slice(0, 200)}" (${format}, narration tone for ${language} audience).`,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                segments: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      section: { type: "string" },
+                      startSec: { type: "number" },
+                      endSec: { type: "number" },
+                      narration: { type: "string" },
+                      ssmlNotes: { type: "string" },
+                      bRollPrompt: { type: "string" },
+                      onScreenText: { type: "string" },
+                    },
+                    required: ["section", "startSec", "endSec", "narration", "ssmlNotes", "bRollPrompt", "onScreenText"],
+                  },
+                },
+              },
+              required: ["segments"],
+            },
+          },
+        });
+        const parsed = JSON.parse((interaction.output_text || "{}").trim());
+        return res.json({ ok: true, segments: parsed.segments || [] });
+      }
+
+      // General /yt-* skill CLI runner
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        system_instruction: `You are the TrueArtAvatar ChefAI YouTube Automation Skill runner executing slash commands (/yt-research, /yt-script, /yt-package, /yt-ffmpeg, /yt-retention, /yt-compliance, /yt-upload). ${vegGuard} Respond concisely with actionable technical output.`,
+        input: `Command: ${String(command || "/yt-script").slice(0, 500)}\nTarget topic: ${String(topic || "").slice(0, 200)}\nLanguage: ${language}\nFormat: ${format}`,
+        store: false,
+      });
+      return res.json({ ok: true, output: interaction.output_text || "" });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "ChefAI skill pipeline request failed."),
+      });
+    }
+  });
+
+  // trueartavatarvdq: YouTube Growth Intelligence, AI Ideas, Packaging & Coach Route
+  app.post("/api/vdq/ai", async (req, res) => {
+    try {
+      const { task = "coach", topic = "", niche = "Creator Education", comment = "", question = "", channelSummary = "" } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          ok: false,
+          error: "GEMINI_API_KEY is not configured on the server. Add your key in Settings > Secrets to run AI growth tools.",
+        });
+      }
+
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      });
+
+      if (task === "daily_ideas") {
+        const interaction = await ai.interactions.create({
+          model: "gemini-4-hydrogen",
+          system_instruction: "You are the trueartavatarvdq daily video idea analyst. Produce specific, high-CTR, search-and-browse-ready video ideas tailored to the requested YouTube niche.",
+          input: `Generate 4 daily video ideas for the niche "${String(niche).slice(0, 140)}". Mix long-form and Shorts formats.`,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                ideas: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      title: { type: "string" },
+                      format: { type: "string" },
+                      prediction: { type: "string" },
+                      predictedViewsRange: { type: "string" },
+                      hookSummary: { type: "string" },
+                      targetKeyword: { type: "string" },
+                    },
+                    required: ["title", "format", "prediction", "predictedViewsRange", "hookSummary", "targetKeyword"],
+                  },
+                },
+              },
+              required: ["ideas"],
+            },
+          },
+        });
+        const parsed = JSON.parse((interaction.output_text || "{}").trim());
+        return res.json({ ok: true, ideas: parsed.ideas || [] });
+      }
+
+      if (task === "content_pack") {
+        const safeTopic = String(topic || niche).slice(0, 220);
+        const interaction = await ai.interactions.create({
+          model: "gemini-4-hydrogen",
+          system_instruction: "You are the trueartavatarvdq AI Content Packager. Write punchy titles (<= 65 chars), SEO descriptions with 00:00 chapters and <= 4 hashtags, targeted tags, a 0-5s opening hook, and a retention-structured script outline.",
+          input: `Create a complete YouTube optimization package for: "${safeTopic}" (niche: ${String(niche).slice(0, 100)}).`,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                titles: { type: "array", items: { type: "string" } },
+                hook: { type: "string" },
+                description: { type: "string" },
+                tags: { type: "array", items: { type: "string" } },
+                scriptOutline: { type: "string" },
+              },
+              required: ["titles", "hook", "description", "tags", "scriptOutline"],
+            },
+          },
+        });
+        const parsed = JSON.parse((interaction.output_text || "{}").trim());
+        return res.json({ ok: true, pack: parsed });
+      }
+
+      if (task === "comment_replies") {
+        const interaction = await ai.interactions.create({
+          model: "gemini-4-hydrogen",
+          system_instruction: "You craft authentic, brief creator comment replies for trueartavatarvdq that spark follow-up conversation and viewer loyalty without sounding robotic.",
+          input: `Viewer comment on "${String(topic || niche).slice(0, 160)}": "${String(comment).slice(0, 500)}". Return 3 distinct reply options.`,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: {
+              type: "object",
+              properties: {
+                replies: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      tone: { type: "string" },
+                      text: { type: "string" },
+                    },
+                    required: ["tone", "text"],
+                  },
+                },
+              },
+              required: ["replies"],
+            },
+          },
+        });
+        const parsed = JSON.parse((interaction.output_text || "{}").trim());
+        return res.json({ ok: true, replies: parsed.replies || [] });
+      }
+
+      // Growth Coach Q&A
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        system_instruction: "You are the trueartavatarvdq YouTube Growth Coach. Give direct, data-minded, actionable advice covering packaging, retention, search keywords, upload timing, and outlier analysis in crisp bullet points.",
+        input: `Channel context: ${String(channelSummary || niche).slice(0, 400)}\nCreator question: ${String(question || topic).slice(0, 600)}`,
+        store: false,
+      });
+      return res.json({ ok: true, answer: interaction.output_text || "" });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "trueartavatarvdq AI request failed."),
+      });
+    }
+  });
+
+  // TrueArtAvatar SongGen: Structured Song Lyrics & Chorus Generator
+  app.post("/api/song/generate-lyrics", async (req, res) => {
+    try {
+      const { theme = "Chasing dreams under city lights", genre = "Pop Anthem", language = "English", singerTone = "Expressive pop lead", mood = "Uplifting" } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          ok: false,
+          error: "GEMINI_API_KEY is not configured on the server. Add your key in Settings > Secrets to generate AI lyrics.",
+        });
+      }
+
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      });
+
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        system_instruction: `You are a chart-topping songwriter for TrueArtAvatar SongGen. Write original, singable, rhythmic song lyrics with strong meter, rhyme, and an unforgettable catchy Chorus. Language: ${String(language).slice(0, 40)}.`,
+        input: `Write a complete song for theme: "${String(theme).slice(0, 300)}". Genre: ${genre}. Mood: ${mood}. Vocal delivery style: ${singerTone}. Keep each verse 4 lines, pre-chorus 2 lines, chorus 4 memorable lines, bridge 2-3 lines, outro 1-2 lines.`,
+        store: false,
+        response_format: {
+          type: "text",
+          mime_type: "application/json",
+          schema: {
+            type: "object",
+            properties: {
+              title: { type: "string" },
+              verse1: { type: "string" },
+              preChorus: { type: "string" },
+              chorus: { type: "string" },
+              verse2: { type: "string" },
+              bridge: { type: "string" },
+              outro: { type: "string" },
+            },
+            required: ["title", "verse1", "preChorus", "chorus", "verse2", "bridge", "outro"],
+          },
+        },
+      });
+
+      const parsed = JSON.parse((interaction.output_text || "{}").trim());
+      return res.json({ ok: true, lyrics: parsed });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "Song lyric generation failed."),
+      });
+    }
+  });
+
+  // TrueArtAvatar SongGen: Neural Singer Vocal Stem Synthesis (v1beta TTS)
+  app.post("/api/song/synthesize-vocals", async (req, res) => {
+    try {
+      const { text, voiceName = "Zephyr", stylePrompt = "Sing expressively with melodic pop phrasing.", sectionRole = "Verse", language = "English", bpm = 118 } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          ok: false,
+          error: "GEMINI_API_KEY is not configured on the server. Add your key in Settings > Secrets to synthesize neural vocals.",
+        });
+      }
+      if (!text || !String(text).trim()) {
+        return res.status(400).json({ ok: false, error: "Vocal lyrics text is required." });
+      }
+
+      const { GoogleGenAI, Modality } = await import("@google/genai");
+      const ttsAi = new GoogleGenAI({
+        apiKey,
+        apiVersion: "v1beta",
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      });
+
+      const cleanLyrics = String(text).replace(/\([^)]*\)/g, "").trim();
+      const directedStyle = `${stylePrompt} Perform this ${sectionRole} rhythmically around ${bpm} BPM in ${language}, with clear melodic lift and musical phrasing.`;
+
+      const response = await ttsAi.models.generateContent({
+        model: "gemini-3.8-flash-lite-tts",
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                text: cleanLyrics,
+                speechMetadata: { style: directedStyle },
+              } as any,
+            ],
+          },
+        ],
+        config: {
+          responseModalities: [Modality.AUDIO],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: String(voiceName || "Zephyr") },
+            },
+          },
+        },
+      });
+
+      const part = response.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData);
+      if (part?.inlineData?.data) {
+        return res.json({
+          ok: true,
+          audioBase64: part.inlineData.data,
+          mimeType: part.inlineData.mimeType || "audio/wav",
+        });
+      }
+
+      return res.status(502).json({ ok: false, error: "Vocal model returned no audio stream." });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "Neural vocal synthesis failed."),
+      });
+    }
+  });
+
+  // TrueArtAvatar ChannelMCP: Model Context Protocol (JSON-RPC 2.0) + Public YouTube Channel Analyzer
+  app.get("/api/mcp/youtube", async (_req, res) => {
+    try {
+      const { YOUTUBE_MCP_TOOLS } = await import("./utils/youtubeMcpServer");
+      res.json({
+        ok: true,
+        protocol: "model-context-protocol",
+        protocolVersion: "2024-11-05",
+        transport: "streamable-http-jsonrpc",
+        serverInfo: {
+          name: "trueartavatar-youtube-mcp",
+          version: "1.0.0",
+        },
+        tools: YOUTUBE_MCP_TOOLS,
+      });
+    } catch (err: any) {
+      res.status(500).json({ ok: false, error: err?.message || "Failed to load MCP manifest." });
+    }
+  });
+
+  app.post("/api/mcp/youtube", async (req, res) => {
+    try {
+      const { handleYouTubeMcpRpc } = await import("./utils/youtubeMcpServer");
+      const rpcResponse = await handleYouTubeMcpRpc(req.body, extractReadableGeminiError);
+      res.json(rpcResponse);
+    } catch (err: any) {
+      res.status(500).json({
+        jsonrpc: "2.0",
+        id: req.body?.id ?? null,
+        error: { code: -32603, message: err?.message || "Internal MCP server error." },
+      });
+    }
+  });
+
+  app.post("/api/youtube-mcp/analyze", async (req, res) => {
+    try {
+      const { channel } = req.body || {};
+      const { analyzePublicYouTubeChannel } = await import("./utils/youtubeMcpServer");
+      const analysis = await analyzePublicYouTubeChannel(String(channel || ""));
+      res.json({ ok: true, analysis });
+    } catch (err: any) {
+      res.status(400).json({ ok: false, error: err?.message || "Channel analysis failed." });
+    }
+  });
+
+  app.post("/api/youtube-mcp/trending-shorts", async (req, res) => {
+    try {
+      const { niche, limit = 10 } = req.body || {};
+      const { discoverTrendingYouTubeShorts } = await import("./utils/youtubeMcpServer");
+      const shorts = await discoverTrendingYouTubeShorts(String(niche || ""), Math.max(1, Math.min(15, Number(limit) || 10)));
+      res.json({ ok: true, shorts });
+    } catch (err: any) {
+      res.status(400).json({ ok: false, error: err?.message || "Trending Shorts lookup failed." });
+    }
+  });
+
+  app.post("/api/youtube-mcp/next-pack", async (req, res) => {
+    try {
+      const { channelAnalysis, trendingShorts = [], directive = "", language = "Hindi + English (Hinglish)" } = req.body || {};
+      if (!channelAnalysis || !channelAnalysis.channelId) {
+        return res.status(400).json({ ok: false, error: "Run channel analysis first before generating the next video pack." });
+      }
+      const { generateNextYouTubeVideoPack } = await import("./utils/youtubeMcpServer");
+      const pack = await generateNextYouTubeVideoPack({
+        channelAnalysis,
+        trendingShorts: Array.isArray(trendingShorts) ? trendingShorts : [],
+        customDirective: String(directive || ""),
+        language: String(language || ""),
+        extractReadableGeminiError,
+      });
+      res.json({ ok: true, pack });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "Failed to generate next video pack."),
+      });
+    }
+  });
+
+  // trueartvidpro: Agent-Orchestrated Video Production Studio Routes
+  app.post("/api/trueartvidpro/research", async (req, res) => {
+    try {
+      const { query } = req.body || {};
+      const { researchOpenArchives } = await import("./utils/trueArtVidProServer");
+      const assets = await researchOpenArchives(String(query || ""));
+      res.json({ ok: true, assets });
+    } catch (err: any) {
+      res.status(400).json({ ok: false, error: err?.message || "Archive research failed." });
+    }
+  });
+
+  app.post("/api/trueartvidpro/analyze-reference", async (req, res) => {
+    try {
+      const { youtubeUrl } = req.body || {};
+      const { analyzeReferenceYouTubeVideo } = await import("./utils/trueArtVidProServer");
+      const blueprint = await analyzeReferenceYouTubeVideo(String(youtubeUrl || ""));
+      res.json({ ok: true, blueprint });
+    } catch (err: any) {
+      res.status(400).json({ ok: false, error: err?.message || "Reference video analysis failed." });
+    }
+  });
+
+  app.post("/api/trueartvidpro/plan", async (req, res) => {
+    try {
+      const { topic, pipelineId = "animated_explainer", aspectRatio = "16:9", researchAssets = [], reference = null } = req.body || {};
+      const { generateAgentStoryboardPlan } = await import("./utils/trueArtVidProServer");
+      const shots = await generateAgentStoryboardPlan({
+        topic: String(topic || ""),
+        pipelineId: String(pipelineId || "animated_explainer"),
+        aspectRatio: String(aspectRatio || "16:9"),
+        researchAssets: Array.isArray(researchAssets) ? researchAssets : [],
+        reference: reference || null,
+        extractReadableGeminiError,
+      });
+      res.json({ ok: true, shots });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "Storyboard planning failed."),
+      });
+    }
+  });
+
+  app.post("/api/trueartvidpro/tts", async (req, res) => {
+    try {
+      const { text, voiceName = "Charon" } = req.body || {};
+      const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+      if (!apiKey) {
+        return res.status(503).json({
+          ok: false,
+          error: "GEMINI_API_KEY is not configured on the server.",
+        });
+      }
+      if (!text || !String(text).trim()) {
+        return res.status(400).json({ ok: false, error: "Narration text is required." });
+      }
+      const { GoogleGenAI, Modality } = await import("@google/genai");
+      const ttsAi = new GoogleGenAI({
+        apiKey,
+        apiVersion: "v1beta",
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      });
+      const response = await ttsAi.models.generateContent({
+        model: "gemini-3.8-flash-lite-tts",
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                text: String(text).trim().slice(0, 600),
+                speechMetadata: { style: "Narrate clearly with crisp documentary-explainer pacing and warm authority." },
+              } as any,
+            ],
+          },
+        ],
+        config: {
+          responseModalities: [Modality.AUDIO],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: String(voiceName || "Charon") },
+            },
+          },
+        },
+      });
+      const part = response.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData);
+      if (part?.inlineData?.data) {
+        return res.json({
+          ok: true,
+          audioBase64: part.inlineData.data,
+          mimeType: part.inlineData.mimeType || "audio/wav",
+        });
+      }
+      return res.status(502).json({ ok: false, error: "TTS returned empty audio stream." });
+    } catch (err: any) {
+      res.status(err?.status || 500).json({
+        ok: false,
+        error: extractReadableGeminiError(err, "Voiceover synthesis failed."),
+      });
+    }
+  });
+
+  app.get("/api/trueartvidpro/proxy-image", async (req, res) => {
+    try {
+      const target = String(req.query.url || "");
+      const { ALLOWED_PROXY_IMAGE_HOSTS } = await import("./utils/trueArtVidProServer");
+      const checked = validatePublicHttpsUrl(target, ALLOWED_PROXY_IMAGE_HOSTS);
+      if (checked.ok === false) {
+        incrementSsrfBlockStat(req, checked.reason);
+        return res.status(403).json({ error: checked.reason || "Blocked image proxy URL." });
+      }
+      const upstream = await fetch(checked.url.toString(), {
+        headers: { "User-Agent": "TrueArtVidPro/1.0" },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!upstream.ok) {
+        return res.status(502).json({ error: `Upstream archive returned ${upstream.status}` });
+      }
+      const ctype = upstream.headers.get("content-type") || "";
+      if (!ctype.toLowerCase().startsWith("image/")) {
+        return res.status(415).json({ error: "Upstream response is not an image." });
+      }
+      const arr = await upstream.arrayBuffer();
+      if (arr.byteLength > 8 * 1024 * 1024) {
+        return res.status(413).json({ error: "Image exceeds 8MB limit." });
+      }
+      res.setHeader("Content-Type", ctype);
+      res.setHeader("Cache-Control", "public, max-age=3600");
+      res.send(Buffer.from(arr));
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Image proxy error." });
+    }
+  });
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: "spa",
     });
     app.use(vite.middlewares);

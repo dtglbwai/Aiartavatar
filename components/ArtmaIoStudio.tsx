@@ -81,16 +81,16 @@ export const ArtmaIoStudio: React.FC<ArtmaIoStudioProps> = ({ onBack }) => {
     setIsGenerating(true);
     try {
       const enhanced = `${prompt}, ${selectedStyle.promptSuffix}`;
-      const result = await geminiService.generateImage(enhanced, aspectRatio);
+      const imageUrl = await geminiService.generateImage(enhanced, aspectRatio as any);
       const newArt: Artwork = {
         id: Date.now().toString(),
         prompt: prompt,
         style: selectedStyle.name,
-        imageUrl: result.imageUrl,
+        imageUrl,
         createdAt: 'Just now',
         likes: 1
       };
-      setCurrentArtwork(result.imageUrl);
+      setCurrentArtwork(imageUrl);
       setGallery(prev => [newArt, ...prev]);
     } catch (err: any) {
       console.error('Art generation error:', err);
@@ -106,8 +106,8 @@ export const ArtmaIoStudio: React.FC<ArtmaIoStudioProps> = ({ onBack }) => {
     setIsGenerating(true);
     try {
       const response = await geminiService.generateText(`Enhance this image generation prompt for maximum artistic masterpiece quality (return only the enhanced prompt text, no quotes): "${prompt}"`);
-      if (response && response.text) {
-        setPrompt(response.text.trim());
+      if (response && response.trim()) {
+        setPrompt(response.trim());
       }
     } catch (err) {
       setPrompt(prev => `${prev}, highly detailed, breathtaking masterpiece, professional digital art composition, award-winning lighting`);

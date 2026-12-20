@@ -10,7 +10,6 @@ import {
   Plus,
   Search,
   BookOpen,
-  Tabs,
   Layers,
   X
 } from 'lucide-react';

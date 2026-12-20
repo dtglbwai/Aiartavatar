@@ -274,7 +274,7 @@ export const AppleIPhoneStudio: React.FC<AppleIPhoneStudioProps> = ({
     setSiriLoading(true);
     setSiriResponse('');
     try {
-      const response = await geminiService.askSiriAppleIntelligence(q, { app: activeApp });
+      const response = await geminiService.chat(`You are the concise voice assistant inside TrueArt MobLab 16 Pro (active app: ${activeApp}). Respond in 1-2 helpful sentences to: ${q}`);
       setSiriResponse(response);
     } catch (err) {
       setSiriResponse("I'm ready with on-device TrueArtAvatar Intelligence models on your TrueArt MobLab 16 Pro.");

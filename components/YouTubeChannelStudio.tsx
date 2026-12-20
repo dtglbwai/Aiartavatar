@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ChatMode } from '../types';
+import YouTubeMcpStudio from './YouTubeMcpStudio';
+import { getSecurityRequestHeaders } from '../utils/clientSecurity';
 
 interface YouTubeChannelStudioProps {
   onBack?: () => void;
@@ -56,7 +58,7 @@ export const YouTubeChannelStudio: React.FC<YouTubeChannelStudioProps> = ({
   onNavigateToCommandLine,
   onNavigateToAlgorithmStandards,
 }) => {
-  const [activeTab, setActiveTab] = useState<'channel_settings' | 'upload_defaults' | 'playlists' | 'analytics' | 'oauth_token'>('channel_settings');
+  const [activeTab, setActiveTab] = useState<'channel_settings' | 'mcp_autopilot' | 'upload_defaults' | 'playlists' | 'analytics' | 'oauth_token'>('channel_settings');
   
   // Connection state
   const [isConnected, setIsConnected] = useState<boolean>(true);
@@ -66,10 +68,10 @@ export const YouTubeChannelStudio: React.FC<YouTubeChannelStudioProps> = ({
 
   // Mock / Connected Channel Profile
   const [channelProfile, setChannelProfile] = useState<YouTubeChannelProfile>({
-    id: 'UC_TrueArt_Food_Lab_2026',
-    title: 'Desi Flavors AI • Trending Food Shorts',
-    customUrl: '@DesiFlavorsAI',
-    description: 'Autonomous AI-powered culinary channel creating high-retention 9:16 viral Indian recipe shorts, smoky street food secrets, and automated culinary masterclasses.',
+    id: 'UC_sunderrajanklikar2613',
+    title: 'sunderrajanklikar2613',
+    customUrl: '@sunderrajanklikar2613',
+    description: 'Connected target channel for automated video generation, metadata optimization, and scheduled publishing.',
     avatarUrl: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=150&auto=format&fit=crop&q=80',
     bannerUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&auto=format&fit=crop&q=80',
     subscriberCount: '128,400',
@@ -138,20 +140,40 @@ Bookmark and try this today!
   const [newPlaylistTitle, setNewPlaylistTitle] = useState('');
   const [newTagInput, setNewTagInput] = useState('');
 
-  // Sync / Refresh Channel Data from TrueArtAvatar VidChannel API
-  const handleSyncChannel = () => {
+  // Real Public Channel Data Sync via TrueArtAvatar ChannelMCP
+  const handleSyncChannel = async () => {
     setIsSyncing(true);
-    setSyncMessage('Fetching latest channel metadata from TrueArtAvatar VidChannel Data API v3...');
-    setTimeout(() => {
-      setSyncMessage('Validating OAuth 2.0 scopes [channel.upload, channel.readonly, channel.manage]...');
-      setTimeout(() => {
-        setSyncMessage('Synced successfully! 94 published videos, 128.4K subscribers active.');
-        setTimeout(() => {
-          setIsSyncing(false);
-          setSyncMessage(null);
-        }, 1500);
-      }, 800);
-    }, 800);
+    setSyncMessage(`Syncing live channel feed for ${channelProfile.customUrl || channelProfile.id}...`);
+    try {
+      const res = await fetch('/api/youtube-mcp/analyze', {
+        method: 'POST',
+        headers: getSecurityRequestHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ channel: channelProfile.customUrl || channelProfile.id }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data?.analysis) {
+        throw new Error(data?.error || 'Could not sync public channel feed.');
+      }
+      const a = data.analysis;
+      setChannelProfile((prev) => ({
+        ...prev,
+        id: a.channelId || prev.id,
+        title: a.channelTitle || prev.title,
+        customUrl: a.handle || prev.customUrl,
+        subscriberCount: a.subscriberText || prev.subscriberCount,
+        videoCount: String(a.videoCountAnalyzed ?? prev.videoCount),
+        viewCount: Number(a.totalViewsSampled || 0).toLocaleString(),
+        category: a.detectedNiche || prev.category,
+        defaultTags: Array.isArray(a.topKeywords) && a.topKeywords.length > 0 ? a.topKeywords : prev.defaultTags,
+      }));
+      setSyncMessage(`Synced live feed: ${a.channelTitle} (${a.videoCountAnalyzed} recent uploads analyzed).`);
+      setTimeout(() => setSyncMessage(null), 2600);
+    } catch (err: any) {
+      setSyncMessage(err?.message || 'Channel sync failed.');
+      setTimeout(() => setSyncMessage(null), 3500);
+    } finally {
+      setIsSyncing(false);
+    }
   };
 
   const handleAddTag = () => {
@@ -219,9 +241,8 @@ Bookmark and try this today!
                 <span className="font-mono text-xs font-black tracking-wider uppercase text-red-400">
                   TRUEARTAVATAR CHANNELOPS CONTROL CENTER
                 </span>
-                <span className="px-2 py-0.2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  OAUTH CONNECTED
+                <span className="text-gray-400 text-[11px] font-medium">
+                  · Public Channel Feed &amp; MCP Ready
                 </span>
               </div>
               <div className="text-sm font-bold text-white flex items-center gap-2">
@@ -285,10 +306,11 @@ Bookmark and try this today!
         <div className="flex items-center gap-1.5">
           {[
             { id: 'channel_settings', label: '📺 Channel Branding & Info', badge: 'Profile' },
+            { id: 'mcp_autopilot', label: '⚡ MCP Channel Autopilot', badge: 'Live MCP' },
             { id: 'upload_defaults', label: '⚙️ 9:16 Shorts Upload Defaults', badge: 'Auto-Publish' },
             { id: 'playlists', label: '📑 Category Playlists', badge: `${playlists.length} Lists` },
-            { id: 'analytics', label: '📈 Live Telemetry & Growth', badge: '28.9M Views' },
-            { id: 'oauth_token', label: '🔐 OAuth API Scopes & Access', badge: 'Cloud OAuth' },
+            { id: 'analytics', label: '📈 Live Telemetry & Growth', badge: 'Analytics' },
+            { id: 'oauth_token', label: '🔐 MCP & API Access Guide', badge: 'Setup' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -327,6 +349,12 @@ Bookmark and try this today!
 
       {/* Main tab content */}
       <main className="flex-1 overflow-y-auto p-6">
+        {activeTab === 'mcp_autopilot' && (
+          <div className="-m-6">
+            <YouTubeMcpStudio />
+          </div>
+        )}
+
         {/* ============================================================ */}
         {/* TAB 1: CHANNEL SETTINGS & BRANDING */}
         {/* ============================================================ */}
